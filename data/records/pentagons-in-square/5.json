@@ -1,0 +1,51 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "square",
+    "n": 5
+  },
+  "best": {
+    "value": "3.54903+",
+    "status": "found",
+    "holder": "Jonathan Viquerat",
+    "date": "2026-04",
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninsqu/", "accessed": "2026-12-21"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "unit": "0.239685116*sqrt(10-2*sqrt(5))/2",
+      "side": "1",
+      "placements": [
+        {"x": "0.227954092", "y": "0.193909333", "turn": "0.158384441"},
+        {"x": "0.500000000", "y": "0.475626644", "turn": "-0.158384439"},
+        {"x": "0.772045908", "y": "0.193909333", "turn": "0.158384442"},
+        {"x": "0.193909333", "y": "0.772045909", "turn": "-0.000000003"},
+        {"x": "0.806090667", "y": "0.772045909", "turn": "-0.324919693"}
+      ],
+      "credit": {
+        "name": "joegun",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/pentagons-in-square/p86-n5-v1",
+            "id": "p86-n5-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-21"
+          }
+        ]
+      },
+      "note": "Coordinates from MinMax Arena; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "arrangement": null,
+    "proof_idea": null,
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

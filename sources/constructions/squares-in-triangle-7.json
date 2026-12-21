@@ -1,0 +1,42 @@
+{
+ "case": {
+  "piece": "square",
+  "container": "triangle",
+  "n": 7
+ },
+ "certificate": {
+  "field": "Q(sqrt3)",
+  "side": "4+2*sqrt(3)/3",
+  "placements": [
+   {
+    "x": "1/2+sqrt(3)/3",
+    "y": "1/2"
+   },
+   {
+    "x": "3/2+sqrt(3)/3",
+    "y": "1/2"
+   },
+   {
+    "x": "5/2+sqrt(3)/3",
+    "y": "1/2"
+   },
+   {
+    "x": "7/2+sqrt(3)/3",
+    "y": "1/2"
+   },
+   {
+    "x": "3/2+sqrt(3)/3",
+    "y": "3/2"
+   },
+   {
+    "x": "5/2+sqrt(3)/3",
+    "y": "3/2"
+   },
+   {
+    "x": "2+sqrt(3)/3",
+    "y": "5/2"
+   }
+  ]
+ },
+ "note": "Rows of 4, 2 and 1 squares with sides parallel to the base; the bottom row touches both slanted sides."
+}

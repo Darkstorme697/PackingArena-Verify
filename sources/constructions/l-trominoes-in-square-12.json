@@ -1,0 +1,74 @@
+{
+ "case": {
+  "piece": "l-tromino",
+  "container": "square",
+  "n": 12
+ },
+ "certificate": {
+  "field": "Q",
+  "side": "6",
+  "placements": [
+   {
+    "x": "1",
+    "y": "1",
+    "quarter": 0
+   },
+   {
+    "x": "2",
+    "y": "1",
+    "quarter": 2
+   },
+   {
+    "x": "1",
+    "y": "3",
+    "quarter": 3
+   },
+   {
+    "x": "2",
+    "y": "3",
+    "quarter": 1
+   },
+   {
+    "x": "1",
+    "y": "5",
+    "quarter": 0
+   },
+   {
+    "x": "2",
+    "y": "5",
+    "quarter": 2
+   },
+   {
+    "x": "4",
+    "y": "1",
+    "quarter": 3
+   },
+   {
+    "x": "5",
+    "y": "1",
+    "quarter": 1
+   },
+   {
+    "x": "4",
+    "y": "3",
+    "quarter": 0
+   },
+   {
+    "x": "5",
+    "y": "3",
+    "quarter": 2
+   },
+   {
+    "x": "4",
+    "y": "5",
+    "quarter": 3
+   },
+   {
+    "x": "5",
+    "y": "5",
+    "quarter": 1
+   }
+  ]
+ },
+ "note": "Six 3 x 2 blocks of two L's each. Optimal: the L's cover the whole area."
+}

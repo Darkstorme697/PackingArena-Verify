@@ -1,0 +1,27 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "square",
+    "n": 2
+  },
+  "best": {
+    "value": "(1+sqrt(5))*(sqrt(250+110*sqrt(5))-5*(1+sqrt(5)))/8",
+    "published": "2.46345+",
+    "status": "trivial",
+    "holder": null,
+    "date": null,
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninsqu/", "accessed": "2026-12-21"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "arrangement": null,
+    "proof_idea": null,
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

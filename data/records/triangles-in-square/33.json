@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "square",
+    "n": 33
+  },
+  "best": {
+    "value": "4.05164+",
+    "status": "found",
+    "holder": "Jake Loyd",
+    "date": "2026-06",
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinsqu/", "accessed": "2026-12-21"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "arrangement": null,
+    "proof_idea": null,
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

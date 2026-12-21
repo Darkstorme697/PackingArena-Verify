@@ -1,0 +1,27 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "tan",
+    "container": "square",
+    "n": 34
+  },
+  "best": {
+    "value": "48/37+68*sqrt(2)/37+sqrt(82+16*sqrt(2))/37",
+    "published": "4.17284+",
+    "status": "found",
+    "holder": "Yanis Gomes",
+    "date": "2026-10",
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-21"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "arrangement": null,
+    "proof_idea": null,
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

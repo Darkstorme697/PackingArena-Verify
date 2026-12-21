@@ -1,0 +1,59 @@
+{
+  "format": "packing-arena-families-1",
+  "families": [
+    {
+      "id": "squares-in-triangle",
+      "piece": "square",
+      "container": "triangle",
+      "n_max": 50,
+      "logo_n": 7,
+      "logo_reason": "Proved optimal (Hiroaki Hosono); rows of 4, 2 and 1 squares.",
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squintri/", "minmax": "https://minmaxarena.com/en/problems/squares-in-triangle"}
+    },
+    {
+      "id": "dominoes-in-square",
+      "piece": "domino",
+      "container": "square",
+      "n_max": 50,
+      "logo_n": 8,
+      "logo_reason": "Optimal (the dominoes fill the square); a pinwheel tiling.",
+      "links": {"friedman": "https://erich-friedman.github.io/packing/dominsqu/", "minmax": "https://minmaxarena.com/en/problems/dominoes-in-square"}
+    },
+    {
+      "id": "l-trominoes-in-square",
+      "piece": "l-tromino",
+      "container": "square",
+      "n_max": 50,
+      "logo_n": 12,
+      "logo_reason": "Optimal (the L's fill the square).",
+      "links": {"friedman": "https://erich-friedman.github.io/packing/linsqu/", "minmax": "https://minmaxarena.com/en/problems/ells-in-square"}
+    },
+    {
+      "id": "triangles-in-square",
+      "piece": "triangle",
+      "container": "square",
+      "n_max": 50,
+      "logo_n": 7,
+      "logo_reason": "Side exactly 2; no optimality proof is known from 5 to 15 triangles.",
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triinsqu/", "minmax": "https://minmaxarena.com/en/problems/triangles-in-square"}
+    },
+    {
+      "id": "pentagons-in-square",
+      "piece": "pentagon",
+      "container": "square",
+      "n_max": 50,
+      "logo_n": 5,
+      "logo_reason": "Smallest n from 5 to 15; no optimality proof is known in that range.",
+      "links": {"friedman": "https://erich-friedman.github.io/packing/peninsqu/", "minmax": "https://minmaxarena.com/en/problems/pentagons-in-square"}
+    },
+    {
+      "id": "tans-in-square",
+      "piece": "tan",
+      "container": "square",
+      "n_max": 50,
+      "logo_n": 8,
+      "logo_reason": "Optimal (the tans fill the square).",
+      "links": {"friedman": "https://erich-friedman.github.io/packing/taninsqu/", "minmax": "https://minmaxarena.com/en/problems/tans-in-square"}
+    }
+  ]
+}

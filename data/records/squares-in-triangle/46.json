@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "triangle",
+    "n": 46
+  },
+  "best": {
+    "value": "11.15470+",
+    "status": "proved",
+    "holder": "Hiroaki Hosono",
+    "date": "2026-10",
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "arrangement": null,
+    "proof_idea": null,
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

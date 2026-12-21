@@ -1,0 +1,250 @@
+# Values shown on Erich's Packing Center (https://erich-friedman.github.io/packing/), read on 2026-12-21.
+# Facts only (value, credit, date); no picture or text of the pages is reproduced.
+# family	n (or a-b)	value (exact expression, or published decimal ending in +)	published decimal	status	holder	date	note
+squares-in-triangle	1	1+2/sqrt(3)	2.154+	trivial
+squares-in-triangle	2	2+2/sqrt(3)	3.154+	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	3	3/2+sqrt(3)	3.232+	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	4	3+2/sqrt(3)	4.154+	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	5-6	2+4/sqrt(3)	4.309+	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	7	4+2/sqrt(3)	5.154+	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	8	5.301+		found	David W. Cantrell	2002-07
+squares-in-triangle	9	3+4/sqrt(3)	5.309+	found	Erich Friedman	1997
+squares-in-triangle	10	2+2*sqrt(3)	5.464+	found	Erich Friedman	1997
+squares-in-triangle	11	5+2/sqrt(3)	6.154+	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	12	6.301+		found	David W. Cantrell	2002-07
+squares-in-triangle	13	4+4/sqrt(3)	6.309+	found	Erich Friedman	1997
+squares-in-triangle	14-15	3+2*sqrt(3)	6.464+	found	Erich Friedman	1997
+squares-in-triangle	16	6+2/sqrt(3)	7.154+	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	17	7.301+		found	David W. Cantrell	2002-07
+squares-in-triangle	18	5+4/sqrt(3)	7.309+	found	Erich Friedman	1997
+squares-in-triangle	19	4+2*sqrt(3)	7.464+	found	Erich Friedman	1997
+squares-in-triangle	20	7.61695+		found	Haowei Lin	2026-07
+squares-in-triangle	21	3+8/sqrt(3)	7.618+	found	Erich Friedman	1997
+squares-in-triangle	22	7+2/sqrt(3)	8.15470+	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	23	8.301+		found	David W. Cantrell	2002-07
+squares-in-triangle	24	6+4/sqrt(3)	8.309+	found	Erich Friedman	1997
+squares-in-triangle	25	5+2*sqrt(3)	8.464+	found	Erich Friedman	1997
+squares-in-triangle	26	8.60805+		found	Joshua Wolk	2026-09
+squares-in-triangle	27	4+8/sqrt(3)	8.618+	found	Erich Friedman	1997
+squares-in-triangle	28	3+10/sqrt(3)	8.773+	found	Erich Friedman	1997
+squares-in-triangle	29	8+2/sqrt(3)	9.154+	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	30	9.301+		found	David W. Cantrell	2002-07
+squares-in-triangle	31	7+4/sqrt(3)	9.309+	found	Erich Friedman	1997
+squares-in-triangle	32	6+2*sqrt(3)	9.464+	found	Erich Friedman	1997
+squares-in-triangle	33-34	5+8/sqrt(3)	9.618+	found	Erich Friedman	1997
+squares-in-triangle	35-36	4+10/sqrt(3)	9.773+	found	Erich Friedman	1997
+squares-in-triangle	37	9+2/sqrt(3)	10.15470	proved	Hiroaki Hosono	2026-10
+squares-in-triangle	38	10.30122+		found	Oihan Barreneche	2026-10
+squares-in-triangle	39	8+4/sqrt(3)	10.30940+	found	Bhavithran Ananthan	2026-07
+squares-in-triangle	40	7+2*sqrt(3)	10.46410+	found	Bhavithran Ananthan	2026-07
+squares-in-triangle	41-42	10.61880+		found	Aristotle Papowitz	2026-07
+squares-in-triangle	43	10.77350+		found	Aristotle Papowitz	2026-07
+squares-in-triangle	44	10.88705+		found	Jonathan Gunawan	2026-12
+squares-in-triangle	45	10.92820+		found	Joshua Wolk	2026-09
+squares-in-triangle	46	11.15470+		proved	Hiroaki Hosono	2026-10
+squares-in-triangle	47	11.30122+		found	Beppe Björkland	2026-12
+squares-in-triangle	48	11.30940+		found	Joshua Wolk	2026-09
+squares-in-triangle	49	11.46410+		found	Joshua Wolk	2026-09
+squares-in-triangle	50	11.61880+		found	Joshua Wolk	2026-09
+dominoes-in-square	1-2	2	2	trivial
+dominoes-in-square	3-4	3	3	trivial
+dominoes-in-square	5	2+5*sqrt(2)/4	3.76776+	found	Jonathan Viquerat	2026-05
+dominoes-in-square	6-8	4	4	trivial
+dominoes-in-square	9	4.86784+		found	Aapo Lipponen	2026-07
+dominoes-in-square	10-12	5	5	trivial
+dominoes-in-square	13	5+1/sqrt(2)	5.70710+	found	Jonathan Viquerat	2026-05
+dominoes-in-square	14	3+2*sqrt(2)	5.82842+	found	Maurizio Morandi	2026-06
+dominoes-in-square	15-18	6	6	trivial
+dominoes-in-square	19	47/7	6.71428+	found	Maurizio Morandi	2026-06
+dominoes-in-square	20	(9+sqrt(23))/2	6.89791+	found	Joshua Wolk	2026-09
+dominoes-in-square	21-24	7	7	trivial
+dominoes-in-square	25	5+sqrt(7)	7.64575+	found	Joshua Wolk	2026-09
+dominoes-in-square	26	7.78498+		found	Yanis Gomes	2026-12
+dominoes-in-square	27	7.95092+		found	Yanis Gomes	2026-10
+dominoes-in-square	28-32	8	8	trivial
+dominoes-in-square	33	8+1/sqrt(2)	8.70710+	found	Joshua Wolk	2026-09
+dominoes-in-square	34	(15+sqrt(7))/2	8.82287+	found	Grigory Merzon	2026-10
+dominoes-in-square	35	8.95027+		found	Grigory Merzon	2026-10
+dominoes-in-square	36-40	9	9	trivial
+dominoes-in-square	41	3*(5+sqrt(2))/2	9.62132+	found	Joshua Wolk	2026-09
+dominoes-in-square	42	9+1/sqrt(2)	9.70710+	found	Grigory Merzon	2026-10
+dominoes-in-square	43	9.87098+		found	Grigory Merzon	2026-10
+dominoes-in-square	44	9.96212+		found	Grigory Merzon	2026-10
+dominoes-in-square	45-50	10	10	trivial
+l-trominoes-in-square	1	2	2	trivial
+l-trominoes-in-square	2	3	3	trivial
+l-trominoes-in-square	3	(3+3*sqrt(2))/2	3.621+	found	Serhiy Grabarchuk	2005-07
+l-trominoes-in-square	4-5	4	4	trivial
+l-trominoes-in-square	6	7/sqrt(2)	4.949+	found	Erich Friedman	2005-06
+l-trominoes-in-square	7-8	5	5	trivial
+l-trominoes-in-square	9	5.81901+		found	Junzhe You	2026-10
+l-trominoes-in-square	10-12	6	6	trivial
+l-trominoes-in-square	13	4+2*sqrt(2)	6.828+	found	Maurizio Morandi	2012-06
+l-trominoes-in-square	14-16	7	7	trivial
+l-trominoes-in-square	17	19/3+sqrt(2)	7.747+	found	Maurizio Morandi	2012-06
+l-trominoes-in-square	18	13/2+sqrt(2)	7.914+	found	Maurizio Morandi	2012-06
+l-trominoes-in-square	19-21	8	8	trivial
+l-trominoes-in-square	22	3+4*sqrt(2)	8.656+	found	Maurizio Morandi	2012-06
+l-trominoes-in-square	23	15/2+sqrt(2)	8.914+	found	Maurizio Morandi	2012-06
+l-trominoes-in-square	24-27	9	9	trivial
+l-trominoes-in-square	28	9.79450+		found	Joshua Wolk	2026-09
+l-trominoes-in-square	29	27/4+9*sqrt(2)/4	9.93198+	found	Yanis Gomes	2026-10
+l-trominoes-in-square	30-33	10	10	trivial			The page labels this group "29.-33."; n = 29 has its own, smaller value.
+l-trominoes-in-square	34	5+4*sqrt(2)	10.65685+	found	Maurizio Morandi	2026-10
+l-trominoes-in-square	35	9*(1+sqrt(2))/2	10.86396+	found	Maurizio Morandi	2026-10
+l-trominoes-in-square	36-40	11	11	trivial
+l-trominoes-in-square	41	(19+3*sqrt(2))/2	11.62132+	found	Maurizio Morandi	2026-11
+l-trominoes-in-square	42	9+2*sqrt(2)	11.82842+	found	Maurizio Morandi	2026-11
+l-trominoes-in-square	43	(35+9*sqrt(2))/4	11.93198+	found	Maurizio Morandi	2026-10
+l-trominoes-in-square	44-48	12	12	trivial
+l-trominoes-in-square	49	7+4*sqrt(2)	12.65685+	found	Maurizio Morandi	2026-10
+l-trominoes-in-square	50	10+2*sqrt(2)	12.82842+	found	Maurizio Morandi	2026-10
+triangles-in-square	1	(sqrt(2)+sqrt(6))/4	0.965+	trivial
+triangles-in-square	2	sqrt(6)/2	1.224+	trivial
+triangles-in-square	3	sqrt(3)/2+sqrt(6)/4	1.478+	proved	Omer Zalman	2026-10
+triangles-in-square	4	1+1/sqrt(3)	1.577+	found	Erich Friedman	1996
+triangles-in-square	5	1.803+		found	Erich Friedman	1996
+triangles-in-square	6	9/2-3*sqrt(3)/2	1.901+	found	Erich Friedman	1996
+triangles-in-square	7	2	2	found	Erich Friedman	1996
+triangles-in-square	8	3*sqrt(3)/2-1/2	2.098+	found	Erich Friedman	1996
+triangles-in-square	9	2.287+		found	Maurizio Morandi	2008-07
+triangles-in-square	10	2.377+		found	David W. Cantrell	2002-07
+triangles-in-square	11	2.490+		found	Maurizio Morandi	2008-06
+triangles-in-square	12	2.558+		found	Dominik Kamp	2026-04
+triangles-in-square	13	2.595+		found	David W. Cantrell	2002-07
+triangles-in-square	14	2.726+		found	David W. Cantrell	2002-07
+triangles-in-square	15	2.82989+		found	Jake Loyd	2026-06
+triangles-in-square	16	2.9000+		found	Ian Watson	2026-04
+triangles-in-square	17	2.982+		found	Maurizio Morandi	2008-07
+triangles-in-square	18	3.051+		found	Maurizio Morandi	2008-07
+triangles-in-square	19	3.12929+		found	Jake Loyd	2026-06
+triangles-in-square	20	3.2305+		found	Ian Watson	2026-04
+triangles-in-square	21	3.31102+		found	Thomas Schadt	2026-06
+triangles-in-square	22	3.3757+		found	Ian Watson	2026-04
+triangles-in-square	23	3.4311+		found	Ian Watson	2026-04
+triangles-in-square	24	3.46780+		found	Thomas Schadt	2026-06
+triangles-in-square	25	3.537+		found	David W. Cantrell	2012-08
+triangles-in-square	26	3.575+		found	Maurizio Morandi	2008-09
+triangles-in-square	27	3.6726+		found	Ian Watson	2026-04
+triangles-in-square	28	3.75707+		found	Jake Loyd	2026-06
+triangles-in-square	29	3.81711+		found	Jake Loyd	2026-06
+triangles-in-square	30	3.86619+		found	Jake Loyd	2026-06
+triangles-in-square	31	3.93107+		found	Jake Loyd	2026-06
+triangles-in-square	32	3.97880+		found	Jake Loyd	2026-06
+triangles-in-square	33	4.05164+		found	Jake Loyd	2026-06
+triangles-in-square	34	4.09088+		found	Jake Loyd	2026-06
+triangles-in-square	35	4.14123+		found	Jake Loyd	2026-06
+triangles-in-square	36	4.20791+		found	Jake Loyd	2026-06
+triangles-in-square	37	4.26871+		found	Yanis Gomes	2026-10
+triangles-in-square	38	4.32007+		found	Beppe Björkland	2026-10
+triangles-in-square	39	4.36792+		found	Jake Loyd	2026-06
+triangles-in-square	40	4.41057+		found	Thomas Schadt	2026-07
+triangles-in-square	41	4.46431+		found	Thomas Schadt	2026-07
+triangles-in-square	42	4.51172+		found	Thomas Schadt	2026-07
+triangles-in-square	43	4.55032+		found	Beppe Björkland	2026-10
+triangles-in-square	44	4.60023+		found	Thomas Schadt	2026-06
+triangles-in-square	45	4.67594+		found	Beppe Björkland	2026-10
+triangles-in-square	46	4.72726+		found	Joshua Wolk	2026-09
+triangles-in-square	47	4.78201+		found	Beppe Björkland	2026-10
+triangles-in-square	48	4.82629+		found	Joshua Wolk	2026-09
+triangles-in-square	49	4.87131+		found	Beppe Björkland	2026-10
+triangles-in-square	50	4.92190+		found	Beppe Björkland	2026-10
+pentagons-in-square	1	(3*sqrt(2)+sqrt(10)+2*sqrt(5+sqrt(5)))/8	1.59811+	trivial
+pentagons-in-square	2	(1+sqrt(5))*(sqrt(250+110*sqrt(5))-5*(1+sqrt(5)))/8	2.46345+	trivial
+pentagons-in-square	3	(4+5*sqrt(5)/2)*sqrt(5+2*sqrt(5))-55/4-23*sqrt(5)/4	2.90811+	found	Jonathan Viquerat	2026-04
+pentagons-in-square	4	((3-sqrt(5))*sqrt(5-sqrt(5))+7*sqrt(10)+sqrt(2))/8	3.10252+	found	Jonathan Viquerat	2026-04
+pentagons-in-square	5	3.54903+		found	Jonathan Viquerat	2026-04
+pentagons-in-square	6	3.88299+		found	Haowei Lin	2026-07
+pentagons-in-square	7	4.18037+		found	Nicolas Campailla	2026-05
+pentagons-in-square	8	4.38190+		found	Aristotle Papowitz	2026-07
+pentagons-in-square	9	4.60032+		found	Yanis Gomes	2026-10
+pentagons-in-square	10	4.90581+		found	Jonathan Viquerat	2026-06
+pentagons-in-square	11	5.11555+		found	Jonathan Viquerat	2026-08
+pentagons-in-square	12	5.23221+		found	Timo Berthold et al.	2026-05
+pentagons-in-square	13	5.52102+		found	Jake Loyd	2026-06
+pentagons-in-square	14	5.69659+		found	Jake Loyd	2026-06
+pentagons-in-square	15	5.90118+		found	Jonathan Viquerat	2026-08
+pentagons-in-square	16	6.06451+		found	Aapo Lipponen	2026-10
+pentagons-in-square	17	6.23761+		found	Jonathan Viquerat	2026-06
+pentagons-in-square	18	6.32565+		found	Bhavithran Ananthan	2026-07
+pentagons-in-square	19	6.55781+		found	Jake Loyd	2026-06
+pentagons-in-square	20	6.66135+		found	Haowei Lin	2026-07
+pentagons-in-square	21	6.85368+		found	Jake Loyd	2026-06
+pentagons-in-square	22	7.04445+		found	Haowei Lin	2026-07
+pentagons-in-square	23	7.20624+		found	Jake Loyd	2026-06
+pentagons-in-square	24	7.33690+		found	Jake Loyd	2026-06
+pentagons-in-square	25	7.45359+		found	Aapo Lipponen	2026-10
+pentagons-in-square	26	7.57344+		found	Beppe Björkland	2026-10
+pentagons-in-square	27	7.66091+		found	Joshua Wolk	2026-09
+pentagons-in-square	28	7.82006+		found	Joshua Wolk	2026-09
+pentagons-in-square	29	7.98469+		found	Joshua Wolk	2026-09
+pentagons-in-square	30	8.08481+		found	Joshua Wolk	2026-09
+pentagons-in-square	31	8.24522+		found	Joshua Wolk	2026-09
+pentagons-in-square	32	8.37126+		found	Beppe Björkland	2026-10
+pentagons-in-square	33	8.53157+		found	Joshua Wolk	2026-09
+pentagons-in-square	34	8.62755+		found	Joshua Wolk	2026-09
+pentagons-in-square	35	8.67379+		found	Beppe Björkland	2026-10
+pentagons-in-square	36	8.83023+		found	Yanis Gomes	2026-10
+pentagons-in-square	37	8.93171+		found	Yanis Gomes	2026-10
+pentagons-in-square	38	9.01359+		found	Joshua Wolk	2026-09
+pentagons-in-square	39	9.07504+		found	Joshua Wolk	2026-09
+pentagons-in-square	40	9.27374+		found	Beppe Björkland	2026-10
+pentagons-in-square	41	9.40016+		found	Beppe Björkland	2026-10
+pentagons-in-square	42	9.50318+		found	Beppe Björkland	2026-10
+pentagons-in-square	43	9.64452+		found	Beppe Björkland	2026-12
+pentagons-in-square	44	9.76065+		found	Beppe Björkland	2026-10
+pentagons-in-square	45	9.85101+		found	Joshua Wolk	2026-09
+pentagons-in-square	46	9.92458+		found	Joshua Wolk	2026-09
+pentagons-in-square	47	9.97327+		found	Joshua Wolk	2026-09
+pentagons-in-square	48	10.00817+		found	Yanis Gomes	2026-10
+pentagons-in-square	49	10.20364+		found	Joshua Wolk	2026-09
+pentagons-in-square	50	10.31605+		found	Yanis Gomes	2026-10
+tans-in-square	1	1	1	trivial
+tans-in-square	2	1	1	trivial
+tans-in-square	3-4	sqrt(2)	1.414+	trivial
+tans-in-square	5	1.788+		found	Maurizio Morandi	2007-08
+tans-in-square	6	1.937+		found	Maurizio Morandi	2008-02
+tans-in-square	7	1.999+		found	Maurizio Morandi	2007-08
+tans-in-square	8	2	2	trivial
+tans-in-square	9	3/2+1/sqrt(2)	2.207+	found	Erich Friedman	2005-03
+tans-in-square	10	2.39057+		found	Joshua Wolk	2026-09
+tans-in-square	11	1+sqrt(2)	2.414+	found	Maurizio Morandi	2007-08
+tans-in-square	12	2.61005+		found	Joshua Wolk	2026-09
+tans-in-square	13	2.688+		found	Maurizio Morandi	2008-03
+tans-in-square	14	2.76246+		found	Joshua Wolk	2026-09
+tans-in-square	15	2.82714+		found	Joshua Wolk	2026-09
+tans-in-square	16	2*sqrt(2)	2.828+	trivial
+tans-in-square	17	2.970+		found	David W. Cantrell	2007-08
+tans-in-square	18	3	3	trivial
+tans-in-square	19	3.19001+		found	Joshua Wolk	2026-09
+tans-in-square	20	3.26733+		found	Joshua Wolk	2026-09
+tans-in-square	21	3.340+		found	Maurizio Morandi	2008-03
+tans-in-square	22	3.392+		found	Maurizio Morandi	2007-12
+tans-in-square	23	3.45801+		found	Yanis Gomes	2026-10
+tans-in-square	24	3.51127+		found	Joshua Wolk	2026-09
+tans-in-square	25	3.61745+		found	Yanis Gomes	2026-10
+tans-in-square	26	3.68984+		found	Yanis Gomes	2026-10
+tans-in-square	27	3.76354+		found	Yanis Gomes	2026-10
+tans-in-square	28	3.82100+		found	Yanis Gomes	2026-10
+tans-in-square	29	3.86655+		found	Yanis Gomes	2026-10
+tans-in-square	30	3.91421+		found	Joost de Winter	2026-10
+tans-in-square	31	3.97562+		found	Yanis Gomes	2026-10
+tans-in-square	32	4	4	trivial
+tans-in-square	33	4.11315+		found	Joshua Wolk	2026-09
+tans-in-square	34	48/37+68*sqrt(2)/37+sqrt(82+16*sqrt(2))/37	4.17284+	found	Yanis Gomes	2026-10
+tans-in-square	35	4.22226+		found	Oihan Barreneche	2026-11
+tans-in-square	36	3*sqrt(2)	4.24264+	trivial
+tans-in-square	37	3/2+2*sqrt(2)	4.32842+	found	Maurizio Morandi	2026-10
+tans-in-square	38	4.39753+		found	Joshua Wolk	2026-09
+tans-in-square	39	4.48157+		found	Oihan Barreneche	2026-11
+tans-in-square	40	4.53517+		found	Yanis Gomes	2026-10
+tans-in-square	41	4.61969+		found	Joshua Wolk	2026-09
+tans-in-square	42	4.67928+		found	Yanis Gomes	2026-10
+tans-in-square	43	4.73137+		found	Joshua Wolk	2026-09
+tans-in-square	44	4.76744+		found	Yanis Gomes	2026-10
+tans-in-square	45	4.81182+		found	Oihan Barreneche	2026-11
+tans-in-square	46	2+2*sqrt(2)	4.82842+	found	Maurizio Morandi	2026-10
+tans-in-square	47	4.90187+		found	Oihan Barreneche	2026-11
+tans-in-square	48	4.93923+		found	Oihan Barreneche	2026-11
+tans-in-square	49	4.98296+		found	Joshua Wolk	2026-09
+tans-in-square	50	5	5	trivial

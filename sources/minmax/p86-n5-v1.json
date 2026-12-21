@@ -1,0 +1,42 @@
+{
+ "source": "MinMax Arena",
+ "problem": "pentagons-in-square",
+ "instanceId": "p86-n5-v1",
+ "url": "https://minmaxarena.com/en/problems/pentagons-in-square/p86-n5-v1",
+ "data": "https://minmaxarena.com/data/pentagons-in-square.json",
+ "license": "CC BY 4.0",
+ "holder": "joegun",
+ "recordedAt": "2026-11-29T20:00:00.387Z",
+ "scoreDisplay": "3.549034761",
+ "readOn": "2026-12-21",
+ "answer": {
+  "radius": "0.239685116",
+  "placements": [
+   {
+    "x": "0.227954092",
+    "y": "0.193909333",
+    "turn": "0.158384441"
+   },
+   {
+    "x": "0.500000000",
+    "y": "0.475626644",
+    "turn": "-0.158384439"
+   },
+   {
+    "x": "0.772045908",
+    "y": "0.193909333",
+    "turn": "0.158384442"
+   },
+   {
+    "x": "0.193909333",
+    "y": "0.772045909",
+    "turn": "-0.000000003"
+   },
+   {
+    "x": "0.806090667",
+    "y": "0.772045909",
+    "turn": "-0.324919693"
+   }
+  ]
+ }
+}

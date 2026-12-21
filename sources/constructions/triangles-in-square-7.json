@@ -1,0 +1,49 @@
+{
+ "case": {
+  "piece": "triangle",
+  "container": "square",
+  "n": 7
+ },
+ "certificate": {
+  "field": "Q(sqrt3)",
+  "side": "2",
+  "placements": [
+   {
+    "x": "1/2",
+    "y": "2-sqrt(3)/6",
+    "turn": "2-sqrt(3)"
+   },
+   {
+    "x": "1",
+    "y": "2-sqrt(3)/3",
+    "turn": "sqrt(3)-2"
+   },
+   {
+    "x": "3/2",
+    "y": "2-sqrt(3)/6",
+    "turn": "2-sqrt(3)"
+   },
+   {
+    "x": "sqrt(3)/6",
+    "y": "3/2-sqrt(3)/3",
+    "turn": "0"
+   },
+   {
+    "x": "2-sqrt(3)/6",
+    "y": "3/2-sqrt(3)/3",
+    "turn": "-sqrt(3)/3"
+   },
+   {
+    "x": "1-sqrt(3)/6",
+    "y": "1/2",
+    "turn": "-sqrt(3)/3"
+   },
+   {
+    "x": "1+sqrt(3)/6",
+    "y": "1/2",
+    "turn": "0"
+   }
+  ]
+ },
+ "note": "Exact form of MinMax Arena certificate p83-n7-v1 (nine decimals, side 2.000000005): same arrangement, coordinates in Q(sqrt3), side exactly 2."
+}

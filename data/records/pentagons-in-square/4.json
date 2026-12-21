@@ -1,0 +1,27 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "square",
+    "n": 4
+  },
+  "best": {
+    "value": "((3-sqrt(5))*sqrt(5-sqrt(5))+7*sqrt(10)+sqrt(2))/8",
+    "published": "3.10252+",
+    "status": "found",
+    "holder": "Jonathan Viquerat",
+    "date": "2026-04",
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninsqu/", "accessed": "2026-12-21"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "arrangement": null,
+    "proof_idea": null,
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}
