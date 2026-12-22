@@ -150,12 +150,12 @@ def run(folder, seconds, sandbox):
 
 
 def judge(family, n, kind, value, path, seconds=3600, sandbox=True, project=None):
-    for way_out in SOCKETS if sandbox else ():
-        if os.access(way_out, os.W_OK):
-            raise CannotJudge("the proof could leave the sandbox by %s: use another user (tools/setup_judge.sh)" % way_out)
     proof, refusal = read_proof(path)
     if refusal:
         return False, refusal, ""
+    for way_out in SOCKETS if sandbox else ():
+        if os.access(way_out, os.W_OK):
+            raise CannotJudge("the proof could leave the sandbox by %s: use another user (tools/setup_judge.sh)" % way_out)
     with tempfile.TemporaryDirectory(prefix="judge-") as folder:
         folder = Path(folder)
         prepare(folder, family, n, kind, value, proof)

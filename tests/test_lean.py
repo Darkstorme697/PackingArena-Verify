@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
@@ -125,6 +126,16 @@ class Judge(unittest.TestCase):
             for data in (b"\xff\xfe", b" " * (judge_lean.MAX_BYTES + 1)):
                 path.write_bytes(data)
                 self.assertIs(judge_lean.judge(FAMILIES["squinsqu"], 5, "optimal", "2", path)[0], False)
+
+    def test_no_proof_is_run_by_a_user_of_docker(self):
+        with tempfile.TemporaryDirectory() as folder:
+            proof, socket = Path(folder, "Solution.lean"), Path(folder, "docker.sock")
+            proof.write_bytes(b"x")
+            socket.touch()
+            with mock.patch.object(judge_lean, "SOCKETS", (str(socket),)), mock.patch.object(judge_lean, "run") as run:
+                with self.assertRaisesRegex(judge_lean.CannotJudge, "use another user"):
+                    judge_lean.judge(FAMILIES["squinsqu"], 5, "optimal", "2", proof)
+            run.assert_not_called()
 
     def test_mathlib_must_be_where_the_sandbox_sees_it(self):
         with self.assertRaisesRegex(judge_lean.CannotJudge, "hides the home folder"):
