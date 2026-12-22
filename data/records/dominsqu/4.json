@@ -9,9 +9,40 @@
     "value": "3",
     "published": "3",
     "trivial": true,
+    "proved": {
+      "name": "59.27% #210",
+      "date": "2026-12-04",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/dominoes-in-square-unit-square-bounds", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ]
+    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "unit": "0.333333333",
+      "side": "1",
+      "placements": [
+        {"turn": "0.000000000", "x": "0.333333333", "y": "0.166666667"},
+        {"quarter": 1, "turn": "0.000000000", "x": "0.833333333", "y": "0.333333333"},
+        {"turn": "0.000000000", "x": "0.666666667", "y": "0.833333333"},
+        {"quarter": 1, "turn": "0.000000000", "x": "0.166666667", "y": "0.666666667"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/dominoes-in-square/p90-n4-v1",
+            "id": "p90-n4-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    },
+    "note": "4 dominoes are 8 unit squares."
   },
   "credits": {
     "first_lean_proof": null,

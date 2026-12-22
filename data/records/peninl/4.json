@@ -13,7 +13,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninL/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "1.969180999523",
+      "placements": [
+        {"x": "3.2501710374463", "y": "1.1601640039052", "quarter": 2},
+        {"x": "1.742428715717", "y": "0.6881909615988", "quarter": 1},
+        {"x": "0.8090169956173", "y": "1.7113292683461", "quarter": 3},
+        {"x": "1.1601640039052", "y": "3.2501710374463", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

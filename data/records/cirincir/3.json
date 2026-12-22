@@ -12,7 +12,17 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
       {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2.154700540534",
+      "placements": [
+        {"x": "-0.5773806545446", "y": "0.9999824568797"},
+        {"x": "1.1547005382688", "y": "0.0000350860494"},
+        {"x": "-0.5773198837243", "y": "-1.0000175429291"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

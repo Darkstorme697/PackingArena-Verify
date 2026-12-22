@@ -9,9 +9,45 @@
     "value": "8",
     "published": "8",
     "trivial": true,
+    "proved": {
+      "name": "Evan Daniel",
+      "date": "2026-09-28",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/s60"},
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/60.html", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ]
+    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "8",
+      "placements": [
+        {"x": "7", "y": "1"},
+        {"x": "5", "y": "1", "quarter": 2},
+        {"x": "4", "y": "1"},
+        {"x": "2", "y": "1", "quarter": 2},
+        {"x": "1", "y": "1"},
+        {"x": "7", "y": "2", "quarter": 2},
+        {"x": "5", "y": "3", "quarter": 2},
+        {"x": "4", "y": "3"},
+        {"x": "2", "y": "3"},
+        {"x": "7", "y": "4", "quarter": 1},
+        {"x": "3", "y": "4", "quarter": 3},
+        {"x": "1", "y": "4", "quarter": 3},
+        {"x": "6", "y": "5", "quarter": 2},
+        {"x": "5", "y": "5"},
+        {"x": "7", "y": "6", "quarter": 2},
+        {"x": "3", "y": "6"},
+        {"x": "1", "y": "6", "quarter": 1},
+        {"x": "5", "y": "7"},
+        {"x": "3", "y": "7", "quarter": 2},
+        {"x": "1", "y": "7", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "note": "20 L-trominoes are 60 unit squares."
   },
   "credits": {
     "first_lean_proof": null,

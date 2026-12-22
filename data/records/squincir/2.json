@@ -11,7 +11,16 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.118033989309",
+      "placements": [
+        {"x": "0", "y": "0.5000000000225"},
+        {"x": "0", "y": "-0.5000000000225"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

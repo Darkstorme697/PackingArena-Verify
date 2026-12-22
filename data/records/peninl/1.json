@@ -10,7 +10,15 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninL/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "1.231725826297",
+      "placements": [
+        {"x": "0.8090169945971", "y": "0.6881909606389", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

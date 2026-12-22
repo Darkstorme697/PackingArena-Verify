@@ -11,7 +11,26 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lindom/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4.5000000045",
+      "placements": [
+        {"x": "1", "y": "1"},
+        {"x": "1", "y": "3", "quarter": 3},
+        {"x": "8", "y": "1", "quarter": 1},
+        {"x": "8", "y": "3", "quarter": 2},
+        {"x": "2", "y": "1", "quarter": 2},
+        {"x": "2", "y": "3", "quarter": 1},
+        {"x": "4", "y": "1"},
+        {"x": "4", "y": "3", "quarter": 3},
+        {"x": "5", "y": "1", "quarter": 2},
+        {"x": "5", "y": "3", "quarter": 1},
+        {"x": "7", "y": "1", "quarter": 3},
+        {"x": "7", "y": "3"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

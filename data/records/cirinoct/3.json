@@ -12,7 +12,28 @@
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/coc/coc.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "1.757898379608",
+      "placements": [
+        {"x": "1.1219710546178", "y": "-0.0955518068956"},
+        {"x": "-0.4647356262591", "y": "1.1219710518326"},
+        {"x": "-0.7257880104048", "y": "-0.8609186716258"}
+      ],
+      "credit": {
+        "name": "Joost de Winter",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/circles-in-regular-polygons/p82-m8-n3-v1",
+            "id": "p82-m8-n3-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

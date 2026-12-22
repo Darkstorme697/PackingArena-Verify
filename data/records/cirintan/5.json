@@ -15,7 +15,19 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintan/", "accessed": "2026-12-22"},
       {"name": "Packomania", "url": "https://www.packomania.com/crt/crt.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "7.146264377089",
+      "placements": [
+        {"x": "1.0000000017068", "y": "4.7320508105946"},
+        {"x": "2.0000000020602", "y": "1.0000000017068"},
+        {"x": "3.0000000024136", "y": "2.7320508098878"},
+        {"x": "4.4424344841352", "y": "1.0000000037642"},
+        {"x": "1.0000000017068", "y": "2.7320508098878"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

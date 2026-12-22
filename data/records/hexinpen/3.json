@@ -13,7 +13,17 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinpen/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin72)",
+      "side": "2.742825894944",
+      "placements": [
+        {"x": "-0.6528016575378", "y": "-1.0215625810316"},
+        {"x": "-0.5414716313177", "y": "0.7104882272555"},
+        {"x": "0.9028633561943", "y": "-0.2519518077987"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

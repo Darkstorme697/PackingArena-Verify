@@ -13,7 +13,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/lincir/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2.568588168634",
+      "placements": [
+        {"x": "1.0195463833062", "y": "0.8865873111277", "turn": "0.3889984984252", "quarter": 2},
+        {"x": "-0.3037074042977", "y": "-1.316538529835", "turn": "-0.1005896218162", "quarter": 1},
+        {"x": "-1.3459532969987", "y": "-0.117989873564", "turn": "0.0568884808482"},
+        {"x": "1.1582517985077", "y": "-0.6956756853729", "turn": "-0.2631667909671", "quarter": 2},
+        {"x": "-0.5281374805175", "y": "1.2436167776441", "turn": "0.2172302198042", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

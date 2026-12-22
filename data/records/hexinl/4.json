@@ -13,7 +13,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinL/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "2.410717833638",
+      "placements": [
+        {"x": "1.4447920057588", "y": "3.8555098393967", "turn": "-0.1316524975874"},
+        {"x": "0.965925827879", "y": "2.1906706998531", "turn": "-0.1316524975874"},
+        {"x": "2.1906706998531", "y": "0.965925827879", "turn": "-0.1316524975874"},
+        {"x": "3.8555098393967", "y": "1.4447920057588", "turn": "-0.1316524975874"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

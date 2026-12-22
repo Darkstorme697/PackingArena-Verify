@@ -14,7 +14,31 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "unit": "0.265409196",
+      "side": "1",
+      "placements": [
+        {"quarter": 1, "turn": "0.000000000", "x": "0.398113794", "y": "0.265409196"},
+        {"turn": "0.414213562", "x": "0.718491035", "y": "0.718491035"},
+        {"turn": "0.006112809", "x": "0.267011701", "y": "0.864060645"},
+        {"quarter": 1, "turn": "0.008949139", "x": "0.862566665", "y": "0.268913665"},
+        {"quarter": 1, "turn": "0.000000000", "x": "0.132704598", "y": "0.265490916"}
+      ],
+      "credit": {
+        "name": "今天",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/dominoes-in-square/p90-n5-v1",
+            "id": "p90-n5-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

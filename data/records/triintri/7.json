@@ -11,7 +11,21 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triintri/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3.000000003",
+      "placements": [
+        {"x": "1.5000000017727", "y": "0.2886751352509", "quarter": 1},
+        {"x": "0.5000000011364", "y": "0.2886751352509", "quarter": 1},
+        {"x": "1.0000000014545", "y": "1.1547005395864", "quarter": 1},
+        {"x": "1.0000000014545", "y": "0.5773502700294", "quarter": 3},
+        {"x": "2.0000000013863", "y": "0.5773502712498", "quarter": 3},
+        {"x": "2.5000000014318", "y": "0.2886751359989", "quarter": 1},
+        {"x": "1.6968883801339", "y": "1.6797052682358", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

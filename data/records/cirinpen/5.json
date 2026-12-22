@@ -11,7 +11,30 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinpen/", "accessed": "2026-12-22"},
       {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "3.453085058587",
+      "placements": [
+        {"x": "-1", "y": "-1.3763819211422"},
+        {"x": "1", "y": "-1.3763819211422"},
+        {"x": "-1.6180339894492", "y": "0.5257311123941"},
+        {"x": "1.6180339894492", "y": "0.5257311123941"},
+        {"x": "0", "y": "1.7013016174963"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/circles-in-regular-polygons/p82-m5-n5-v1",
+            "id": "p82-m5-n5-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

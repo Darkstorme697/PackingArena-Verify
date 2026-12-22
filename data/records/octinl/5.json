@@ -13,7 +13,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octinL/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "3.552284753384",
+      "placements": [
+        {"x": "3.6213203465841", "y": "1.2071067833023"},
+        {"x": "1.2114063424567", "y": "5.8931631572049", "turn": "0.0043452227812"},
+        {"x": "2.2574035186504", "y": "3.5172007028762", "turn": "-0.1301662974325"},
+        {"x": "5.8974627234638", "y": "2.3451779700808"},
+        {"x": "1.2071067833023", "y": "1.2071067833023"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

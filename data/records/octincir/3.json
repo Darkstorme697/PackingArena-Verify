@@ -13,7 +13,17 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octincir/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "2.716111053737",
+      "placements": [
+        {"x": "0.115641201778", "y": "-1.4135222580026", "turn": "0.1584871613816"},
+        {"x": "1.2112401009109", "y": "0.737777391469", "turn": "0.1584871613816"},
+        {"x": "-1.303306664931", "y": "0.6637389392415", "turn": "0.1584871613816"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

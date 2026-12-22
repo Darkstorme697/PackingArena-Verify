@@ -14,7 +14,17 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinoct/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "1.029437252038",
+      "placements": [
+        {"x": "-0.171572875128", "y": "-0.5355339060818", "turn": "0.4142135623731"},
+        {"x": "0.5355339060818", "y": "0.171572875128", "turn": "-0.4142135623731"},
+        {"x": "-0.5355339058029", "y": "0.5147186256628", "turn": "-0.4142135623731"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

@@ -13,7 +13,17 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinpen/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin72)",
+      "side": "1.143516916186",
+      "placements": [
+        {"x": "0.2548846985619", "y": "0.4136236448344", "turn": "-0.0664082589844"},
+        {"x": "-0.352844285059", "y": "0.2242462429662", "turn": "-0.0664082589844", "quarter": 2},
+        {"x": "0.4517205868114", "y": "-0.2222242235506", "turn": "0.1051042352657", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

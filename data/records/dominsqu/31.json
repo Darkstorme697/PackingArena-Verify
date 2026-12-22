@@ -9,9 +9,55 @@
     "value": "8",
     "published": "8",
     "trivial": true,
+    "proved": {
+      "name": "59.27% #210",
+      "date": "2026-12-04",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/dominoes-in-square-unit-square-bounds", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ]
+    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "8",
+      "placements": [
+        {"x": "7", "y": "0.5"},
+        {"x": "7", "y": "1.5"},
+        {"x": "7", "y": "2.5"},
+        {"x": "7", "y": "3.5"},
+        {"x": "7", "y": "4.5"},
+        {"x": "7", "y": "5.5"},
+        {"x": "7.5", "y": "7", "quarter": 1},
+        {"x": "6.5", "y": "7", "quarter": 1},
+        {"x": "5", "y": "0.5"},
+        {"x": "5", "y": "1.5"},
+        {"x": "5", "y": "2.5"},
+        {"x": "5", "y": "3.5"},
+        {"x": "5", "y": "4.5"},
+        {"x": "5", "y": "5.5"},
+        {"x": "5.5", "y": "7", "quarter": 1},
+        {"x": "4.5", "y": "7", "quarter": 1},
+        {"x": "3", "y": "0.5"},
+        {"x": "1", "y": "0.5"},
+        {"x": "3", "y": "1.5"},
+        {"x": "1", "y": "1.5"},
+        {"x": "3", "y": "2.5"},
+        {"x": "1", "y": "2.5"},
+        {"x": "3", "y": "3.5"},
+        {"x": "1", "y": "3.5"},
+        {"x": "3", "y": "4.5"},
+        {"x": "1", "y": "4.5"},
+        {"x": "3", "y": "5.5"},
+        {"x": "1", "y": "5.5"},
+        {"x": "3.5", "y": "7", "quarter": 1},
+        {"x": "2.5", "y": "7", "quarter": 1},
+        {"x": "1", "y": "6.5"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "note": "31 dominoes are 62 unit squares."
   },
   "credits": {
     "first_lean_proof": null,

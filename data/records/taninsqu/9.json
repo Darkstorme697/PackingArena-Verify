@@ -14,7 +14,35 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "unit": "0.453081838",
+      "side": "1",
+      "placements": [
+        {"turn": "0.000000000", "x": "0.226540919", "y": "0.226540920"},
+        {"quarter": 2, "turn": "0.000000000", "x": "0.226540920", "y": "0.226540920"},
+        {"turn": "0.000000000", "x": "0.679622758", "y": "0.226540919"},
+        {"quarter": 2, "turn": "0.000000000", "x": "0.679622758", "y": "0.226540919"},
+        {"turn": "0.000000000", "x": "0.226540920", "y": "0.679622758"},
+        {"quarter": 2, "turn": "0.000000000", "x": "0.226540920", "y": "0.679622758"},
+        {"turn": "0.000000000", "x": "0.679622758", "y": "0.679622758"},
+        {"turn": "0.414213562", "x": "0.679622758", "y": "0.999999999"},
+        {"turn": "-0.414213562", "x": "0.999999999", "y": "0.679622759"}
+      ],
+      "credit": {
+        "name": "邱仲普",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/tans-in-square/p89-n9-v1",
+            "id": "p89-n9-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

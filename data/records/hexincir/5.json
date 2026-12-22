@@ -14,7 +14,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexincir/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "2.471349879488",
+      "placements": [
+        {"x": "-0.4397004816135", "y": "-1.4907219710518", "turn": "0.1189431999204", "quarter": 1},
+        {"x": "1.2818859232997", "y": "-0.8788384311998", "turn": "-0.0387119554698"},
+        {"x": "1.2319495519128", "y": "0.9475699499507", "turn": "0.0661232381941"},
+        {"x": "-0.5204992277924", "y": "1.4644688669873", "turn": "-0.0913049749817", "quarter": 1},
+        {"x": "-1.5536357658066", "y": "-0.0424784146865", "turn": "0.0136680938802", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

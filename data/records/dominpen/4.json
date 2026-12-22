@@ -13,7 +13,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominpen/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2.588595824744",
+      "placements": [
+        {"x": "0.7509662720599", "y": "-0.2175831095834", "turn": "-0.1583844403245"},
+        {"x": "0.5151243677136", "y": "1.2096973796307", "turn": "-0.3249196962329"},
+        {"x": "-0.8519953876042", "y": "0.220698551031", "turn": "-0.0021561024984", "quarter": 1},
+        {"x": "-0.131692109293", "y": "-1.2814482446106"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

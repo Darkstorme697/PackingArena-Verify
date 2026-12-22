@@ -11,7 +11,15 @@
     "trivial": true,
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/crc_500/crc.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2",
+      "placements": [
+        {"x": "1.9832211474546", "y": "1"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

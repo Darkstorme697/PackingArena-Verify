@@ -12,7 +12,18 @@
     "fills": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2.000000003",
+      "placements": [
+        {"x": "0.5000000010833", "y": "0.5000000010833", "quarter": 2},
+        {"x": "0.500000000531", "y": "0.500000000531"},
+        {"x": "0.500000000531", "y": "1.5000000013644"},
+        {"x": "1.5000000013644", "y": "0.500000000531"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

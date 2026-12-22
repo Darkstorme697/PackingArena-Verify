@@ -14,7 +14,36 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
       {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "3.923804411205",
+      "placements": [
+        {"x": "-1.0000000039238", "y": "-2.747477426363"},
+        {"x": "1.0000000039238", "y": "-2.747477426363"},
+        {"x": "-2.5320888940558", "y": "-1.4619022036403"},
+        {"x": "2.5320888940558", "y": "-1.4619022036403"},
+        {"x": "-1.0000000039238", "y": "-0.1763269809176"},
+        {"x": "1.0000000039238", "y": "-0.1763269809176"},
+        {"x": "-2.8793852501861", "y": "0.5077133068069"},
+        {"x": "2.8793852501861", "y": "0.5077133068069"},
+        {"x": "0", "y": "1.5557238318315"},
+        {"x": "-1.8793852462623", "y": "2.2397641195561"},
+        {"x": "1.8793852462623", "y": "2.2397641195561"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/circle-circle-packing/p02-n11-v1",
+            "id": "p02-n11-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

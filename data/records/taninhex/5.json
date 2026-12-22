@@ -13,7 +13,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninhex/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "1.139758392347",
+      "placements": [
+        {"x": "-0.1518964377066", "y": "-0.4167173561447", "turn": "0.0766271095484"},
+        {"x": "0.4326516107246", "y": "0", "turn": "-0.4142135623731", "quarter": 2},
+        {"x": "-0.1518964369216", "y": "-0.4167173554933", "turn": "0.0766271095484", "quarter": 2},
+        {"x": "-0.0673483897649", "y": "0.4870597214592", "quarter": 2},
+        {"x": "-0.4368360355638", "y": "0.0768125051092", "turn": "-0.3517995094051", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

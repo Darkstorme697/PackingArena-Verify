@@ -12,7 +12,28 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinhex/", "accessed": "2026-12-22"},
       {"name": "Packomania", "url": "https://www.packomania.com/chx/chx.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "2.309401081518",
+      "placements": [
+        {"x": "0.5773502703793", "y": "-1.0000000023094"},
+        {"x": "-1.1547005407585", "y": "0"},
+        {"x": "0.5773502703793", "y": "1.0000000023094"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/circles-in-regular-polygons/p82-m6-n3-v1",
+            "id": "p82-m6-n3-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

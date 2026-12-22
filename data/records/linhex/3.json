@@ -14,7 +14,17 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Linhex/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "2.232050808685",
+      "placements": [
+        {"x": "0.7886751346597", "y": "-0.5000000004979", "turn": "-0.2679491924311", "quarter": 1},
+        {"x": "0.0386751349936", "y": "0.9330127021973", "quarter": 2},
+        {"x": "-0.8273502696532", "y": "-0.4330127016995", "turn": "0.2679491924311", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

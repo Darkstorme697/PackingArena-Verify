@@ -11,7 +11,16 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinhex/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "1.154700539534",
+      "placements": [
+        {"x": "0.4716878365927", "y": "-0.1830127020425", "turn": "-0.2679491924311"},
+        {"x": "-0.4716878365927", "y": "0.1830127020425", "turn": "-0.2679491924311"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

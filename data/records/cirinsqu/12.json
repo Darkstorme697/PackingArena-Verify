@@ -15,7 +15,37 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
       {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "7.144957607288",
+      "placements": [
+        {"x": "1.000000007145", "y": "1.000000007145"},
+        {"x": "4.4299717381916", "y": "1.000000007145"},
+        {"x": "2.7149858690958", "y": "2.0289915228865"},
+        {"x": "6.1449576001425", "y": "2.0289915228865"},
+        {"x": "1.000000007145", "y": "3.057983045773"},
+        {"x": "4.4299717381916", "y": "3.057983045773"},
+        {"x": "2.7149858690958", "y": "4.0869745615145"},
+        {"x": "6.1449576001425", "y": "4.0869745615145"},
+        {"x": "1.000000007145", "y": "5.115966084401"},
+        {"x": "4.4299717381916", "y": "5.115966084401"},
+        {"x": "2.7149858690958", "y": "6.1449576001425"},
+        {"x": "6.1449576001425", "y": "6.1449576001425"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/square-circle-packing/p01-n12-v1",
+            "id": "p01-n12-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

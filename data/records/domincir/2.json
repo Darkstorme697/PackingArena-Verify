@@ -11,7 +11,16 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/domincir/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.414213562444",
+      "placements": [
+        {"x": "-0.4999947547981", "y": "-0.0022902498231", "turn": "0.0022902618358", "quarter": 1},
+        {"x": "0.4999947547981", "y": "0.0022902498231", "turn": "0.0022902618358", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

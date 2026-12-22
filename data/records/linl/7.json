@@ -11,7 +11,21 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/LinL/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "3.000000004234",
+      "placements": [
+        {"x": "2.0000000028223", "y": "5.0000000046116", "quarter": 1},
+        {"x": "4.9999999999521", "y": "1.0000000014112"},
+        {"x": "1.9999769148563", "y": "3.000000003967", "turn": "0.0000115444487"},
+        {"x": "2.999999999041", "y": "1.0000000033223", "quarter": 2},
+        {"x": "1.0000000018676", "y": "1.0000000016195"},
+        {"x": "1.0000000014112", "y": "5.0000000065228", "quarter": 3},
+        {"x": "5.0000000018633", "y": "2.0000000028223", "quarter": 2}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

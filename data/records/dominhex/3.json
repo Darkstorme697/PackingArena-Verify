@@ -13,7 +13,17 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominhex/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "1.861209718577",
+      "placements": [
+        {"x": "0.8747197673319", "y": "0.4952184949185", "turn": "0.2098210672902", "quarter": 1},
+        {"x": "0.2173848894189", "y": "-0.4952184934802", "turn": "0.2098210672902", "quarter": 1},
+        {"x": "-0.8747197673319", "y": "-0.4952184949185", "turn": "0.2098210672902", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

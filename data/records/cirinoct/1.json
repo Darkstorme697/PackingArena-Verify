@@ -11,7 +11,26 @@
     "trivial": true,
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/coc/coc.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "0.828427125205",
+      "placements": [
+        {"x": "0", "y": "0"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/circles-in-regular-polygons/p82-m8-n1-v1",
+            "id": "p82-m8-n1-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

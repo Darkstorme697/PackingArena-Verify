@@ -13,7 +13,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinoct/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "0.803666292651",
+      "placements": [
+        {"x": "-0.0351571153634", "y": "-0.5927877682232", "turn": "-0.0946094444192", "quarter": 1},
+        {"x": "-0.4028897034643", "y": "0.425046860672", "turn": "0.0940720375262", "quarter": 2},
+        {"x": "0.1643316254812", "y": "0.5327190423037", "turn": "0.0940720369004"},
+        {"x": "0.5840572418664", "y": "-0.0094455230437", "turn": "-0.022359520511", "quarter": 2},
+        {"x": "-0.4762942942782", "y": "-0.2202671835443", "turn": "-0.0946094444192", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

@@ -12,7 +12,30 @@
     "fills": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "unit": "0.707106752",
+      "side": "1",
+      "placements": [
+        {"quarter": 3, "turn": "-0.414213562", "x": "0.500000000", "y": "0.000000020"},
+        {"turn": "-0.414213562", "x": "0.999999980", "y": "0.500000000"},
+        {"quarter": 1, "turn": "-0.414213562", "x": "0.500000000", "y": "0.999999980"},
+        {"quarter": 2, "turn": "-0.414213562", "x": "0.000000020", "y": "0.500000000"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/tans-in-square/p89-n4-v1",
+            "id": "p89-n4-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

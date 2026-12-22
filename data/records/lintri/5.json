@@ -14,7 +14,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintri/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "7.154700545534",
+      "placements": [
+        {"x": "3.6087379223974", "y": "2.0835058096529", "turn": "0.2679491924311"},
+        {"x": "1.5615346116256", "y": "1.2464722384783", "turn": "0.1477596289612", "quarter": 1},
+        {"x": "4.4747669606729", "y": "2.5835079105834", "turn": "0.2679491924311", "quarter": 2},
+        {"x": "3.5000000036547", "y": "4.330127022557", "turn": "0.2679491924311", "quarter": 1},
+        {"x": "5.5000000049752", "y": "0.8660254051321", "turn": "0.2679491924311", "quarter": 2}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

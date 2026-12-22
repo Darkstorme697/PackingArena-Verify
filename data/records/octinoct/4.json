@@ -14,7 +14,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octinoct/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "2.388955167558",
+      "placements": [
+        {"x": "-1.5771610156513", "y": "0.6532814827289", "turn": "-0.1989123673797"},
+        {"x": "1.5771610156513", "y": "-0.6532814827289", "turn": "-0.1989123673797"},
+        {"x": "-0.6532814827289", "y": "-1.5771610156513", "turn": "-0.1989123673797"},
+        {"x": "0.6532814827289", "y": "1.5771610156513", "turn": "-0.1989123673797"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

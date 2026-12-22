@@ -14,7 +14,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "4.154700542534",
+      "placements": [
+        {"x": "1.97168783867", "y": "2.4150635112007", "turn": "-0.2679491924311"},
+        {"x": "0.9716878381493", "y": "0.6830127027299", "turn": "-0.2679491924311"},
+        {"x": "2.105662434104", "y": "1.1830127034818", "turn": "-0.2679491924311"},
+        {"x": "3.0773502709146", "y": "0.5000000015248"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

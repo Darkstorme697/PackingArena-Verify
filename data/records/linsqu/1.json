@@ -9,9 +9,37 @@
     "value": "2",
     "published": "2",
     "trivial": true,
+    "proved": {
+      "name": "😰 #106",
+      "date": "2026-09-22",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/square-container-diameter", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ]
+    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "unit": "0.500000000",
+      "side": "1",
+      "placements": [
+        {"turn": "0.000000000", "x": "0.500000000", "y": "0.500000000"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/ells-in-square/p91-n1-v1",
+            "id": "p91-n1-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    },
+    "note": "Two points of the L are 2*sqrt(2) apart."
   },
   "credits": {
     "first_lean_proof": null,

@@ -14,7 +14,28 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triincir/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "0.953511736075",
+      "placements": [
+        {"x": "0.3500351556862", "y": "0.1377419282885", "turn": "-0.0744876496318", "quarter": 3},
+        {"x": "-0.474336140351", "y": "-0.1323751837867", "turn": "-0.0744876496318", "quarter": 3},
+        {"x": "-0.0226221040788", "y": "-0.4919412604285", "turn": "-0.0744876494784", "quarter": 1}
+      ],
+      "credit": {
+        "name": "Joost de Winter",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/triangles-in-disc/p84-n3-v1",
+            "id": "p84-n3-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

@@ -13,7 +13,31 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.688542968617",
+      "placements": [
+        {"x": "-0.7243758508637", "y": "-0.7003399398256", "turn": "-0.1882001765155"},
+        {"x": "-0.9794412130972", "y": "0.4726319083714", "turn": "-0.1882001765155"},
+        {"x": "-0.0478566003894", "y": "0.1091073433011", "turn": "-0.1882001765155"},
+        {"x": "0.3156679646809", "y": "1.0406919560089", "turn": "-0.1882001765155"},
+        {"x": "1.0058653418997", "y": "0.0585774619463", "turn": "-0.1882001765155"},
+        {"x": "0.4469951792375", "y": "-1.019095714328", "turn": "0.2096686522268"}
+      ],
+      "credit": {
+        "name": "Sigmoid with Codex",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n6-v2",
+            "id": "p05-n6-v2",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

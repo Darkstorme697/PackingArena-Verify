@@ -13,7 +13,32 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triincir/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "1.152382435834",
+      "placements": [
+        {"x": "-0.7312458614886", "y": "0.1647968685512", "turn": "-0.1112867174993"},
+        {"x": "-0.5847677170238", "y": "-0.468961868624", "turn": "0.0763165256997", "quarter": 3},
+        {"x": "-0.3270809568295", "y": "0.6744602025984", "turn": "-0.0360464573605", "quarter": 2},
+        {"x": "0.0020524449754", "y": "-0.7495827540364", "turn": "0.0013690558554", "quarter": 1},
+        {"x": "0.323382579002", "y": "0.6762412476816", "turn": "0.0387884030218"},
+        {"x": "0.5873270742898", "y": "-0.4657525365498", "turn": "-0.0735630368484", "quarter": 3},
+        {"x": "0.7303324370747", "y": "0.1687988403791", "turn": "0.1140595901912", "quarter": 2}
+      ],
+      "credit": {
+        "name": "Joost de Winter",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/triangles-in-disc/p84-n7-v1",
+            "id": "p84-n7-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

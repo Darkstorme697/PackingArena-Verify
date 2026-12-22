@@ -11,7 +11,16 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2.463451653825",
+      "placements": [
+        {"x": "0.6881909613615", "y": "1.6544346584447"},
+        {"x": "1.7752606924632", "y": "0.80901699538", "quarter": 2}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

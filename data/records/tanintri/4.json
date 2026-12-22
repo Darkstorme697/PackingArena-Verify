@@ -13,7 +13,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanintri/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "2.537324350049",
+      "placements": [
+        {"x": "1.6630442441055", "y": "1.5142975617091", "turn": "-0.1316524975874"},
+        {"x": "2.0495200069647", "y": "0.5119051912736", "turn": "-0.0120521748193"},
+        {"x": "1.0492294545092", "y": "0.5119051912736", "turn": "-0.0120521748193", "quarter": 1},
+        {"x": "0.5764997271382", "y": "0.9985268161219", "turn": "0.1316524975874", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

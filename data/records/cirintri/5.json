@@ -14,7 +14,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintri/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "7.464101622602",
+      "placements": [
+        {"x": "2.7320508109349", "y": "2.7320508099349"},
+        {"x": "1.7320508105689", "y": "1.0000000017321"},
+        {"x": "5.732050812033", "y": "1.0000000017321"},
+        {"x": "4.732050811667", "y": "2.7320508099349"},
+        {"x": "3.7320508113009", "y": "1.0000000017321"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

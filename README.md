@@ -75,9 +75,11 @@ isosceles triangle), domino (1 × 2 rectangle) and L-tromino. Values for n = 1 t
 * For squares in a square, recent proofs and the best lower bounds from
   [The Squares Project](https://squaremath.org) (Joshua Levy,
   [repository](https://github.com/jlevy/squares)), whose records are under CC BY 4.0.
-  Only what it lists as verified is taken.
+  Only what it lists as verified is taken. n dominoes are 2n unit squares, and n
+  L-trominoes 3n: the same proofs settle some of these cases, whose records say so.
 * Certificates from [MinMax Arena](https://minmaxarena.com), published under
-  CC BY 4.0; each one cites its page.
+  CC BY 4.0, and the proofs it lists for dominoes, L-trominoes and tans in a square;
+  each record cites its page.
 
 ## Français
 

@@ -13,7 +13,21 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penindom/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2.919770507312",
+      "placements": [
+        {"x": "5.0305240189094", "y": "2.0070655575513", "quarter": 3},
+        {"x": "1.2680904014235", "y": "0.6881909616949", "quarter": 1},
+        {"x": "2.8861243908133", "y": "0.6881909616949", "quarter": 1},
+        {"x": "2.2114362452171", "y": "1.8993029484353", "quarter": 3},
+        {"x": "0.7012096257703", "y": "2.1180096717842", "turn": "-0.0132630722756"},
+        {"x": "3.6034730349536", "y": "2.0691196976626", "quarter": 1},
+        {"x": "4.5041583802032", "y": "0.6881909616949", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

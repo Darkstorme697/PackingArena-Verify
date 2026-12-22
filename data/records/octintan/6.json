@@ -11,7 +11,20 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "8.949747477256",
+      "placements": [
+        {"x": "6.0355339098153", "y": "1.2071067832855"},
+        {"x": "1.2071067832855", "y": "3.6213203465504"},
+        {"x": "3.6213203465504", "y": "1.2071067832855"},
+        {"x": "1.2071067832855", "y": "6.0355339098153"},
+        {"x": "1.2071067832855", "y": "1.2071067832855"},
+        {"x": "3.6213203465504", "y": "3.6213203465504"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

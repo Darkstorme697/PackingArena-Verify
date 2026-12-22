@@ -9,9 +9,72 @@
     "value": "12",
     "published": "12",
     "trivial": true,
+    "proved": {
+      "name": "Evan Daniel",
+      "date": "2026-10-01",
+      "sources": [
+        {"name": "GitHub", "url": "https://evand.github.io/square-packing/k2m3/"},
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/141.html", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ]
+    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "12",
+      "placements": [
+        {"x": "11", "y": "1", "quarter": 2},
+        {"x": "10", "y": "1"},
+        {"x": "8", "y": "1", "quarter": 1},
+        {"x": "7", "y": "1", "quarter": 3},
+        {"x": "5", "y": "1"},
+        {"x": "3", "y": "1", "quarter": 1},
+        {"x": "2", "y": "1", "quarter": 3},
+        {"x": "5", "y": "2", "quarter": 2},
+        {"x": "1", "y": "2", "quarter": 3},
+        {"x": "11", "y": "3", "quarter": 2},
+        {"x": "10", "y": "3"},
+        {"x": "8", "y": "3", "quarter": 1},
+        {"x": "7", "y": "3", "quarter": 3},
+        {"x": "3", "y": "3"},
+        {"x": "5", "y": "4"},
+        {"x": "3", "y": "4", "quarter": 2},
+        {"x": "1", "y": "4", "quarter": 2},
+        {"x": "11", "y": "5"},
+        {"x": "9", "y": "5", "quarter": 2},
+        {"x": "8", "y": "5"},
+        {"x": "6", "y": "5", "quarter": 1},
+        {"x": "11", "y": "6", "quarter": 2},
+        {"x": "6", "y": "6", "quarter": 3},
+        {"x": "4", "y": "6"},
+        {"x": "2", "y": "6", "quarter": 1},
+        {"x": "1", "y": "6", "quarter": 3},
+        {"x": "9", "y": "7", "quarter": 1},
+        {"x": "7", "y": "7", "quarter": 2},
+        {"x": "5", "y": "7", "quarter": 3},
+        {"x": "11", "y": "8", "quarter": 1},
+        {"x": "8", "y": "8", "quarter": 2},
+        {"x": "3", "y": "8", "quarter": 2},
+        {"x": "2", "y": "8"},
+        {"x": "10", "y": "9"},
+        {"x": "6", "y": "9", "quarter": 1},
+        {"x": "4", "y": "9", "quarter": 2},
+        {"x": "1", "y": "9", "quarter": 3},
+        {"x": "11", "y": "10", "quarter": 1},
+        {"x": "8", "y": "10", "quarter": 1},
+        {"x": "6", "y": "10", "quarter": 3},
+        {"x": "2", "y": "10", "quarter": 2},
+        {"x": "11", "y": "11", "quarter": 3},
+        {"x": "9", "y": "11", "quarter": 2},
+        {"x": "7", "y": "11", "quarter": 2},
+        {"x": "5", "y": "11", "quarter": 3},
+        {"x": "3", "y": "11", "quarter": 2},
+        {"x": "1", "y": "11", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "note": "47 L-trominoes are 141 unit squares."
   },
   "credits": {
     "first_lean_proof": null,

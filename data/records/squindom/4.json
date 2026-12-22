@@ -13,7 +13,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squindom/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.930283308645",
+      "placements": [
+        {"x": "2.3954249623335", "y": "0.7049448341449", "turn": "0.3691023862041"},
+        {"x": "1.4651416549556", "y": "1.2253384744996", "turn": "0.3691023862041"},
+        {"x": "0.5000000010791", "y": "0.5000000010791"},
+        {"x": "3.36056661621", "y": "1.4302833075654"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

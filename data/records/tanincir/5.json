@@ -13,7 +13,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanincir/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.125248379988",
+      "placements": [
+        {"x": "-0.1980521066079", "y": "0.4265772097531", "turn": "0.3146087122365", "quarter": 3},
+        {"x": "-0.2956426152862", "y": "-0.2956989017838", "turn": "0.0000475928886"},
+        {"x": "0.2891030888324", "y": "0.310201125288", "turn": "-0.0881213050462", "quarter": 3},
+        {"x": "0.3853926078356", "y": "-0.2695650025171", "turn": "-0.414157804935", "quarter": 1},
+        {"x": "0.2891030896292", "y": "0.3102011243198", "turn": "-0.0881213050462", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

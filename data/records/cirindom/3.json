@@ -12,7 +12,17 @@
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/crc_500/crc.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2.822875658356",
+      "placements": [
+        {"x": "4.6457513149789", "y": "1.8228756566237"},
+        {"x": "1.0000000017314", "y": "1.8228756566237"},
+        {"x": "2.8228756583552", "y": "1.0000000017314"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

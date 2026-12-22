@@ -13,7 +13,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "5.165183997405",
+      "placements": [
+        {"x": "0.6881909615006", "y": "1.361798641909"},
+        {"x": "1.9057600341243", "y": "2.2861749720236", "turn": "0.0787017068246"},
+        {"x": "3.4339995849049", "y": "0.757935421243", "turn": "0.0787017068246"},
+        {"x": "1.9878732041145", "y": "0.8090169955191", "quarter": 2},
+        {"x": "0.7682301857131", "y": "3.3765232449101", "turn": "0.0434824463916"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

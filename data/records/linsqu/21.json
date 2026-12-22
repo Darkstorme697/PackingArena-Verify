@@ -9,9 +9,45 @@
     "value": "8",
     "published": "8",
     "trivial": true,
+    "proved": {
+      "name": "59.27% #210",
+      "date": "2026-12-06",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/ells-in-square-unit-square-bounds", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ]
+    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "8",
+      "placements": [
+        {"x": "7", "y": "1"},
+        {"x": "5", "y": "1", "quarter": 2},
+        {"x": "4", "y": "1"},
+        {"x": "2", "y": "1", "quarter": 2},
+        {"x": "1", "y": "1"},
+        {"x": "7", "y": "2", "quarter": 2},
+        {"x": "6", "y": "3", "quarter": 3},
+        {"x": "4", "y": "3", "quarter": 2},
+        {"x": "3", "y": "3"},
+        {"x": "1", "y": "3", "quarter": 1},
+        {"x": "7", "y": "4", "quarter": 2},
+        {"x": "1", "y": "4", "quarter": 3},
+        {"x": "5", "y": "5", "quarter": 1},
+        {"x": "3", "y": "5", "quarter": 1},
+        {"x": "7", "y": "6"},
+        {"x": "4", "y": "6", "quarter": 2},
+        {"x": "2", "y": "6"},
+        {"x": "7", "y": "7", "quarter": 2},
+        {"x": "5", "y": "7", "quarter": 2},
+        {"x": "3", "y": "7", "quarter": 3},
+        {"x": "1", "y": "7", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "note": "21 L-trominoes are 63 unit squares."
   },
   "credits": {
     "first_lean_proof": null,

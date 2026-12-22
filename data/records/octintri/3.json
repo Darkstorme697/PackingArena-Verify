@@ -14,7 +14,17 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octintri/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "6.83693507446",
+      "placements": [
+        {"x": "2.1417378111717", "y": "1.2953851393557", "turn": "0.1316524975874"},
+        {"x": "3.4694350700108", "y": "3.4184675361086", "turn": "-0.1316524975874"},
+        {"x": "4.6442297305068", "y": "1.2071067830425"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

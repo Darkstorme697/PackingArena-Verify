@@ -10,7 +10,17 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "4.949747473256",
+      "placements": [
+        {"x": "0.965925827548", "y": "0.965925827548", "turn": "0.1316524975874"},
+        {"x": "0.965925827548", "y": "2.7590767723943", "turn": "0.1316524975874"},
+        {"x": "2.7590767723943", "y": "0.965925827548", "turn": "0.1316524975874"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

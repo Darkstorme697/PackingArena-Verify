@@ -14,7 +14,29 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "unit": "0.292509113*sqrt(10-2*sqrt(5))/2",
+      "side": "1",
+      "placements": [
+        {"turn": "-0.158384441", "x": "0.641553342", "y": "0.763355156"},
+        {"turn": "-0.000000001", "x": "0.236644844", "y": "0.444769950"},
+        {"turn": "0.158384441", "x": "0.721807302", "y": "0.236644844"}
+      ],
+      "credit": {
+        "name": "NUE_13",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/pentagons-in-square/p86-n3-v1",
+            "id": "p86-n3-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

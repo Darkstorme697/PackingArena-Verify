@@ -11,7 +11,16 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4.242640691362",
+      "placements": [
+        {"x": "0.7071067825383", "y": "2.121320344953", "turn": "-0.4142135623731", "quarter": 2},
+        {"x": "2.121320344953", "y": "0.7071067825383", "turn": "-0.4142135623731", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

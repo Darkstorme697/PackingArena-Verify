@@ -9,9 +9,64 @@
     "value": "9",
     "published": "9",
     "trivial": true,
+    "proved": {
+      "name": "59.27% #210",
+      "date": "2026-12-04",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/dominoes-in-square-unit-square-bounds", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ]
+    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "9",
+      "placements": [
+        {"x": "8.5", "y": "1", "quarter": 1},
+        {"x": "7", "y": "0.5"},
+        {"x": "5.5", "y": "1", "quarter": 1},
+        {"x": "4", "y": "0.5"},
+        {"x": "2.5", "y": "1", "quarter": 1},
+        {"x": "1", "y": "0.5"},
+        {"x": "7.5", "y": "2", "quarter": 1},
+        {"x": "6.5", "y": "2", "quarter": 1},
+        {"x": "4.5", "y": "2", "quarter": 1},
+        {"x": "3.5", "y": "2", "quarter": 1},
+        {"x": "1.5", "y": "2", "quarter": 1},
+        {"x": "0.5", "y": "2", "quarter": 1},
+        {"x": "8.5", "y": "3", "quarter": 1},
+        {"x": "5.5", "y": "3", "quarter": 1},
+        {"x": "2.5", "y": "3", "quarter": 1},
+        {"x": "7.5", "y": "4", "quarter": 1},
+        {"x": "6.5", "y": "4", "quarter": 1},
+        {"x": "4.5", "y": "4", "quarter": 1},
+        {"x": "3.5", "y": "4", "quarter": 1},
+        {"x": "1.5", "y": "4", "quarter": 1},
+        {"x": "0.5", "y": "4", "quarter": 1},
+        {"x": "8.5", "y": "5", "quarter": 1},
+        {"x": "5.5", "y": "5", "quarter": 1},
+        {"x": "2.5", "y": "5", "quarter": 1},
+        {"x": "7.5", "y": "6", "quarter": 1},
+        {"x": "6.5", "y": "6", "quarter": 1},
+        {"x": "4.5", "y": "6", "quarter": 1},
+        {"x": "3.5", "y": "6", "quarter": 1},
+        {"x": "1.5", "y": "6", "quarter": 1},
+        {"x": "0.5", "y": "6", "quarter": 1},
+        {"x": "8.5", "y": "7", "quarter": 1},
+        {"x": "5.5", "y": "7", "quarter": 1},
+        {"x": "2.5", "y": "7", "quarter": 1},
+        {"x": "7.5", "y": "8", "quarter": 1},
+        {"x": "6.5", "y": "8", "quarter": 1},
+        {"x": "4", "y": "7.5"},
+        {"x": "1", "y": "7.5"},
+        {"x": "5", "y": "8.5"},
+        {"x": "3", "y": "8.5"},
+        {"x": "1", "y": "8.5"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "note": "40 dominoes are 80 unit squares."
   },
   "credits": {
     "first_lean_proof": null,

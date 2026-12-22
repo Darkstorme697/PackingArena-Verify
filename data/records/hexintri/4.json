@@ -11,7 +11,18 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexintri/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "6.000000006001",
+      "placements": [
+        {"x": "1.5000000025", "y": "0.8660254052278"},
+        {"x": "4.5000000035", "y": "0.8660254052278"},
+        {"x": "3.000000003", "y": "1.7320508093009"},
+        {"x": "3.000000003", "y": "3.4641016174472"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

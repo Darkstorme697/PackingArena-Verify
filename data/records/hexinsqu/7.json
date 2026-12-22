@@ -11,7 +11,21 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinsqu/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "5.196152427903",
+      "placements": [
+        {"x": "0.8660254055165", "y": "1.0000000041962", "quarter": 1},
+        {"x": "3.4641016173895", "y": "2.5002665943019", "turn": "0.0002309660954", "quarter": 1},
+        {"x": "4.3301270223863", "y": "1.0000000040323", "quarter": 1},
+        {"x": "2.598013477164", "y": "4.1961524239702", "turn": "-0.0000114797279", "quarter": 1},
+        {"x": "4.3300991466947", "y": "4.0005172451046", "turn": "0.0000278752713", "quarter": 1},
+        {"x": "0.9485192183834", "y": "3.0473458567895", "turn": "-0.1006173113422", "quarter": 1},
+        {"x": "2.5980762139514", "y": "1.0000000031324", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

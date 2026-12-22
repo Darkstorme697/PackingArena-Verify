@@ -14,7 +14,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "3.535533909469",
+      "placements": [
+        {"x": "0.5000000013393", "y": "0.5000000013393"},
+        {"x": "2.1213203449739", "y": "0.7071067819439", "turn": "-0.4142135623731"},
+        {"x": "1.3535533921145", "y": "1.3535533921145", "turn": "-0.4142135623731"},
+        {"x": "0.7071067819439", "y": "2.1213203449739", "turn": "-0.4142135623731"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

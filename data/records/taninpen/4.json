@@ -13,7 +13,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninpen/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "1.280557535015",
+      "placements": [
+        {"x": "0.3170231490409", "y": "-0.2495336533662", "turn": "-0.1611104014022", "quarter": 2},
+        {"x": "-0.2883339079382", "y": "-0.2679698104025", "turn": "0.1329878429227"},
+        {"x": "-0.0006426569266", "y": "0.3822008129266", "turn": "0.4136812680261", "quarter": 2},
+        {"x": "-0.352587516245", "y": "-0.2310974963288", "turn": "0.1329878429227", "quarter": 2}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

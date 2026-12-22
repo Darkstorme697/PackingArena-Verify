@@ -14,7 +14,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexindom/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "2.94744111969",
+      "placements": [
+        {"x": "4.8948822379155", "y": "0.8660254053825"},
+        {"x": "3.5965881590984", "y": "2.0814157143073"},
+        {"x": "2.2982940802812", "y": "0.8660254053825"},
+        {"x": "1.0000000014641", "y": "2.0814157143073"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

@@ -13,7 +13,19 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintri/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin72)",
+      "side": "5.558094019142",
+      "placements": [
+        {"x": "2.6959829988364", "y": "3.2931976071711", "turn": "0.052407779283", "quarter": 2},
+        {"x": "1.2750457214966", "y": "0.8320620484501", "turn": "0.052407779283", "quarter": 2},
+        {"x": "2.8223638611213", "y": "0.8320620496159", "turn": "0.052407779283", "quarter": 2},
+        {"x": "4.212103162752", "y": "0.7771081832632", "turn": "0.052407779283"},
+        {"x": "3.4384440648138", "y": "2.1171249875256", "turn": "0.052407779283"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

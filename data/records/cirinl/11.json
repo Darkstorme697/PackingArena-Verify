@@ -14,6 +14,35 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinl/", "accessed": "2026-12-22"}
     ],
+    "certificate": {
+      "field": "Q",
+      "side": "3.931851652582",
+      "placements": [
+        {"x": "6.3460652149639", "y": "2.931851652582"},
+        {"x": "4.863703305164", "y": "1"},
+        {"x": "1.0000000000039", "y": "6.863703305164"},
+        {"x": "6.863703305164", "y": "1"},
+        {"x": "1.5176380901922", "y": "2.931851652582"},
+        {"x": "2.9318516525781", "y": "1.5176380902119"},
+        {"x": "1", "y": "1"},
+        {"x": "4.34606521496", "y": "2.931851652582"},
+        {"x": "2.9318516525781", "y": "4.3460652149482"},
+        {"x": "2.931851652582", "y": "6.3460652149482"},
+        {"x": "1", "y": "4.863703305164"}
+      ],
+      "credit": {
+        "name": "59.27%",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/circles-in-an-l/p08-n11-v2",
+            "id": "p08-n11-v2",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    },
     "note": "The page gives the long side of the L: 7.863+."
   },
   "credits": {

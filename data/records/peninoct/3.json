@@ -13,7 +13,17 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninoct/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin72)",
+      "side": "1.289544387546",
+      "placements": [
+        {"x": "-0.3408272729461", "y": "0.7164398883749", "turn": "0.0787017068246"},
+        {"x": "-0.590602714323", "y": "-0.6375382629947", "turn": "0.0787017068246", "quarter": 2},
+        {"x": "0.8684268133144", "y": "-0.0794617996923", "quarter": 2}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

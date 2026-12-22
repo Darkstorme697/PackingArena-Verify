@@ -14,7 +14,36 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinpen/", "accessed": "2026-12-22"},
       {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "5.240278501602",
+      "placements": [
+        {"x": "-1.5096623179392", "y": "-2.6063122922477"},
+        {"x": "1.4033778436384", "y": "-2.6063122922477"},
+        {"x": "-0.0531422371504", "y": "-1.2357105027957"},
+        {"x": "2.4477919319021", "y": "-0.9006748088772"},
+        {"x": "-2.4645806613546", "y": "-0.8490044154912"},
+        {"x": "0.9912718511133", "y": "0.4699269805749"},
+        {"x": "-1.0080605805658", "y": "0.5215973739608"},
+        {"x": "2.9204227384706", "y": "1.094192656202"},
+        {"x": "-2.9232965880415", "y": "1.0976798691046"},
+        {"x": "1.0352253173246", "y": "2.4694439454728"},
+        {"x": "-0.9641071143545", "y": "2.5211143388587"}
+      ],
+      "credit": {
+        "name": "w33d",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/circles-in-regular-polygons/p82-m5-n11-v1",
+            "id": "p82-m5-n11-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

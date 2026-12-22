@@ -13,7 +13,18 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominoct/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "1.573372040395",
+      "placements": [
+        {"x": "0.9488407093214", "y": "-0.1559375942843", "turn": "0.1632867172958", "quarter": 1},
+        {"x": "-1.1071058976382", "y": "-0.3157646882023", "turn": "0.1632867172958", "quarter": 1},
+        {"x": "0.1075070316983", "y": "-0.7921221598757", "turn": "0.1632867172958", "quarter": 1},
+        {"x": "-0.0023275940325", "y": "1.1071058976382", "turn": "0.1632867172958"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

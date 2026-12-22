@@ -14,7 +14,29 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "unit": "0.390524291*sqrt(3)",
+      "side": "1",
+      "placements": [
+        {"turn": "0.267949192", "x": "0.414213562", "y": "0.804737854"},
+        {"turn": "0.577350269", "x": "0.804737854", "y": "0.414213562"},
+        {"turn": "-0.131652497", "x": "0.276142375", "y": "0.276142375"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/triangles-in-square/p83-n3-v1",
+            "id": "p83-n3-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-22"
+          }
+        ]
+      }
+    }
   },
   "credits": {
     "first_lean_proof": null,

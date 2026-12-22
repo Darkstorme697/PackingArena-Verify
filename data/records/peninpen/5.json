@@ -11,7 +11,19 @@
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninpen/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2.618033991368",
+      "placements": [
+        {"x": "0.809016994665", "y": "-1.1135163648109", "quarter": 1},
+        {"x": "-1.1180339894103", "y": "0.3632712642172", "quarter": 3},
+        {"x": "0", "y": "1.3763819209647", "quarter": 1},
+        {"x": "1.3090169948443", "y": "0.4253254043285", "quarter": 1},
+        {"x": "-0.809016994665", "y": "-1.1135163648109", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,
