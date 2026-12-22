@@ -3,13 +3,16 @@ or a contribution, a link to a proof about one case. See FORMAT.md § 5."""
 
 from __future__ import annotations
 
+from fractions import Fraction
+
 from . import certificates
-from .numbers import UndecidedError
-from .records import (Report, certificate_side, check_case, check_keys, check_link, check_lower_bound, check_submission,
-                      compare_values, is_name, side_against)
+from .numbers import UndecidedError, parse
+from .records import (ROUNDED_CERTIFICATE_GAP, Report, _tree, certificate_side, check_case, check_keys, check_link, check_lower_bound, check_submission,
+                      compare_values, is_name, is_truncated, side_against)
 
 CONTRIBUTION_FORMAT = "packing-arena-contribution-1"
 KINDS = ("optimality", "lower_bound")
+FINER = Fraction(1, 10 ** 9)
 MAX_AUTHOR = 80
 MAX_COMMENT = 1000
 
@@ -57,10 +60,12 @@ def check_contribution(doc, record=None, name="contribution"):
 def outcome(submission, record):
     """What a valid packing would change in the record of its case:
     "record"       its side is smaller than the best value;
-    "coordinates"  same value, and the record has no certificate or a larger one;
-    "simpler"      same value, and no better than the certificate on file: a
-                   candidate for a simpler arrangement, which a person judges;
-    "worse"        none of these."""
+    "coordinates"  same value, and the record has no coordinates, or less precise ones;
+    "known"        same value, and nothing new;
+    "worse"        none of these.
+    Sides that differ by less than ROUNDED_CERTIFICATE_GAP are the same value, and by less
+    than FINER the same coordinates: whoever copies the packing of somebody else and
+    gains a last digit gets no credit."""
     rep, _side = check_submission(submission)
     if not rep.ok:
         raise ValueError("invalid submission: " + "; ".join(rep.errors))
@@ -71,11 +76,20 @@ def outcome(submission, record):
     against = side_against(side, best["value"])
     if against is None:
         raise UndecidedError("the side cannot be told from the value %s" % best["value"])
-    if against == "below":
-        return "record"
     if against == "above":
         return "worse"
-    on_file = best.get("certificate")
-    if on_file is None or compare_values(side, certificate_side(on_file)) == -1:
-        return "coordinates"
-    return "simpler"
+    smaller = "record" if against == "below" and (is_truncated(best["value"]) or _shorter(side, parse(best["value"]))) else "coordinates"
+    if "certificate" not in best:
+        return smaller
+    first = certificate_side(best["certificate"])
+    if _shorter(side, first):
+        return smaller
+    if _shorter(first, side):
+        return "worse"
+    exact = against == "exact" and side_against(first, best["value"]) != "exact"
+    return "coordinates" if exact or _shorter(side, first, FINER) else "known"
+
+
+def _shorter(a, b, gap=ROUNDED_CERTIFICATE_GAP):
+    """Is the side a below the side b by more than what rounding explains?"""
+    return compare_values(_tree("+", a, ("num", gap)), b) == -1

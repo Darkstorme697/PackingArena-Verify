@@ -186,15 +186,19 @@ class Merging(unittest.TestCase):
             code, _said, new = self.add(claim_of(n=11, kind="lower_bound", value=bound), record=eleven)
             self.assertEqual((code, new["credits"]["lower_bound"]["value"]), (0, bound))
             eleven = None
+        # Sent again, by the same person or by another one.
+        same = claim_of(n=11, kind="lower_bound", value="3.6")
+        self.assertEqual(self.add(same)[:2], (0, "records/squinsqu/11.json: already there\n"))
+        self.assertEqual(self.add(same, "Eve")[0], 1)
         self.assertEqual(len(list(self.data.glob("certificates/*.json"))), 3)
         for n in (5, 10, 11):
             self.assertEqual(check_file(str(self.data / "records/squinsqu" / ("%d.json" % n)))[0].errors, [])
 
     def test_nothing_without_a_signature(self):
-        for error in (certificates.Invalid("forged"), certificates.Unavailable("no network")):
+        for status, error in ((1, certificates.Invalid("forged")), (4, certificates.Unavailable("no network"))):
             self.signature.side_effect = error
             code, said, new = self.add(claim_of())
-            self.assertEqual((code, said, new), (1, "nothing changed: %s\n" % error, record_of("squinsqu", 5)))
+            self.assertEqual((code, said, new), (status, "nothing changed: %s\n" % error, record_of("squinsqu", 5)))
 
     def test_no_proof_when_the_pieces_fill_the_container(self):
         code, said, _new = self.add(claim_of(n=4))

@@ -125,8 +125,7 @@ rigorous rational intervals.
   "case": {"piece": "domino", "container": "square", "n": 27},
   "best": { "...": "an entry" },
   "credits": {
-    "first_lean_proof": null, "best_proof": null,
-    "regularization": null, "lower_bound": null
+    "first_lean_proof": null, "best_proof": null, "lower_bound": null
   }
 }
 ```
@@ -161,7 +160,6 @@ has no tolerance):
 |-----------------------|-------------------------------------------------------------------|
 | `first_lean_proof`    | the author of the first Lean proof                                |
 | `best_proof`          | the author of the best proof, when it is not the one of `proved`  |
-| `regularization`      | the author of a simpler arrangement of the same value             |
 | `lower_bound`         | the author of the best proved lower bound                         |
 
 The best proof is the shortest Lean proof, in bytes, that has a certificate
@@ -203,15 +201,19 @@ and no `xn--` name).
 ```
 
 The server runs this verifier on it. A valid packing is then compared with the
-record of its case; "same value" follows the rule that ties a certificate to a
-value (§ 4). If the two cannot be told apart, a person decides:
+record of its case. "Same value" follows the rule that ties a certificate to a value
+(§ 4); a side below an exact value by at most 10⁻⁶ is the same value too, as if that
+value had been rounded. If the two cannot be told apart, a person decides:
 
 | outcome       | when                                                                               | effect                                       |
 |---------------|------------------------------------------------------------------------------------|----------------------------------------------|
-| `record`      | the side is smaller than the best value                                            | a new best entry                             |
-| `coordinates` | same value, and the record has no certificate or one with a larger side            | the certificate is added or replaced         |
-| `simpler`     | same value, and a certificate on file that it does not improve                     | a candidate for a simpler arrangement        |
+| `record`      | the side is smaller than the best value                                            | a new best entry, credited to the depositor  |
+| `coordinates` | same value, and the record has no certificate, or one whose side is larger by more than 10⁻⁹ | the certificate is added or replaced; who found the packing does not change |
+| `known`       | same value, and a certificate on file that it does not improve                     | none: a case shows one arrangement           |
 | `worse`       | none of these                                                                      | none                                         |
+
+The site publishes these changes by itself (`tools/add_deposit.py`), except what a program
+cannot settle, such as a side below a value that is proved optimal.
 
 A covered case (§ 6) that has no record yet gets one from its first valid
 packing (outcome `first`). A deposit for a case that is not covered is refused.

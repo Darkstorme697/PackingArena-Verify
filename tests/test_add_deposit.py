@@ -87,34 +87,62 @@ class AddDeposit(unittest.TestCase):
 
     def test_credits_of_an_improved_record(self):
         bound = {"name": "Eve", "value": "2"}
-        rec = record("2.1+", lower_bound=bound, regularization={"name": "Zoe"}, best_proof={"name": "Max"})
+        rec = record("2.1+", lower_bound=bound, best_proof={"name": "Max"})
         before = copy.deepcopy(rec)
         new, what = add_deposit.merge(rec, deposit())
         self.assertEqual({k: v for k, v in new["credits"].items() if v}, {"lower_bound": bound})
         self.assertEqual(list(new["credits"]), list(rec["credits"]))
-        self.assertIn("credits dropped: best_proof (Max), regularization (Zoe)", what)
+        self.assertIn("credits dropped: best_proof (Max)", what)
         self.assertEqual(rec, before)
 
     def test_more_precise_coordinates_replace_the_others(self):
-        rec = record("2", scaled("2.0000005")["payload"]["certificate"], regularization={"name": "Zoe"})
+        rec = record("2", scaled("2.0000005")["payload"]["certificate"])
         new, what = add_deposit.merge(rec, scaled("2.0000004"))
-        self.assertIn("credit kept: regularization (Zoe)", what)
         self.assertEqual((new["best"]["value"], new["best"]["found"]["name"], new["best"]["certificate"]["side"]), ("2", "Bob", "2.0000004"))
         self.assertEqual(new["best"]["certificate"]["credit"], {"name": "Ada", "sources": [SOURCE]})
         self.assertEqual(new["credits"], rec["credits"])
-
-    def test_simpler_arrangement_needs_a_decision(self):
-        rec = record("2", scaled("2.0000005")["payload"]["certificate"], regularization={"name": "Zoe"})
-        for side in ("2.0000005", "2.0000006"):
-            with self.assertRaisesRegex(add_deposit.Refused, "--simpler"):
+        for side, why in (("2.0000005", "on file"), ("2.0000009", "on file"), ("2.000001", "worse")):
+            with self.assertRaisesRegex(add_deposit.Refused, why):
                 add_deposit.merge(rec, scaled(side))
-            new, what = add_deposit.merge(rec, scaled(side), simpler=True)
-            credit = {"name": "Ada", "sources": [SOURCE]}
-            self.assertEqual((new["best"]["value"], new["best"]["found"]["name"], new["best"]["certificate"]["side"]), ("2", "Bob", side))
-            self.assertEqual((new["best"]["certificate"]["credit"], new["credits"]["regularization"]), (credit, credit))
-            self.assertIn("(Zoe)", what)
-        with self.assertRaisesRegex(add_deposit.Refused, "worse"):
-            add_deposit.merge(rec, scaled("2.000001"), simpler=True)
+
+    def test_a_last_digit_gained_is_not_a_record(self):
+        # The same eight tans, in a square that was written a little too large.
+        rec = record("2.0000005", scaled("2.0000005")["payload"]["certificate"])
+        new, what = add_deposit.merge(rec, deposit())
+        self.assertEqual((new["best"]["value"], new["best"]["found"]["name"], new["best"]["certificate"]["credit"]["name"]), ("2", "Bob", "Ada"))
+        self.assertIn("now 2", what)
+        rec["best"]["proved"] = {"name": "Eve"}
+        with self.assertRaisesRegex(add_deposit.Unclear, "proved optimal by Eve"):
+            add_deposit.merge(rec, deposit())
+
+    def test_another_arrangement_changes_nothing(self):
+        # Four unit squares, each cut by a diagonal, the other way for two of them.
+        places = [("1/2", "1/2"), ("3/2", "1/2"), ("1/2", "3/2"), ("3/2", "3/2")]
+        cut = deposit(id=8)
+        cut["payload"]["certificate"]["placements"] = [{"x": x, "y": y, "quarter": q} for x, y in places for q in (1, 3)]
+        rec, _ = add_deposit.merge(None, deposit())
+        with self.assertRaisesRegex(add_deposit.Refused, "coordinates are on file"):
+            add_deposit.merge(rec, cut)
+
+    def test_what_a_person_must_look_at(self):
+        # Just below a value that its source may have rounded up; below a value that is proved.
+        proved = record("2.1+")
+        proved["best"]["proved"] = {"name": "Eve"}
+        for rec, why in ((record("2.05+"), None), (record("2.005+"), None), (record("2.01+", None), None), (proved, "proved optimal")):
+            if why:
+                with self.assertRaisesRegex(add_deposit.Unclear, why):
+                    add_deposit.merge(rec, deposit())
+            else:
+                self.assertEqual(add_deposit.merge(rec, deposit())[0]["best"]["found"]["name"], "Ada")
+        with self.assertRaisesRegex(add_deposit.Unclear, "may have rounded"):
+            add_deposit.merge(record("2.1+"), scaled("2.05"))
+
+    def test_a_deposit_that_is_there_already(self):
+        for rec in (None, record("2.1+"), record("2")):
+            new, _ = add_deposit.merge(rec, deposit())
+            self.assertEqual(add_deposit.merge(new, deposit()), (new, "already there"))
+            with self.assertRaisesRegex(add_deposit.Refused, "on file"):
+                add_deposit.merge(new, deposit(id=8))
 
     def test_proof_of_optimality(self):
         # Eight tans fill their square; seven do not.
@@ -195,11 +223,10 @@ class AddDeposit(unittest.TestCase):
             dep.write_text(json.dumps(deposit()), encoding="utf-8")
             self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 0)
             accepted = path.read_bytes()
+            self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 0)  # already there
+            dep.write_text(json.dumps(deposit(id=8)), encoding="utf-8")
             self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 1)
             self.assertEqual(path.read_bytes(), accepted)
-            self.assertEqual(add_deposit.main([str(dep), "--simpler", "--data", tmp]), 0)
-            simpler = path.read_bytes()
-            self.assertNotEqual(simpler, accepted)
             dep.write_text(json.dumps(proof("lower_bound", bound="2")), encoding="utf-8")
             self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 0)
             self.assertEqual(json.loads(path.read_bytes())["credits"]["lower_bound"]["value"], "2")

@@ -53,8 +53,8 @@ A submission file looks like this (8 tans fill a 2 × 2 square):
 A link to a proof (of optimality, or of a lower bound) is a contribution file:
 see `FORMAT.md` § 5.
 
-`tools/add_deposit.py` turns a deposit reviewed by the site owner into a change
-of its record file.
+`tools/add_deposit.py` turns a valid deposit into a change of its record file; the
+site runs it by itself.
 
 ## Families
 

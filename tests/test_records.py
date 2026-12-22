@@ -140,7 +140,7 @@ class Mutations(unittest.TestCase):
         for slot, credit, ok in (
                 ("first_lean_proof", {"name": "Ada"}, True), ("first_lean_proof", {"name": "Ada", "sources": src}, True), ("first_lean_proof", None, True),
                 ("first_lean_proof", {"name": " "}, False), ("first_lean_proof", {"sources": src}, False), ("first_lean_proof", "Ada", False),
-                ("first_lean_proof", {"name": "Ada", "value": "7"}, False), ("regularization", {"name": "Ada", "url": "https://arxiv.org"}, False),
+                ("first_lean_proof", {"name": "Ada", "value": "7"}, False), ("regularization", {"name": "Ada"}, False), ("best_proof", {"name": "Ada", "url": "https://arxiv.org"}, False),
                 ("first_lean_proof", {"name": "Ada", "sources": {}}, False), ("first_lean_proof", {"name": "Ada", "sources": [{"url": "https://arxiv.org"}]}, False),
                 ("first_lean_proof", {"name": "Ada", "sources": [{"name": "x", "url": "http://arxiv.org"}]}, False),
                 ("lower_bound", {"name": "Ada", "sources": src, "value": "15/2"}, True), ("lower_bound", {"name": "Ada"}, False),

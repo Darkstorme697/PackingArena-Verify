@@ -19,7 +19,7 @@ FAMILIES_FORMAT = "packing-arena-families-1"
 
 MAX_FILE_BYTES = 2_000_000
 
-CREDIT_SLOTS = ("first_lean_proof", "best_proof", "regularization", "lower_bound")
+CREDIT_SLOTS = ("first_lean_proof", "best_proof", "lower_bound")
 SLOT_KEYS = {"first_lean_proof": ("lean",), "best_proof": ("lean",), "lower_bound": ("value", "lean")}  # besides those of any credit
 SHA256 = re.compile(r"[0-9a-f]{64}")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
@@ -27,7 +27,7 @@ DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 # A certificate attached to an exact value that it does not reach exactly (its
 # coordinates were rounded) must stay within this distance of it. This is not a
 # tolerance of the packing check, which is exact: it only ties a rounded
-# certificate to the value it illustrates.
+# certificate to the value it illustrates. Two sides that differ by less stand for the same value.
 ROUNDED_CERTIFICATE_GAP = Fraction(1, 10 ** 6)
 
 # An https link to a host name with a dot: no address, no user:password@. The

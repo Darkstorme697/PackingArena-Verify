@@ -20,7 +20,7 @@ def certificate(side, unit="1", field="Q"):
 
 
 def record(value, cert=None, **credits):
-    slots = ("first_lean_proof", "best_proof", "regularization", "lower_bound")
+    slots = ("first_lean_proof", "best_proof", "lower_bound")
     best = {"value": value, "found": {"name": "Bob", "date": "2020"}, "sources": [{"name": "Somewhere"}]}
     if cert:
         best["certificate"] = cert
@@ -47,7 +47,7 @@ class Outcome(unittest.TestCase):
         self.assertEqual(outcome(submission(*cert), rec), expected, (value, cert))
 
     def test_exact_value(self):
-        for expected, side in (("record", "3-0." + "0" * 40 + "1"), ("coordinates", "3"), ("coordinates", "3+0." + "0" * 40 + "1"),
+        for expected, side in (("record", "2.9999989"), ("coordinates", "2.999999"), ("coordinates", "3-0." + "0" * 40 + "1"), ("coordinates", "3"), ("coordinates", "3+0." + "0" * 40 + "1"),
                                ("coordinates", "3.0000009999999999999999"), ("worse", "3.000001"), ("worse", "3.1")):
             self.check(expected, "3", side)
 
@@ -60,7 +60,7 @@ class Outcome(unittest.TestCase):
         r2 = "Q(sqrt2)"
         for expected, value, side in (
                 ("coordinates", "2*sqrt(2)", "sqrt(8)"), ("coordinates", "2*sqrt(2)", "4/sqrt(2)"),
-                ("record", "2*sqrt(2)", "sqrt(8)-0." + "0" * 60 + "1"), ("coordinates", "2*sqrt(2)", "2*sqrt(2)+0.0000009999999999999999999999"),
+                ("coordinates", "2*sqrt(2)", "sqrt(8)-0." + "0" * 60 + "1"), ("record", "2*sqrt(2)", "sqrt(8)-0.0000011"), ("coordinates", "2*sqrt(2)", "2*sqrt(2)+0.0000009999999999999999999999"),
                 ("worse", "2*sqrt(2)", "2*sqrt(2)+0.000001"), ("worse", "2*sqrt(2)", "2*sqrt(2)+0.0000010000000000000000000001"),
                 ("coordinates", "2.828+", "sqrt(8)"), ("worse", "2.827+", "sqrt(8)"), ("record", "2.829+", "sqrt(8)")):
             self.check(expected, value, side, "1", r2)
@@ -68,9 +68,9 @@ class Outcome(unittest.TestCase):
     def test_value_outside_the_field_of_the_certificate(self):
         # sqrt(8) = 2.82842712474619009760...; (3+sqrt(7))/2 = 2.82287565553229529525... is in no field at all.
         for expected, value, side in (
-                ("record", "sqrt(8)", "2.82842712474619009760"), ("coordinates", "sqrt(8)", "2.82842712474619009761"),
+                ("record", "sqrt(8)", "2.82842612474619009760"), ("coordinates", "sqrt(8)", "2.82842612474619009761"), ("coordinates", "sqrt(8)", "2.82842712474619009761"),
                 ("coordinates", "sqrt(8)", "2.82842812474619009760"), ("worse", "sqrt(8)", "2.82842812474619009761"),
-                ("record", "(3+sqrt(7))/2", "2.82287565553229529525"), ("coordinates", "(3+sqrt(7))/2", "2.82287565553229529526"),
+                ("record", "(3+sqrt(7))/2", "2.82287465553229529525"), ("coordinates", "(3+sqrt(7))/2", "2.82287465553229529526"), ("coordinates", "(3+sqrt(7))/2", "2.82287565553229529526"),
                 ("coordinates", "(3+sqrt(7))/2", "2.82287665553229529525"), ("worse", "(3+sqrt(7))/2", "2.82287665553229529526")):
             self.check(expected, value, side)
 
@@ -79,15 +79,15 @@ class Outcome(unittest.TestCase):
                             ("sqrt(6)*sqrt(6)/2", ("3",)), ("sqrt(6)/sqrt(3)*2", ("sqrt(8)", "1", "Q(sqrt2)")),
                             ("3", ("3*sqrt(2)", "sqrt(2)", "Q(sqrt2)")), ("1+sqrt(5)", ("8/(2*sqrt(5)-2)", "1", "Q(sin72)"))):
             self.check("coordinates", value, *cert)
-            self.check("simpler", value, *cert, on_file=certificate(*cert))
+            self.check("known", value, *cert, on_file=certificate(*cert))
 
     def test_certificate_on_file(self):
         on_file = certificate("3.0000005")
-        for expected, side in (("coordinates", "3"), ("coordinates", "3.0000004999999999999"), ("simpler", "3.0000005"),
-                               ("simpler", "30000005/10000000"), ("simpler", "3.0000005000000000001"), ("simpler", "3.0000009"),
-                               ("worse", "3.000001"), ("record", "2.9999999")):
+        for expected, side in (("coordinates", "3"), ("coordinates", "3.0000004989"), ("known", "3.0000004999999999999"), ("known", "3.0000005"),
+                               ("known", "30000005/10000000"), ("known", "3.0000005000000000001"), ("known", "3.0000009"),
+                               ("worse", "3.000001"), ("coordinates", "2.9999999"), ("coordinates", "2.9999991"), ("record", "2.999998")):
             self.check(expected, "3", side, on_file=on_file)
-        for expected, side in (("coordinates", "3.0"), ("simpler", "3.0000005"), ("simpler", "3.0999"), ("worse", "3.1")):
+        for expected, side in (("coordinates", "3.0"), ("known", "3.0000005"), ("known", "3.0000014"), ("worse", "3.0000016"), ("worse", "3.0999"), ("worse", "3.1")):
             self.check(expected, "3.0+", side, on_file=on_file)
 
     def test_side_and_unit_of_any_length(self):
@@ -100,7 +100,8 @@ class Outcome(unittest.TestCase):
         # The value published for two pentagons, and the same side as a packing of them would write it.
         value, side = "(1+sqrt(5))*(sqrt(250+110*sqrt(5))-5*(1+sqrt(5)))/8", "(1+sqrt(5))*(sqrt(10+2*sqrt(5))*sqrt(5)*(3+sqrt(5))/2-5-5*sqrt(5))/8"
         self.check("coordinates", value, side, "1", "Q(sin72)")
-        self.check("record", value, side + "-0." + "0" * 40 + "1", "1", "Q(sin72)")
+        self.check("coordinates", value, side + "-0." + "0" * 40 + "1", "1", "Q(sin72)")
+        self.check("record", value, side + "-0.0000011", "1", "Q(sin72)")
 
     def test_divisor_close_to_zero(self):
         # sqrt(2) minus its first 100 digits: 64 bits cannot tell it from zero.
