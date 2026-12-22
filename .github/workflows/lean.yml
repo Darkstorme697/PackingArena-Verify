@@ -1,7 +1,8 @@
 name: lean
 
 # The Lean side: the definitions and their checks, the statement of every record
-# read back by Lean, and the judge tried on a real proof and on fakes.
+# read back by Lean, the judge tried on a real proof and on fakes, and a certificate made
+# and read back.
 on:
   workflow_dispatch:
   push:
@@ -13,7 +14,12 @@ on:
       - "packing_verify/numbers.py"
       - "tools/judge_lean.py"
       - "tools/check_lean_statements.py"
+      - "tools/certify.py"
+      - "tools/setup_judge.sh"
+      - "packing_verify/certificates.py"
+      - "requirements-certificates.txt"
       - ".github/workflows/lean.yml"
+      - ".github/workflows/certify.yml"
 
 permissions:
   contents: read
@@ -46,22 +52,38 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: A judge without any right
+        run: sudo bash tools/setup_judge.sh
+      - name: A real proof is accepted, the fakes are refused
+        run: >
+          sudo -u judge env -i HOME=/home/judge PATH=/home/judge/.elan/bin:/usr/bin:/bin
+          python3 /opt/checker/tests/lean/check_judge.py --mathlib /opt/mathlib
+
+  # A certificate from end to end: made as anyone would, then read back.
+  certificate:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/certify.yml
+    with:
+      family: squinsqu
+      n: 4
+      kind: optimal
+      proof: tests/lean/squinsqu_4_optimal.lean
+
+  read-back:
+    needs: certificate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: leanprover/lean-action@v1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          lake-package-directory: lean
-          build-args: "Definitions"
-      # The sandbox needs user namespaces, which Ubuntu 24.04 keeps from ordinary programs.
-      - name: Sandbox
-        run: |
-          sudo apt-get install -y bubblewrap
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      # The sandbox hides the home folders: Mathlib goes elsewhere.
-      - name: Mathlib where the sandbox sees it
-        run: |
-          sudo install -d -o "$USER" /opt/mathlib
-          mv lean/.lake /opt/mathlib/.lake
-      - name: A real proof is accepted, the fakes are refused
-        run: python tests/lean/check_judge.py --mathlib /opt/mathlib
+          path: certificate
+          merge-multiple: true
+      - run: python -m pip install --quiet --require-hashes -r requirements-certificates.txt
+      - run: python tools/check_certificates.py certificate | tee result.txt && grep -q "^1 certificate(s), 0 invalid" result.txt

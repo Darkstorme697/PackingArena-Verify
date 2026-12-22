@@ -1,11 +1,12 @@
-"""Builds data/families.json and data/records/ from sources/ (first import, December 2026).
+"""Builds families.json and records/ from sources/ (first import, December 2026).
 
-    python tools/initial_import.py
+    python tools/initial_import.py NEW_FOLDER
+
+The records of data/ have changed since, with the deposits: the import never writes there.
 
 Inputs:
   sources/friedman/*.tsv            values shown on Erich's Packing Center, one table per reading
-                                    (tools/read_friedman.py); a value that a later one
-                                    replaced goes to the history
+                                    (tools/read_friedman.py); the newest value counts
   sources/ellsworth/*.tsv           the same for squares in a square, on David Ellsworth's page
   sources/packomania/*.tsv          the same for circles in an octagon and in a domino, on Packomania
   sources/packomania/same/*.tsv     other circle packings that Packomania gives with the same value
@@ -99,11 +100,11 @@ def credit(name, date):
     return {"name": name, "date": date} if date else {"name": name}
 
 
-def entries(fid, case, readings):
-    """The entries of a case, newest first, each at its first reading."""
-    out = []
+def entry(fid, case, readings):
+    """The newest value of a case, at its first reading."""
+    e = None
     for site, day, (value, published, finder, found, prover, proved, note) in reversed(readings):
-        if out and out[0]["value"] == value:
+        if e and e["value"] == value:
             continue
         e = {"value": value}
         if published and not value.endswith("+"):
@@ -120,8 +121,7 @@ def entries(fid, case, readings):
         e["sources"] = [{"name": name, "url": url % PAGES.get(fid, fid) if "%s" in url else url, "accessed": day}]
         if note:
             e["note"] = note
-        out.insert(0, e)
-    return out
+    return e
 
 
 def same_on_packomania():
@@ -136,30 +136,30 @@ def same_on_packomania():
 
 
 def squares_project():
-    """(family, n) -> (what, number, name, date, link, note, day): what The Squares Project adds."""
+    """(family, n) -> [(what, number, name, date, link, day)...]: what The Squares Project adds."""
     out = {}
     for path in sorted(Path(ROOT, "sources", "squaremath").glob("*.tsv")):
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.startswith("#"):
                 fam, n, *cols = line.split("\t")
-                out[(fam, int(n))] = (*cols, *[""] * (6 - len(cols)), path.stem)
+                out.setdefault((fam, int(n)), []).append((*cols, path.stem))
     return out
 
 
-def add_from_squares_project(key, n, best, credits, row):
-    """Who proved the best value optimal, or else the best lower bound."""
-    what, number, name, date, link, note, day = row
-    who = dict(credit(name, date), sources=[
-        {"name": "The Squares Project", "url": SQUARES_PROJECT + "cases/%d.html" % n, "license": "CC BY 4.0", "accessed": day},
-        {"name": "GitHub", "url": link}])
-    if what == "optimal":
-        if not agree(best["value"], number) or "proved" in best:
+def add_from_squares_project(key, n, best, credits, rows):
+    """Who proved the best value optimal and which proof was checked, or else the best lower bound."""
+    for what, number, name, date, link, day in rows:
+        who = dict(credit(name, date), sources=[
+            {"name": "The Squares Project", "url": SQUARES_PROJECT + "cases/%d.html" % n, "license": "CC BY 4.0", "accessed": day},
+            {"name": "arXiv" if "arxiv.org" in link else "GitHub", "url": link}])
+        if what == "lower bound":
+            credits["lower_bound"] = dict(who, value=number)
+        elif not agree(best["value"], number) or ("proved" in best) != (what != "optimal"):
             sys.exit("%s: The Squares Project proves %s; look at the record" % (key, number))
-        best["proved"] = who
-    else:
-        credits["lower_bound"] = dict(who, value=number)
-    if note:
-        best["note"] = " ".join(filter(None, (best.get("note"), note)))
+        elif what == "confirmed":
+            credits["best_proof"] = who
+        else:
+            best["proved"] = who
 
 
 def agree(value, digits):
@@ -211,6 +211,9 @@ def families():
 
 
 def main():
+    if len(sys.argv) != 2 or os.path.exists(sys.argv[1]) or sys.argv[1].startswith("-"):
+        sys.exit("usage: python tools/initial_import.py NEW_FOLDER")
+    folder = sys.argv[1]
     readings, same, squares = tables(), same_on_packomania(), squares_project()
     also = {fid: page for (fid, _), (page, _, _) in same.items()}
     minmax = load("minmax")
@@ -227,7 +230,7 @@ def main():
         fid, piece, container = family["id"], family["piece"], family["container"]
         for n in sorted(n for f, n in readings if f == fid):
             case = {"piece": piece, "container": container, "n": n}
-            best, *history = entries(fid, case, readings[(fid, n)])
+            best = entry(fid, case, readings[(fid, n)])
             key = "%s-%d" % (fid, n)
             if (fid, n) in same:
                 page, digits, day = same.pop((fid, n))
@@ -258,8 +261,6 @@ def main():
                     best = {"value": "1/" + doc["answer"]["radius"]}
                     if old["value"].endswith("+") and check_published(best["value"], old["value"]):
                         best["published"] = old["value"]
-                    else:
-                        history.insert(0, old)
                     best.update(found=credit(doc["holder"], doc["recordedAt"][:10]),
                                 sources=[minmax_source(doc)] + (old["sources"] if "published" in best else []))
                     cert.pop("credit")
@@ -270,11 +271,11 @@ def main():
             credits = dict(EMPTY_CREDITS)
             if (fid, n) in squares:
                 add_from_squares_project(key, n, best, credits, squares.pop((fid, n)))
-            record = {"format": "packing-arena-record-1", "case": case, "best": best, "history": history, "credits": credits}
+            record = {"format": "packing-arena-record-1", "case": case, "best": best, "credits": credits}
             rep = check_record(record, key)
             if not rep.ok:
                 sys.exit("%s: %s" % (key, rep.errors))
-            out = os.path.join(ROOT, "data", "records", fid)
+            out = os.path.join(folder, "records", fid)
             os.makedirs(out, exist_ok=True)
             with open(os.path.join(out, "%d.json" % n), "w", encoding="utf-8", newline="\n") as f:
                 f.write(dumps(record))
@@ -287,7 +288,7 @@ def main():
         sys.exit("read on Packomania, but not in the tables: %s" % sorted(same))
     doc = {"format": "packing-arena-families-1", "n_max": 1000, "families": fams}
     assert check_families(doc).ok
-    with open(os.path.join(ROOT, "data", "families.json"), "w", encoding="utf-8", newline="\n") as f:
+    with open(os.path.join(folder, "families.json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(dumps(doc))
     print("ok: %d families, %d records" % (len(fams), count))
 

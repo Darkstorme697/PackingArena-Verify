@@ -46,14 +46,67 @@ Replace `sorry` by the proof, and leave the definitions and the name of the theo
 they are. Lemmas may be added before the theorem, and imports of Mathlib at the top.
 `tests/lean/squinsqu_4_optimal.lean` is a short example.
 
-```sh
-python tools/judge_lean.py squinsqu 4 optimal my_proof.lean
-```
-
 The verdict is the one of `lake comparator`, which comes with Lean for this use. The
 proof is compiled in a sandbox, then accepted only if it proves this statement, uses
 no axiom but `propext`, `Quot.sound` and `Classical.choice` (so no `sorry` and no
 `native_decide`), and is accepted by the kernel of Lean and by the other checkers that
-come with it. Linux and `bubblewrap` are needed. With `--mathlib PROJECT`, Mathlib is
-taken from a built copy of this folder, kept outside your home folder, which the
-sandbox hides.
+come with it.
+
+## A certificate
+
+GitHub can run this check in your own public repository, for free, and sign the
+verdict. You then send the certificate to the site, which only has to check the
+signature. Put the proof in a public repository of your personal account, with this file as
+`.github/workflows/packing-arena.yml`:
+
+```yaml
+name: packing arena
+on: workflow_dispatch
+jobs:
+  certify:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: squinsqu
+      n: 4
+      kind: optimal          # or lower_bound, with a line such as bound: "15/2"
+      proof: Proof.lean      # its path in your repository
+```
+
+Then: Actions → packing arena → Run workflow. When the proof is accepted, the page of
+the run has a file `squinsqu-4-optimal.certificate.json`: submit it on the site.
+
+Signatures are written in the public log of [Sigstore](https://www.sigstore.dev), with
+the name of your repository. Nothing can be erased from it.
+
+**What it is worth.** GitHub gives each run an identity that it cannot choose, and
+Sigstore signs for this identity. A certificate is accepted only if
+
+* it was signed by a run of `certify.yml` of this repository, at its branch `main`:
+  this file decides what is judged, and the repository that calls it cannot change it;
+* the run was on a machine of GitHub, for a public repository. The repositories of
+  organizations are refused (the run is skipped): an organization can replace these
+  machines by its own;
+* it names the case, the value, the statement and the proof: file, commit and hash.
+
+The judge runs in a sandbox, as a user of its own without any right
+(`tools/setup_judge.sh`). One must trust Lean, GitHub
+and Sigstore. The proof is public: anyone can judge it again.
+
+```sh
+pip install --require-hashes -r requirements-certificates.txt
+python tools/check_certificates.py data/certificates
+```
+
+## On your machine
+
+```sh
+python tools/judge_lean.py squinsqu 4 optimal my_proof.lean
+```
+
+Linux and `bubblewrap` are needed. With `--mathlib PROJECT`, Mathlib is taken from a
+built copy of this folder, kept outside your home folder, which the sandbox hides. For a
+proof by someone else, use a user who has no access to Docker.

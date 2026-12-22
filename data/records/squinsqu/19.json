@@ -22,13 +22,18 @@
         {"name": "The Squares Project", "url": "https://squaremath.org/cases/19.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
         {"name": "GitHub", "url": "https://github.com/ofitzharding/sq19/tree/34fb2b7bc39465db368c45cb48d4db58829d3051"}
       ]
-    },
-    "note": "The Squares Project confirmed the value with Migael Strydom's proof (December 2026)."
+    }
   },
-  "history": [],
   "credits": {
     "first_lean_proof": null,
-    "shortest_lean_proof": null,
+    "best_proof": {
+      "name": "Migael Strydom",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/19.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/migaelstrydom/s19-square-packing/tree/88d92ec9133c3b3f88bc5e5b2d83cf868d918fc1"}
+      ]
+    },
     "regularization": null,
     "lower_bound": null
   }

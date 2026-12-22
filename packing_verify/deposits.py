@@ -3,6 +3,7 @@ or a contribution, a link to a proof about one case. See FORMAT.md § 5."""
 
 from __future__ import annotations
 
+from . import certificates
 from .numbers import UndecidedError
 from .records import (Report, certificate_side, check_case, check_keys, check_link, check_lower_bound, check_submission,
                       compare_values, is_name, side_against)
@@ -15,12 +16,13 @@ MAX_COMMENT = 1000
 
 def check_contribution(doc, record=None, name="contribution"):
     """Is the contribution well-formed, and possible against the record of its
-    case? This says nothing about the proof behind the link."""
+    case? With a certificate: is it about this contribution? Its signature is checked
+    apart (certificates.check_signature). Without one, nothing is said about the proof."""
     rep = Report(name)
     if not isinstance(doc, dict) or doc.get("format") != CONTRIBUTION_FORMAT:
         rep.error("", "format must be %r" % CONTRIBUTION_FORMAT)
         return rep
-    check_keys(rep, "", doc, ("format", "case", "kind", "value", "bound", "url", "author", "comment"))
+    check_keys(rep, "", doc, ("format", "case", "kind", "value", "bound", "url", "certificate", "author", "comment"))
     if check_case(rep, doc.get("case")) and record is not None and doc["case"] != record["case"]:
         rep.error("case", "the record is about another case")
     best = None if record is None else record["best"]
@@ -44,6 +46,8 @@ def check_contribution(doc, record=None, name="contribution"):
             rep.error("author", "author must be a name of 1 to %d characters, on one line and without hidden characters" % MAX_AUTHOR)
     if "comment" in doc and not (isinstance(doc["comment"], str) and len(doc["comment"]) <= MAX_COMMENT):
         rep.error("comment", "comment must be a text of at most %d characters" % MAX_COMMENT)
+    if rep.ok and "certificate" in doc:
+        certificates.check_deposit(rep, doc)
     if rep.ok and record is not None:
         what = "optimality" if kind == "optimality" else "lower bound %s" % doc["bound"]
         rep.notes.append("%s, record %s" % (what, best["value"]))

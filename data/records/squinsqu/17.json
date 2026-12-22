@@ -21,13 +21,18 @@
         {"name": "The Squares Project", "url": "https://squaremath.org/cases/17.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
         {"name": "GitHub", "url": "https://github.com/Kleddamag/the-seventeenth-square-candidate/tree/653b9589d0f8a152f01adc56b1d48ba53d49abc3"}
       ]
-    },
-    "note": "First published as a candidate proof; Oscar Fitzharding published a Lean proof the same day. The Squares Project confirmed the value with DrTorkal's proof (December 2026)."
+    }
   },
-  "history": [],
   "credits": {
     "first_lean_proof": null,
-    "shortest_lean_proof": null,
+    "best_proof": {
+      "name": "DrTorkal",
+      "date": "2026-12-15",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/17.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1253"}
+      ]
+    },
     "regularization": null,
     "lower_bound": null
   }

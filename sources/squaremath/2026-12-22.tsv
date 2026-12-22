@@ -1,21 +1,36 @@
 # Squares in a square on The Squares Project (https://squaremath.org, Joshua Levy; records under CC BY 4.0), n = 1 to 50.
-# Only what it lists as verified, and that David Ellsworth's page does not have: who proved a value optimal, or else the
-# best lower bound. For a proof, the number is the value proved, compared with ours by tools/initial_import.py.
-# family	n	what	number	by	date	link	note
+# What it lists as verified, compared with David Ellsworth's page. For a proof, the number is the value proved, compared
+# with ours by tools/initial_import.py.
+#   optimal      who proved the value optimal, when David Ellsworth's page names nobody
+#   corrected    the same, instead of the name on that page: Lemma 1 of Nagamochi's proof (2005) is false, as Hakan Karakuş
+#                (https://arxiv.org/abs/2609.37410) and Andrey Vlasenko found, and nobody has repaired that proof
+#   confirmed    the proof that The Squares Project has checked, when it is not the first one
+#   lower bound  the best one, for a value that is not proved optimal
+# family	n	what	number	by	date	link
+squinsqu	7	confirmed	3	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	8	confirmed	3	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
 squinsqu	11	optimal	3.87708359002281	Manasseh Ahmed	2026-09	https://github.com/Queuingtheorydotcom/11SquaresOptimal
-squinsqu	12	lower bound	9929/2500	unnir	2026-11-08	https://github.com/unnir/s12-lower-bound-3.9716/tree/064c2955670765321aaf1c0a2d5c778949daab6b	A proof that 4 is optimal was announced in October 2026 (Jatloe, Ben Gurevitch, Lewis and Manasseh Ahmed); The Squares Project has not confirmed it yet.
-squinsqu	17	optimal	4.67553009360455	Marc Leonard Overbeck	2026-10-12	https://github.com/Kleddamag/the-seventeenth-square-candidate/tree/653b9589d0f8a152f01adc56b1d48ba53d49abc3	First published as a candidate proof; Oscar Fitzharding published a Lean proof the same day. The Squares Project confirmed the value with DrTorkal's proof (December 2026).
+squinsqu	12	lower bound	9929/2500	unnir	2026-11-08	https://github.com/unnir/s12-lower-bound-3.9716/tree/064c2955670765321aaf1c0a2d5c778949daab6b
+squinsqu	14	confirmed	4	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	15	confirmed	4	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	17	optimal	4.67553009360455	Marc Leonard Overbeck	2026-10-12	https://github.com/Kleddamag/the-seventeenth-square-candidate/tree/653b9589d0f8a152f01adc56b1d48ba53d49abc3
+squinsqu	17	confirmed	4.67553009360455	DrTorkal	2026-12-15	https://github.com/jlevy/squares/issues/1253
 squinsqu	18	optimal	4.82287565553229	Mira Cult	2026-11-20	https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18
-squinsqu	19	optimal	4.88561808316412	Oscar Fitzharding	2026-10-16	https://github.com/ofitzharding/sq19/tree/34fb2b7bc39465db368c45cb48d4db58829d3051	The Squares Project confirmed the value with Migael Strydom's proof (December 2026).
+squinsqu	19	optimal	4.88561808316412	Oscar Fitzharding	2026-10-16	https://github.com/ofitzharding/sq19/tree/34fb2b7bc39465db368c45cb48d4db58829d3051
+squinsqu	19	confirmed	4.88561808316412	Migael Strydom	2026-12-19	https://github.com/migaelstrydom/s19-square-packing/tree/88d92ec9133c3b3f88bc5e5b2d83cf868d918fc1
 squinsqu	20	optimal	5	Joost de Winter	2026-12-12	https://github.com/jlevy/squares/issues/1227
 squinsqu	21	optimal	5	Evan Daniel	2026-09-28	https://github.com/evand/square-packing/tree/6aa82ba457e9eaeaaa3af0833600f27f91a2fce3/s12/certificates/s21
-squinsqu	26	lower bound	1113/200	Michael Lingzhi Li	2026-11-27	https://github.com/MichaelLLi/packing-26-unit-squares/tree/00d2fe1a	A proof that this value is optimal was announced in November 2026 (Michael Lingzhi Li); The Squares Project has not confirmed it yet.
+squinsqu	23	corrected	5	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	24	confirmed	5	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	26	lower bound	1113/200	Michael Lingzhi Li	2026-11-27	https://github.com/MichaelLLi/packing-26-unit-squares/tree/00d2fe1a
 squinsqu	27	optimal	5.70710678118654	wlo2	2026-12-02	https://github.com/wlo2/s27-exact-proof/tree/679c718d91e3c7b2df69f1d180cf96c46df082ab
 squinsqu	28	lower bound	5.74678933893	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
 squinsqu	29	lower bound	5.82124430693	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
 squinsqu	30	lower bound	21011063/3564000	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
 squinsqu	31	optimal	6	wlo2	2026-12-03	https://github.com/wlo2/s31-exact-proof/tree/c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9
 squinsqu	32	optimal	6	Evan Daniel	2026-09-26	https://github.com/evand/square-packing/tree/167d842cd27ba1451cb2833773ea930c80b9e65b/s12/certificates/s32
+squinsqu	34	corrected	6	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	35	confirmed	6	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
 squinsqu	37	lower bound	6.5003172346	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
 squinsqu	38	lower bound	6.580066127955	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
 squinsqu	39	lower bound	6.66386188592	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
@@ -25,4 +40,6 @@ squinsqu	42	lower bound	55/8	Hakan Karakuş	2026-12-19	https://github.com/Hakkus
 squinsqu	43	lower bound	6.94363044577	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
 squinsqu	44	optimal	7	Mohsen Khalili and Sara Gharabaghi	2026-10-26	https://github.com/moh63-dev/s44-equals-7/tree/b5b1bc9d7354a8f62efcb6b7abeb30d1eb576aaf
 squinsqu	45	optimal	7	Evan Daniel	2026-09-28	https://github.com/evand/square-packing/tree/6aa82ba457e9eaeaaa3af0833600f27f91a2fce3/s12/certificates/s45
+squinsqu	47	corrected	7	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	48	corrected	7	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
 squinsqu	50	lower bound	7.43759551448	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18

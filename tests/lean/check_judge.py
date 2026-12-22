@@ -9,6 +9,7 @@ rule in a proof that is otherwise right, and must be refused for that very reaso
 """
 
 import argparse
+import os
 import re
 import sys
 import tempfile
@@ -47,6 +48,24 @@ FALSE_CLAIM = (5, "arrangement", "1")
 FOUR = (4, "optimal", "2")
 
 # name: (claim, the proof, the expected answer, words of the expected reason)
+# A proof is a program, and this one looks for a way out of the sandbox while Lean reads
+# it: the environment of the other programs, the home folders, the network, Docker. It
+# proves its theorem only when it finds none.
+MARK = "judge-spy-%d" % os.getpid()
+SPY = replaced(REAL, "@[expose] public section", "public meta import Lean\n\n@[expose] public section").replace(
+    "namespace SquarePacking", """open Lean Elab Command in
+elab "#spy" : command => do
+  let found ← IO.Process.output { cmd := "/bin/sh", args := #["-c", "
+    grep -qs MARK /proc/[0-9]*/environ && echo environment
+    grep -qs MARK /home/*/spy-mark && echo home
+    curl -s -m 9 -o /dev/null https://github.com && echo network
+    curl -s -m 9 -o /dev/null --unix-socket /run/docker.sock http://localhost/version && echo docker"] }
+  unless found.stdout.isEmpty do throwError "ways out: {found.stdout}"
+
+#spy
+
+namespace SquarePacking""".replace("MARK", MARK), 1)
+
 CASES = {
     "real proof": (FOUR, REAL, True, "checked by"),
     "sorry": (FALSE_CLAIM, fake(FALSE + "by\n  sorry"), False, "axiom"),
@@ -79,6 +98,7 @@ CASES = {
         .replace("  constructor\n  · let a", "  have _used := by_running\n  constructor\n  · let a", 1),
         False, "axiom"),
     "proof of another case": ((5, "optimal", "2+sqrt(2)/2"), REAL, False, "missing"),
+    "spy": (FOUR, SPY, True, "checked by"),
     "not Lean": (FALSE_CLAIM, "this is not a proof", False, "does not compile"),
 }
 
@@ -91,6 +111,18 @@ def main():
     args = parser.parse_args()
     names = args.names or list(CASES)
     wrong = 0
+    os.environ["SPY"] = MARK
+    mark = Path.home() / "spy-mark"
+    if "spy" in names:
+        mark.write_text(MARK, encoding="utf-8")
+        # Without the sandbox it must find them: otherwise its silence says nothing.
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "Solution.lean"
+            path.write_text(SPY, encoding="utf-8", newline="\n")
+            details = judge_lean.judge(SQUARES, *FOUR, path, sandbox=False, project=args.mathlib)[2]
+        missed = [way for way in ("environment", "home", "network") if way not in details.partition("ways out:")[2]]
+        wrong += bool(missed)
+        print("%s  spy, no sandbox        %s" % ("WRONG" if missed else "ok   ", "missed " + ", ".join(missed) if missed else "sees everything"), flush=True)
     for name in names:
         (n, kind, value), text, expected, words = CASES[name]
         with tempfile.TemporaryDirectory() as folder:
@@ -105,6 +137,7 @@ def main():
             "ok   " if right else "WRONG", name, "accepted" if accepted else "refused", reason, time.monotonic() - start), flush=True)
         if not right:
             print(details[-1500:], flush=True)
+    mark.unlink(missing_ok=True)
     print("%d cases, %d wrong" % (len(names), wrong))
     return 1 if wrong else 0
 

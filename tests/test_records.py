@@ -77,11 +77,8 @@ class Mutations(unittest.TestCase):
         bad["best"]["certificate"]["placements"][0]["x"] = "1/2+0.000000000001"
         self.assertFalse(check_record(bad).ok)
 
-    def test_history_cannot_be_better(self):
-        rec = load("dominsqu", 27)
-        bad = copy.deepcopy(rec)
-        bad["history"][0]["value"] = "7.90000+"
-        self.assertFalse(check_record(bad).ok)
+    def test_no_older_values(self):
+        self.assertIn("unknown keys: history", check_record(dict(load("dominsqu", 27), history=[])).errors[0])
 
     def test_entry_fields(self):
         rec = load("taninsqu", 5)
@@ -106,6 +103,12 @@ class Mutations(unittest.TestCase):
         rec = load("dominsqu", 27)
         rec["best"]["found"]["name"] = "Ada\u202e"
         self.assertEqual(check_record(rec).errors, ["best found: a credit is an object with a name, on one line and without hidden characters"])
+
+    def test_a_best_proof_needs_a_first_one(self):
+        rec = load("squinsqu", 17)
+        self.assertEqual((rec["best"]["proved"]["name"], rec["credits"]["best_proof"]["name"]), ("Marc Leonard Overbeck", "DrTorkal"))
+        del rec["best"]["proved"]
+        self.assertEqual(check_record(rec).errors, ["credits best_proof: the best entry does not say who proved it optimal"])
 
     def test_who_found_and_who_proved(self):
         ada, eve = {"name": "Ada", "date": "2026-12"}, {"name": "Eve", "sources": [{"name": "arxiv.org", "url": "https://arxiv.org/abs/2601.00001"}]}

@@ -11,6 +11,7 @@ given the proof, and it accepts only if
 
 The proof is someone else's program: it is compiled in a sandbox (bubblewrap),
 without network, and this script never runs or imports anything it produced.
+On a machine that matters, run it as a user without any right (setup_judge.sh).
 
     python tools/judge_lean.py squinsqu 5 optimal Solution.lean
     python tools/judge_lean.py squinsqu 11 lower_bound --value 3.8 Solution.lean
@@ -47,6 +48,10 @@ STEPS = (
     ("compare_statements", "the proof is not a proof of this statement"),
     ("check_axioms", "the proof relies on an axiom that is not allowed"),
 )
+
+
+# The sandbox does not hide these. Whoever may write to one is root on this machine.
+SOCKETS = ("/run/docker.sock", "/run/podman/podman.sock", "/run/containerd/containerd.sock")
 
 
 class CannotJudge(Exception):
@@ -145,6 +150,9 @@ def run(folder, seconds, sandbox):
 
 
 def judge(family, n, kind, value, path, seconds=3600, sandbox=True, project=None):
+    for way_out in SOCKETS if sandbox else ():
+        if os.access(way_out, os.W_OK):
+            raise CannotJudge("the proof could leave the sandbox by %s: use another user (tools/setup_judge.sh)" % way_out)
     proof, refusal = read_proof(path)
     if refusal:
         return False, refusal, ""

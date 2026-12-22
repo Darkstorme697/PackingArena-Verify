@@ -54,14 +54,7 @@ class AddDeposit(unittest.TestCase):
     def test_better_value_becomes_the_record(self):
         new, _ = add_deposit.merge(record("2.1+"), deposit())
         self.assertEqual((new["best"]["value"], new["best"]["found"]), ("2", {"name": "Ada", "date": "2026-12-21"}))
-        self.assertEqual(new["history"][0]["found"]["name"], "Bob")
         self.assertTrue(check_record(new).ok)
-
-    def test_history_keeps_its_order(self):
-        rec = record("2.1+")
-        older = [dict(rec["best"], value="2.2+"), dict(rec["best"], value="2.3+")]
-        new, _ = add_deposit.merge(dict(rec, history=older), deposit())
-        self.assertEqual([e["value"] for e in new["history"]], ["2.1+", "2.2+", "2.3+"])
 
     def test_credit_and_note_of_the_file_are_not_published(self):
         dep = deposit()
@@ -80,7 +73,6 @@ class AddDeposit(unittest.TestCase):
             new, _ = add_deposit.merge(record(value), deposit())
             self.assertEqual((new["best"]["value"], new["best"]["found"]["name"]), (value, "Bob"))
             self.assertEqual(new["best"]["certificate"]["credit"]["name"], "Ada")
-            self.assertEqual(new["history"], [])
 
     def test_refused(self):
         overlap = deposit()
@@ -95,12 +87,12 @@ class AddDeposit(unittest.TestCase):
 
     def test_credits_of_an_improved_record(self):
         bound = {"name": "Eve", "value": "2"}
-        rec = record("2.1+", lower_bound=bound, regularization={"name": "Zoe"}, first_lean_proof={"name": "Max"})
+        rec = record("2.1+", lower_bound=bound, regularization={"name": "Zoe"}, best_proof={"name": "Max"})
         before = copy.deepcopy(rec)
         new, what = add_deposit.merge(rec, deposit())
         self.assertEqual({k: v for k, v in new["credits"].items() if v}, {"lower_bound": bound})
         self.assertEqual(list(new["credits"]), list(rec["credits"]))
-        self.assertIn("credits dropped: first_lean_proof (Max), regularization (Zoe)", what)
+        self.assertIn("credits dropped: best_proof (Max), regularization (Zoe)", what)
         self.assertEqual(rec, before)
 
     def test_more_precise_coordinates_replace_the_others(self):
@@ -109,7 +101,7 @@ class AddDeposit(unittest.TestCase):
         self.assertIn("credit kept: regularization (Zoe)", what)
         self.assertEqual((new["best"]["value"], new["best"]["found"]["name"], new["best"]["certificate"]["side"]), ("2", "Bob", "2.0000004"))
         self.assertEqual(new["best"]["certificate"]["credit"], {"name": "Ada", "sources": [SOURCE]})
-        self.assertEqual((new["credits"], new["history"]), (rec["credits"], []))
+        self.assertEqual(new["credits"], rec["credits"])
 
     def test_simpler_arrangement_needs_a_decision(self):
         rec = record("2", scaled("2.0000005")["payload"]["certificate"], regularization={"name": "Zoe"})
@@ -141,6 +133,18 @@ class AddDeposit(unittest.TestCase):
             with self.assertRaises(add_deposit.Refused):
                 add_deposit.merge(rec, dep)
 
+    def test_a_better_proof_needs_a_decision(self):
+        about_seven = lambda author: proof(case=SEVEN["case"], author=author)
+        self.assertEqual(add_deposit.merge(SEVEN, about_seven("Eve"), better=True)[0]["best"]["proved"]["name"], "Eve")  # the first one
+        rec = add_deposit.merge(SEVEN, about_seven("Eve"))[0]
+        for author, was in (("Max", "Eve"), ("Zoe", "Max")):
+            with self.assertRaisesRegex(add_deposit.Refused, "by %s is already on file; if this one is better, use --better" % was):
+                add_deposit.merge(rec, about_seven(author))
+            new, what = add_deposit.merge(rec, about_seven(author), better=True)
+            self.assertEqual(new, dict(rec, credits=dict(rec["credits"], best_proof={"name": author, "sources": [{"name": "arxiv.org", "url": LINK}]})))
+            self.assertTrue(what.startswith("best proof that 2 is optimal by %s, was by %s" % (author, was)), what)
+            rec = new
+
     def test_no_proof_when_the_pieces_fill_the_container(self):
         self.assertIs(TANS["best"]["fills"], True)
         with self.assertRaisesRegex(add_deposit.Refused, "the pieces fill the container"):
@@ -166,7 +170,7 @@ class AddDeposit(unittest.TestCase):
     def test_first_record_of_a_case(self):
         new, what = add_deposit.merge(None, deposit())
         self.assertEqual((new["case"], new["best"]["value"], new["best"]["found"]["name"], new["best"]["sources"]), (TANS["case"], "2", "Ada", [SOURCE]))
-        self.assertEqual((new["history"], new["credits"]), ([], dict.fromkeys(TANS["credits"])))
+        self.assertEqual(new["credits"], dict.fromkeys(TANS["credits"]))
         self.assertIn("first record 2 by Ada", what)
         overlap = deposit()
         overlap["payload"]["certificate"]["placements"] = [{"x": "1/2", "y": "1/2"}] * 8

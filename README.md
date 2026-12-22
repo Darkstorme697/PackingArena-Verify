@@ -8,13 +8,14 @@ a site of records for packing identical pieces in the smallest container:
   packing with exact arithmetic, without any tolerance: a valid answer is a
   proof.
 * `data/` — the records: one JSON file per case (piece, container, n), with its
-  value, who found it, who proved it optimal, sources, history and, when known,
-  coordinates. Licence [CC BY 4.0](data/LICENSE.md).
+  value, who found it, who proved it optimal, sources and, when known, coordinates.
+  Licence [CC BY 4.0](data/LICENSE.md).
 * `FORMAT.md` — the file format and the conventions (unit pieces, value = size
   of the container, rest orientations, number syntax), and why the check is
   complete.
 * `lean/` — the same cases as Lean statements, for proofs checked by a program:
-  the definitions, and how a proof is judged ([lean/README.md](lean/README.md)).
+  the definitions, how a proof is judged, and how GitHub certifies it for you
+  ([lean/README.md](lean/README.md)).
 * `sources/` and `tools/initial_import.py` — where the first data came from
   (values shown on Erich's Packing Center, David Ellsworth's page and Packomania,
   proofs and lower bounds listed by The Squares Project, certificates

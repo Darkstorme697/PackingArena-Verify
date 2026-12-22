@@ -1,5 +1,5 @@
-"""Record files: one case (piece, container, n), its best known value, its
-history, and the coordinates when they are known. See FORMAT.md."""
+"""Record files: one case (piece, container, n), its best known value, and the
+coordinates when they are known. See FORMAT.md."""
 
 from __future__ import annotations
 
@@ -19,7 +19,9 @@ FAMILIES_FORMAT = "packing-arena-families-1"
 
 MAX_FILE_BYTES = 2_000_000
 
-CREDIT_SLOTS = ("first_lean_proof", "shortest_lean_proof", "regularization", "lower_bound")
+CREDIT_SLOTS = ("first_lean_proof", "best_proof", "regularization", "lower_bound")
+SLOT_KEYS = {"first_lean_proof": ("lean",), "best_proof": ("lean",), "lower_bound": ("value", "lean")}  # besides those of any credit
+SHA256 = re.compile(r"[0-9a-f]{64}")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 
 # A certificate attached to an exact value that it does not reach exactly (its
@@ -234,6 +236,11 @@ def _check_credit(rep, where, credit, *more_keys):
         rep.error(where, "a credit is an object with a name, on one line and without hidden characters")
         return
     check_keys(rep, where, credit, ("name", "date", "sources") + more_keys)
+    if "lean" in credit:
+        proof = credit["lean"]
+        if not (isinstance(proof, dict) and set(proof) == {"sha256", "bytes"} and isinstance(proof["sha256"], str)
+                and SHA256.fullmatch(proof["sha256"]) and type(proof["bytes"]) is int and proof["bytes"] > 0):
+            rep.error(where, "lean is {sha256, bytes} of a certified proof")
     sources = credit.get("sources", [])
     if not isinstance(sources, list):
         rep.error(where, "sources must be a list")
@@ -292,9 +299,9 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
             else:
                 if ok is not True:
                     rep.error(where, "value %s does not match the published %s" % (value, published))
-    for key in ("found", "proved"):
+    for key, more_keys in (("found", ()), ("proved", ("lean",))):
         if key in entry:
-            _check_credit(rep, "%s %s" % (where, key), entry[key])
+            _check_credit(rep, "%s %s" % (where, key), entry[key], *more_keys)
     if entry.get("trivial", True) is not True:
         rep.error(where, "trivial is true or left out")
     elif "trivial" in entry and "found" in entry:
@@ -365,23 +372,12 @@ def check_record(record, name="record"):
     if not isinstance(record, dict) or record.get("format") != RECORD_FORMAT:
         rep.error("", "format must be %r" % RECORD_FORMAT)
         return rep
-    check_keys(rep, "", record, ("format", "case", "best", "history", "credits", "note"))
+    check_keys(rep, "", record, ("format", "case", "best", "credits", "note"))
     case = record.get("case")
     if not check_case(rep, case):
         return rep
     best = record.get("best")
     _check_entry(rep, "best", best, case)
-    history = record.get("history", [])
-    if not isinstance(history, list):
-        rep.error("history", "history must be a list")
-        history = []
-    for k, h in enumerate(history):
-        where = "history %d" % (k + 1)
-        _check_entry(rep, where, h, case)
-        if isinstance(h, dict) and isinstance(best, dict) and not rep.errors:
-            c = compare_values(h.get("value"), best.get("value"))
-            if c == -1:
-                rep.error(where, "an older value is smaller than the best one")
     credits = record.get("credits", {})
     if not isinstance(credits, dict) or set(credits) - set(CREDIT_SLOTS):
         rep.error("credits", "credits may only have the slots %s" % ", ".join(CREDIT_SLOTS))
@@ -390,9 +386,11 @@ def check_record(record, name="record"):
             if credit is None:
                 continue
             where = "credits %s" % slot
-            _check_credit(rep, where, credit, *(["value"] if slot == "lower_bound" else []))
+            _check_credit(rep, where, credit, *SLOT_KEYS.get(slot, ()))
             if slot == "lower_bound" and rep.ok:
                 check_lower_bound(rep, where, credit.get("value"), best)
+            if slot == "best_proof" and isinstance(best, dict) and "proved" not in best:
+                rep.error(where, "the best entry does not say who proved it optimal")
     return rep
 
 

@@ -1,0 +1,92 @@
+# Judges a Lean proof and signs the verdict: lean/README.md says how to use it from your
+# own repository. The signature names this file and its branch, so what this file does is
+# what a certificate is worth.
+#
+# One job, on purpose: a proof that left the sandbox could write its own verdict anyway,
+# and the signature then tells on which machine the proof was judged. No cache either:
+# the caches here are those of the caller, who may have put anything in them.
+name: certify
+
+on:
+  workflow_call:
+    inputs:
+      family: { type: string, required: true, description: such as squinsqu }
+      n: { type: number, required: true }
+      kind: { type: string, required: true, description: optimal or lower_bound }
+      bound: { type: string, default: "", description: "the value proved, for a lower bound" }
+      proof: { type: string, required: true, description: the path of the proof in your repository }
+  # For the owner of this repository: a proof of another one.
+  workflow_dispatch:
+    inputs:
+      family: { type: string, required: true }
+      n: { type: number, required: true }
+      kind: { type: choice, options: [optimal, lower_bound] }
+      bound: { type: string }
+      repository: { type: string, required: true, description: owner/name }
+      commit: { type: string, required: true }
+      proof: { type: string, required: true, description: path in that repository }
+
+permissions: {}
+
+jobs:
+  certify:
+    # An organization can replace the machines of GitHub by its own images, under the same name,
+    # and sign anything there. A personal account cannot.
+    if: github.event.repository.owner.type == 'User'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: The checker, at the commit of this file
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: checker
+          persist-credentials: false
+      - name: The repository of the proof
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ inputs.repository || github.repository }}
+          ref: ${{ inputs.commit || github.sha }}
+          path: source
+          persist-credentials: false
+      - name: A judge without any right
+        run: sudo bash checker/tools/setup_judge.sh
+      # Inputs go through the environment, never into the script text.
+      - name: The verdict of Lean
+        id: judge
+        env:
+          FAMILY: ${{ inputs.family }}
+          N: ${{ inputs.n }}
+          KIND: ${{ inputs.kind }}
+          BOUND: ${{ inputs.bound }}
+          PROOF: ${{ inputs.proof }}
+          REPOSITORY: ${{ inputs.repository || github.repository }}
+          SOURCE: source
+          OUT: /tmp/certify
+          MATHLIB: /opt/mathlib
+          JUDGE: judge
+        run: python3 /opt/checker/tools/certify.py
+      - name: GitHub signs it
+        id: sign
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ steps.judge.outputs.path }}
+          subject-digest: sha256:${{ steps.judge.outputs.sha256 }}
+          predicate-type: https://github.com/Darkstorme697/PackingArena-Verify/lean-proof/v1
+          predicate-path: /tmp/certify/claim.json
+      - name: The certificate has a name
+        env:
+          BUNDLE: ${{ steps.sign.outputs.bundle-path }}
+          NAME: ${{ steps.judge.outputs.name }}
+        run: cp "$BUNDLE" "/tmp/certify/$NAME"
+      - name: The certificate, to download
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: /tmp/certify/${{ steps.judge.outputs.name }}
+          archive: false
+          if-no-files-found: error

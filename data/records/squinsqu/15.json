@@ -16,10 +16,16 @@
       {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
     ]
   },
-  "history": [],
   "credits": {
     "first_lean_proof": null,
-    "shortest_lean_proof": null,
+    "best_proof": {
+      "name": "Hakan Karakuş",
+      "date": "2026-09-29",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/15.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "arXiv", "url": "https://arxiv.org/abs/2609.37410"}
+      ]
+    },
     "regularization": null,
     "lower_bound": null
   }

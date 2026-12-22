@@ -1,8 +1,9 @@
 """Command line: python -m packing_verify [--json] PATH...
 
-Each PATH is a record file, a submission file, a contribution file,
+Each PATH is a record file, a submission file, a contribution file, a certificate,
 families.json, or a folder (checked recursively). The exit status is 0 only if
-every file is valid.
+every file is valid. The signature of a certificate is not checked here, but by
+tools/check_certificates.py.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import json
 import os
 import sys
 
-from . import __version__
+from . import __version__, certificates
 from .deposits import CONTRIBUTION_FORMAT, check_contribution
 from .records import (FAMILIES_FORMAT, MAX_FILE_BYTES, RECORD_FORMAT, SUBMISSION_FORMAT, Report, check_families, check_record,
                       check_submission)
@@ -37,6 +38,8 @@ def check_file(path):
             parts = os.path.normpath(path).split(os.sep)
             if parts[-1] != "%d.json" % case["n"]:
                 rep.error("", "file name should be %d.json" % case["n"])
+        if rep.ok and certificates.lean_credits(doc):
+            certificates.check_record_certificates(rep, doc, os.path.join(os.path.dirname(path), "..", "..", "certificates"))
         return rep, None
     if fmt == SUBMISSION_FORMAT:
         rep, _side = check_submission(doc, path)
@@ -45,6 +48,16 @@ def check_file(path):
         return check_contribution(doc, name=path), None
     if fmt == FAMILIES_FORMAT:
         return check_families(doc, path), None
+    if isinstance(doc, dict) and "mediaType" in doc:
+        try:
+            claim = certificates.read(doc)
+        except certificates.Invalid as e:
+            rep.error("", str(e))
+        else:
+            expected = certificates.file_name(claim["case"], claim["kind"], claim["proof"]["sha256"])
+            if os.path.basename(path) != expected:
+                rep.error("", "file name should be %s" % expected)
+        return rep, None
     rep.error("", "unknown format %s" % ascii(fmt)[:80])
     return rep, None
 

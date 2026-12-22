@@ -5,8 +5,8 @@ Version 1 (`packing-arena-record-1`, `packing-arena-submission-1`,
 
 A **case** is a piece, a container and a number n: pack n identical pieces in
 the smallest container. A **record file** holds the best known value of one
-case, who found it, where it was published, its history, and the coordinates
-(the **certificate**) when they are known.
+case, who found it, where it was published, and the coordinates (the
+**certificate**) when they are known.
 
 ## 1. Conventions
 
@@ -124,9 +124,8 @@ rigorous rational intervals.
   "format": "packing-arena-record-1",
   "case": {"piece": "domino", "container": "square", "n": 27},
   "best": { "...": "an entry" },
-  "history": [ "older entries, newest first" ],
   "credits": {
-    "first_lean_proof": null, "shortest_lean_proof": null,
+    "first_lean_proof": null, "best_proof": null,
     "regularization": null, "lower_bound": null
   }
 }
@@ -156,14 +155,22 @@ has no tolerance):
 * value `"D+"`: the certificate side must lie in [D, D + one unit of the last digit);
 * a certificate smaller than its value is an error: the value must be updated.
 
-`credits` are the credit slots of the case page, `null` when empty:
+`credits` are the other credits of the case, `null` when empty:
 
 | slot                  | who gets it                                                       |
 |-----------------------|-------------------------------------------------------------------|
 | `first_lean_proof`    | the author of the first Lean proof                                |
-| `shortest_lean_proof` | the author of the shortest Lean proof                             |
+| `best_proof`          | the author of the best proof, when it is not the one of `proved`  |
 | `regularization`      | the author of a simpler arrangement of the same value             |
 | `lower_bound`         | the author of the best proved lower bound                         |
+
+The best proof is the shortest Lean proof, in bytes, that has a certificate
+([lean/README.md](lean/README.md)); until there is one, the proof that others have checked.
+`first_lean_proof` is filled when a shorter proof replaces the first certified one.
+
+For a proof with a certificate, the credit has `"lean": {"sha256": …, "bytes": …}`, the
+hash and the size of the file, and the certificate is
+`data/certificates/<family>-<n>-<optimal or lower_bound>-<sha256>.json`.
 
 A filled slot is `{"name": …, "date": …, "sources": […]}`, with the date and the
 sources optional and written as in an entry. `lower_bound` also has a `value`: a positive exact
@@ -234,15 +241,19 @@ it is.
   written as in the record. The proof is refused if the record has changed since.
 * `bound`: for `lower_bound` only, the value proved, with the rules of § 4.
 * `url`: the proof, a link as in § 4.
+* `certificate`: for a Lean proof, the certificate made by `certify.yml`
+  ([lean/README.md](lean/README.md)), as it is; the case, the kind, the value or the bound
+  and the link must be those that it names. Left out for any other proof.
 * `author`: who gets the credit when it is not the depositor, 80 characters at most.
 * `comment`: 1000 characters at most.
 
-The verifier checks the form of a contribution, not the proof.
+With a certificate, the proof is checked: its signature is. Without one, only the form of
+the contribution is, not the proof.
 
-In both cases the site owner checks the credit, the history and the proof by
-hand before the record file is changed (`tools/add_deposit.py`). A new record
-keeps the lower bound on file; the other credits were about the old value and
-are emptied.
+In both cases the site owner checks the credit, and a proof that has no certificate, by
+hand before the record file is changed (`tools/add_deposit.py`). A new record replaces the old
+one and keeps the lower bound on file; the other credits were about the old value
+and are emptied.
 
 ## 6. Families file
 

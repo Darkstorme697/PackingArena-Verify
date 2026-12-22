@@ -20,11 +20,11 @@ def certificate(side, unit="1", field="Q"):
 
 
 def record(value, cert=None, **credits):
-    slots = ("first_lean_proof", "shortest_lean_proof", "regularization", "lower_bound")
+    slots = ("first_lean_proof", "best_proof", "regularization", "lower_bound")
     best = {"value": value, "found": {"name": "Bob", "date": "2020"}, "sources": [{"name": "Somewhere"}]}
     if cert:
         best["certificate"] = cert
-    return {"format": "packing-arena-record-1", "case": dict(CASE), "best": best, "history": [],
+    return {"format": "packing-arena-record-1", "case": dict(CASE), "best": best,
             "credits": dict(dict.fromkeys(slots), **credits)}
 
 

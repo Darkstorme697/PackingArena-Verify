@@ -57,18 +57,9 @@
       ]
     }
   },
-  "history": [
-    {
-      "value": "7.95092+",
-      "found": {"name": "Yanis Gomes", "date": "2026-10"},
-      "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
-      ]
-    }
-  ],
   "credits": {
     "first_lean_proof": null,
-    "shortest_lean_proof": null,
+    "best_proof": null,
     "regularization": null,
     "lower_bound": null
   }
