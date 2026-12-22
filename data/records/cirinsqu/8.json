@@ -1,0 +1,43 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 8
+  },
+  "best": {
+    "value": "2+sqrt(2)+sqrt(6)",
+    "published": "5.863+",
+    "proved": {
+      "name": "Schaer/Meir",
+      "date": "1964"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "5.86370331102",
+      "placements": [
+        {"x": "2.93185165551", "y": "4.3460652192973"},
+        {"x": "1.5176380917227", "y": "2.93185165551"},
+        {"x": "1.000000001", "y": "1.000000001"},
+        {"x": "4.86370331002", "y": "1.000000001"},
+        {"x": "4.3460652192973", "y": "2.93185165551"},
+        {"x": "4.86370331002", "y": "4.86370331002"},
+        {"x": "2.93185165551", "y": "1.5176380917227"},
+        {"x": "1.000000001", "y": "4.86370331002"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

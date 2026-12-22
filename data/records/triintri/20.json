@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "triangle",
+    "n": 20
+  },
+  "best": {
+    "value": "33/8+9*sqrt(21)/56",
+    "published": "4.861+",
+    "found": {
+      "name": "Maurizio Morandi",
+      "date": "2008-05"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triintri/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

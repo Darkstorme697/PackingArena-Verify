@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "octagon",
+    "n": 8
+  },
+  "best": {
+    "value": "5*(sqrt(2)-1)",
+    "published": "2.07106+",
+    "trivial": true,
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominoct/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "2.0710678142764",
+      "placements": [
+        {"x": "1.4393398300697", "y": "-1.389087298085", "turn": "0.4142135623731"},
+        {"x": "0.0251262665931", "y": "-1.3890872977743", "turn": "0.4142135623731"},
+        {"x": "1.4393398300697", "y": "0.0251262663236", "turn": "0.4142135623731"},
+        {"x": "-1.3890872969973", "y": "-0.6819805155387", "turn": "0.4142135624932", "quarter": 1},
+        {"x": "-0.6819805151036", "y": "0.0251262663549", "turn": "0.4142135624932", "quarter": 1},
+        {"x": "-1.3890872975049", "y": "1.4393398300697", "turn": "0.4142135626134"},
+        {"x": "0.7322330489012", "y": "0.7322330483211", "turn": "0.4142135623731"},
+        {"x": "0.0251262668625", "y": "1.4393398300697", "turn": "0.4142135623731"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

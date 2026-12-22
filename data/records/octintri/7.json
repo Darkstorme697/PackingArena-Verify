@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "octagon",
+    "container": "triangle",
+    "n": 7
+  },
+  "best": {
+    "value": "11.06632+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-05"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octintri/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "11.0663290275911",
+      "placements": [
+        {"x": "4.6069189032177", "y": "1.2071067811878"},
+        {"x": "8.9245912195809", "y": "1.2953851375893", "turn": "0.2679491924311"},
+        {"x": "2.1927053408422", "y": "1.2071067811878"},
+        {"x": "6.7486567112279", "y": "2.5024919187770", "turn": "0.2679491924311"},
+        {"x": "6.7912388278153", "y": "4.9904598705758", "turn": "0.2679491924311"},
+        {"x": "3.8503946634307", "y": "4.0684692162356", "turn": "0.2679491924311"},
+        {"x": "5.5841320466276", "y": "7.0812301457539", "turn": "0.2679491924311"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

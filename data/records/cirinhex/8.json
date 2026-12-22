@@ -1,0 +1,42 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "hexagon",
+    "n": 8
+  },
+  "best": {
+    "value": "3.709+",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2002-07"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinhex/", "accessed": "2026-12-22"},
+      {"name": "Packomania", "url": "https://www.packomania.com/chx/chx.html", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3.7094000986887",
+      "placements": [
+        {"x": "1.2773497795774", "y": "2.2124347172649"},
+        {"x": "1.7226490355473", "y": "-1.4411537813524"},
+        {"x": "0.1974570758795", "y": "0.3307213507031"},
+        {"x": "-0.1226492400434", "y": "-2.2124347172649"},
+        {"x": "-0.7226502224226", "y": "2.2124347172649"},
+        {"x": "-2.1094003031848", "y": "0.7712809359125"},
+        {"x": "2.2773497805774", "y": "0.480383907964"},
+        {"x": "-1.8547000493443", "y": "-1.2124347162649"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

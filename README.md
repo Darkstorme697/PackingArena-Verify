@@ -8,20 +8,24 @@ a site of records for packing identical pieces in the smallest container:
   packing with exact arithmetic, without any tolerance: a valid answer is a
   proof.
 * `data/` — the records: one JSON file per case (piece, container, n), with its
-  value, holder, sources, history and, when known, coordinates. Licence
-  [CC BY 4.0](data/LICENSE.md).
-* `FORMAT.md` — the file format and the conventions (unit pieces, value = side
+  value, who found it, who proved it optimal, sources, history and, when known,
+  coordinates. Licence [CC BY 4.0](data/LICENSE.md).
+* `FORMAT.md` — the file format and the conventions (unit pieces, value = size
   of the container, rest orientations, number syntax), and why the check is
   complete.
+* `lean/` — the same cases as Lean statements, for proofs checked by a program:
+  the definitions, and how a proof is judged ([lean/README.md](lean/README.md)).
 * `sources/` and `tools/initial_import.py` — where the first data came from
-  (values shown on Erich's Packing Center, certificates published on MinMax
-  Arena, and a few exact constructions), and the script that built `data/`.
+  (values shown on Erich's Packing Center, David Ellsworth's page and Packomania,
+  proofs and lower bounds listed by The Squares Project, certificates
+  published on MinMax Arena, a few exact constructions, and coordinates computed
+  by our solver for published values), and the script that built `data/`.
 
 ## Use
 
 ```sh
 python -m packing_verify data                 # check every record
-python -m packing_verify my_packing.json      # check one file (record or submission)
+python -m packing_verify my_packing.json      # check one file (record, submission or contribution)
 python -m packing_verify --json my_packing.json
 python -m unittest discover -s tests          # the tests
 ```
@@ -45,16 +49,32 @@ A submission file looks like this (8 tans fill a 2 × 2 square):
 }
 ```
 
-## Families (version 1)
+A link to a proof (of optimality, or of a lower bound) is a contribution file:
+see `FORMAT.md` § 5.
 
-Squares in a triangle; and in a square: dominoes, L-trominoes, equilateral
-triangles, regular pentagons, tans. Values for n = 1 to 50.
+`tools/add_deposit.py` turns a deposit reviewed by the site owner into a change
+of its record file.
+
+## Families
+
+Nine shapes, each as a piece and as a container, so 81 families: circle,
+equilateral triangle, square, regular pentagon, hexagon and octagon, tan (right
+isosceles triangle), domino (1 × 2 rectangle) and L-tromino. Values for n = 1 to
+50 at most, as far as the sources go.
 
 ## Sources and credit
 
 * Values and credits from [Erich's Packing Center](https://erich-friedman.github.io/packing/)
-  (Erich Friedman), read on 2026-12-21. Only facts are taken (values, names,
-  dates); no picture.
+  (Erich Friedman), read on 2026-12-21 and 2026-12-22; for squares in a square,
+  from [David Ellsworth's page](https://kingbird.myphotos.cc/packing/squares_in_squares.html);
+  for circles in an octagon and in a domino, from
+  [Packomania](https://www.packomania.com/) (Eckard Specht), which also gives the
+  same values for circles in a circle, a square, a pentagon, a hexagon and a tan.
+  Only facts are taken (values, names, dates); no picture.
+* For squares in a square, recent proofs and the best lower bounds from
+  [The Squares Project](https://squaremath.org) (Joshua Levy,
+  [repository](https://github.com/jlevy/squares)), whose records are under CC BY 4.0.
+  Only what it lists as verified is taken.
 * Certificates from [MinMax Arena](https://minmaxarena.com), published under
   CC BY 4.0; each one cites its page.
 
@@ -66,4 +86,6 @@ données des records (licence CC BY 4.0). Le format est décrit dans `FORMAT.md`
 
 ## Licences
 
-Code: MIT (`LICENSE`). Data in `data/`: CC BY 4.0 (`data/LICENSE.md`).
+Code: MIT (`LICENSE`), except `lean/Definitions.lean` and the statements made from it:
+Apache License 2.0, as the definitions they come from. Data in `data/`: CC BY 4.0
+(`data/LICENSE.md`).

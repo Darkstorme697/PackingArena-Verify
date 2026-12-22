@@ -1,0 +1,25 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "pentagon",
+    "n": 26
+  },
+  "best": {
+    "value": "4.22150+",
+    "found": {
+      "name": "Jake Loyd",
+      "date": "2026-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinpen/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

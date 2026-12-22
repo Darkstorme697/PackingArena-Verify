@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "domino",
+    "n": 43
+  },
+  "best": {
+    "value": "(21+9*sqrt(2))/4",
+    "published": "8.43198+",
+    "found": {
+      "name": "Maurizio Morandi",
+      "date": "2021-11"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lindom/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

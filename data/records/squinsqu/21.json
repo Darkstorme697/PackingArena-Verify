@@ -1,0 +1,31 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "square",
+    "n": 21
+  },
+  "best": {
+    "value": "5",
+    "published": "5",
+    "trivial": true,
+    "sources": [
+      {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+    ],
+    "proved": {
+      "name": "Evan Daniel",
+      "date": "2026-09-28",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/21.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/6aa82ba457e9eaeaaa3af0833600f27f91a2fce3/s12/certificates/s21"}
+      ]
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

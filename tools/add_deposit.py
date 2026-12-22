@@ -1,15 +1,27 @@
 """Turn a reviewed deposit into a change of its record file.
 
-    python tools/add_deposit.py deposit.json [--data data]
+    python tools/add_deposit.py deposit.json [--simpler] [--data data]
 
 deposit.json is written by the review job of the site:
-{"id": 12, "created_at": "2026-12-21T...", "display_name": "...", "payload": <submission file>}
+{"id": 12, "created_at": "2026-12-21T...", "display_name": "...", "payload": <submission or contribution file>}
 
-  * better than the record: the deposit becomes the best entry, credited to
-    display_name, and the previous best goes on top of the history;
-  * same value, or within the published digits, and the record has no
-    coordinates: they are added to it, with their own credit;
-  * anything else changes nothing.
+A packing for a case without a record opens it, credited to display_name. The
+others, by their outcome (packing_verify.deposits.outcome):
+  * record: the deposit becomes the best entry, credited to display_name, and
+    the previous best goes on top of the history. A lower bound on file still
+    holds and stays; the other credits were about the old value and are dropped.
+    Refused when the value is proved optimal, or a proof is on file: one of the
+    two is wrong;
+  * coordinates: they are added to the best entry, or replace less precise ones,
+    with their own credit;
+  * simpler: refused, unless --simpler says that the arrangement is judged
+    simpler. It then replaces the coordinates and gets the regularization credit;
+  * worse: refused.
+A contribution (a link to a proof), credited to its author or to display_name:
+  * optimality: says who proved the best entry optimal, if nobody did yet and the
+    record still has the value that the proof is about;
+  * lower_bound: fills lower_bound, if it is greater than the bound on file.
+The credit and the note that a deposited certificate may hold are not published.
 
 The new record file is checked as a whole before it is written.
 """
@@ -24,62 +36,120 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from packing_verify.records import check_record, check_submission, compare_values, dumps  # noqa: E402
+from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
+from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, check_record, check_submission,  # noqa: E402
+                                    compare_values, dumps, fills, link_host, proved_value, record_path)
 
 
 class Refused(Exception):
     pass
 
 
-def proved_value(certificate):
-    """The value side / unit, as an expression."""
-    side, unit = certificate["side"], certificate.get("unit", "1")
-    if unit == "1":
-        return side
-
-    def factor(s):
-        return s if s.replace(".", "", 1).isdigit() else "(%s)" % s
-
-    return "%s/%s" % (factor(side), factor(unit))
-
-
-def record_path(data, case):
-    families = json.loads((data / "families.json").read_text(encoding="utf-8"))["families"]
-    for f in families:
-        if (f["piece"], f["container"]) == (case["piece"], case["container"]):
-            path = data / "records" / f["id"] / ("%d.json" % case["n"])
-            if path.is_file():
-                return path
-    raise Refused("no record file for this case")
-
-
-def merge(record, deposit):
-    """The new record and one line saying what changed."""
-    payload = deposit["payload"]
-    rep, _side = check_submission(payload, "deposit")
-    if not rep.ok:
-        raise Refused("invalid deposit: " + "; ".join(rep.errors))
+def public_name(deposit):
     name = (deposit.get("display_name") or "").strip()
     if not name:
         raise Refused("the depositor has no public name")
-    best = record["best"]
-    certificate = {k: v for k, v in payload["certificate"].items() if k != "credit"}
-    source = {"name": "Packing Arena", "id": "deposit-%d" % deposit["id"], "license": "CC BY 4.0"}
+    return name
+
+
+def deposit_source(deposit):
+    return {"name": "Packing Arena", "id": "deposit-%d" % deposit["id"], "license": "CC BY 4.0"}
+
+
+def certificate_of(deposit):
+    return {k: v for k, v in deposit["payload"]["certificate"].items() if k not in ("credit", "note")}
+
+
+def best_entry(deposit, name):
+    """The packing as the best entry of its case."""
+    certificate = certificate_of(deposit)
     value = proved_value(certificate)
-    new = dict(record)
-    if compare_values(value, best["value"]) == -1:
-        if any((record.get("credits") or {}).values()):
-            raise Refused("this record has filled credits: decide by hand which ones still hold")
-        new["best"] = {"value": value, "status": "found", "holder": name, "date": deposit["created_at"][:10],
-                       "sources": [source], "certificate": certificate}
-        new["history"] = [best] + record.get("history", [])
-        what = "new record %s by %s, was %s" % (value, name, best["value"])
-    elif best.get("certificate") is None:
-        new["best"] = dict(best, certificate=dict(certificate, credit={"name": name, "sources": [source]}))
-        what = "coordinates by %s for the value %s" % (name, best["value"])
+    return {"value": value, "found": {"name": name, "date": deposit["created_at"][:10]},
+            **({"fills": True} if fills(deposit["payload"]["case"], value) else {}),
+            "sources": [deposit_source(deposit)], "certificate": certificate}
+
+
+def first_record(deposit):
+    payload = deposit["payload"]
+    rep, _side = check_submission(payload)
+    if not rep.ok:
+        raise Refused("; ".join(rep.errors))
+    name = public_name(deposit)
+    best = best_entry(deposit, name)
+    record = {"format": RECORD_FORMAT, "case": payload["case"], "best": best, "history": [], "credits": dict.fromkeys(CREDIT_SLOTS)}
+    return record, "first record %s by %s" % (best["value"], name)
+
+
+def merge_packing(record, deposit, simpler):
+    best, credits = record["best"], record["credits"]
+    try:
+        result = outcome(deposit["payload"], record)
+    except (ValueError, ArithmeticError) as e:  # ArithmeticError: the side cannot be told from the value
+        raise Refused(str(e)) from None
+    name = public_name(deposit)
+    credit = {"name": name, "sources": [deposit_source(deposit)]}
+
+    if result == "record":
+        if "proved" in best:
+            raise Refused("better than %s, proved optimal by %s: one of the two is wrong" % (best["value"], best["proved"]["name"]))
+        entry = best_entry(deposit, name)
+        dropped = ["%s (%s)" % (slot, c["name"]) for slot, c in credits.items() if c and slot != "lower_bound"]
+        what = "new record %s by %s, was %s" % (entry["value"], name, best["value"])
+        if dropped:
+            what += "; credits dropped: " + ", ".join(dropped)
+        return dict(record, best=entry, history=[best] + record["history"],
+                    credits={slot: c if slot == "lower_bound" else None for slot, c in credits.items()}), what
+
+    if result == "worse":
+        raise Refused("worse than %s" % best["value"])
+    if result == "simpler" and not simpler:
+        raise Refused("same value as %s, which already has coordinates; if this arrangement is simpler, use --simpler" % best["value"])
+    new = dict(record, best=dict(best, certificate=dict(certificate_of(deposit), credit=credit)))
+    what = "coordinates by %s for the value %s" % (name, best["value"])
+    if result == "simpler":
+        new["credits"] = dict(credits, regularization=credit)
+        what = "simpler arrangement by %s for the value %s" % (name, best["value"])
+        if credits["regularization"]:
+            what += "; credit replaced: regularization (%s)" % credits["regularization"]["name"]
+    elif credits["regularization"]:
+        what += "; credit kept: regularization (%s), whose coordinates are replaced" % credits["regularization"]["name"]
+    return new, what
+
+
+def merge_contribution(record, deposit):
+    payload, best, credits = deposit["payload"], record["best"], record["credits"]
+    rep = check_contribution(payload, record)
+    if not rep.ok:
+        raise Refused("invalid contribution: " + "; ".join(rep.errors))
+    name = payload["author"].strip() if "author" in payload else public_name(deposit)
+    credit = {"name": name, "sources": [{"name": link_host(payload["url"]), "url": payload["url"]}]}
+    if payload["kind"] == "optimality":
+        if "proved" in best:
+            raise Refused("a proof by %s is already on file" % best["proved"]["name"])
+        if "fills" in best:
+            raise Refused("no proof is needed: the pieces fill the container")
+        return dict(record, best=dict(best, proved=credit)), "proof that %s is optimal by %s" % (payload["value"], name)
+    bound, on_file = payload["bound"], credits["lower_bound"]
+    what = "lower bound %s by %s" % (bound, name)
+    if on_file:
+        if compare_values(bound, on_file["value"]) != 1:
+            raise Refused("the bound %s is not greater than %s, on file" % (bound, on_file["value"]))
+        what += ", was %s by %s" % (on_file["value"], on_file["name"])
+    return dict(record, credits=dict(credits, lower_bound=dict(credit, value=bound))), what
+
+
+def merge(record, deposit, simpler=False):
+    """The new record and one line saying what changed. record: None when the case has none yet."""
+    proof = deposit["payload"].get("format") == CONTRIBUTION_FORMAT
+    if record is None:
+        if proof:
+            raise Refused("there is no record for this case")
+        new, what = first_record(deposit)
+    elif proof:
+        new, what = merge_contribution(record, deposit)
     else:
-        raise Refused("not better than %s, which already has coordinates" % best["value"])
-    rep = check_record(new, "record")
+        new, what = merge_packing(record, deposit, simpler)
+    rep = check_record(new)
     if not rep.ok:
         raise Refused("; ".join(rep.errors))
     return new, what
@@ -88,19 +158,27 @@ def merge(record, deposit):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Turn a reviewed deposit into a change of its record file.")
     ap.add_argument("deposit", type=Path)
+    ap.add_argument("--simpler", action="store_true", help="the arrangement, of the same value, is judged simpler")
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     args = ap.parse_args(argv)
     deposit = json.loads(args.deposit.read_text(encoding="utf-8"))
     try:
         path = record_path(args.data, deposit["payload"]["case"])
-        new, what = merge(json.loads(path.read_text(encoding="utf-8")), deposit)
+        if path is None:
+            raise Refused("the site does not cover this case")
+        record = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        new, what = merge(record, deposit, args.simpler)
+        content = dumps(new).encode("utf-8")
+        if len(content) > MAX_FILE_BYTES:
+            raise Refused("the record file would have %d bytes, more than %d" % (len(content), MAX_FILE_BYTES))
     except Refused as e:
         print("nothing changed: %s" % e)
         return 1
-    path.write_text(dumps(new), encoding="utf-8", newline="\n")
+    path.write_bytes(content)
     print("%s: %s" % (path.relative_to(args.data).as_posix(), what))
     return 0
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="backslashreplace")  # a name may not fit the encoding of the console
     sys.exit(main())

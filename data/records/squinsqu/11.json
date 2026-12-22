@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "square",
+    "n": 11
+  },
+  "best": {
+    "value": "3.87708+",
+    "found": {
+      "name": "Walter Trump",
+      "date": "1979"
+    },
+    "sources": [
+      {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+    ],
+    "proved": {
+      "name": "Manasseh Ahmed",
+      "date": "2026-09",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/11.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/Queuingtheorydotcom/11SquaresOptimal"}
+      ]
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

@@ -1,5 +1,6 @@
 import unittest
 from fractions import Fraction
+from math import isqrt
 
 from packing_verify.numbers import (
     FIELDS,
@@ -45,6 +46,19 @@ class FieldArithmetic(unittest.TestCase):
             x = evaluate(text, f)
             self.assertEqual(x * x.inverse(), f(1))
 
+    def test_nested_roots_found_in_their_field(self):
+        for name, text, same in (
+                ("Q(sqrt2)", "sqrt(3-2*sqrt(2))", "sqrt(2)-1"), ("Q(sqrt2)", "sqrt((3+2*sqrt(2))/9)", "(1+sqrt(2))/3"),
+                ("Q(sqrt3)", "sqrt(7-4*sqrt(3))", "2-sqrt(3)"), ("Q(sqrt2,sqrt3)", "sqrt(5+2*sqrt(6))", "sqrt(2)+sqrt(3)"),
+                ("Q(sqrt2,sqrt3)", "sqrt(5-2*sqrt(6))", "sqrt(3)-sqrt(2)"), ("Q(sin72)", "sqrt((3-sqrt(5))/2)", "(sqrt(5)-1)/2"),
+                # As published for 2 and 3 pentagons.
+                ("Q(sin72)", "sqrt(250+110*sqrt(5))", "sqrt(10+2*sqrt(5))*sqrt(5)*(3+sqrt(5))/2"),
+                ("Q(sin72)", "sqrt(5+2*sqrt(5))", "sqrt(10-2*sqrt(5))*(3+sqrt(5))/4")):
+            self.assertEqual(evaluate(text, FIELDS[name]), evaluate(same, FIELDS[name]), text)
+        for name, text in (("Q(sqrt2)", "sqrt(1+sqrt(2))"), ("Q(sqrt2)", "sqrt(5+sqrt(2))"), ("Q(sin72)", "sqrt(1+sqrt(5))")):
+            with self.assertRaises(NotInFieldError):
+                evaluate(text, FIELDS[name])
+
     def test_sqrt_outside_field_is_refused(self):
         with self.assertRaises(NotInFieldError):
             evaluate("sqrt(2)", FIELDS["Q(sqrt3)"])
@@ -62,6 +76,13 @@ class Signs(unittest.TestCase):
         self.assertEqual((r2 - close).sign(), 1)
         self.assertEqual((close - r2).sign(), -1)
         self.assertEqual((r2 - r2).sign(), 0)
+
+    def test_float_of_a_difference_of_huge_numbers(self):
+        for digits in (30, 330):
+            whole = isqrt(2 * 10 ** (2 * digits))
+            more = isqrt(2 * 10 ** (2 * digits + 40))  # 20 digits further
+            x = evaluate("1%s*sqrt(2)-%d" % ("0" * digits, whole), FIELDS["Q(sqrt2)"])
+            self.assertAlmostEqual(float(x), float(Fraction(more, 10 ** 20) - whole), places=12)
 
     def test_comparisons(self):
         f = FIELDS["Q(sqrt3)"]
@@ -87,6 +108,24 @@ class Parsing(unittest.TestCase):
                 parse(bad)
         with self.assertRaises(ParseError):
             parse(0.5)  # numbers must be strings
+
+    def test_only_ascii(self):
+        for bad in ("\u0662", "1\u0662", "1.\u0665", "\uff11", "1\u00a0", "\u20031", "\ufeff1", "\u22121"):
+            with self.assertRaises(ParseError, msg=ascii(bad)):
+                parse(bad)
+        for bad in ("\u0662", "2.\u0665+", "2\n"):
+            with self.assertRaises(ParseError, msg=ascii(bad)):
+                parse_published(bad)
+
+    def test_long_and_nested(self):
+        n = 900
+        for text, value in (("+".join("1" * n), n), ("1" + "-1" * n, 1 - n), ("*".join("1" * n), 1), ("1" + "/1" * n, 1), ("8-4-2", 2), ("8/4/2", 1),
+                            ("(" * 50 + "1" + ")" * 50, 1), ("-" * 50 + "1", 1), ("(" * 50 + "+".join("1" * n) + ")" * 50, n)):
+            self.assertEqual(evaluate(text, FIELDS["Q"]), FIELDS["Q"](value), text[:60])
+            self.assertEqual(enclose_expression(text), (value, value), text[:60])
+        for bad in ("(" * 51 + "1" + ")" * 51, "-" * 51 + "1", "-" * 1999 + "1", "sqrt(" * 51 + "1" + ")" * 51):
+            with self.assertRaises(ParseError, msg=bad[:60]):
+                parse(bad)
 
     def test_enclosure(self):
         lo, hi = enclose_expression("(3*sqrt(2)+sqrt(10)+2*sqrt(5+sqrt(5)))/8", 80)

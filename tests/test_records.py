@@ -2,9 +2,11 @@ import copy
 import json
 import os
 import unittest
+from pathlib import Path
 
 from packing_verify.__main__ import check_file, files_under
-from packing_verify.records import check_record, check_submission, compare_values
+from packing_verify.records import check_families, check_record, check_submission, compare_values, fills, is_name, record_path
+from packing_verify.shapes import SHAPES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -25,67 +27,159 @@ class DataFiles(unittest.TestCase):
 
     def test_one_record_per_case(self):
         with open(os.path.join(DATA, "families.json"), encoding="utf-8") as f:
-            fams = json.load(f)["families"]
-        for fam in fams:
-            for n in range(1, fam["n_max"] + 1):
+            doc = json.load(f)
+        self.assertEqual({fam["id"] for fam in doc["families"]}, set(os.listdir(os.path.join(DATA, "records"))))
+        self.assertEqual({(fam["piece"], fam["container"]) for fam in doc["families"]}, {(p, c) for p in SHAPES for c in SHAPES})
+        for fam in doc["families"]:
+            for name in os.listdir(os.path.join(DATA, "records", fam["id"])):
+                n = int(name[:-len(".json")])
+                self.assertTrue(1 <= n <= doc["n_max"])
                 rec = load(fam["id"], n)
                 self.assertEqual(rec["case"], {"piece": fam["piece"], "container": fam["container"], "n": n})
             logo = load(fam["id"], fam["logo_n"])
             self.assertIn("certificate", logo["best"], fam["id"])
-            self.assertTrue(5 <= fam["logo_n"] <= 15)
+
+
+    def test_record_path(self):
+        data = Path(DATA)
+        for piece, container, n, path in (("tan", "square", 8, "taninsqu/8.json"), ("square", "triangle", 1000, "squintri/1000.json"),
+                                          ("tan", "square", 1001, None), ("tan", "ellipse", 8, None)):
+            found = record_path(data, {"piece": piece, "container": container, "n": n})
+            self.assertEqual(found, path and data / "records" / path)
+
+    def test_range_of_the_families_file(self):
+        for n_max, ok in ((1000, True), (1, True), (0, False), (2001, False), (True, False), ("50", False), (None, False)):
+            self.assertEqual(check_families({"format": "packing-arena-families-1", "n_max": n_max, "families": []}).ok, ok, n_max)
 
 
 class Mutations(unittest.TestCase):
     def test_published_value_must_match(self):
-        rec = load("dominoes-in-square", 5)
+        rec = load("dominsqu", 5)
         bad = copy.deepcopy(rec)
         bad["best"]["published"] = "3.76777+"
         self.assertFalse(check_record(bad).ok)
 
     def test_certificate_cannot_beat_its_value(self):
-        rec = load("dominoes-in-square", 8)
+        rec = load("dominsqu", 8)
         bad = copy.deepcopy(rec)
         bad["best"]["value"] = "4-0.000000000001"
         self.assertFalse(check_record(bad).ok)
 
     def test_certificate_must_match_truncated_value(self):
-        rec = load("triangles-in-square", 25)
+        rec = load("triinsqu", 25)
         bad = copy.deepcopy(rec)
         bad["best"]["value"] = "3.536+"
         self.assertFalse(check_record(bad).ok)
 
     def test_invalid_certificate_makes_the_record_invalid(self):
-        rec = load("tans-in-square", 8)
+        rec = load("taninsqu", 8)
         bad = copy.deepcopy(rec)
         bad["best"]["certificate"]["placements"][0]["x"] = "1/2+0.000000000001"
         self.assertFalse(check_record(bad).ok)
 
     def test_history_cannot_be_better(self):
-        rec = load("dominoes-in-square", 27)
+        rec = load("dominsqu", 27)
         bad = copy.deepcopy(rec)
         bad["history"][0]["value"] = "7.90000+"
         self.assertFalse(check_record(bad).ok)
 
     def test_entry_fields(self):
-        rec = load("tans-in-square", 5)
-        for key, value in (("status", "maybe"), ("holder", None), ("date", "2026-13"), ("sources", [])):
+        rec = load("taninsqu", 5)
+        for key, value in (("found", None), ("found", "Ada"), ("found", {"date": "2026"}), ("found", {"name": "Ada", "date": "2026-13"}),
+                           ("proved", {"name": ""}), ("trivial", False), ("trivial", True), ("status", "found"), ("sources", [])):
             bad = copy.deepcopy(rec)
             bad["best"][key] = value
-            self.assertFalse(check_record(bad).ok, key)
+            self.assertFalse(check_record(bad).ok, (key, value))
         bad = copy.deepcopy(rec)
         bad["credits"]["fastest_proof"] = None
         self.assertFalse(check_record(bad).ok)
+        bad = copy.deepcopy(rec)
+        bad["best"]["sources"][0]["link"] = "https://arxiv.org"
+        self.assertIn("unknown keys: link", check_record(bad).errors[0])
+
+    def test_names(self):
+        for name in ("Ada", "A", "Paul Erd\u0151s", "\u0639\u0644\u06cc\u200c\u0631\u0636\u0627", "\u738b", "\U0001f469\u200d\U0001f52c", "42", "O'Neil & co."):
+            self.assertTrue(is_name(name), ascii(name))
+        for name in (None, 1, [], {}, "", " ", "\u00a0", "\u200b\u2060", "\u200d", "\u3164", "\u2800", "\u0301", "\u202eeve", "Ada\u202c", "\u2066Ada\u2069", "a\u2028b",
+                     "Ada\nEve", "Ada\x1b[2J", "Ada\x85", "Ada\ufeff", "A\u00adda", "\ud800", "\ue000"):
+            self.assertFalse(is_name(name), ascii(name))
+        rec = load("dominsqu", 27)
+        rec["best"]["found"]["name"] = "Ada\u202e"
+        self.assertEqual(check_record(rec).errors, ["best found: a credit is an object with a name, on one line and without hidden characters"])
+
+    def test_who_found_and_who_proved(self):
+        ada, eve = {"name": "Ada", "date": "2026-12"}, {"name": "Eve", "sources": [{"name": "arxiv.org", "url": "https://arxiv.org/abs/2601.00001"}]}
+        rec = load("taninsqu", 5)
+        del rec["best"]["found"]
+        for people, ok in (({"found": ada}, True), ({"found": ada, "proved": eve}, True), ({"proved": eve}, True), ({"trivial": True}, True),
+                           ({"trivial": True, "proved": eve}, True), ({"trivial": True, "found": ada}, False), ({}, False)):
+            self.assertEqual(check_record(dict(rec, best=dict(rec["best"], **people))).ok, ok, people)
+
+    def test_pieces_that_fill_the_container(self):
+        for family, n, full in (("squinsqu", 4, True), ("squinsqu", 5, False), ("squinsqu", 30, False), ("dominsqu", 18, True),
+                                ("triinhex", 6, True), ("cirincir", 1, True), ("cirincir", 7, False)):
+            rec = load(family, n)
+            self.assertEqual("fills" in rec["best"], full, (family, n))
+            self.assertTrue(check_record(rec).ok)
+            if full:
+                del rec["best"]["fills"]
+            else:
+                rec["best"]["fills"] = True
+            self.assertFalse(check_record(rec).ok, (family, n))
+        for piece, container, n, value, full in (("tan", "square", 2, "1", True), ("square", "tan", 2, "2", True), ("l-tromino", "domino", 6, "3", True),
+                                                 ("hexagon", "triangle", 1, "sqrt(6)", True), ("circle", "square", 4, "2", False),
+                                                 ("square", "square", 2, "sqrt(2)", True), ("square", "square", 2, "1.41421+", False)):
+            self.assertIs(fills({"piece": piece, "container": container, "n": n}, value), full, (piece, container, n))
+
+    def test_credits(self):
+        rec = load("dominsqu", 27)  # 1/0.126145484 = 7.92735473590160389729052...
+        src = [{"name": "arxiv.org", "url": "https://arxiv.org/abs/2601.00001"}]
+        for slot, credit, ok in (
+                ("first_lean_proof", {"name": "Ada"}, True), ("first_lean_proof", {"name": "Ada", "sources": src}, True), ("first_lean_proof", None, True),
+                ("first_lean_proof", {"name": " "}, False), ("first_lean_proof", {"sources": src}, False), ("first_lean_proof", "Ada", False),
+                ("first_lean_proof", {"name": "Ada", "value": "7"}, False), ("regularization", {"name": "Ada", "url": "https://arxiv.org"}, False),
+                ("first_lean_proof", {"name": "Ada", "sources": {}}, False), ("first_lean_proof", {"name": "Ada", "sources": [{"url": "https://arxiv.org"}]}, False),
+                ("first_lean_proof", {"name": "Ada", "sources": [{"name": "x", "url": "http://arxiv.org"}]}, False),
+                ("lower_bound", {"name": "Ada", "sources": src, "value": "15/2"}, True), ("lower_bound", {"name": "Ada"}, False),
+                ("lower_bound", {"name": "Ada", "value": 7}, False), ("lower_bound", {"name": "Ada", "value": "7.9+"}, False),
+                ("lower_bound", {"name": "Ada", "value": "7", "bound": "7"}, False),
+                ("lower_bound", {"name": "Ada", "value": "1000000000/126145484"}, True), ("lower_bound", {"name": "Ada", "value": "7.92735473590160389730"}, False),
+                ("lower_bound", {"name": "Ada", "value": "1" + "0" * 40 + "*sqrt(2)-14142135623730950488016887242096980785689"}, False)):
+            new = copy.deepcopy(rec)
+            new["credits"][slot] = credit
+            self.assertEqual(check_record(new).ok, ok, (slot, credit, check_record(new).errors))
+
+    def test_lower_bound_against_the_packing_on_file(self):
+        rec = load("dominsqu", 27)
+        rec["best"].update(value="7.9+")
+        rec["best"].pop("published", None)
+        for bound, ok in (("7.927", True), ("1/0.126145484", True), ("7.92735474", False), ("7.95", False)):  # all below 8
+            rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
+            self.assertEqual(check_record(rec).ok, ok, (bound, check_record(rec).errors))
+
+    def test_certificate_credit_is_checked_like_the_others(self):
+        rec = load("taninsqu", 8)
+        for credit, ok in (({"name": "Ada"}, True), ({"name": ""}, False), ({"name": "Ada", "sources": 5}, False), ({"name": "Ada", "value": "2"}, False)):
+            new = copy.deepcopy(rec)
+            new["best"]["certificate"]["credit"] = credit
+            self.assertEqual(check_record(new).ok, ok, credit)
 
     def test_compare_values(self):
         self.assertEqual(compare_values("7.95092+", "1/0.126145484"), 1)
         self.assertEqual(compare_values("2", "2"), 0)
         self.assertEqual(compare_values("sqrt(2)", "1.414+"), None)  # same digits: cannot tell
         self.assertEqual(compare_values("1.413+", "sqrt(2)"), -1)
+        self.assertEqual(compare_values("1.415+", "sqrt(2)"), 1)
+        self.assertEqual(compare_values("sqrt(8)", "2*sqrt(2)"), 0)
+        self.assertEqual(compare_values("sqrt(8)+0." + "0" * 80 + "1", "2*sqrt(2)"), 1)
+        self.assertEqual(compare_values("sqrt(6)/sqrt(3)", "sqrt(2)"), 0)
+        self.assertEqual(compare_values("sqrt(7)+sqrt(2)", "4.06"), -1)  # sqrt(7) is in no field
+        self.assertEqual(compare_values("sqrt(7)", "sqrt(28)/2"), None)
 
 
 class Submissions(unittest.TestCase):
     def test_submission(self):
-        rec = load("l-trominoes-in-square", 23)
+        rec = load("linsqu", 23)
         sub = {"format": "packing-arena-submission-1", "case": rec["case"], "certificate": rec["best"]["certificate"]}
         rep, side = check_submission(sub)
         self.assertTrue(rep.ok, rep.errors)
@@ -94,6 +188,20 @@ class Submissions(unittest.TestCase):
         rep, side = check_submission(sub)
         self.assertFalse(rep.ok)
         self.assertIsNone(side)
+
+    def test_texts_of_a_submission(self):
+        one = {"side": "1", "placements": [{"x": "1/2", "y": "1/2"}]}
+        base = {"format": "packing-arena-submission-1", "case": {"piece": "square", "container": "square", "n": 1}}
+        good = {"name": "Ada", "sources": [{"name": "arXiv", "url": "https://arxiv.org/abs/2601.00001"}]}
+        self.assertTrue(check_submission(dict(base, comment="c", certificate=dict(one, note="n", credit=good)))[0].ok)
+        for side, unit, error in (("(" * 40 + "1" + ")" * 40, "1", None), ("(" * 50 + "1" + ")" * 50, "1.0", None), ("(" * 50 + "1" + ")" * 50, "2/2", "nested"),
+                                  ("1." + "0" * 1500, "1/1." + "0" * 600, "too long")):
+            errors = check_submission(dict(base, certificate=dict(one, side=side, unit=unit)))[0].errors
+            self.assertEqual([error in e for e in errors] if error else errors, [True] if error else [], (side[:60], errors))
+        for bad in (None, 5, [], {}, [[[]]]):
+            for sub in (dict(base, comment=bad, certificate=one), dict(base, certificate=dict(one, note=bad)), dict(base, certificate=dict(one, credit=bad))):
+                rep, side = check_submission(sub)
+                self.assertEqual((rep.ok, side, len(rep.errors)), (False, None, 1), sub)
 
 
 if __name__ == "__main__":

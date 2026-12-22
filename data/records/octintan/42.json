@@ -1,0 +1,25 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "octagon",
+    "container": "tan",
+    "n": 42
+  },
+  "best": {
+    "value": "22.70856+",
+    "found": {
+      "name": "Joshua Wolk",
+      "date": "2026-09"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octintan/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

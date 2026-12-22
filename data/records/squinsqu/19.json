@@ -1,0 +1,35 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "square",
+    "n": 19
+  },
+  "best": {
+    "value": "3+4*sqrt(2)/3",
+    "published": "4.88561+",
+    "found": {
+      "name": "Robert Wainwright",
+      "date": "1979"
+    },
+    "sources": [
+      {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+    ],
+    "proved": {
+      "name": "Oscar Fitzharding",
+      "date": "2026-10-16",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/19.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/ofitzharding/sq19/tree/34fb2b7bc39465db368c45cb48d4db58829d3051"}
+      ]
+    },
+    "note": "The Squares Project confirmed the value with Migael Strydom's proof (December 2026)."
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

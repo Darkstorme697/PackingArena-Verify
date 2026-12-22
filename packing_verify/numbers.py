@@ -12,7 +12,7 @@ contains it and no other root.
   around alpha with exact rational arithmetic. The interval is halved until the
   result no longer contains 0. Since the element is not zero, this ends.
 
-No floating-point number is used anywhere in this module.
+No floating-point number is used to decide anything in this module.
 
 The module also has a small expression language for numbers written in JSON
 files ("0.25", "3/7", "2 + 5*sqrt(2)/4") and a rigorous interval evaluator for
@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
-from math import isqrt
+from math import isfinite, isqrt, sqrt as float_sqrt
 
 __all__ = [
     "FIELDS",
@@ -36,6 +36,7 @@ __all__ = [
     "parse",
     "evaluate",
     "enclose_expression",
+    "keeps_its_value",
     "parse_published",
 ]
 
@@ -138,7 +139,7 @@ class Field:
             raise ValueError("isolating interval of %s is not certified" % name)
         self._intervals = {0: (lo, hi)}
         self._powers = {}
-        self._sqrt_table = []  # (square, root): elements with root > 0, root*root == square
+        self._sqrt_table = [(self(1), self(1))]  # (square, root): elements with root > 0, root*root == square
 
     # -- elements
     def __call__(self, value):
@@ -197,25 +198,42 @@ class Field:
         self._sqrt_table.append((square, root))
 
     def sqrt(self, x):
-        """The nonnegative square root of x, if it lies in this field."""
+        """The nonnegative square root of x, if it is found in this field: x is an
+        entry of the table times the square of a rational or of some p + q*sqrt(d)."""
         x = self(x)
         s = x.sign()
         if s < 0:
             raise NotInFieldError("square root of a negative number")
         if s == 0:
             return self(0)
-        q = x.rational()
-        if q is not None:
-            r = _rational_sqrt(q)
-            if r is not None:
-                return self(r)
         for square, root in self._sqrt_table:
-            ratio = (x / square).rational()
-            if ratio is not None and ratio > 0:
-                r = _rational_sqrt(ratio)
-                if r is not None:
-                    return root * r
+            r = self._sqrt_in_subfield(x / square)
+            if r is not None:
+                return root * r
         raise NotInFieldError("sqrt(%s) is not in the field %s" % (x, self.name))
+
+    def _sqrt_in_subfield(self, y):
+        """The root of y > 0 when it is rational, or p + q*sqrt(d) with sqrt(d) in the table."""
+        a = y.rational()
+        if a is not None:
+            r = _rational_sqrt(a)
+            return None if r is None else self(r)
+        for square, root in self._sqrt_table[1:]:
+            d = square.rational()
+            if d is None:
+                continue
+            # y = a + b*sqrt(d) is the square of p + q*sqrt(d): p*p + d*q*q = a, 2*p*q = b.
+            k = next(k for k in range(1, self.degree) if root.c[k])
+            b = y.c[k] / root.c[k]
+            a = (y - root * b).rational()
+            norm = None if a is None else _rational_sqrt(a * a - d * b * b)
+            # p*p is (a + norm)/2, or (a - norm)/2: then y/d, tried as well by sqrt, has the first form.
+            p = None if norm is None else _rational_sqrt((a + norm) / 2)
+            if p:
+                r = root * (b / (2 * p)) + p
+                if r * r == y:
+                    return r if r.sign() > 0 else -r
+        return None
 
 
 def _rational_sqrt(q):
@@ -245,7 +263,7 @@ def _interval_poly(p, lo, hi):
 class Num:
     """An element of a Field: sum of c[k] * alpha**k, k < degree."""
 
-    __slots__ = ("field", "c")
+    __slots__ = ("field", "c", "_bounds")
 
     def __init__(self, field, coeffs):
         c = [Fraction(x) for x in coeffs]
@@ -254,6 +272,7 @@ class Num:
         c += [Fraction(0)] * (field.degree - len(c))
         self.field = field
         self.c = tuple(c)
+        self._bounds = None
 
     # -- arithmetic
     def _coerce(self, other):
@@ -340,6 +359,13 @@ class Num:
                 a, b = a + c * ph[k], b + c * pl[k]
         return a, b
 
+    def bounds(self):
+        """Integers (lo, hi) with lo <= self * 2**64 <= hi, computed once."""
+        if self._bounds is None:
+            lo, hi = self.enclose(64)
+            self._bounds = (lo.numerator << 64) // lo.denominator, -((-hi.numerator << 64) // hi.denominator)
+        return self._bounds
+
     def sign(self):
         """-1, 0 or 1, decided exactly."""
         if self.is_zero():
@@ -376,8 +402,12 @@ class Num:
         return (self - other).sign() >= 0
 
     def __float__(self):
-        """For display only. Never used in a decision."""
-        lo, hi = self.enclose(64)
+        """For display only, right to about 14 digits. Never used in a decision."""
+        bits = 64
+        lo, hi = self.enclose(bits)
+        while (hi - lo) * (1 << 48) > max(abs(lo), abs(hi)) and bits < MAX_BITS:
+            bits *= 4
+            lo, hi = self.enclose(bits)
         return float((lo + hi) / 2)
 
     def __repr__(self):
@@ -433,7 +463,42 @@ def _make_fields():
     p5.add_sqrt(10 + 2 * s5, b)
     p5.add_sqrt(10 - 2 * s5, 4 * s5 / b)
     fields[p5.name] = p5
+
+    # alpha = 2 cos(9 deg), and c(k) = 2 cos(9k deg): sqrt(2) with the regular pentagon.
+    p52 = Field("Q(sqrt2,sin72)", [1, 0, -12, 0, 19, 0, -8, 0, 1], Fraction(79, 40), Fraction(99, 50), "alpha = 2*cos(9 deg)")
+    c = _cosines(p52)
+    _add_pentagon_roots(p52, 2, c(5), 2 * c(4) - 1, 2 * c(2))
+    fields[p52.name] = p52
+
+    # alpha = 2 cos(6 deg), and c(k) = 2 cos(6k deg): sqrt(3) with the regular pentagon.
+    p53 = Field("Q(sqrt3,sin72)", [1, 0, -8, 0, 14, 0, -7, 0, 1], Fraction(397, 200), Fraction(199, 100), "alpha = 2*cos(6 deg)")
+    c = _cosines(p53)
+    _add_pentagon_roots(p53, 3, c(5), 2 * c(6) - 1, 2 * c(3))
+    fields[p53.name] = p53
     return fields
+
+
+def _cosines(field):
+    """k -> 2 cos(k t), in a field where alpha = 2 cos(t)."""
+
+    def c(k):
+        a, b = field(2), field.alpha
+        for _ in range(k):
+            a, b = b, field.alpha * b - a  # 2 cos((k+1)t) = 2 cos(t) * 2 cos(kt) - 2 cos((k-1)t)
+        return a
+
+    return c
+
+
+def _add_pentagon_roots(field, d, root, r5, b):
+    """The roots of a field that holds sqrt(d), sqrt(5) and b = sqrt(10 + 2 sqrt(5)) = 4 sin(72 deg)."""
+    small = 4 * r5 / b  # sqrt(10 - 2 sqrt(5))
+    field.add_sqrt(d, root)
+    field.add_sqrt(5, r5)
+    field.add_sqrt(5 * d, r5 * root)
+    for square, r in ((10 + 2 * r5, b), (10 - 2 * r5, small)):
+        field.add_sqrt(square, r)
+        field.add_sqrt(d * square, root * r)
 
 
 FIELDS = _make_fields()
@@ -444,7 +509,7 @@ FIELDS = _make_fields()
 # factor := ('+'|'-') factor | number | 'sqrt' '(' expr ')' | '(' expr ')' ;
 # number := digits ['.' digits] | '.' digits
 
-_TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?|\.\d+)|(sqrt)|([-+*/()]))")
+_TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?|\.\d+)|(sqrt)|([-+*/()]))", re.ASCII)
 
 
 def _tokenize(text):
@@ -452,6 +517,8 @@ def _tokenize(text):
         raise ParseError("numbers are written as strings, got %r" % (text,))
     if len(text) > 2000:
         raise ParseError("number string too long")
+    if not text.isascii():  # the digits of other scripts would pass for digits
+        raise ParseError("only ASCII characters are allowed in a number, got %s" % ascii(text)[:60])
     tokens, pos = [], 0
     text = text.rstrip()
     while pos < len(text):
@@ -484,8 +551,6 @@ def parse(text):
         return tok
 
     def expr(depth):
-        if depth > 50:
-            raise ParseError("number nested too deeply")
         node = term(depth)
         while peek() in (("op", "+"), ("op", "-")):
             op = take()[1]
@@ -500,6 +565,8 @@ def parse(text):
         return node
 
     def factor(depth):
+        if depth > 50:
+            raise ParseError("number nested too deeply")
         tok = peek()
         if tok in (("op", "-"), ("op", "+")):
             take()
@@ -527,18 +594,27 @@ def parse(text):
     return tree
 
 
+def _walk(tree, num, neg, sqrt, operate):
+    """The value of a syntax tree. A sum or a product of many terms leans to the
+    left: its terms are taken in a loop, so that only nesting recurses."""
+
+    def ev(t):
+        chain = []
+        while t[0] in ("+", "-", "*", "/"):
+            chain.append(t)
+            t = t[1]
+        v = num(t[1]) if t[0] == "num" else neg(ev(t[1])) if t[0] == "neg" else sqrt(ev(t[1]))
+        for op, _left, right in reversed(chain):
+            v = operate(op, v, ev(right))
+        return v
+
+    return ev(tree)
+
+
 def evaluate(text, field):
     """Exact value of a number string in a field (NotInFieldError if impossible)."""
 
-    def ev(t):
-        kind = t[0]
-        if kind == "num":
-            return field(t[1])
-        if kind == "neg":
-            return -ev(t[1])
-        if kind == "sqrt":
-            return field.sqrt(ev(t[1]))
-        a, b = ev(t[1]), ev(t[2])
+    def operate(kind, a, b):
         if kind == "+":
             return a + b
         if kind == "-":
@@ -549,7 +625,28 @@ def evaluate(text, field):
             raise ZeroDivisionError("division by zero in %r" % text)
         return a / b
 
-    return ev(parse(text) if isinstance(text, str) else text)
+    return _walk(parse(text) if isinstance(text, str) else text, field, lambda a: -a, field.sqrt, operate)
+
+
+def keeps_its_value(text, exact):
+    """Is a number string still worth its exact value (a float) as a browser computes
+    it to show and draw it: exactly while it is rational, in double precision after an
+    irrational root? There, a difference of two huge numbers may show anything."""
+
+    def operate(kind, a, b):
+        if not (isinstance(a, Fraction) and isinstance(b, Fraction)):
+            a, b = float(a), float(b)
+        return a + b if kind == "+" else a - b if kind == "-" else a * b if kind == "*" else a / b
+
+    def sqrt(a):
+        root = _rational_sqrt(a) if isinstance(a, Fraction) else None
+        return float_sqrt(a) if root is None else root
+
+    try:
+        v = float(_walk(parse(text), Fraction, lambda a: -a, sqrt, operate))
+    except (OverflowError, ValueError, ZeroDivisionError):
+        return False
+    return isfinite(v) and abs(v - exact) <= 1e-9 * max(1, abs(exact))
 
 
 # ----------------------------------------------------------------------------
@@ -575,19 +672,14 @@ def _sqrt_up(x, bits):
 def enclose_expression(text, bits=64):
     """Rationals (lo, hi) with lo <= value <= hi, for any number string."""
 
-    def ev(t):
-        kind = t[0]
-        if kind == "num":
-            return t[1], t[1]
-        if kind == "neg":
-            lo, hi = ev(t[1])
-            return -hi, -lo
-        if kind == "sqrt":
-            lo, hi = ev(t[1])
-            if hi < 0:
-                raise ValueError("square root of a negative number in %r" % text)
-            return _sqrt_down(lo, bits), _sqrt_up(hi, bits)
-        (al, ah), (bl, bh) = ev(t[1]), ev(t[2])
+    def sqrt(a):
+        lo, hi = a
+        if hi < 0:
+            raise ValueError("square root of a negative number in %r" % text)
+        return _sqrt_down(lo, bits), _sqrt_up(hi, bits)
+
+    def operate(kind, a, b):
+        (al, ah), (bl, bh) = a, b
         if kind == "+":
             return al + bl, ah + bh
         if kind == "-":
@@ -600,16 +692,16 @@ def enclose_expression(text, bits=64):
         p = (al / bl, al / bh, ah / bl, ah / bh)
         return min(p), max(p)
 
-    return ev(parse(text) if isinstance(text, str) else text)
+    return _walk(parse(text) if isinstance(text, str) else text, lambda q: (q, q), lambda a: (-a[1], -a[0]), sqrt, operate)
 
 
-_PUBLISHED = re.compile(r"^(\d+)(?:\.(\d+))?(\+?)$")
+_PUBLISHED = re.compile(r"(\d+)(?:\.(\d+))?(\+?)", re.ASCII)
 
 
 def parse_published(text):
     """A published decimal such as "7.78498+" -> (lower, upper): the value v
     satisfies lower <= v < upper (digits shown, the rest cut off)."""
-    m = _PUBLISHED.match(text or "")
+    m = _PUBLISHED.fullmatch(text or "")
     if not m:
         raise ParseError("published value %r is not a decimal like 3.141+" % (text,))
     whole, frac, _plus = m.groups()

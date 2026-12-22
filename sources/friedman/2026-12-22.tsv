@@ -1,0 +1,3438 @@
+# Values shown on Erich's Packing Center (https://erich-friedman.github.io/packing/).
+# Facts only (value, credit, date); no picture or text of the pages is reproduced.
+# family	n (or a-b)	value (exact expression, or published decimal ending in +)	published decimal	found by	date	proved by	date	note
+cirincir	1	1	1
+cirincir	2	2	2
+cirincir	3	1+2/sqrt(3)	2.154+
+cirincir	4	1+sqrt(2)	2.414+
+cirincir	5	2.701+				Graham	1968
+cirincir	6-7	3	3			Graham	1968
+cirincir	8	3.304+				Braaksma	1963
+cirincir	9	3.613+				Pirl	1969
+cirincir	10	3.813+				Pirl	1969
+cirincir	11	3.923+				Melissen	1994
+cirincir	12	4.029+		Kravitz	1967
+cirincir	13	2+sqrt(5)	4.236+			F. Fodor	2003
+cirincir	14	4.328+		Goldberg	1971	Ekanayake and LaFountain	2024
+cirincir	15	4.521+		Kravitz	1967	Peleg Michael	2026
+cirincir	16	4.615+		Goldberg	1971	Peleg Michael	2026
+cirincir	17	4.792+		Reis	1975
+cirincir	18	1+sqrt(2)+sqrt(6)	4.863+	Kravitz	1967	Lean and Mathlib	2026
+cirincir	19	1+sqrt(2)+sqrt(6)	4.863+			F. Fodor	1999
+cirincir	20	5.122+		Goldberg	1971
+cirinhex	1	2/sqrt(3)	1.154+
+cirinhex	2	1+2/sqrt(3)	2.154+
+cirinhex	3	4/sqrt(3)	2.309+
+cirinhex	4	2/sqrt(3)+4/sqrt(7)	2.666+	Shahriar Manzoor	2002-04	Kunda Shi	2026-12
+cirinhex	5	2.999+		Erich Friedman	1999
+cirinhex	6-7	2+2/sqrt(3)	3.154+
+cirinhex	8	3.709+		David W. Cantrell	2002-07
+cirinhex	9	20/7+2/sqrt(3)	4.011+	David W. Cantrell	2002-07
+cirinhex	10	4.119+		David W. Cantrell	2002-07
+cirinhex	11-12	2+4/sqrt(3)	4.309+	Erich Friedman	1999
+cirinhex	13	8/sqrt(3)	4.618+	Erich Friedman	1999
+cirinhex	14	2+2/sqrt(3)+4/sqrt(7)	4.666+	David W. Cantrell	2002-07
+cirinhex	15	4.961+		David W. Cantrell	2006-01
+cirinhex	16	4.999+		David W. Cantrell	2002-07
+cirinhex	17	5.133+		David W. Cantrell	2006-01
+cirinhex	18-19	4+2/sqrt(3)	5.154+
+cirinhex	20	5.676+		David W. Cantrell	2012-07
+cirinhex	21	5.709+		David W. Cantrell	2012-07
+cirinhex	22	5.95174+		Beppe Björkland	2026-10
+cirinhex	23	34/7+2/sqrt(3)	6.011+	David W. Cantrell	2012-07
+cirinhex	24	6.117+		Rob Pratt	2020-03
+cirinl	1	(2+sqrt(2))/2						The page gives the long side of the L: 3.414+.
+cirinl	2-3	2	2					The page gives the long side of the L: 4.
+cirinl	4	2*(6+2*sqrt(2)+sqrt(14+4*sqrt(2)))/10		Erich Friedman	2005-06			The page gives the long side of the L: 5.304+.
+cirinl	5	2.890+		David W. Cantrell	2005-06			The page gives the long side of the L: 5.780+.
+cirinl	6	3.208+		David W. Cantrell	2005-06	Kunda Shi	2026-12	The page gives the long side of the L: 6.416+.
+cirinl	7	3.393+		David W. Cantrell	2005-06			The page gives the long side of the L: 6.787+.
+cirinl	8	3.558+		Erich Friedman	2005-06	Kunda Shi	2026-12	The page gives the long side of the L: 7.116+.
+cirinl	9	(4+12/sqrt(13))/2		Erich Friedman	2005-06			The page gives the long side of the L: 7.328+.
+cirinl	10	3.814+		Erich Friedman	2005-06			The page gives the long side of the L: 7.628+.
+cirinl	11	(4+sqrt(2)+sqrt(6))/2		David W. Cantrell	2006-01			The page gives the long side of the L: 7.863+.
+cirinl	12	4	4					The page gives the long side of the L: 8.
+cirinl	13	4.406+		David W. Cantrell	2006-01			The page gives the long side of the L: 8.812+.
+cirinl	14	4.542+		David W. Cantrell	2006-01			The page gives the long side of the L: 9.085+.
+cirinl	15	4.706+		David W. Cantrell	2006-01			The page gives the long side of the L: 9.412+.
+cirinl	16	4.817+		David W. Cantrell	2006-01			The page gives the long side of the L: 9.635+.
+cirinl	17	5.00212+		Tej Stead	2026-06			The page gives the long side of the L: 10.00425+.
+cirinl	18	5.13694+		Tej Stead	2026-06			The page gives the long side of the L: 10.27388+.
+cirinl	19	5.23244+		Tej Stead	2026-06			The page gives the long side of the L: 10.46489+.
+cirinl	20	5.30832+		Tej Stead	2026-06			The page gives the long side of the L: 10.61664+.
+cirinl	21	5.41282+		Tej Stead	2026-06			The page gives the long side of the L: 10.82564+.
+cirinl	22	5.44963+		Tej Stead	2026-06			The page gives the long side of the L: 10.89927+.
+cirinl	23	5.60890+		Tej Stead	2026-06			The page gives the long side of the L: 11.21781+.
+cirinl	24	5.70612+		Tej Stead	2026-06			The page gives the long side of the L: 11.41224+.
+cirinl	25	5.85635+		Tej Stead	2026-06			The page gives the long side of the L: 11.71270+.
+cirinl	26	5.93019+		Tej Stead	2026-06			The page gives the long side of the L: 11.86038+.
+cirinl	27	6	6					The page gives the long side of the L: 12.
+cirinl	28	6.24840+		Tej Stead	2026-06			The page gives the long side of the L: 12.49680+.
+cirinl	29	6.33776+		Tej Stead	2026-06			The page gives the long side of the L: 12.67553+.
+cirinl	30	6.47142+		Tej Stead	2026-06			The page gives the long side of the L: 12.94284+.
+cirinl	31	6.56204+		Tej Stead	2026-06			The page gives the long side of the L: 13.12408+.
+cirinl	32	6.65141+		Tej Stead	2026-06			The page gives the long side of the L: 13.30282+.
+cirinl	33	6.76377+		Jonathan Viquerat	2026-09			The page gives the long side of the L: 13.52754+.
+cirinl	34	6.86207+		Tej Stead	2026-06			The page gives the long side of the L: 13.72415+.
+cirinl	35	6.93385+		Leo Strijbos	2026-08			The page gives the long side of the L: 13.86770+.
+cirinl	36	7.00576+		Tej Stead	2026-06			The page gives the long side of the L: 14.01152+.
+cirinl	37	7.05477+		Tej Stead	2026-06			The page gives the long side of the L: 14.10954+.
+cirinl	38	7.11868+		Tej Stead	2026-06			The page gives the long side of the L: 14.23736+.
+cirinl	39	7.15280+		Tej Stead	2026-06			The page gives the long side of the L: 14.30561+.
+cirinl	40	7.27487+		Tej Stead	2026-06			The page gives the long side of the L: 14.54974+.
+cirinl	41	7.34581+		Tej Stead	2026-06			The page gives the long side of the L: 14.69163+.
+cirinl	42	7.45394+		Tej Stead	2026-06			The page gives the long side of the L: 14.90788+.
+cirinl	43	7.53285+		Tej Stead	2026-06			The page gives the long side of the L: 15.06571+.
+cirinl	44	7.63509+		Yanis Gomes	2026-10			The page gives the long side of the L: 15.27019+.
+cirinl	45	7.71591+		Yanis Gomes	2026-10			The page gives the long side of the L: 15.43183+.
+cirinl	46	7.84955+		Joshua Wolk	2026-09			The page gives the long side of the L: 15.69910+.
+cirinl	47	7.92665+		Joshua Wolk	2026-09			The page gives the long side of the L: 15.85331+.
+cirinl	48	7.99155+		Yanis Gomes	2026-10			The page gives the long side of the L: 15.98310+.
+cirinl	49	8.06589+		Leo Strijbos	2026-08			The page gives the long side of the L: 16.13179+.
+cirinl	50	8.15038+		Yanis Gomes	2026-10			The page gives the long side of the L: 16.30077+.
+cirinpen	1	1.453+
+cirinpen	2	2.689+
+cirinpen	3	3.015+		George Sicherman	2012-07	Kunda Shi	2026-12
+cirinpen	4	3.314+		George Sicherman	2012-07
+cirinpen	5	3.453+
+cirinpen	6	3.804+
+cirinpen	7	4.236+		George Sicherman	2012-07
+cirinpen	8	4.564+		George Sicherman	2012-07
+cirinpen	9	4.825+		George Sicherman	2012-07
+cirinpen	10	5.095+		George Sicherman	2012-07
+cirinpen	11	5.240+		David W. Cantrell	2012-07
+cirinpen	12	5.407+		George Sicherman	2012-07
+cirinpen	13	5.651+		George Sicherman	2012-07
+cirinpen	14	5.808+		George Sicherman	2012-07
+cirinpen	15	5.945+		George Sicherman	2012-07
+cirinpen	16	6.129+		George Sicherman	2012-07
+cirinpen	17	6.419+		David W. Cantrell	2012-07
+cirinpen	18	6.586+		David W. Cantrell	2012-07
+cirinpen	19	6.777+		David W. Cantrell	2012-07
+cirinpen	20	6.944+		David W. Cantrell	2012-07
+cirinpen	21	7.107+		David W. Cantrell	2012-07
+cirinpen	22	7.271+		David W. Cantrell	2012-07
+cirinpen	23	7.397+		David W. Cantrell	2012-07
+cirinpen	24	7.534+		David W. Cantrell	2012-07
+cirinsqu	1	2	2
+cirinsqu	2	2+sqrt(2)	3.414+
+cirinsqu	3	2+1/sqrt(2)+sqrt(6)/2	3.931+
+cirinsqu	4	4	4
+cirinsqu	5	2+2*sqrt(2)	4.828+
+cirinsqu	6	2+12/sqrt(13)	5.328+			Graham	1963
+cirinsqu	7	4+sqrt(3)	5.732+			Schaer	1964
+cirinsqu	8	2+sqrt(2)+sqrt(6)	5.863+			Schaer/Meir	1964
+cirinsqu	9	6	6			Schaer	1964
+cirinsqu	10	6.747+				De Groot	1990
+cirinsqu	11	7.022+				Peikert	1991
+cirinsqu	12	2+15*sqrt(2/17)	7.144+			Peikert	1991
+cirinsqu	13	7.463+				Peikert	1991
+cirinsqu	14	6+sqrt(3)	7.732+			Wengerodt	1987
+cirinsqu	15	4+sqrt(2)+sqrt(6)	7.863+			Peikert	1991
+cirinsqu	16	8	8			Wengerodt	1983
+cirinsqu	17	8.532+				Peikert	1991
+cirinsqu	18	2+24/sqrt(13)	8.656+			Peikert	1991
+cirinsqu	19	8.907+				Peikert	1991
+cirinsqu	20	130/17+16/17*sqrt(2)	8.978+			Peikert	1991
+cirinsqu	21	9.358+				Nurmela and Östergård	1999
+cirinsqu	22	9.463+				Nurmela and Östergård	1999
+cirinsqu	23	2+2*sqrt(2)+2*sqrt(6)	9.727+			Nurmela and Östergård	1999
+cirinsqu	24	6+sqrt(2)+sqrt(6)	9.863+			Nurmela and Östergård	1999
+cirintan	1	2+sqrt(2)	3.414+
+cirintan	2	2+2*sqrt(2)	4.828+			Yinfeng Xu	1996
+cirintan	3	4+sqrt(2)	5.414+			Yinfeng Xu	1996
+cirintan	4	2+3*sqrt(2)	6.242+			Yinfeng Xu	1996
+cirintan	5	4+sqrt(2)+sqrt(3)	7.146+			Hans Melissen	1997
+cirintan	6	6+sqrt(2)	7.414+			Hans Melissen	1997
+cirintan	7	8.181+				Yinfeng Xu	1996
+cirintan	8	2+3*sqrt(2)+sqrt(6)	8.692+	Hans Melissen	1997
+cirintan	9	2+5*sqrt(2)	9.071+
+cirintan	10	8+sqrt(2)	9.414+
+cirintan	11	5+sqrt(2/3)+3*sqrt(2)	10.059+	David W. Cantrell	2005-06
+cirintan	12	10.422+		David W. Cantrell	2005-06
+cirintan	13	10.798+		Hans Melissen	1997
+cirintan	14	2+3*sqrt(2)+2*sqrt(6)	11.141+	Erich Friedman	2005-04
+cirintan	15	10+sqrt(2)	11.414+
+cirintan	16	11.89198+		Joshua Wolk	2026-09
+cirintan	17	12.155+		David W. Cantrell	2006-01
+cirintan	18	12.542+		Eckard Specht	2009-04
+cirintan	19	12.798+		David W. Cantrell	2006-01
+cirintan	20	13.092+		Maurizio Morandi	2008-12
+cirintan	21	12+sqrt(2)	13.414+
+cirintri	1	2*sqrt(3)	3.464+
+cirintri	2-3	2+2*sqrt(3)	5.464+
+cirintri	4	4*sqrt(3)	6.928+			Milano	1987
+cirintri	5	4+2*sqrt(3)	7.464+			Milano	1987
+cirintri	6	4+2*sqrt(3)	7.464+			Oler/Groemer	1961
+cirintri	7	2+4*sqrt(3)	8.928+			Melissen	1993
+cirintri	8	2+2*sqrt(3)+2*sqrt(33)/3	9.293+			Melissen	1993
+cirintri	9	6+2*sqrt(3)	9.464+			Melissen	1993
+cirintri	10	6+2*sqrt(3)	9.464+			Oler/Groemer	1961
+cirintri	11	4+2*sqrt(3)+4*sqrt(6)/3	10.730+			Melissen	1993
+cirintri	12	4+4*sqrt(3)	10.928+			Melissen	1994
+cirintri	13	4+2*sqrt(6)/3+10*sqrt(3)/3	11.406+	Melissen	1993
+cirintri	14	8+2*sqrt(3)	11.464+	Erdős/Oler	1961
+cirintri	15	8+2*sqrt(3)	11.464+			Erdős/Groemer	1961
+domincir	1	sqrt(5)/2	1.11803+
+domincir	2	sqrt(2)	1.41421+
+domincir	3	sqrt(13)/2	1.80277+
+domincir	4	1.97949+		Jonathan Viquerat	2026-05
+domincir	5	2.18039+		Jonathan Viquerat	2026-05
+domincir	6	sqrt(5)	2.23606+
+domincir	7	2.51459+		Jonathan Viquerat	2026-05
+domincir	8	2.65850+		Yanis Gomes	2026-10
+domincir	9	2.76860+		Jonathan Viquerat	2026-05
+domincir	10	2.93547+		Joshua Wolk	2026-09
+domincir	11	3.08701+		Jonathan Viquerat	2026-08
+domincir	12	sqrt(10)	3.16227+	Maurizio Morandi	2026-05
+domincir	13	3.27584+		Joshua Wolk	2026-09
+domincir	14	3.37252+		Joshua Wolk	2026-09
+domincir	15	3.48514+		Aapo Lipponen	2026-10
+domincir	16	3.60481+		Yanis Gomes	2026-10
+domincir	17	sqrt(53)/2	3.64005+	Maurizio Morandi	2026-05
+domincir	18	3.77515+		Joshua Wolk	2026-09
+domincir	19	3.85676+		Yanis Gomes	2026-10
+domincir	20	3.96659+		Yanis Gomes	2026-12
+domincir	21	4.07666+		Joshua Wolk	2026-09
+domincir	22	4.12309+		Yanis Gomes	2026-12
+domincir	23	4.19533+		Yanis Gomes	2026-10
+domincir	24	4.27200+		Jonathan Viquerat	2026-08
+domincir	25	4.39141+		Yanis Gomes	2026-12
+domincir	26	4.47213+		Joshua Wolk	2026-09
+domincir	27	4.57413+		Yanis Gomes	2026-12
+domincir	28	4.62143+		Yanis Gomes	2026-12
+domincir	29	4.69457+		Joshua Wolk	2026-09
+domincir	30	4.76245+		Yanis Gomes	2026-12
+domincir	31	4.82244+		Joshua Wolk	2026-09
+domincir	32	4.91997+		Yanis Gomes	2026-12
+domincir	33	5.00944+		Yanis Gomes	2026-12
+domincir	34	5.06357+		Joshua Wolk	2026-09
+domincir	35	5.12767+		Yanis Gomes	2026-12
+domincir	36	5.17234+		Joost de Winter	2026-10
+domincir	37	5.24540+		Yanis Gomes	2026-12
+domincir	38	5.31364+		Yanis Gomes	2026-12
+domincir	39	sqrt(29)	5.38516+	Yanis Gomes	2026-10
+domincir	40	5.45731+		Yanis Gomes	2026-12
+domincir	41	5.53517+		Yanis Gomes	2026-12
+domincir	42	5.58830+		Joshua Wolk	2026-09
+domincir	43	5.63788+		Yanis Gomes	2026-10
+domincir	44	5.68995+		Yanis Gomes	2026-12
+domincir	45	5.73260+		Yanis Gomes	2026-12
+domincir	46	5.77800+		Yanis Gomes	2026-12
+domincir	47	5.85517+		Yanis Gomes	2026-12
+domincir	48	5.93961+		Yanis Gomes	2026-10
+domincir	49	6.02275+		Yanis Gomes	2026-12
+domincir	50	6.06664+		Joost de Winter	2026-10
+domindom	1	1	1
+domindom	2	(2+sqrt(2))/sqrt(3)	1.971+	Erich Friedman	2026-04
+domindom	3-4	2	2
+domindom	5	5/2	2.5+
+domindom	6	2.916+		Erich Friedman	2026-04
+domindom	7-9	3	3
+domindom	10	7/2	3.5+
+domindom	11	(5+sqrt(41))/3	3.801+	Maurizio Morandi	2026-04
+domindom	12	5/2+sqrt(2)	3.914+	Maurizio Morandi	2026-04
+domindom	13-16	4	4
+domindom	17-18	9/2	4.5+
+domindom	19	3*(5+sqrt(2))/4	4.81066+	Maurizio Morandi	2026-06
+domindom	20	4.91421+		Joshua Wolk	2026-09
+domindom	21-25	5	5
+domindom	26	5.47140+		Joshua Wolk	2026-09
+domindom	27	11/2	5.5+
+domindom	28	5.74196+		Yanis Gomes	2026-12
+domindom	29	5.82225+		Yanis Gomes	2026-12
+domindom	30	5.90483+		Yanis Gomes	2026-12
+domindom	31-36	6	6
+domindom	37	6.47140+		Joshua Wolk	2026-09
+domindom	38-39	13/2	6.5+
+domindom	40	6.77344+		Yanis Gomes	2026-12
+domindom	41	6.84657+		Joshua Wolk	2026-09
+domindom	42	6.94270+		Yanis Gomes	2026-10
+domindom	43-49	7	7
+domindom	50	7.46444+		Yanis Gomes	2026-12
+dominhex	1	2/sqrt(3)	1.15470+
+dominhex	2	1.51967+		Jonathan Viquerat	2026-05
+dominhex	3	1.86120+		Jonathan Viquerat	2026-05
+dominhex	4	1+2/sqrt(3)	2.15470+	Jonathan Viquerat	2026-05
+dominhex	5	4/sqrt(3)	2.30940+
+dominhex	6	1+5*sqrt(3)/6	2.44337+	Jonathan Viquerat	2026-05
+dominhex	7	2.63125+		Yanis Gomes	2026-10
+dominhex	8	2.85219+		Aapo Lipponen	2026-10
+dominhex	9	2.93631+		Jonathan Viquerat	2026-05
+dominhex	10	3.20280+		Joshua Wolk	2026-09
+dominhex	11	3.33133+		Yanis Gomes	2026-10
+dominhex	12	3.44296+		Joshua Wolk	2026-09
+dominhex	13	3.52694+		Joshua Wolk	2026-09
+dominhex	14	3.65064+		Joshua Wolk	2026-09
+dominhex	15	3.72241+		Maurizio Morandi	2026-07
+dominhex	16	3.86835+		Joshua Wolk	2026-09
+dominhex	17	3.97074+		Joshua Wolk	2026-09
+dominhex	18	2+7*sqrt(3)/6	4.02072+	Maurizio Morandi	2026-07
+dominhex	19	4.19675+		Yanis Gomes	2026-12
+dominhex	20	4.32665+		Joshua Wolk	2026-09
+dominhex	21	4.42078+		Yanis Gomes	2026-12
+dominhex	22	4.48953+		Joshua Wolk	2026-09
+dominhex	23	4.59131+		Joshua Wolk	2026-09
+dominhex	24	2+3*sqrt(3)/2	4.59807+	Maurizio Morandi	2026-07
+dominhex	25	4.72469+		Yanis Gomes	2026-12
+dominhex	26	4.78989+		Yanis Gomes	2026-10
+dominhex	27	4.86602+		Joshua Wolk	2026-09
+dominhex	28	4.95821+		Yanis Gomes	2026-12
+dominhex	29	5.06892+		Yanis Gomes	2026-12
+dominhex	30	5.16157+		Joshua Wolk	2026-09
+dominhex	31	5.20729+		Joshua Wolk	2026-09
+dominhex	32	5.35020+		Yanis Gomes	2026-12
+dominhex	33	5.43441+		Yanis Gomes	2026-10
+dominhex	34	5.49122+		Yanis Gomes	2026-12
+dominhex	35	5.57025+		Joshua Wolk	2026-09
+dominhex	36	5.65923+		Yanis Gomes	2026-12
+dominhex	37	5.71634+		Yanis Gomes	2026-12
+dominhex	38	5.77350+		Joshua Wolk	2026-09
+dominhex	39	5.80834+		Yanis Gomes	2026-12
+dominhex	40	5.86755+		Yanis Gomes	2026-12
+dominhex	41	5.91716+		Yanis Gomes	2026-12
+dominhex	42	5.99915+		Yanis Gomes	2026-12
+dominhex	43	6.08558+		Yanis Gomes	2026-12
+dominhex	44-45	3+11*sqrt(3)/6	6.17542+	Maurizio Morandi	2026-12
+dominhex	46	6.33700+		Yanis Gomes	2026-10
+dominhex	47	6.35348+		Yanis Gomes	2026-12
+dominhex	48	(24+14/sqrt(3))/5	6.41658+	Maurizio Morandi	2026-12
+dominhex	49	6.51489+		Yanis Gomes	2026-12
+dominhex	50	6.56987+		Joshua Wolk	2026-09
+dominl	1	1	1
+dominl	2	3/2	1.5+
+dominl	3	(6+sqrt(2))/4	1.853+	Erich Friedman	2026-04
+dominl	4-6	2	2
+dominl	7-8	5/2	2.5+
+dominl	9	2.87746+		Jonathan Viquerat	2026-06
+dominl	10-13	3	3
+dominl	14	3+sqrt(2)/4	3.353+	Maurizio Morandi	2026-04
+dominl	15-16	7/2	3.5+
+dominl	17	(10+9*sqrt(2))/6	3.787+	Maurizio Morandi	2026-04
+dominl	18	3.86771+		Joshua Wolk	2026-09
+dominl	19	3.98335+		Yanis Gomes	2026-12
+dominl	20-24	4	4
+dominl	25	4.41143+		Joshua Wolk	2026-09
+dominl	26-28	9/2	4.5+
+dominl	29	24/5	4.8+	Yanis Gomes	2026-12
+dominl	30	4.85714+		Yanis Gomes	2026-12
+dominl	31	4.94870+		Yanis Gomes	2026-10
+dominl	32-37	5	5
+dominl	38	5.35269+		Yanis Gomes	2026-12
+dominl	39	5.43782+		Yanis Gomes	2026-12
+dominl	40-42	11/2	5.5+
+dominl	43	5.75916+		Yanis Gomes	2026-12
+dominl	44	16/3+sqrt(2)/3	5.80473+	Yanis Gomes	2026-12
+dominl	45	5.88921+		Yanis Gomes	2026-12
+dominl	46	5.99576+		Yanis Gomes	2026-10
+dominl	47-54	6	6
+dominoct	1	3-3/sqrt(2)	0.87867+
+dominoct	2	sqrt(4-2*sqrt(2))	1.08239+
+dominoct	3	sqrt(5-sqrt(2)-sqrt(8*sqrt(2)-9))	1.43690+	Maurizio Morandi	2026-05
+dominoct	4	1.57337+		Maurizio Morandi	2026-05
+dominoct	5	1.71644+		Jonathan Viquerat	2026-06
+dominoct	6	sqrt(6-sqrt(2)-sqrt(20*sqrt(2)-26))	1.75339+	Maurizio Morandi	2026-05
+dominoct	7	2.00513+		Joshua Wolk	2026-09
+dominoct	8	5*(sqrt(2)-1)	2.07106+
+dominoct	9	2.19803+		Jonathan Viquerat	2026-06
+dominoct	10	2.32394+		Jonathan Viquerat	2026-06
+dominoct	11	2.44910+		Aapo Lipponen	2026-10
+dominoct	12	6*(sqrt(2)-1)	2.48528+
+dominoct	13	2.56542+		Joshua Wolk	2026-09
+dominoct	14	2.67691+		Joshua Wolk	2026-09
+dominoct	15	2.78488+		Joshua Wolk	2026-09
+dominoct	16	2*sqrt(5-sqrt(2)-sqrt(8*sqrt(2)-9))	2.87381+	Maurizio Morandi	2026-06
+dominoct	17	2.91994+		Joshua Wolk	2026-09
+dominoct	18	2.98881+		Joshua Wolk	2026-09
+dominoct	19	3.07779+		Joshua Wolk	2026-09
+dominoct	20	3.16170+		Pierre Letang	2026-11
+dominoct	21	3.24340+		Yanis Gomes	2026-12
+dominoct	22	8*(sqrt(2)-1)	3.31370+	Maurizio Morandi	2026-07
+dominoct	23	3.31787+		Yanis Gomes	2026-10
+dominoct	24	3.38301+		Joshua Wolk	2026-09
+dominoct	25	3.47275+		Joshua Wolk	2026-09
+dominoct	26	2*sqrt(6-sqrt(2)-sqrt(20*sqrt(2)-26))	3.50679+	Maurizio Morandi	2026-07
+dominoct	27	10-9/sqrt(2)	3.63603+	Maurizio Morandi	2026-07
+dominoct	28	3.69475+		Yanis Gomes	2026-12
+dominoct	29	3.73084+		Yanis Gomes	2026-12
+dominoct	30	3.77456+		Joshua Wolk	2026-09
+dominoct	31	3.80663+		Aapo Lipponen	2026-07
+dominoct	32	3.88423+		Joshua Wolk	2026-09
+dominoct	33	3.96271+		Yanis Gomes	2026-12
+dominoct	34	4.03336+		Yanis Gomes	2026-12
+dominoct	35	4.09309+		Joshua Wolk	2026-09
+dominoct	36	4.14177+		Yanis Gomes	2026-10
+dominoct	37-38	4.14213+
+dominoct	39	4.25853+		Yanis Gomes	2026-12
+dominoct	40	4.32823+		Yanis Gomes	2026-12
+dominoct	41	4.40370+		Yanis Gomes	2026-12
+dominoct	42	4.47111+		Yanis Gomes	2026-12
+dominoct	43	4.51632+		Yanis Gomes	2026-12
+dominoct	44	4.55634+		Yanis Gomes	2026-10
+dominoct	45	11*sqrt(2)-11	4.55634+	Yanis Gomes	2026-12
+dominoct	46	4.59141+		Yanis Gomes	2026-12
+dominoct	47	4.63663+		Yanis Gomes	2026-12
+dominoct	48	4.70411+		Yanis Gomes	2026-12
+dominoct	49	4.78303+		Yanis Gomes	2026-12
+dominoct	50	4.83611+		Yanis Gomes	2026-12
+dominpen	1	sqrt(5)-2+4*sqrt(1-2*sqrt(5)/5)	1.53574+
+dominpen	2	1.86166+		Aapo Lipponen	2026-07
+dominpen	3	2.31933+		Jonathan Viquerat	2026-05	Rowan Jones	2026-09	Proved optimal to the accuracy shown.
+dominpen	4	2.58859+		Jonathan Viquerat	2026-05
+dominpen	5	2.80725+		Jonathan Viquerat	2026-05
+dominpen	6	2.98883+		Jonathan Viquerat	2026-05
+dominpen	7	3.24589+		Jonathan Viquerat	2026-05
+dominpen	8	3.49269+		Jonathan Viquerat	2026-05
+dominpen	9	3.65962+		Aapo Lipponen	2026-10
+dominpen	10	3.82222+		Joshua Wolk	2026-09
+dominpen	11	3-sqrt(5)+((11-sqrt(5))/2)*sqrt(5-2*sqrt(5))	3.94761+	Jonathan Viquerat	2026-05
+dominpen	12	4.13406+		Joshua Wolk	2026-09
+dominpen	13	4.26134+		Yanis Gomes	2026-12
+dominpen	14	4.48994+		Joshua Wolk	2026-09
+dominpen	15	4.57471+		Joshua Wolk	2026-09
+dominpen	16	4.72864+		Joshua Wolk	2026-09
+dominpen	17	4.82560+		Rowan Jones	2026-10
+dominpen	18	4.94576+		Joshua Wolk	2026-09
+dominpen	19	5.09388+		Yanis Gomes	2026-12
+dominpen	20	5.20850+		Joshua Wolk	2026-09
+dominpen	21	5.33385+		Joshua Wolk	2026-09
+dominpen	22	5.48283+		Joshua Wolk	2026-09
+dominpen	23	5.59617+		Joshua Wolk	2026-09
+dominpen	24	5.70084+		Yanis Gomes	2026-12
+dominpen	25	5.81672+		Yanis Gomes	2026-12
+dominpen	26	5.89315+		Yanis Gomes	2026-12
+dominpen	27	5.98615+		Joshua Wolk	2026-09
+dominpen	28	6.08013+		Yanis Gomes	2026-12
+dominpen	29	6.19890+		Yanis Gomes	2026-12
+dominpen	30	6.28788+		Yanis Gomes	2026-12
+dominpen	31	6.41874+		Yanis Gomes	2026-12
+dominpen	32	6.51393+		Yanis Gomes	2026-12
+dominpen	33	6.60364+		Yanis Gomes	2026-12
+dominpen	34	6.69231+		Yanis Gomes	2026-12
+dominpen	35	6.78693+		Yanis Gomes	2026-12
+dominpen	36	3-sqrt(5)+sqrt(2210-922*sqrt(5))/2	6.85378+	Yanis Gomes	2026-12
+dominpen	37	6.94563+		Yanis Gomes	2026-12
+dominpen	38	7.03755+		Joshua Wolk	2026-09
+dominpen	39	7.13951+		Yanis Gomes	2026-12
+dominpen	40	7.20394+		Yanis Gomes	2026-12
+dominpen	41	7.27109+		Yanis Gomes	2026-12
+dominpen	42	7.40789+		Yanis Gomes	2026-12
+dominpen	43	7.49841+		Yanis Gomes	2026-12
+dominpen	44	7.57426+		Yanis Gomes	2026-12
+dominpen	45	7.66003+		Yanis Gomes	2026-12
+dominpen	46	7.72205+		Yanis Gomes	2026-12
+dominpen	47	7.81351+		Yanis Gomes	2026-12
+dominpen	48	7.86573+		Yanis Gomes	2026-12
+dominpen	49	7.94352+		Yanis Gomes	2026-12
+dominpen	50	8.02412+		Yanis Gomes	2026-12
+dominsqu	1-2	2	2
+dominsqu	3-4	3	3
+dominsqu	5	2+5*sqrt(2)/4	3.76776+	Jonathan Viquerat	2026-05
+dominsqu	6-8	4	4
+dominsqu	9	4.86784+		Aapo Lipponen	2026-07
+dominsqu	10-12	5	5
+dominsqu	13	5+1/sqrt(2)	5.70710+	Jonathan Viquerat	2026-05
+dominsqu	14	3+2*sqrt(2)	5.82842+	Maurizio Morandi	2026-06
+dominsqu	15-18	6	6
+dominsqu	19	47/7	6.71428+	Maurizio Morandi	2026-06
+dominsqu	20	(9+sqrt(23))/2	6.89791+	Joshua Wolk	2026-09
+dominsqu	21-24	7	7
+dominsqu	25	5+sqrt(7)	7.64575+	Joshua Wolk	2026-09
+dominsqu	26	7.78498+		Yanis Gomes	2026-12
+dominsqu	27	7.92735+		Yanis Gomes	2026-12
+dominsqu	28-32	8	8
+dominsqu	33	8+1/sqrt(2)	8.70710+	Joshua Wolk	2026-09
+dominsqu	34	(15+sqrt(7))/2	8.82287+	Grigory Merzon	2026-10
+dominsqu	35	8.95027+		Grigory Merzon	2026-10
+dominsqu	36-40	9	9
+dominsqu	41	3*(5+sqrt(2))/2	9.62132+	Joshua Wolk	2026-09
+dominsqu	42	9+1/sqrt(2)	9.70710+	Grigory Merzon	2026-10
+dominsqu	43	650/71-23*sqrt(6)/71+sqrt(4076+2902*sqrt(6))/71	9.85095+	Yanis Gomes	2026-12
+dominsqu	44	9.96212+		Grigory Merzon	2026-10
+dominsqu	45-50	10	10
+domintan	1	2*sqrt(2)	2.82842+
+domintan	2	1+2*sqrt(2)	3.82842+
+domintan	3	3*sqrt(2)	4.24264+
+domintan	4	2+2*sqrt(2)	4.82842+	Erich Friedman	2026-05
+domintan	5	1+3*sqrt(2)	5.24264+	Erich Friedman	2026-05
+domintan	6	4*sqrt(2)	5.65685+
+domintan	7	2+3*sqrt(2)	6.24264+	Jonathan Viquerat	2026-05
+domintan	8	5+sqrt(2)	6.41421+	Erich Friedman	2026-05
+domintan	9	4+2*sqrt(2)	6.82842+	Erich Friedman	2026-05
+domintan	10	5*sqrt(2)	7.07106+
+domintan	11	6+sqrt(2)	7.41421+	Jonathan Viquerat	2026-05
+domintan	12	5+2*sqrt(2)	7.82842+	Jonathan Viquerat	2026-05
+domintan	13	8	8	Erich Friedman	2026-05
+domintan	14	4+3*sqrt(2)	8.24264+	Maurizio Morandi	2026-05
+domintan	15	6*sqrt(2)	8.48528+
+domintan	16	6+2*sqrt(2)	8.82842+	Erich Friedman	2026-05
+domintan	17	9	9	Maurizio Morandi	2026-05
+domintan	18	5+3*sqrt(2)	9.24264+	Maurizio Morandi	2026-05
+domintan	19	1+6*sqrt(2)	9.48528+	Maurizio Morandi	2026-05
+domintan	20	9.80252+		Yanis Gomes	2026-12
+domintan	21	7*sqrt(2)	9.89949+	Joshua Wolk	2026-09
+domintan	22	3+5*sqrt(2)		Joshua Wolk	2026-09
+domintan	23	9+sqrt(2)	10.41421+	Joshua Wolk	2026-09
+domintan	24	10.56745+		Yanis Gomes	2026-12
+domintan	25	8+2*sqrt(2)	10.82842+	Joshua Wolk	2026-09
+domintan	26	10.99322+		Joshua Wolk	2026-09
+domintan	27	4+5*sqrt(2)	11.07106+	Maurizio Morandi	2026-09
+domintan	28	8*sqrt(2)
+domintan	29	11.48528+		Joshua Wolk	2026-09
+domintan	30	11.81374+		Yanis Gomes	2026-12
+domintan	31	2+7*sqrt(2)	11.89949+	Joshua Wolk	2026-09
+domintan	32	12.05696+		Joshua Wolk	2026-09
+domintan	33	8+3*sqrt(2)	12.24264+	Joshua Wolk	2026-09
+domintan	34	11+sqrt(2)	12.41421+	Joshua Wolk	2026-09
+domintan	35	12.59110+		Yanis Gomes	2026-12
+domintan	36	9*sqrt(2)	12.72792+
+domintan	37	3+7*sqrt(2)	12.89949+	Maurizio Morandi	2026-09
+domintan	38	13.05696+		Joshua Wolk	2026-09
+domintan	39	9+3*sqrt(2)	13.24264+	Joshua Wolk	2026-09
+domintan	40	12+sqrt(2)	13.41421+	Joshua Wolk	2026-09
+domintan	41	(82+27*sqrt(2)+14*sqrt(3*sqrt(2)-3))/10	13.57900+	Yanis Gomes	2026-12
+domintan	42	1+9*sqrt(2)	13.72792+	Joshua Wolk	2026-09
+domintan	43	13.89228+		Yanis Gomes	2026-12
+domintan	44	14	14	Oihan Barreneche	2026-10
+domintan	45	10*sqrt(2)
+domintan	46	3+8*sqrt(2)	14.31370+	Maurizio Morandi	2026-09
+domintan	47	14.43502+		Yanis Gomes	2026-12
+domintan	48	14.63222+		Oihan Barreneche	2026-10
+domintan	49	12+2*sqrt(2)		Joshua Wolk	2026-09
+domintan	50	21/sqrt(2)	14.84924+	Yanis Gomes	2026-12
+domintri	1	2+2/sqrt(3)	3.15470+
+domintri	2-3	2+4/sqrt(3)	4.30940+
+domintri	4	5.38188+		Jonathan Viquerat	2026-04
+domintri	5	2+2*sqrt(3)	5.46410+	Jonathan Viquerat	2026-04
+domintri	6	4+4/sqrt(3)	6.30940+	Jonathan Viquerat	2026-04
+domintri	7	6.61394+		Aapo Lipponen	2026-07
+domintri	8	6+2/sqrt(3)	7.15470+	Jonathan Viquerat	2026-04
+domintri	9	5+4/sqrt(3)	7.30940+	Jonathan Viquerat	2026-04
+domintri	10	3+8/sqrt(3)	7.61880+	Bhavithran Ananthan	2026-07
+domintri	11	7+2/sqrt(3)	8.15470+	Jonathan Viquerat	2026-04
+domintri	12	6+4/sqrt(3)	8.30940+	Jonathan Viquerat	2026-04
+domintri	13	4+8/sqrt(3)	8.61880+	Bhavithran Ananthan	2026-07
+domintri	14	3+10/sqrt(3)	8.77350+	Maurizio Morandi	2026-04
+domintri	15	7+4/sqrt(3)	9.30940+	Jonathan Viquerat	2026-04
+domintri	16	6+2*sqrt(3)	9.46410+	Maurizio Morandi	2026-04
+domintri	17	4+10/sqrt(3)	9.77350+	Jonathan Viquerat	2026-04
+domintri	18	3+4*sqrt(3)	9.92820+	Jonathan Viquerat	2026-04
+domintri	19	8+4/sqrt(3)	10.30940+	Jonathan Viquerat	2026-04
+domintri	20	7+2*sqrt(3)	10.46410+	Maurizio Morandi	2026-04
+domintri	21	6+8/sqrt(3)	10.61880+	Yanis Gomes	2026-10
+domintri	22	4*(1+sqrt(3))	10.92820+	Maurizio Morandi	2026-04
+domintri	23	10+2/sqrt(3)	11.15470+	Maurizio Morandi	2026-04
+domintri	24	9+4/sqrt(3)	11.30940+	Maurizio Morandi	2026-04
+domintri	25	7+8/sqrt(3)	11.61880+	Maurizio Morandi	2026-06
+domintri	26	11.77350+		Joshua Wolk	2026-09
+domintri	27	11.92820+		Joshua Wolk	2026-09
+domintri	28	12.23760+		Joshua Wolk	2026-09
+domintri	29	12.30940+		Joshua Wolk	2026-09
+domintri	30	12.61880+		Joshua Wolk	2026-09
+domintri	31	12.77350+		Joshua Wolk	2026-09
+domintri	32	13.05546+		Yanis Gomes	2026-12
+domintri	33	5+14/sqrt(3)	13.08290+	Yanis Gomes	2026-10
+domintri	34	13.33849+		Yanis Gomes	2026-10
+domintri	35	13.46410+		Joshua Wolk	2026-09
+domintri	36	13.77350+		Joshua Wolk	2026-09
+domintri	37	13.92820+		Joshua Wolk	2026-09
+domintri	38	6+14*sqrt(3)/3	14.08290+	Yanis Gomes	2026-12
+domintri	39	5+16/sqrt(3)	14.23760+	Yanis Gomes	2026-10
+domintri	40	14.39133+		Yanis Gomes	2026-12
+domintri	41	3+20/sqrt(3)	14.54700+	Yanis Gomes	2026-12
+domintri	42	14.64802+		Yanis Gomes	2026-10
+domintri	43	14.92820+		Joshua Wolk	2026-09
+domintri	44	15.08290+		Joshua Wolk	2026-09
+domintri	45	6+16/sqrt(3)	15.23760+	Yanis Gomes	2026-10
+domintri	46	5+6*sqrt(3)	15.39230+	Yanis Gomes	2026-12
+domintri	47	15.59179+		Yanis Gomes	2026-12
+domintri	48	3+22/sqrt(3)	15.70170+	Yanis Gomes	2026-10
+domintri	49	15.81174+		Yanis Gomes	2026-12
+domintri	50	8+14/sqrt(3)	16.08290+	Yanis Gomes	2026-12
+hexincir	1	1	1
+hexincir	2	sqrt(13)/2	1.802+
+hexincir	3	2	2
+hexincir	4	(21-sqrt(145))/4	2.239+	Maurizio Morandi	2026-03
+hexincir	5	sqrt(7/2+sqrt(5)/10+sqrt(3+6/sqrt(5)))	2.47134+	Maurizio Morandi	2026-03
+hexincir	6-7	sqrt(7)	2.645+
+hexincir	8	2.984+		Maurizio Morandi	2026-03
+hexincir	9	3.301+		Maurizio Morandi	2026-03
+hexincir	10	3.48172+		Jake Loyd	2026-06
+hexincir	11	3.59003+		Jake Loyd	2026-06
+hexincir	12	sqrt(13)	3.605+	Maurizio Morandi	2026-03
+hexincir	13	3.82289+		Jake Loyd	2026-06
+hexincir	14	3.87755+		Jake Loyd	2026-06
+hexincir	15	4.08153+		Aapo Lipponen	2026-10
+hexincir	16	4.13960+		Jake Loyd	2026-06
+hexincir	17	4.30158+		Jake Loyd	2026-06
+hexincir	18-19	sqrt(19)	4.35889+
+hexincir	20	4.62526+		Yanis Gomes	2026-10
+hexincir	21	4.68305+		Jake Loyd	2026-06
+hexincir	22	4.89204+		Jake Loyd	2026-06
+hexincir	23	4.98608+		Jake Loyd	2026-06
+hexincir	24	5.08385+		Joshua Wolk	2026-09
+hexincir	25	5.18803+		Yanis Gomes	2026-10
+hexincir	26	5.25746+		Haowei Lin	2026-06
+hexincir	27	5.28167+		Haowei Lin	2026-06
+hexincir	28	5.40413+		Joshua Wolk	2026-09
+hexincir	29	5.51356+		Beppe Björkland	2026-10
+hexincir	30	5.56425+		Joshua Wolk	2026-09
+hexincir	31	5.56776+		Joshua Wolk	2026-09
+hexincir	32	5.73225+		Joshua Wolk	2026-09
+hexincir	33	5.81006+		Beppe Björkland	2026-10
+hexincir	34	5.88849+		Joshua Wolk	2026-09
+hexincir	35	6.00083+		Yanis Gomes	2026-10
+hexincir	36	6.08137+		Beppe Björkland	2026-10
+hexincir	37	6.08276+
+hexincir	38	6.26102+		Joshua Wolk	2026-09
+hexincir	39	6.31089+		Joshua Wolk	2026-09
+hexincir	40	6.39322+		Yanis Gomes	2026-10
+hexincir	41	6.46920+		Joshua Wolk	2026-09
+hexincir	42	6.55673+		Beppe Björkland	2026-10
+hexincir	43	6.61749+		Yanis Gomes	2026-12
+hexincir	44	6.66848+		Joshua Wolk	2026-09
+hexincir	45	6.73801+		Joshua Wolk	2026-09
+hexincir	46	6.80188+		Joshua Wolk	2026-09
+hexincir	47	6.91030+		Beppe Björkland	2026-10
+hexincir	48	6.96072+		Joshua Wolk	2026-09
+hexincir	49	7.04205+		Beppe Björkland	2026-10
+hexincir	50	7.08206+		Beppe Björkland	2026-10
+hexindom	1	sqrt(3)	1.73205+
+hexindom	2	1.8946+		Jonathan Viquerat	2026-04
+hexindom	3	6-2*sqrt(3)	2.53589+	Jonathan Viquerat	2026-04
+hexindom	4	22-11*sqrt(3)	2.94744+	Jonathan Viquerat	2026-04
+hexindom	5	3.24870+		Yanis Gomes	2026-10
+hexindom	6	21*(15-2*sqrt(3))/71	3.41202+	Jonathan Viquerat	2026-04
+hexindom	7	3.48722+		Bhavithran Ananthan	2026-07
+hexindom	8	3.6906+		Jonathan Viquerat	2026-04
+hexindom	9	(36+5*sqrt(3))/11	4.06002+	Jonathan Viquerat	2026-04
+hexindom	10	9*(2*sqrt(3)-3)	4.17691+	Jonathan Viquerat	2026-04
+hexindom	11	4.5036+		Jonathan Viquerat	2026-04
+hexindom	12	41*(18-5*sqrt(3))/83	4.6136+	Jonathan Viquerat	2026-04
+hexindom	13	4.8137+		Jonathan Viquerat	2026-04
+hexindom	14	25*(6-sqrt(3))/22	4.84994+	Jonathan Viquerat	2026-04
+hexindom	15	56*(27-4*sqrt(3))/227	4.95163+	Jonathan Viquerat	2026-04
+hexindom	16-17	3*sqrt(3)	5.19615+
+hexindom	18	31*(4-sqrt(3))/13	5.40818+	Jonathan Viquerat	2026-04
+hexindom	19	5.65220+		Joshua Wolk	2026-09
+hexindom	20	5.8012+		Jonathan Viquerat	2026-04
+hexindom	21	5.85640+		Thomas Greenleaf	2026-06
+hexindom	22	6.06942+		Aapo Lipponen	2026-10
+hexindom	23	6.18125+		Joshua Wolk	2026-09
+hexindom	24	6.19594+		Joshua Wolk	2026-09
+hexindom	25	477/46-53*sqrt(3)/23	6.37831+	Yanis Gomes	2026-10
+hexindom	26	6.40192+		Joshua Wolk	2026-09
+hexindom	27	6.49866+		Joshua Wolk	2026-09
+hexindom	28	1391/157-214*sqrt(3)/157	6.49898+	Yanis Gomes	2026-10
+hexindom	29	6.83667+		Joshua Wolk	2026-09
+hexindom	30	6.92820+		Joshua Wolk	2026-09
+hexindom	31	6.95439+		Yanis Gomes	2026-10
+hexindom	32	6.98004+		Joshua Wolk	2026-09
+hexindom	33	7.24872+		Joshua Wolk	2026-09
+hexindom	34	7.42551+		Yanis Gomes	2026-12
+hexindom	35	172/13-43*sqrt(3)/13	7.50167+	Yanis Gomes	2026-10
+hexindom	36	7.55423+		Yanis Gomes	2026-10
+hexindom	37	7.70206+		Joshua Wolk	2026-09
+hexindom	38	1512/131-288*sqrt(3)/131	7.73411+	Yanis Gomes	2026-10
+hexindom	39	329*sqrt(3)/37-282/37	7.77958+	Yanis Gomes	2026-10
+hexindom	40	7.78193+		Joshua Wolk	2026-09
+hexindom	41	7.94217+		Yanis Gomes	2026-10
+hexindom	42	7.94895+		Joshua Wolk	2026-09
+hexindom	43	7.95390+		Joshua Wolk	2026-09
+hexindom	44	8.15857+		Joshua Wolk	2026-09
+hexindom	45	368*sqrt(3)/61-138/61	8.18679+	Yanis Gomes	2026-10
+hexindom	46	8.47613+		Yanis Gomes	2026-10
+hexindom	47	8.60495+		Joshua Wolk	2026-09
+hexindom	48-50	8.66025+		Joshua Wolk	2026-09
+hexinhex	1	1	1
+hexinhex	2-3	2	2
+hexinhex	4	7/3	2.333+
+hexinhex	5	8/3	2.666+	Erich Friedman	2015-03
+hexinhex	6-7	5/sqrt(3)	2.886+	Maurizio Morandi	2015-04
+hexinhex	8	(51+5*sqrt(3))/18	3.314+	Maurizio Morandi	2015-04
+hexinhex	9	(24+5*sqrt(3))/9	3.628+	Maurizio Morandi	2015-04
+hexinhex	10	2+sqrt(3)	3.732+	Maurizio Morandi	2015-04
+hexinhex	11	3.92450+		Johann Schellhorn	2025-07
+hexinhex	12	3.94164+		Alpha Evolve	2025-05
+hexinhex	13	4	4
+hexinhex	14	4.26899+		Dominik Kamp	2026-04
+hexinhex	15	4.44727+		Alex Kravatsky et al.	2026-02
+hexinhex	16	4.52745+		Aapo Lipponen	2026-10
+hexinhex	17	4.6136+		Alex Kravatsky et al.	2026-02
+hexinhex	18-19	8/sqrt(3)	4.618+	Maurizio Morandi	2015-04
+hexinhex	20-21	5	5
+hexinhex	22	(39+8*sqrt(3))/10	5.285+	Maurizio Morandi	2015-04
+hexinhex	23	5.39998+		Jonathan Viquerat	2026-06
+hexinhex	24	19*sqrt(3)/6	5.484+	Maurizio Morandi	2015-04
+hexinhex	25	5.62390+		Alex Kravatsky et al.	2026-02
+hexinhex	26	5.70971+		Aapo Lipponen	2026-10
+hexinhex	27	5.71414+		Aapo Lipponen	2026-10
+hexinhex	28	5.90893+		Alex Kravatsky et al.	2026-02
+hexinhex	29	5.99893+		Beppe Björkland	2026-10
+hexinhex	30-31	6	6
+hexinhex	32	6.26029+		Joshua Wolk	2026-09
+hexinhex	33	6.26579+		Aapo Lipponen	2026-10
+hexinhex	34	6.34891+		Joshua Wolk	2026-09
+hexinhex	35-37	6.35085+		Joshua Wolk	2026-09
+hexinhex	38	6.76328+		Joshua Wolk	2026-09
+hexinhex	39	6.92145+		Joshua Wolk	2026-09
+hexinhex	40	6.96222+		Yanis Gomes	2026-10
+hexinhex	41-43	7	7
+hexinhex	44	25*sqrt(3)/6	7.21687+	Yanis Gomes	2026-10
+hexinhex	45	7.37360+		Joshua Wolk	2026-09
+hexinhex	46	7.41708+		Joshua Wolk	2026-09
+hexinhex	47	7.46477+		Joshua Wolk	2026-09
+hexinhex	48	7.46748+		Joshua Wolk	2026-09
+hexinhex	49	7.62458+		Yanis Gomes	2026-10
+hexinhex	50	7.71829+		Beppe Björkland	2026-10
+hexinl	1	1.57829+
+hexinl	2	sqrt(3)	1.73205+
+hexinl	3	1.88648+		Jonathan Viquerat	2026-06
+hexinl	4	2.41071+		Aapo Lipponen	2026-10
+hexinl	5	2.59807+		Jonathan Viquerat	2026-06
+hexinl	6	2.90072+		Jonathan Viquerat	2026-06
+hexinl	7	3.08493+		Jonathan Viquerat	2026-06
+hexinl	8	3.26559+		Jonathan Viquerat	2026-06
+hexinl	9	3.39529+		Joshua Wolk	2026-09
+hexinl	10	2*sqrt(3)	3.46410+
+hexinl	11	3.48851+		Jonathan Viquerat	2026-06
+hexinl	12	3.68106+		Jonathan Viquerat	2026-06
+hexinl	13	3.94486+		Jonathan Viquerat	2026-06
+hexinl	14	4.09579+		Jonathan Viquerat	2026-06
+hexinl	15	4.21337+		Joshua Wolk	2026-09
+hexinl	16	4.27526+		Jonathan Viquerat	2026-06
+hexinl	17	4.51226+		Joshua Wolk	2026-09
+hexinl	18	4.59396+		Aapo Lipponen	2026-10
+hexinl	19	4.69890+		Joshua Wolk	2026-09
+hexinl	20	4.75480+		Jonathan Viquerat	2026-06
+hexinl	21	4.90086+		Joshua Wolk	2026-09
+hexinl	22	4.93140+		Joshua Wolk	2026-09
+hexinl	23	4.99002+		Joshua Wolk	2026-09
+hexinl	24	5.08771+		Joshua Wolk	2026-09
+hexinl	25	5.19615+		Joshua Wolk	2026-09
+hexinl	26	5.31641+		Joshua Wolk	2026-09
+hexinl	27	5.38878+		Joshua Wolk	2026-09
+hexinl	28	5.55577+		Joshua Wolk	2026-09
+hexinl	29	5.62693+		Joshua Wolk	2026-09
+hexinl	30	5.76090+		Joshua Wolk	2026-09
+hexinl	31	5.81048+		Joshua Wolk	2026-09
+hexinl	32	5.90896+		Joshua Wolk	2026-09
+hexinl	33	5.97335+		Joshua Wolk	2026-09
+hexinl	34	6.07748+		Joshua Wolk	2026-09
+hexinl	35	6.16283+		Joshua Wolk	2026-09
+hexinl	36	927/92-103*sqrt(3)/46	6.19779+	Yanis Gomes	2026-10
+hexinl	37	6.29680+		Joshua Wolk	2026-09
+hexinl	38	6.33974+		Joshua Wolk	2026-09
+hexinl	39	6.41258+		Yanis Gomes	2026-10
+hexinl	40	6.48338+		Yanis Gomes	2026-10
+hexinl	41	6.49866+		Joshua Wolk	2026-09
+hexinl	42	6.62245+		Yanis Gomes	2026-12
+hexinl	43	6.69371+		Yanis Gomes	2026-12
+hexinl	44	6.79193+		Joshua Wolk	2026-09
+hexinl	45	6.88412+		Joshua Wolk	2026-09
+hexinl	46	6.92820+		Joshua Wolk	2026-09
+hexinl	47	52-26*sqrt(3)	6.96667+	Yanis Gomes	2026-12
+hexinl	48	6.97830+		Joshua Wolk	2026-09
+hexinl	49	7.15155+		Joshua Wolk	2026-09
+hexinl	50	7.23746+		Yanis Gomes	2026-12
+hexinoct	1	0.82133+
+hexinoct	2	2*sqrt(3)/(1+sqrt(2))	1.43487+
+hexinoct	3	3+2*sqrt(6)-2*sqrt(2)-2*sqrt(3)	1.60645+	Jonathan Viquerat	2026-05
+hexinoct	4	1.75630+		Jonathan Viquerat	2026-05
+hexinoct	5	1.98707+		Jonathan Viquerat	2026-05
+hexinoct	6	2.16435+		Nicolas Campailla	2026-05
+hexinoct	7	2.18284+		Jonathan Viquerat	2026-05
+hexinoct	8	2.40792+		Jonathan Viquerat	2026-05
+hexinoct	9	2.62665+		Jonathan Viquerat	2026-05
+hexinoct	10	2.74238+		Jonathan Viquerat	2026-05
+hexinoct	11	4*sqrt(3)/(1+sqrt(2))	2.86975+	Jonathan Viquerat	2026-05
+hexinoct	12	2.92138+		Aapo Lipponen	2026-10
+hexinoct	13	3.07201+		Jonathan Viquerat	2026-05
+hexinoct	14	3.13475+		Jonathan Viquerat	2026-05
+hexinoct	15	3.28379+		Timo Berthold et al.	2026-05
+hexinoct	16	3.37007+		Timo Berthold et al.	2026-05
+hexinoct	17	3.47655+		Jake Loyd	2026-06
+hexinoct	18	3.56008+		Timo Berthold et al.	2026-05
+hexinoct	19	5*sqrt(3)/(1+sqrt(2))	3.58719+	Jonathan Viquerat	2026-05
+hexinoct	20	3.72603+		Joshua Wolk	2026-09
+hexinoct	21	3.80996+		Joshua Wolk	2026-09
+hexinoct	22	3.91910+		Joshua Wolk	2026-09
+hexinoct	23	3.98423+		Yanis Gomes	2026-10
+hexinoct	24	4.05051+		Joshua Wolk	2026-09
+hexinoct	25	4.10656+		Joshua Wolk	2026-09
+hexinoct	26	4.18241+		Joshua Wolk	2026-09
+hexinoct	27	4.27772+		Joshua Wolk	2026-09
+hexinoct	28	4.33169+		Joshua Wolk	2026-09
+hexinoct	29	4.42547+		Joshua Wolk	2026-09
+hexinoct	30	4.46415+		Yanis Gomes	2026-12
+hexinoct	31	4.57396+		Joshua Wolk	2026-09
+hexinoct	32	4.63613+		Joshua Wolk	2026-09
+hexinoct	33	4.68415+		Aapo Lipponen	2026-10
+hexinoct	34	4.75153+		Joshua Wolk	2026-09
+hexinoct	35	4.81554+		Joshua Wolk	2026-09
+hexinoct	36	4.88533+		Yanis Gomes	2026-10
+hexinoct	37	4.96713+		Beppe Björkland	2026-10
+hexinoct	38	5.00301+		Joshua Wolk	2026-09
+hexinoct	39	5.06730+		Jonathan Gunawan	2026-12
+hexinoct	40	5.12027+		Joshua Wolk	2026-09
+hexinoct	41	5.19962+		Joshua Wolk	2026-09
+hexinoct	42	5.25700+		Joshua Wolk	2026-09
+hexinoct	43	5.31518+		Yanis Gomes	2026-10
+hexinoct	44	5.34048+		Joshua Wolk	2026-09
+hexinoct	45	5.39089+		Joshua Wolk	2026-09
+hexinoct	46	5.46112+		Beppe Björkland	2026-10
+hexinoct	47	5.53165+		Yanis Gomes	2026-10
+hexinoct	48	5.56468+		Yanis Gomes	2026-10
+hexinoct	49	5.64565+		Joshua Wolk	2026-09
+hexinoct	50	5.70090+		Joshua Wolk	2026-09
+hexinpen	1	1.39538+
+hexinpen	2	2.46585+		Jonathan Viquerat	2026-05
+hexinpen	3	2.74282+		Ethan Riddle	2026-05
+hexinpen	4	3.01521+		Bhavithran Ananthan	2026-07
+hexinpen	5	3.21972+		Aristotle Papowitz	2026-07
+hexinpen	6	3.54952+		Jonathan Viquerat	2026-05
+hexinpen	7	3.79749+		Jonathan Viquerat	2026-05
+hexinpen	8	4.14916+		Bhavithran Ananthan	2026-07
+hexinpen	9	4.34314+		Jonathan Viquerat	2026-05
+hexinpen	10	4.55810+		Jonathan Viquerat	2026-05
+hexinpen	11	4.71959+		Bhavithran Ananthan	2026-07
+hexinpen	12	4.91850+		Jonathan Viquerat	2026-05
+hexinpen	13	5.10107+		Bhavithran Ananthan	2026-07
+hexinpen	14	5.29198+		Jake Loyd	2026-06
+hexinpen	15	5.41337+		Jake Loyd	2026-06
+hexinpen	16	5.61408+		Aapo Lipponen	2026-10
+hexinpen	17	5.82103+		Jake Loyd	2026-06
+hexinpen	18	5.94471+		Jonathan Viquerat	2026-05
+hexinpen	19	6.10976+		Aapo Lipponen	2026-10
+hexinpen	20	6.24666+		Aapo Lipponen	2026-10
+hexinpen	21	6.39213+		Yanis Gomes	2026-10
+hexinpen	22	6.53471+		Aapo Lipponen	2026-10
+hexinpen	23	6.66271+		Jake Loyd	2026-06
+hexinpen	24	6.77465+		Aapo Lipponen	2026-10
+hexinpen	25	6.89098+		Bhavithran Ananthan	2026-07
+hexinpen	26	7.04732+		Joshua Wolk	2026-09
+hexinpen	27	7.15176+		Joshua Wolk	2026-09
+hexinpen	28	7.24760+		Yanis Gomes	2026-10
+hexinpen	29	7.37819+		Joshua Wolk	2026-09
+hexinpen	30	7.45985+		Aristotle Papowitz	2026-07
+hexinpen	31	7.63254+		Jonathan Viquerat	2026-08
+hexinpen	32	7.76407+		Joshua Wolk	2026-09
+hexinpen	33	7.87345+		Joshua Wolk	2026-09
+hexinpen	34	7.97409+		Yanis Gomes	2026-10
+hexinpen	35	8.09708+		Joshua Wolk	2026-09
+hexinpen	36	8.21782+		Beppe Björkland	2026-10
+hexinpen	37	8.32409+		Joshua Wolk	2026-09
+hexinpen	38	8.41316+		Joshua Wolk	2026-09
+hexinpen	39	8.50595+		Joshua Wolk	2026-09
+hexinpen	40	8.61451+		Joshua Wolk	2026-09
+hexinpen	41	8.70242+		Joshua Wolk	2026-09
+hexinpen	42	8.80402+		Joshua Wolk	2026-09
+hexinpen	43	8.87601+		Joshua Wolk	2026-09
+hexinpen	44	8.98351+		Yanis Gomes	2026-10
+hexinpen	45	9.06730+		Yanis Gomes	2026-12
+hexinpen	46	9.17225+		Yanis Gomes	2026-10
+hexinpen	47	9.26611+		Joshua Wolk	2026-09
+hexinpen	48	9.32231+		Beppe Björkland	2026-10
+hexinpen	49	9.44600+		Joshua Wolk	2026-09
+hexinpen	50	9.55411+		Beppe Björkland	2026-12
+hexinsqu	1	(1+sqrt(3))/sqrt(2)	1.931+
+hexinsqu	2	(1+2*sqrt(3))/sqrt(2)	3.156+
+hexinsqu	3	9*(6-sqrt(3))/11	3.491+	Maurizio Morandi	2026-03
+hexinsqu	4	(7-sqrt(3))/sqrt(2)	3.725+	Maurizio Morandi	2026-03
+hexinsqu	5	7*(3-sqrt(3))/2	4.437+	Maurizio Morandi	2026-03
+hexinsqu	6	20*(9-2*sqrt(3))/23	4.813+	Maurizio Morandi	2026-03
+hexinsqu	7-8	3*sqrt(3)	5.196+
+hexinsqu	9	(13-3*sqrt(3))/sqrt(2)	5.518+	Maurizio Morandi	2026-03
+hexinsqu	10	6.10469+		Jonathan Viquerat	2026-04
+hexinsqu	11	6.33218+		Maksymilian Jankowski	2026-04
+hexinsqu	12	43*(5-sqrt(3))/22	6.387+	Maurizio Morandi	2026-03
+hexinsqu	13	6.75549+		Timo Berthold et al.	2026-05
+hexinsqu	14	4*sqrt(3)	6.928+
+hexinsqu	15	6.96367+		Maksymilian Jankowski	2026-04
+hexinsqu	16	(19-5*sqrt(3))/sqrt(2)	7.311+	Maurizio Morandi	2026-04
+hexinsqu	17	7.60383+		Maksymilian Jankowski	2026-04
+hexinsqu	18	32*(9-2*sqrt(3))/23	7.702+	Maurizio Morandi	2026-04
+hexinsqu	19	25*(3-sqrt(3))/4	7.924+	Maurizio Morandi	2026-04
+hexinsqu	20	74*(21-4*sqrt(3))/131	7.948+	Maurizio Morandi	2026-04
+hexinsqu	21	8.381+		Jonathan Viquerat	2026-04
+hexinsqu	22	8.56767+		Beppe Björkland	2026-10
+hexinsqu	23	5*sqrt(3)	8.660+	Jonathan Viquerat	2026-04
+hexinsqu	24	8.795+		Jonathan Viquerat	2026-04
+hexinsqu	25	30*(4*sqrt(3)-3)/13	9.065+	Jonathan Viquerat	2026-04
+hexinsqu	26	9.22075+		Joshua Wolk	2026-09
+hexinsqu	27	9.27733+		Bhavithran Ananthan	2026-07
+hexinsqu	28	45/2-15*sqrt(3)/2	9.50961+	Yanis Gomes	2026-10
+hexinsqu	29	9.51666+		Joshua Wolk	2026-09
+hexinsqu	30	185*sqrt(3)/22-111/22	9.51951+	Yanis Gomes	2026-10
+hexinsqu	31	9.99495+		Yanis Gomes	2026-10
+hexinsqu	32	10.17418+		Joshua Wolk	2026-09
+hexinsqu	33	10.33056+		Joshua Wolk	2026-09
+hexinsqu	34	10.39230+		Joshua Wolk	2026-09
+hexinsqu	35	10.56385+		Beppe Björkland	2026-10
+hexinsqu	36	10.76239+		Beppe Björkland	2026-10
+hexinsqu	37	51/2-17*sqrt(3)/2	10.77756+	Yanis Gomes	2026-10
+hexinsqu	38	10.83110+		Joshua Wolk	2026-09
+hexinsqu	39	10.84364+		Beppe Björkland	2026-10
+hexinsqu	40	48*sqrt(3)-72	11.13843+	Yanis Gomes	2026-10
+hexinsqu	41	11.18027+		Joshua Wolk	2026-09
+hexinsqu	42	11.20046+		Joshua Wolk	2026-09
+hexinsqu	43	11.60446+		Joshua Wolk	2026-09
+hexinsqu	44	11.75873+		Joshua Wolk	2026-09
+hexinsqu	45	11.90747+		Beppe Björkland	2026-10
+hexinsqu	46	12.03696+		Beppe Björkland	2026-12
+hexinsqu	47	12.12435+		Beppe Björkland	2026-10
+hexinsqu	48	6039/314-1281*sqrt(3)/314	12.16637+	Yanis Gomes	2026-10
+hexinsqu	49	12.34678+		Beppe Björkland	2026-10
+hexinsqu	50	12.36250+		Joshua Wolk	2026-09
+hexintan	1	3.15659+
+hexintan	2	4.46410+
+hexintan	3	4.94974+
+hexintan	4	5.75097+		Jonathan Viquerat	2026-05
+hexintan	5	6.50265+		Jonathan Viquerat	2026-05
+hexintan	6	6.74289+		Jonathan Viquerat	2026-05
+hexintan	7	7.39923+		Jonathan Viquerat	2026-05
+hexintan	8	7.83340+		Jonathan Viquerat	2026-05
+hexintan	9	8.28267+		Jonathan Viquerat	2026-05
+hexintan	10	8.53604+		Jonathan Viquerat	2026-05
+hexintan	11	9.06093+		Jonathan Viquerat	2026-05
+hexintan	12	9.41319+		Jonathan Viquerat	2026-05
+hexintan	13	9.70087+		Bhavithran Ananthan	2026-07
+hexintan	14	10.03836+		Jonathan Viquerat	2026-05
+hexintan	15	10.32919+		Jonathan Viquerat	2026-05
+hexintan	16	10.71239+		Yanis Gomes	2026-10
+hexintan	17	10.97884+		Jonathan Viquerat	2026-05
+hexintan	18	11.27247+		Yanis Gomes	2026-12
+hexintan	19	11.49001+		Yanis Gomes	2026-10
+hexintan	20	11.77041+		Jonathan Viquerat	2026-05
+hexintan	21	12.07183+		Joshua Wolk	2026-09
+hexintan	22	12.35653+		Yanis Gomes	2026-10
+hexintan	23	(252+74*sqrt(2)-15*sqrt(3)-sqrt(6))/26	12.62390+	Yanis Gomes	2026-12
+hexintan	24	12.77725+		Yanis Gomes	2026-12
+hexintan	25	13.08599+		Joshua Wolk	2026-09
+hexintan	26	13.27477+		Yanis Gomes	2026-10
+hexintan	27	13.51849+		Joshua Wolk	2026-09
+hexintan	28	59/2-10*sqrt(3)+3*sqrt(2-sqrt(3))	13.73240+	Yanis Gomes	2026-10
+hexintan	29	31*sqrt(3)/3-9/2+sqrt(2-sqrt(3))	13.91549+	Yanis Gomes	2026-10
+hexintan	30	14.20342+		Joshua Wolk	2026-09
+hexintan	31	14.40252+		Joshua Wolk	2026-09
+hexintan	32	(123+115*sqrt(2)-45*sqrt(3)-61*sqrt(6))/4	14.56834+	Yanis Gomes	2026-12
+hexintan	33	14.83322+		Joshua Wolk	2026-09
+hexintan	34	15.04413+		Joshua Wolk	2026-09
+hexintan	35	15.20957+		Joshua Wolk	2026-09
+hexintan	36	15.38849+		Yanis Gomes	2026-12
+hexintan	37	15.58897+		Yanis Gomes	2026-10
+hexintan	38	2+37*sqrt(3)/6+sqrt(122-65*sqrt(3))	15.74964+	Yanis Gomes	2026-10
+hexintan	39	15.94093+		Yanis Gomes	2026-12
+hexintan	40	16.15499+		Yanis Gomes	2026-12
+hexintan	41	16.30436+		Yanis Gomes	2026-12
+hexintan	42	16.51457+		Yanis Gomes	2026-10
+hexintan	43	16.69040+		Yanis Gomes	2026-12
+hexintan	44	16.88432+		Joshua Wolk	2026-09
+hexintan	45	(111+43*sqrt(2)+12*sqrt(3)-9*sqrt(6))/10	17.05503+	Yanis Gomes	2026-12
+hexintan	46	17.21965+		Yanis Gomes	2026-12
+hexintan	47	17.38104+		Yanis Gomes	2026-12
+hexintan	48	17.55164+		Joshua Wolk	2026-09
+hexintan	49	17.70713+		Yanis Gomes	2026-12
+hexintan	50	17.88806+		Yanis Gomes	2026-12
+hexintri	1	3	3
+hexintri	2-3	5	5
+hexintri	4	6	6
+hexintri	5	5*(1+sqrt(3))/2	6.8301+	Maurizio Morandi	2015-04
+hexintri	6	2*(1+sqrt(6))	6.89897+	Jonathan Viquerat	2026-04
+hexintri	7	8	8
+hexintri	8	25/3	8.3333+	Erich Friedman	2015-04
+hexintri	9	8.64494+		Bhavithran Ananthan	2026-07
+hexintri	10	5*sqrt(3)	8.6602+
+hexintri	11	9.54823+		Jonathan Viquerat	2026-04
+hexintri	12	9.96429+		Bhavithran Ananthan	2026-07
+hexintri	13	10.28857+		Bhavithran Ananthan	2026-07
+hexintri	14-15	6*sqrt(3)	10.3923+
+hexintri	16	11.36383+		Timo Berthold et al.	2026-05
+hexintri	17	11.63453+		Aapo Lipponen	2026-10
+hexintri	18	11.91421+		Jake Loyd	2026-05
+hexintri	19	12	12
+hexintri	20-21	7*sqrt(3)	12.1243+
+hexintri	22	12.99518+		Jonathan Viquerat	2026-05
+hexintri	23	13.39989+		Jake Loyd	2026-06
+hexintri	24	13.61922+		Joshua Wolk	2026-09
+hexintri	25	13.77682+		Aapo Lipponen	2026-10
+hexintri	26-28	8*sqrt(3)	13.85640+
+hexintri	29	14.78554+		Joshua Wolk	2026-09
+hexintri	30-31	15	15
+hexintri	32	15.47494+		Joshua Wolk	2026-09
+hexintri	33	15.58308+		Beppe Björkland	2026-10
+hexintri	34-36	9*sqrt(3)
+hexintri	37	16.44589+		Aapo Lipponen	2026-10
+hexintri	38	16.77720+		Joshua Wolk	2026-09
+hexintri	39	16.98381+		Joshua Wolk	2026-09
+hexintri	40	17	17
+hexintri	41	17.25962+		Beppe Björkland	2026-10
+hexintri	42-45	10*sqrt(3)
+hexintri	46	18	18
+hexintri	47	18.41701+		Beppe Björkland	2026-10
+hexintri	48	18.64230+		Beppe Björkland	2026-10
+hexintri	49	18.85727+		Joshua Wolk	2026-09
+hexintri	50	18.96991+		Joshua Wolk	2026-09
+lincir	1	sqrt(2)	1.414+
+lincir	2	sqrt(13)/2	1.802+	David W. Cantrell	2005-06
+lincir	3	sqrt(305)/8	2.183+	Maurizio Morandi	2007-08
+lincir	4	sqrt(5)	2.236+	Erich Friedman	2005-06
+lincir	5	2.56858+		Jake Loyd	2026-06
+lincir	6	sqrt(8249)/32	2.838+	Erich Friedman	2005-06
+lincir	7	sqrt(34)/2	2.915+	Erich Friedman	2005-06
+lincir	8	sqrt(10)	3.162+	Erich Friedman	2005-06
+lincir	9	3.36482+		Jake Loyd	2026-06
+lincir	10	3.490+		Maurizio Morandi	2026-06
+lincir	11	3.68165+		Jake Loyd	2026-06
+lincir	12	3.80262+		Joshua Wolk	2026-09
+lincir	13	3.94958+		Joshua Wolk	2026-09
+lincir	14	sqrt(17)	4.123+	David W. Cantrell	2007-08
+lincir	15	4.214+		Maurizio Morandi	2007-08
+lincir	16	sqrt(74)/2	4.301+	Maurizio Morandi	2008-09
+lincir	17	4.46579+		Joshua Wolk	2026-09
+lincir	18	sqrt(86609)/64	4.598+	Maurizio Morandi	2008-09
+lincir	19	4.70314+		Yanis Gomes	2026-10
+lincir	20	4.77260+		Jake Loyd	2026-06
+lincir	21	4.89910+		Joshua Wolk	2026-09
+lincir	22	5*sqrt(65)/8	5.03891+	Maurizio Morandi	2026-09
+lincir	23	sqrt(106)/2	5.14781+	Maurizio Morandi	2026-09
+lincir	24	5.22020+		Yanis Gomes	2026-10
+lincir	25	5.32824+		George Pickett	2026-12
+lincir	26	5.42667+		George Pickett	2026-12
+lincir	27	5.56063+		George Pickett	2026-12
+lincir	28	5.63851+		George Pickett	2026-12
+lincir	29	5.70087+		Joshua Wolk	2026-09
+lincir	30	5.77773+		George Pickett	2026-12
+lincir	31	5.87632+		Joost de Winter	2026-10
+lincir	32	5.98889+		George Pickett	2026-12
+lincir	33	6.08542+		George Pickett	2026-12
+lincir	34	sqrt(949)/5	6.16116+	George Pickett	2026-12
+lincir	35	6.21574+		George Pickett	2026-12
+lincir	36	6.28684+		George Pickett	2026-12
+lincir	37	6.38909+		George Pickett	2026-12
+lincir	38	6.48864+		George Pickett	2026-12
+lincir	39	6.57343+		George Pickett	2026-12
+lincir	40	6.64797+		George Pickett	2026-12
+lincir	41	6.71342+		George Pickett	2026-12
+lincir	42	6.77027+		George Pickett	2026-12
+lincir	43	6.82740+		George Pickett	2026-12
+lincir	44	6.94582+		George Pickett	2026-12
+lincir	45	7.05092+		George Pickett	2026-12
+lincir	46	7.11106+		George Pickett	2026-12
+lincir	47	7.17835+		George Pickett	2026-12
+lincir	48	7.22852+		George Pickett	2026-12
+lincir	49	7.26945+		George Pickett	2026-12
+lincir	50	7.35771+		George Pickett	2026-12
+lindom	1-2	2	2
+lindom	3	5/2	2.5+
+lindom	4	6*(1+sqrt(2))/5	2.897+	Erich Friedman	2026-04
+lindom	5-6	3	3
+lindom	7	3.73873+		Joshua Wolk	2026-09
+lindom	8-10	4	4
+lindom	11	3*(6+sqrt(2))/5	4.448+	Maurizio Morandi	2026-04
+lindom	12	9/2	4.5+
+lindom	13	(16+6*sqrt(2))/5	4.89705+	Joshua Wolk	2026-09
+lindom	14-16	5	5
+lindom	17	5.44545+		Joshua Wolk	2026-09
+lindom	18	11/2	5.5+
+lindom	19	(19+3*sqrt(2))/4	5.81066+	Yanis Gomes	2026-10
+lindom	20-24	6	6
+lindom	25-26	13/2	6.5+
+lindom	27	4+2*sqrt(2)	6.82842+	Maurizio Morandi	2026-11
+lindom	28	(15+9*sqrt(2))/4	6.93198+	Maurizio Morandi	2026-11
+lindom	29-32	7	7
+lindom	33	(17+9*sqrt(2))/4	7.43198+	Maurizio Morandi	2026-11
+lindom	34-35	15/2	7.5+
+lindom	36	(20+19*sqrt(2))/6	7.81167+	Maurizio Morandi	2026-11
+lindom	37	(19+9*sqrt(2))/4	7.93198+	Maurizio Morandi	2026-11
+lindom	38-42	8	8
+lindom	43	(21+9*sqrt(2))/4	8.43198+	Maurizio Morandi	2021-11
+lindom	44-45	17/2	8.5+
+lindom	46	9/2+3*sqrt(2)	8.74264+	Maurizio Morandi	2026-11
+lindom	47	5+11*sqrt(2)/4	8.88908+	Maurizio Morandi	2026-11
+lindom	48	19/4+3*sqrt(2)	8.99264+	Maurizio Morandi	2026-11
+lindom	49-50	9	9
+linhex	1	2*sqrt((11+6*sqrt(3))/39)	1.481+
+linhex	2	1.861+		Maurizio Morandi	2026-05
+linhex	3	1/2+sqrt(3)	2.232+	Maurizio Morandi	2026-05
+linhex	4	2.50337+		Jake Loyd	2026-06
+linhex	5	2.85988+		Jake Loyd	2026-05
+linhex	6	3.04254+		Jake Loyd	2026-06
+linhex	7	3.25359+		Jake Loyd	2026-06
+linhex	8	2*sqrt(3)	3.464+
+linhex	9	3.65373+		Aapo Lipponen	2026-10
+linhex	10	3.80531+		Jake Loyd	2026-06
+linhex	11	7/sqrt(3)	4.041+
+linhex	12	4.15352+		Joshua Wolk	2026-09
+linhex	13	4.31036+		Yanis Gomes	2026-10
+linhex	14	4.46716+		Jake Loyd	2026-06
+linhex	15	8/sqrt(3)	4.61880+
+linhex	16	4.71948+		Yanis Gomes	2026-10
+linhex	17	4.86608+		Joshua Wolk	2026-09
+linhex	18	5.00686+		Yanis Gomes	2026-10
+linhex	19	5.18007+		Yanis Gomes	2026-10
+linhex	20	5.22437+		Yanis Gomes	2026-10
+linhex	21	5.36445+		Joshua Wolk	2026-09
+linhex	22	5.49772+		Yanis Gomes	2026-10
+linhex	23	5.61498+		Yanis Gomes	2026-10
+linhex	24	5.75784+		Joshua Wolk	2026-09
+linhex	25	7/3+2*sqrt(3)	5.79743+	Maurizio Morandi	2026-08
+linhex	26	5.89576+		Yanis Gomes	2026-10
+linhex	27	6.01093+		Yanis Gomes	2026-10
+linhex	28	6.08557+		Joshua Wolk	2026-09
+linhex	29	6.28636+		Yanis Gomes	2026-10
+linhex	30	6.35092+		Yanis Gomes	2026-10
+linhex	31	6.42490+		Joshua Wolk	2026-09
+linhex	32	6.55840+		Yanis Gomes	2026-10
+linhex	33	6.68454+		Joshua Wolk	2026-09
+linhex	34	6.81550+		Joshua Wolk	2026-09
+linhex	35	6.89057+		Joost de Winter	2026-10
+linhex	36	6.92820+		Joost de Winter	2026-10
+linhex	37	7.00508+		Yanis Gomes	2026-10
+linhex	38	7.09116+		Yanis Gomes	2026-10
+linhex	39	7.17302+		Yanis Gomes	2026-10
+linhex	40	7.29924+		Joshua Wolk	2026-09
+linhex	41	7.41160+		Joost de Winter	2026-10
+linhex	42	7.50555+		Joshua Wolk	2026-09
+linhex	43	7.52072+		Joost de Winter	2026-10
+linhex	44	7.61944+		Joost de Winter	2026-10
+linhex	45	7.72429+		Yanis Gomes	2026-10
+linhex	46	7.81376+		Yanis Gomes	2026-10
+linhex	47	7.93733+		Yanis Gomes	2026-10
+linhex	48	8.00769+		Joost de Winter	2026-10
+linhex	49-50	8.08290+		Joshua Wolk	2026-09
+linl	1	1	1
+linl	2-4	2	2
+linl	5	5/2	2.5+
+linl	6	1+4*sqrt(2)/3	2.885+	Maurizio Morandi	2012-07
+linl	7-9	3	3
+linl	10	7/2	3.5+
+linl	11	3.73873+		Joshua Wolk	2026-09
+linl	12	3.90051+		Joshua Wolk	2026-09
+linl	13-16	4	4
+linl	17-18	9/2	4.5+
+linl	19	3+5*sqrt(2)/4	4.767+	Maurizio Morandi	2026-06
+linl	20	3*(6+5*sqrt(2))/8	4.901+	Maurizio Morandi	2026-06
+linl	21-25	5	5
+linl	26-28	11/2	5.5+
+linl	29	3+2*sqrt(2)	5.82842+	Maurizio Morandi	2026-10
+linl	30	7/2+7*sqrt(2)/4	5.97487+	Yanis Gomes	2026-10
+linl	31-36	6	6
+linl	37-40	13/2	6.5+
+linl	41	(14+19*sqrt(2))/6	6.81167+	Maurizio Morandi	2026-10
+linl	42	(26+11*sqrt(2))/6	6.92605+	Maurizio Morandi	2026-10
+linl	43-49	7	7
+linl	50	15/2	7.5+
+linoct	1	2/sqrt(2+sqrt(2))	1.08239+
+linoct	2	sqrt(5-sqrt(2)-sqrt(8*sqrt(2)-9))	1.43690+	Jonathan Viquerat	2026-05
+linoct	3	10*(3-2*sqrt(2))	1.71572+	Aapo Lipponen	2026-07
+linoct	4	3*(2-sqrt(2))	1.75735+	Aapo Lipponen	2026-07
+linoct	5	5/(1+sqrt(2))	2.07106+	Jonathan Viquerat	2026-05
+linoct	6	13*(3-2*sqrt(2))	2.23044+	Jonathan Viquerat	2026-05
+linoct	7	4*(2-sqrt(2))	2.34314+	Maurizio Morandi	2026-05
+linoct	8	6*(sqrt(2)-1)	2.48528+	Maurizio Morandi	2026-05
+linoct	9	2.65930+		Joshua Wolk	2026-09
+linoct	10	2*(11-sqrt(2))/7	2.73879+	Maurizio Morandi	2026-05
+linoct	11	2.89907+		Yanis Gomes	2026-10
+linoct	12	5*(2-sqrt(2))	2.92893+	Maurizio Morandi	2026-05
+linoct	13	3.13315+		Joshua Wolk	2026-09
+linoct	14	3.26541+		Joshua Wolk	2026-09
+linoct	15	25*(8-5*sqrt(2))/7	3.31761+	Maurizio Morandi	2026-05
+linoct	16	3.42934+		Joshua Wolk	2026-09
+linoct	17	6*(2-sqrt(2))	3.51471+	Maurizio Morandi	2026-05
+linoct	18	3.62133+		Yanis Gomes	2026-10
+linoct	19	9*(sqrt(2)-1)	3.72792+	Maurizio Morandi	2026-05
+linoct	20	22*(3-2*sqrt(2))	3.77460+	Maurizio Morandi	2026-05
+linoct	21	18-10*sqrt(2)	3.85786+	Maurizio Morandi	2026-09
+linoct	22	27*(2-sqrt(2))/4	3.95405+	Maurizio Morandi	2026-07
+linoct	23	4.09255+		Yanis Gomes	2026-10
+linoct	24-25	10*(sqrt(2)-1)	4.14213+	Maurizio Morandi	2026-07
+linoct	26	4.28118+		Yanis Gomes	2026-10
+linoct	27	15*(1-1/sqrt(2))	4.39339+	Maurizio Morandi	2026-07
+linoct	28	4.49556+		Joshua Wolk	2026-09
+linoct	29-30	11*(sqrt(2)-1)	4.55634+	Maurizio Morandi	2026-09
+linoct	31	4.63246+		Joshua Wolk	2026-09
+linoct	32	4.68629+		Joshua Wolk	2026-09
+linoct	33	33*(2-sqrt(2))/4	4.83273+	Maurizio Morandi	2026-10
+linoct	34	4.93064+		Yanis Gomes	2026-10
+linoct	35	4.97056+		Joshua Wolk	2026-09
+linoct	36	4.97561+		Joshua Wolk	2026-09
+linoct	37	17-17*sqrt(2)/2	4.97918+	Yanis Gomes	2026-10
+linoct	38	5.14718+		Joshua Wolk	2026-09
+linoct	39	5.25523+		Yanis Gomes	2026-10
+linoct	40	9*(2-sqrt(2))	5.27207+	Maurizio Morandi	2026-10
+linoct	41-43	5.38477+		Maurizio Morandi	2026-10
+linoct	44	5.49042+		Yanis Gomes	2026-10
+linoct	45	19*(1-1/sqrt(2))	5.56497+	Maurizio Morandi	2026-10
+linoct	46	17-8*sqrt(2)	5.68629+	Yanis Gomes	2026-10
+linoct	47	39*(2-sqrt(2))/4	5.71141+	Maurizio Morandi	2026-10
+linoct	48-49	5.79899+		Joshua Wolk	2026-09
+linoct	50	202/7-114*sqrt(2)/7	5.82566+	Yanis Gomes	2026-10
+linpen	1	1.81089+
+linpen	2	2.33322+
+linpen	3	2.79081+		Jonathan Viquerat	2026-05
+linpen	4	3.07149+		Jonathan Viquerat	2026-05
+linpen	5	3.41569+		Jake Loyd	2026-06
+linpen	6	3.74743+		Jake Loyd	2026-06
+linpen	7	3.96756+		Jake Loyd	2026-06
+linpen	8	4.25642+		Jake Loyd	2026-06
+linpen	9	4.50713+		Jake Loyd	2026-06
+linpen	10	4.65767+		Jake Loyd	2026-06
+linpen	11	4.86103+		Jake Loyd	2026-06
+linpen	12	5.07307+		Yanis Gomes	2026-10
+linpen	13	5.29475+		Jake Loyd	2026-06
+linpen	14	5.47908+		Joshua Wolk	2026-09
+linpen	15	5.61041+		Joshua Wolk	2026-09
+linpen	16	5.75697+		Joshua Wolk	2026-09
+linpen	17	5.92559+		Joshua Wolk	2026-09
+linpen	18	6.08307+		Joshua Wolk	2026-09
+linpen	19	6.30349+		Yanis Gomes	2026-10
+linpen	20	6.41569+		Joshua Wolk	2026-09
+linpen	21	6.57512+		Yanis Gomes	2026-10
+linpen	22	6.67634+		Yanis Gomes	2026-10
+linpen	23	6.80656+		Yanis Gomes	2026-10
+linpen	24	6.97901+		Yanis Gomes	2026-10
+linpen	25	7.13312+		Joshua Wolk	2026-09
+linpen	26	7.28166+		Yanis Gomes	2026-10
+linpen	27	7.43186+		Yanis Gomes	2026-10
+linpen	28	7.52300+		Yanis Gomes	2026-10
+linpen	29	7.62889+		Joshua Wolk	2026-09
+linpen	30	7.77782+		Yanis Gomes	2026-10
+linpen	31	7.87750+		Yanis Gomes	2026-10
+linpen	32	7.98283+		Aapo Lipponen	2026-10
+linpen	33	8.15331+		Yanis Gomes	2026-10
+linpen	34	8.28746+		Yanis Gomes	2026-10
+linpen	35	8.38669+		Yanis Gomes	2026-10
+linpen	36	8.51202+		Yanis Gomes	2026-10
+linpen	37	8.57896+		Yanis Gomes	2026-10
+linpen	38	8.70148+		Joshua Wolk	2026-09
+linpen	39	8.78666+		Joshua Wolk	2026-09
+linpen	40	8.92088+		Joshua Wolk	2026-09
+linpen	41	9.02591+		Yanis Gomes	2026-10
+linpen	42	9.17177+		Yanis Gomes	2026-10
+linpen	43	9.24472+		Yanis Gomes	2026-10
+linpen	44	2+sqrt(5)+7*sqrt(5-2*sqrt(5))	9.32186+	Yanis Gomes	2026-10
+linpen	45	5+sqrt(5)+3*sqrt(5-2*sqrt(5))	9.41569+	Yanis Gomes	2026-10
+linpen	46	9.47038+		Yanis Gomes	2026-10
+linpen	47	9.61503+		Yanis Gomes	2026-10
+linpen	48	9.72880+		Yanis Gomes	2026-10
+linpen	49	9.82991+		Yanis Gomes	2026-10
+linpen	50	9.90211+		Joshua Wolk	2026-09
+linsqu	1	2	2
+linsqu	2	3	3
+linsqu	3	(3+3*sqrt(2))/2	3.621+	Serhiy Grabarchuk	2005-07
+linsqu	4-5	4	4
+linsqu	6	7/sqrt(2)	4.949+	Erich Friedman	2005-06
+linsqu	7-8	5	5
+linsqu	9	5.81901+		Junzhe You	2026-10
+linsqu	10-12	6	6
+linsqu	13	4+2*sqrt(2)	6.828+	Maurizio Morandi	2012-06
+linsqu	14-16	7	7
+linsqu	17	19/3+sqrt(2)	7.747+	Maurizio Morandi	2012-06
+linsqu	18	13/2+sqrt(2)	7.914+	Maurizio Morandi	2012-06
+linsqu	19-21	8	8
+linsqu	22	3+4*sqrt(2)	8.656+	Maurizio Morandi	2012-06
+linsqu	23	15/2+sqrt(2)	8.914+	Maurizio Morandi	2012-06
+linsqu	24-27	9	9
+linsqu	28	9.79450+		Joshua Wolk	2026-09
+linsqu	29	27/4+9*sqrt(2)/4	9.93198+	Yanis Gomes	2026-10
+linsqu	30-33	10	10
+linsqu	34	5+4*sqrt(2)	10.65685+	Maurizio Morandi	2026-10
+linsqu	35	9*(1+sqrt(2))/2	10.86396+	Maurizio Morandi	2026-10
+linsqu	36-40	11	11
+linsqu	41	(19+3*sqrt(2))/2	11.62132+	Maurizio Morandi	2026-11
+linsqu	42	9+2*sqrt(2)	11.82842+	Maurizio Morandi	2026-11
+linsqu	43	(35+9*sqrt(2))/4	11.93198+	Maurizio Morandi	2026-10
+linsqu	44-48	12	12
+linsqu	49	7+4*sqrt(2)	12.65685+	Maurizio Morandi	2026-10
+linsqu	50	10+2*sqrt(2)	12.82842+	Maurizio Morandi	2026-10
+lintan	1	3	3
+lintan	2	3*sqrt(2)	4.242+
+lintan	3	5	5
+lintan	4	4*sqrt(2)	5.656+	Maurizio Morandi	2012-07
+lintan	5	2+3*sqrt(2)	6.242+	Maurizio Morandi	2012-07
+lintan	6-7	7	7
+lintan	8	11/sqrt(2)	7.778+
+lintan	9	8	8
+lintan	10	6*sqrt(2)	8.485+
+lintan	11-12	9	9
+lintan	13	4*(1+sqrt(2))	9.65685+	Joshua Wolk	2026-09
+lintan	14	7*sqrt(2)	9.899+
+lintan	15	10	10
+lintan	16	15/sqrt(2)	10.606+
+lintan	17	8+2*sqrt(2)	10.828+	Maurizio Morandi	2025-01
+lintan	18	11	11
+lintan	19	8*sqrt(2)	11.313+	Maurizio Morandi	2025-01
+lintan	20	4+11/sqrt(2)	11.778+	Maurizio Morandi	2025-01
+lintan	21-22	12	12
+lintan	23	2+15/sqrt(2)	12.60660+	Joshua Wolk	2026-09
+lintan	24	9*sqrt(2)	12.72792+
+lintan	25	10+2*sqrt(2)	12.82842+	Maurizio Morandi	2026-10
+lintan	26	13	13
+lintan	27	19/sqrt(2)
+lintan	28	6+11/sqrt(2)	13.77817+	Maurizio Morandi	2026-10
+lintan	29-30	14	14
+lintan	31	10+3*sqrt(2)	14.24264+	Maurizio Morandi	2026-10
+lintan	32	9+4*sqrt(2)	14.65685+	Maurizio Morandi	2026-10
+lintan	33	12+2*sqrt(2)	14.82842+	Maurizio Morandi	2026-10
+lintan	34	21/sqrt(2)	14.84924+	Maurizio Morandi	2026-10
+lintan	35	15	15
+lintan	36	2+19/sqrt(2)	15.43502+	Maurizio Morandi	2026-10
+lintan	37	11*sqrt(2)	15.55634+	Maurizio Morandi	2026-10
+lintan	38	13+2*sqrt(2)	15.82842+	Maurizio Morandi	2026-10
+lintan	39-40	16	16
+lintan	41	3+19/sqrt(2)	16.43502+	Maurizio Morandi	2026-10
+lintan	42	11+4*sqrt(2)	16.65685+	Maurizio Morandi	2026-10
+lintan	43	14+2*sqrt(2)	16.82842+	Maurizio Morandi	2026-10
+lintan	44	12*sqrt(2)	16.97056+
+lintan	45	17	17
+lintan	46	13+3*sqrt(2)	17.24264+	Maurizio Morandi	2026-10
+lintan	47	2+11*sqrt(2)	17.55634+	Maurizio Morandi	2026-10
+lintan	48	25/sqrt(2)
+lintan	49	15+2*sqrt(2)	17.82842+	Maurizio Morandi	2026-10
+lintan	50	18	18
+lintri	1	2*sqrt(2)+sqrt(6)/3	3.64492+
+lintri	2	4+2/sqrt(3)	5.15470+
+lintri	3	3+3*sqrt(3)/2	5.59807+	Jonathan Viquerat	2026-05
+lintri	4	6.58646+		Jonathan Viquerat	2026-05
+lintri	5	6+2/sqrt(3)	7.15470+	Jonathan Viquerat	2026-05
+lintri	6	4+2*sqrt(3)	7.46410+	Maurizio Morandi	2026-05
+lintri	7	7+2/sqrt(3)	8.15470+	Jonathan Viquerat	2026-05
+lintri	8	8.68219+		Joshua Wolk	2026-09
+lintri	9	5+7/sqrt(3)	9.04145+	Maurizio Morandi	2026-05
+lintri	10	6+2*sqrt(3)	9.46410+	Maurizio Morandi	2026-05
+lintri	11	4+10/sqrt(3)	9.77350+	Maurizio Morandi	2026-05
+lintri	12	10.21346+		Joshua Wolk	2026-09
+lintri	13	10.57224+		Joshua Wolk	2026-09
+lintri	14	7+7/sqrt(3)	11.04145+	Maurizio Morandi	2026-05
+lintri	15	2+16/sqrt(3)	11.23760+	Joshua Wolk	2026-09
+lintri	16	11.61625+		Joshua Wolk	2026-09
+lintri	17	8+7/sqrt(3)	12.04145+	Joshua Wolk	2026-09
+lintri	18	12.33290+		Joshua Wolk	2026-09
+lintri	19	12.59796+		Yanis Gomes	2026-10
+lintri	20	12.88164+		Joshua Wolk	2026-09
+lintri	21	13.21674+		Yanis Gomes	2026-10
+lintri	22	13.49751+		Joshua Wolk	2026-09
+lintri	23	13.75279+		Yanis Gomes	2026-10
+lintri	24	10+7/sqrt(3)	14.04145+	Yanis Gomes	2026-10
+lintri	25	14.35090+		Yanis Gomes	2026-10
+lintri	26	14.61885+		Yanis Gomes	2026-10
+lintri	27	(14+9*sqrt(3))/2	14.79422+	Yanis Gomes	2026-10
+lintri	28	7+14/sqrt(3)	15.08290+	Maurizio Morandi	2026-10
+lintri	29	9+11/sqrt(3)	15.35085+	Maurizio Morandi	2026-10
+lintri	30	4+20/sqrt(3)	15.54700+	Yanis Gomes	2026-10
+lintri	31	10*(1+1/sqrt(3))	15.77350+	Maurizio Morandi	2026-11
+lintri	32	3+15*sqrt(3)/2	15.99038+	Maurizio Morandi	2026-11
+lintri	33	(21+16*sqrt(3))/3	16.23760+	Yanis Gomes	2026-10
+lintri	34	13+2*sqrt(3)	16.46410+	Maurizio Morandi	2026-10
+lintri	35	4+22/sqrt(3)	16.70170+	Maurizio Morandi	2026-10
+lintri	36	10+4*sqrt(3)	16.92820+	Maurizio Morandi	2026-10
+lintri	37	16+2/sqrt(3)	17.15470+	Maurizio Morandi	2026-10
+lintri	38	7+6*sqrt(3)	17.39230+	Maurizio Morandi	2026-10
+lintri	39	17.61701+		Yanis Gomes	2026-10
+lintri	40	4+8*sqrt(3)	17.85640+	Maurizio Morandi	2026-10
+lintri	41	14+7/sqrt(3)	18.04145+	Maurizio Morandi	2026-10
+lintri	42	13+3*sqrt(3)	18.19615+	Maurizio Morandi	2026-10
+lintri	43	15+2*sqrt(3)	18.46410+	Maurizio Morandi	2026-10
+lintri	44	14+8/sqrt(3)	18.61880+	Maurizio Morandi	2026-10
+lintri	45	13+10/sqrt(3)	18.77350+	Maurizio Morandi	2026-10
+lintri	46	4+26/sqrt(3)	19.01110+	Maurizio Morandi	2026-10
+lintri	47	6+23/sqrt(3)	19.27905+	Maurizio Morandi	2026-11
+lintri	48	5+25/sqrt(3)	19.43375+	Maurizio Morandi	2026-10
+lintri	49	15+8/sqrt(3)	19.61880+	Maurizio Morandi	2026-11
+lintri	50	2*sqrt(2)+sqrt(6)/3+28/sqrt(3)	19.81073+	Maurizio Morandi	2026-10
+octincir	1	sqrt(1+1/sqrt(2))	1.30656+
+octincir	2	sqrt(13/4+2*sqrt(2))	2.46544+
+octincir	3	2.71611+		Jonathan Viquerat	2026-06
+octincir	4	sqrt(9/2+3*sqrt(2))	2.95679+
+octincir	5	3.37974+		Jonathan Viquerat	2026-06
+octincir	6	3.69797+		Jonathan Viquerat	2026-06
+octincir	7	3.77329+		Jonathan Viquerat	2026-06
+octincir	8	4.12460+		Jonathan Viquerat	2026-06
+octincir	9	4.46088+		Jonathan Viquerat	2026-06
+octincir	10	4.72215+		Jonathan Viquerat	2026-06
+octincir	11	4.88201+		Jonathan Viquerat	2026-06
+octincir	12	5.00001+		Jonathan Viquerat	2026-06
+octincir	13	5.23457+		Jonathan Viquerat	2026-06
+octincir	14	5.34130+		Haowei Lin	2026-07
+octincir	15	5.60686+		Aapo Lipponen	2026-10
+octincir	16	5.73295+		Haowei Lin	2026-07
+octincir	17	5.94447+		Yanis Gomes	2026-10
+octincir	18	6.05966+		Haowei Lin	2026-07
+octincir	19	6.07328+		Jonathan Viquerat	2026-06
+octincir	20	6.36724+		Haowei Lin	2026-07
+octincir	21	6.48096+		Joshua Wolk	2026-09
+octincir	22	6.70409+		Joshua Wolk	2026-09
+octincir	23	6.85805+		Joshua Wolk	2026-09
+octincir	24	6.96821+		Joshua Wolk	2026-09
+octincir	25	7.12121+		Beppe Björkland	2026-10
+octincir	26	7.22528+		Joshua Wolk	2026-09
+octincir	27	7.32244+		Yanis Gomes	2026-10
+octincir	28	7.42602+		Beppe Björkland	2026-10
+octincir	29	7.59912+		Beppe Björkland	2026-10
+octincir	30	7.67060+		Yanis Gomes	2026-10
+octincir	31	7.83746+		Joshua Wolk	2026-09
+octincir	32	7.96862+		Joshua Wolk	2026-09
+octincir	33	8.05261+		Yanis Gomes	2026-10
+octincir	34	8.19217+		Beppe Björkland	2026-10
+octincir	35	8.29669+		Joshua Wolk	2026-09
+octincir	36	8.37728+		Joshua Wolk	2026-09
+octincir	37	8.42499+		Joshua Wolk	2026-09
+octincir	38	8.61829+		Beppe Björkland	2026-10
+octincir	39	8.71890+		Beppe Björkland	2026-10
+octincir	40	8.83082+		Beppe Björkland	2026-12
+octincir	41	8.96189+		Joshua Wolk	2026-09
+octincir	42	9.07048+		Joshua Wolk	2026-09
+octincir	43	9.18674+		Beppe Björkland	2026-10
+octincir	44	9.26624+		Beppe Björkland	2026-10
+octincir	45	9.35034+		Beppe Björkland	2026-10
+octincir	46	9.46835+		Jonathan Gunawan	2026-12
+octincir	47	9.56009+		Yanis Gomes	2026-10
+octincir	48	9.64078+		Joshua Wolk	2026-09
+octincir	49	9.73468+		Beppe Björkland	2026-10
+octincir	50	9.79681+		Jonathan Gunawan	2026-12
+octindom	1-2	1+sqrt(2)	2.41421+
+octindom	3	3.51366+		Aapo Lipponen	2026-07
+octindom	4	2+7*sqrt(2)/5	3.97989+	Aapo Lipponen	2026-07
+octindom	5	13/6+3/sqrt(2)	4.28798+	Jonathan Viquerat	2026-05
+octindom	6	(16+11*sqrt(2))/7	4.50804+	Jonathan Viquerat	2026-05
+octindom	7-8	2+2*sqrt(2)	4.82842+
+octindom	9	8/3+2*sqrt(2)	5.49509+	Jonathan Viquerat	2026-05
+octindom	10	3+2*sqrt(2)	5.82842+	Jonathan Viquerat	2026-05
+octindom	11	16/5+2*sqrt(2)	6.02842+	Jonathan Viquerat	2026-05
+octindom	12	6.31126+		Jonathan Viquerat	2026-05
+octindom	13	6.51127+		Joshua Wolk	2026-09
+octindom	14	(21+13*sqrt(2))/6	6.56412+	Jonathan Viquerat	2026-05
+octindom	15	(47+29*sqrt(2))/13	6.77016+	Jonathan Viquerat	2026-05
+octindom	16	7.10456+		Jonathan Viquerat	2026-05
+octindom	17-18	3+3*sqrt(2)	7.24264+
+octindom	19	7.77123+		Jonathan Viquerat	2026-05
+octindom	20	8.03947+		Jonathan Viquerat	2026-05
+octindom	21	8.21837+		Bhavithran Ananthan	2026-07
+octindom	22	8.34003+		Aapo Lipponen	2026-10
+octindom	23	8.48865+		Joshua Wolk	2026-09
+octindom	24	80/17+47*sqrt(2)/17	8.61576+	Yanis Gomes	2026-10
+octindom	25	8.74630+		Joshua Wolk	2026-09
+octindom	26	8.84027+		Joshua Wolk	2026-09
+octindom	27	9.02232+		Joshua Wolk	2026-09
+octindom	28	9.05076+		Joshua Wolk	2026-09
+octindom	29	9.35714+		Yanis Gomes	2026-10
+octindom	30	9.53259+		Joshua Wolk	2026-09
+octindom	31-32	4+4*sqrt(2)	9.65685+
+octindom	33	10.04653+		Joshua Wolk	2026-09
+octindom	34	21/4+7/sqrt(2)	10.19974+	Yanis Gomes	2026-10
+octindom	35	10.40741+		Yanis Gomes	2026-10
+octindom	36	11/2+7/sqrt(2)	10.44974+	Yanis Gomes	2026-10
+octindom	37	10.60461+		Joshua Wolk	2026-09
+octindom	38	10.66599+		Joshua Wolk	2026-09
+octindom	39	10.81844+		Joshua Wolk	2026-09
+octindom	40	10.90099+		Joshua Wolk	2026-09
+octindom	41	11.02660+		Joshua Wolk	2026-09
+octindom	42	11.08247+		Yanis Gomes	2026-10
+octindom	43	11.11641+		Joshua Wolk	2026-09
+octindom	44	11.40858+		Joshua Wolk	2026-09
+octindom	45	5+41*sqrt(2)/9	11.44252+	Yanis Gomes	2026-10
+octindom	46	11.68038+		Joshua Wolk	2026-09
+octindom	47	11.80334+		Yanis Gomes	2026-10
+octindom	48	11.95272+		Joshua Wolk	2026-09
+octindom	49-50	5+5*sqrt(2)		Joshua Wolk	2026-09
+octinhex	1	1.49578+
+octinhex	2	1+sqrt(2)+sqrt(3)/6	2.70288+
+octinhex	3	2.88958+		Mohamed Metwalli	2026-06
+octinhex	4	11+8*sqrt(2)-16/sqrt(3)-4*sqrt(6)	3.27814+	Mohamed Metwalli	2026-06
+octinhex	5	3.71848+		Jonathan Viquerat	2026-06
+octinhex	6	3.94730+		Aristotle Papowitz	2026-07
+octinhex	7	3.97716+		Jonathan Viquerat	2026-06
+octinhex	8	4.56653+		Jonathan Viquerat	2026-06
+octinhex	9	4.93304+		Jonathan Viquerat	2026-06
+octinhex	10	5.06929+		Jonathan Viquerat	2026-06
+octinhex	11	5.34796+		Bhavithran Ananthan	2026-07
+octinhex	12	5.38669+		Jonathan Viquerat	2026-06
+octinhex	13	5.75470+		Jonathan Viquerat	2026-06
+octinhex	14	5.77752+		Jonathan Viquerat	2026-06
+octinhex	15	6.13744+		Bhavithran Ananthan	2026-06
+octinhex	16	6.21438+		Jonathan Viquerat	2026-06
+octinhex	17	6.35722+		Yanis Gomes	2026-10
+octinhex	18	6.42774+		Bhavithran Ananthan	2026-07
+octinhex	19	6.44696+		Bhavithran Ananthan	2026-07
+octinhex	20	6.99419+		Leo Strijbos	2026-08
+octinhex	21	7.06795+		Joshua Wolk	2026-09
+octinhex	22	7.32809+		Yanis Gomes	2026-10
+octinhex	23	7.43164+		Joshua Wolk	2026-09
+octinhex	24	7.53131+		Joshua Wolk	2026-09
+octinhex	25	7.74422+		Joshua Wolk	2026-09
+octinhex	26	7.84079+		Joshua Wolk	2026-09
+octinhex	27	7.86114+		Joshua Wolk	2026-09
+octinhex	28	8.14117+		Beppe Björkland	2026-10
+octinhex	29	8.24943+		Joshua Wolk	2026-09
+octinhex	30	8.27000+		Yanis Gomes	2026-10
+octinhex	31	8.55447+		Beppe Björkland	2026-10
+octinhex	32	8.63665+		Beppe Björkland	2026-12
+octinhex	33	8.69093+		Beppe Björkland	2026-12
+octinhex	34	8.79337+		Beppe Björkland	2026-10
+octinhex	35	8.86335+		Joshua Wolk	2026-09
+octinhex	36	8.92001+		Joshua Wolk	2026-09
+octinhex	37	8.93471+		Beppe Björkland	2026-10
+octinhex	38	9.36761+		Joshua Wolk	2026-09
+octinhex	39	9.50159+		Beppe Björkland	2026-10
+octinhex	40	9.55404+		Joshua Wolk	2026-09
+octinhex	41	9.77460+		Joshua Wolk	2026-09
+octinhex	42	9.85064+		Beppe Björkland	2026-10
+octinhex	43	9.92752+		Beppe Björkland	2026-10
+octinhex	44	9.99677+		Beppe Björkland	2026-12
+octinhex	45	10.18730+		Beppe Björkland	2026-10
+octinhex	46	10.26530+		Beppe Björkland	2026-12
+octinhex	47	10.32723+		Beppe Björkland	2026-10
+octinhex	48	10.35244+		Beppe Björkland	2026-10
+octinhex	49	10.58403+		Joshua Wolk	2026-09
+octinhex	50	10.66656+		Jonathan Gunawan	2026-12
+octinl	1	1+3*sqrt(2)/4	2.06066+
+octinl	2-3	1+sqrt(2)	2.41421+
+octinl	4	3/2+5*sqrt(2)/4	3.26776+	Jonathan Viquerat	2026-06
+octinl	5	3.55228+		Jonathan Viquerat	2026-06
+octinl	6	3.88561+		Jonathan Viquerat	2026-06
+octinl	7	2+3/sqrt(2)	4.12132+	Jonathan Viquerat	2026-06
+octinl	8	4.36459+		Jonathan Viquerat	2026-06
+octinl	9	4.46274+		Jonathan Viquerat	2026-06
+octinl	10	4.69035+		Jonathan Viquerat	2026-06
+octinl	11-12	2+2*sqrt(2)	4.82842+
+octinl	13	5.41620+		Jonathan Viquerat	2026-06
+octinl	14	8/3+2*sqrt(2)	5.49509+	Jonathan Viquerat	2026-06
+octinl	15	5.82002+		Haowei Lin	2026-06
+octinl	16	5.93197+		Jonathan Viquerat	2026-06
+octinl	17	6.10747+		Jonathan Viquerat	2026-06
+octinl	18	6.25520+		Vasily (Kotomord) Stolbov	2026-09
+octinl	19	6.39746+		Joshua Wolk	2026-09
+octinl	20	6.51020+		Joshua Wolk	2026-09
+octinl	21	6.63316+		Joshua Wolk	2026-09
+octinl	22	6.71979+		Joshua Wolk	2026-09
+octinl	23	6.86855+		Joshua Wolk	2026-09
+octinl	24	36/11+29*sqrt(2)/11	7.00110+	Yanis Gomes	2026-10
+octinl	25	13/4+11*sqrt(2)/4	7.13908+	Yanis Gomes	2026-10
+octinl	26-27	3+3*sqrt(2)	7.24264+	Joshua Wolk	2026-09
+octinl	28	7.67360+		Joshua Wolk	2026-09
+octinl	29	7.80858+		Joshua Wolk	2026-09
+octinl	30	11/3+3*sqrt(2)	7.90930+	Yanis Gomes	2026-10
+octinl	31	8.04264+		Joshua Wolk	2026-09
+octinl	32	8.19030+		Joshua Wolk	2026-09
+octinl	33	8.30128+		Joshua Wolk	2026-09
+octinl	34	8.40134+		Joshua Wolk	2026-09
+octinl	35	8.49650+		Joshua Wolk	2026-09
+octinl	36	8.60297+		Joshua Wolk	2026-09
+octinl	37	8.69283+		Joshua Wolk	2026-09
+octinl	38	8.77541+		Joshua Wolk	2026-09
+octinl	39	8.84087+		Joshua Wolk	2026-09
+octinl	40	8.96390+		Joshua Wolk	2026-09
+octinl	41	9.02962+		Joshua Wolk	2026-09
+octinl	42	9.13440+		Joshua Wolk	2026-09
+octinl	43	9.22307+		Joshua Wolk	2026-09
+octinl	44	9.33610+		Joshua Wolk	2026-09
+octinl	45	9.42850+		Yanis Gomes	2026-10
+octinl	46	9.55330+		Joshua Wolk	2026-09
+octinl	47-48	4+4*sqrt(2)	9.65685+	Joshua Wolk	2026-09
+octinl	49	9.93511+		Joshua Wolk	2026-09
+octinl	50	10.04737+		Joshua Wolk	2026-09
+octinoct	1	1	1
+octinoct	2	2	2
+octinoct	3	5-2*sqrt(2)	2.17157+	Ignacio Vallejo	2026-03
+octinoct	4	sqrt(5+1/sqrt(2))	2.38895+	Ignacio Vallejo	2026-03
+octinoct	5	2+1/sqrt(2)	2.70710+	Ignacio Vallejo	2026-03
+octinoct	6	2.98894+		Nicolas Campailla	2026-05
+octinoct	7	3	3
+octinoct	8	3.27524+		Grant Mowry	2026-05
+octinoct	9	2+sqrt(2)	3.41421+	Ignacio Vallejo	2026-03
+octinoct	10	3+1/sqrt(2)	3.70710+	Ignacio Vallejo	2026-03
+octinoct	11	3.93256+		Timo Berthold et al.	2026-05
+octinoct	12	4	4
+octinoct	13	7-2*sqrt(2)	4.17157+	Ignacio Vallejo	2026-03
+octinoct	14	4.28135+		Timo Berthold et al.	2026-05
+octinoct	15	4.45584+		Timo Berthold et al.	2026-05
+octinoct	16	4.59803+		Timo Berthold et al.	2026-05
+octinoct	17	4.75688+		Joshua Wolk	2026-09
+octinoct	18	4.85680+		Aapo Lipponen	2026-10
+octinoct	19	4.93550+		Timo Berthold et al.	2026-05
+octinoct	20	5.06727+		Timo Berthold et al.	2026-05
+octinoct	21	5.19694+		Aapo Lipponen	2026-10
+octinoct	22	5.35686+		Bhavithran Ananthan	2026-07
+octinoct	23	4+sqrt(2)	5.41421+	Bhavithran Ananthan	2026-07
+octinoct	24	5.55414+		Bhavithran Ananthan	2026-07
+octinoct	25	5.65392+		Yanis Gomes	2026-10
+octinoct	26	5.73827+		Beppe Björkland	2026-10
+octinoct	27	5.81167+		Bhavithran Ananthan	2026-07
+octinoct	28	3+2*sqrt(2)	5.82842+	Ignacio Vallejo	2026-03
+octinoct	29	6.05644+		Beppe Björkland	2026-10
+octinoct	30	6.15301+		Joshua Wolk	2026-09
+octinoct	31	6.26485+		Aapo Lipponen	2026-10
+octinoct	32	6.36580+		Joshua Wolk	2026-09
+octinoct	33	6.46918+		Joshua Wolk	2026-09
+octinoct	34	6.56751+		Beppe Björkland	2026-10
+octinoct	35	6.63513+		Joshua Wolk	2026-09
+octinoct	36	6.72553+		Joshua Wolk	2026-09
+octinoct	37	6.79921+		Joshua Wolk	2026-09
+octinoct	38	6.90292+		Joshua Wolk	2026-09
+octinoct	39	6.98405+		Joshua Wolk	2026-09
+octinoct	40	7.09331+		Joshua Wolk	2026-09
+octinoct	41	7.17345+		Yanis Gomes	2026-10
+octinoct	42	7.26769+		Joshua Wolk	2026-09
+octinoct	43	7.34966+		Joshua Wolk	2026-09
+octinoct	44	7.41769+		Joshua Wolk	2026-09
+octinoct	45	7.50202+		Joshua Wolk	2026-09
+octinoct	46	7.56291+		Yanis Gomes	2026-10
+octinoct	47	7.64268+		Joshua Wolk	2026-09
+octinoct	48	7.72461+		Beppe Björkland	2026-10
+octinoct	49	7.77849+		Joshua Wolk	2026-09
+octinoct	50	7.82723+		Joshua Wolk	2026-09
+octinpen	1	1.87981+
+octinpen	2	3.35605+		Jonathan Viquerat	2026-05
+octinpen	3	3.74411+		Bhavithran Ananthan	2026-05
+octinpen	4	4.10125+		Bhavithran Ananthan	2026-07
+octinpen	5	4.33300+		Jonathan Viquerat	2026-05
+octinpen	6	4.77007+		Jonathan Viquerat	2026-05
+octinpen	7	5.25544+		Jonathan Viquerat	2026-05
+octinpen	8	5.61662+		Jonathan Viquerat	2026-05
+octinpen	9	5.96580+		Jonathan Viquerat	2026-05
+octinpen	10	6.28146+		Jonathan Viquerat	2026-05
+octinpen	11	6.46576+		Jonathan Viquerat	2026-05
+octinpen	12	6.71762+		Yanis Gomes	2026-10
+octinpen	13	6.97061+		Aapo Lipponen	2026-07
+octinpen	14	7.16082+		Aapo Lipponen	2026-10
+octinpen	15	7.36431+		Jonathan Viquerat	2026-05
+octinpen	16	7.61505+		Bhavithran Ananthan	2026-06
+octinpen	17	7.91419+		Bhavithran Ananthan	2026-07
+octinpen	18	8.12567+		Bhavithran Ananthan	2026-06
+octinpen	19	8.34353+		Yanis Gomes	2026-10
+octinpen	20	8.54201+		Beppe Björkland	2026-10
+octinpen	21	8.74315+		Jonathan Viquerat	2026-08
+octinpen	22	8.96229+		Aapo Lipponen	2026-10
+octinpen	23	9.11759+		Jonathan Viquerat	2026-08
+octinpen	24	9.27759+		Joshua Wolk	2026-09
+octinpen	25	9.45135+		Jonathan Viquerat	2026-08
+octinpen	26	9.62580+		Joshua Wolk	2026-09
+octinpen	27	9.79311+		Joshua Wolk	2026-09
+octinpen	28	9.97069+		Beppe Björkland	2026-10
+octinpen	29	10.10396+		Joshua Wolk	2026-09
+octinpen	30	10.23776+		Yanis Gomes	2026-10
+octinpen	31	10.47773+		Joshua Wolk	2026-09
+octinpen	32	10.66880+		Beppe Björkland	2026-10
+octinpen	33	10.81244+		Yanis Gomes	2026-10
+octinpen	34	10.96019+		Beppe Björkland	2026-10
+octinpen	35	11.14162+		Joshua Wolk	2026-09
+octinpen	36	11.28692+		Beppe Björkland	2026-10
+octinpen	37	11.42683+		Beppe Björkland	2026-10
+octinpen	38	11.56403+		Joshua Wolk	2026-09
+octinpen	39	11.65895+		Beppe Björkland	2026-10
+octinpen	40	11.82128+		Yanis Gomes	2026-10
+octinpen	41	11.94907+		Yanis Gomes	2026-10
+octinpen	42	12.08766+		Yanis Gomes	2026-10
+octinpen	43	12.22885+		Joshua Wolk	2026-09
+octinpen	44	12.38254+		Beppe Björkland	2026-10
+octinpen	45	12.50697+		Beppe Björkland	2026-10
+octinpen	46	12.65037+		Jonathan Gunawan	2026-12
+octinpen	47	12.76142+		Beppe Björkland	2026-10
+octinpen	48	12.86545+		Yanis Gomes	2026-10
+octinpen	49	13.02554+		Beppe Björkland	2026-10
+octinpen	50	13.11122+		Joshua Wolk	2026-09
+octinsqu	1	1+sqrt(2)	2.41421+
+octinsqu	2	2+3*sqrt(2)/2	4.12132+	Jonathan Viquerat	2026-05
+octinsqu	3-4	2+2*sqrt(2)	4.82842+
+octinsqu	5	3+2*sqrt(2)	5.82842+	Jonathan Viquerat	2026-05
+octinsqu	6	(11*sqrt(2)+17)/5	6.51126+	Jonathan Viquerat	2026-05
+octinsqu	7	(5*sqrt(2)+7)/2	7.03553+	Jonathan Viquerat	2026-05
+octinsqu	8-9	3+3*sqrt(2)	7.24264+
+octinsqu	10	4+3*sqrt(2)	8.24264+	Jonathan Viquerat	2026-05
+octinsqu	11	8.57596+		Jonathan Viquerat	2026-05
+octinsqu	12	(23*sqrt(2)+38)/8	8.81586+	Jonathan Viquerat	2026-05
+octinsqu	13	9.19909+		Jonathan Viquerat	2026-05
+octinsqu	14	(7*sqrt(2)+9)/2	9.44974+	Jonathan Viquerat	2026-05
+octinsqu	15-16	4+4*sqrt(2)	9.65685+
+octinsqu	17	10.44973+		Jonathan Viquerat	2026-05
+octinsqu	18	(17*sqrt(2)+29)/5	10.60832+	Jonathan Viquerat	2026-05
+octinsqu	19	10.96620+		Haowei Lin	2026-07
+octinsqu	20	(39*sqrt(2)+67)/11	11.10493+	Jonathan Viquerat	2026-05
+octinsqu	21	11.47891+		Yanis Gomes	2026-10
+octinsqu	22	11.63403+		Joshua Wolk	2026-09
+octinsqu	23	11.86396+		Joshua Wolk	2026-09
+octinsqu	24-25	5+5*sqrt(2)	12.07106+
+octinsqu	26	12.75167+		Joshua Wolk	2026-09
+octinsqu	27	12.91948+		Beppe Björkland	2026-10
+octinsqu	28	13.11977+		Joshua Wolk	2026-09
+octinsqu	29	13.30840+		Joshua Wolk	2026-09
+octinsqu	30	13.38847+		Joshua Wolk	2026-09
+octinsqu	31	13.73322+		Beppe Björkland	2026-10
+octinsqu	32	13.94285+		Joshua Wolk	2026-09
+octinsqu	33	14.05624+		Joshua Wolk	2026-09
+octinsqu	34	14.27817+		Beppe Björkland	2026-10
+octinsqu	35-36	6+6*sqrt(2)	14.48528+
+octinsqu	37	14.97437+		Beppe Björkland	2026-10
+octinsqu	38	15.10711+		Beppe Björkland	2026-10
+octinsqu	39	15.20117+		Beppe Björkland	2026-10
+octinsqu	40	15.51710+		Joshua Wolk	2026-09
+octinsqu	41	15.66801+		Joshua Wolk	2026-09
+octinsqu	42	15.68731+		Joshua Wolk	2026-09
+octinsqu	43	16.03641+		Joshua Wolk	2026-09
+octinsqu	44	16.22423+		Joshua Wolk	2026-09
+octinsqu	45	16.38334+		Beppe Björkland	2026-10
+octinsqu	46	16.47424+		Beppe Björkland	2026-10
+octinsqu	47	15/2+13/sqrt(2)	16.69238+	Yanis Gomes	2026-10
+octinsqu	48-49	7+7*sqrt(2)
+octinsqu	50	17.29046+		Beppe Björkland	2026-10
+octintan	1	2+3/sqrt(2)	4.12132+
+octintan	2	3+2*sqrt(2)	5.82842+
+octintan	3	3+5/sqrt(2)	6.53553+
+octintan	4	4+5/sqrt(2)	7.53553+
+octintan	5	9/2+3*sqrt(2)	8.74264+	Jonathan Viquerat	2026-05
+octintan	6	4+7/sqrt(2)	8.94974+
+octintan	7	5+7/sqrt(2)	9.94974+	Jonathan Viquerat	2026-05
+octintan	8	10.65684+		Jonathan Viquerat	2026-05
+octintan	9	6+7/sqrt(2)	10.94974+
+octintan	10	5+9/sqrt(2)	11.36396+
+octintan	11	12.33328+		Jonathan Viquerat	2026-05
+octintan	12	12.65684+		Jonathan Viquerat	2026-05
+octintan	13	13.21750+		Jonathan Viquerat	2026-05
+octintan	14	13/2+5*sqrt(2)	13.57106+	Jonathan Viquerat	2026-05
+octintan	15	6+11/sqrt(2)	13.77817+
+octintan	16	8+9/sqrt(2)	14.36396+
+octintan	17	14.77816+		Jonathan Viquerat	2026-05
+octintan	18	15.34720+		Jonathan Viquerat	2026-05
+octintan	19	15.68053+		Jonathan Viquerat	2026-05
+octintan	20	15/2+6*sqrt(2)	15.98528+	Jonathan Viquerat	2026-05
+octintan	21	7+13/sqrt(2)	16.19238+
+octintan	22	16.77817+		Thomas Greenleaf	2026-06
+octintan	23	8+13/sqrt(2)		Joshua Wolk	2026-09
+octintan	24	9+6*sqrt(2)	17.48528+	Akshaj Shandilya	2026-09
+octintan	25	17.77817+		Aapo Lipponen	2026-10
+octintan	26	35/4+53*sqrt(2)/8	18.11916+	Yanis Gomes	2026-10
+octintan	27	17/2+7*sqrt(2)	18.39949+	Yanis Gomes	2026-10
+octintan	28	18.60660+		Joshua Wolk	2026-09
+octintan	29	19.12680+		Yanis Gomes	2026-10
+octintan	30	19.44830+		Yanis Gomes	2026-10
+octintan	31	19.60660+		Joshua Wolk	2026-09
+octintan	32	19.98728+		Joshua Wolk	2026-09
+octintan	33	20.28771+		Yanis Gomes	2026-10
+octintan	34	49/5+38*sqrt(2)/5	20.54802+	Yanis Gomes	2026-10
+octintan	35	20.81371+		Joshua Wolk	2026-09
+octintan	36	9+17/sqrt(2)	21.02081+	Yanis Gomes	2026-10
+octintan	37	21.40590+		Yanis Gomes	2026-10
+octintan	38	21.73999+		Joshua Wolk	2026-09
+octintan	39	21.96330+		Yanis Gomes	2026-10
+octintan	40	22.20530+		Joshua Wolk	2026-09
+octintan	41	22.44502+		Joshua Wolk	2026-09
+octintan	42	22.70856+		Joshua Wolk	2026-09
+octintan	43	22.97200+		Joshua Wolk	2026-09
+octintan	44	23.22428+		Joshua Wolk	2026-09
+octintan	45	23.43503+		Joshua Wolk	2026-09
+octintan	46	23.71020+		Yanis Gomes	2026-10
+octintan	47	23.93769+		Joshua Wolk	2026-09
+octintan	48	24.23792+		Joshua Wolk	2026-09
+octintan	49	24.45877+		Yanis Gomes	2026-10
+octintan	50	24.65930+		Joshua Wolk	2026-09
+octintri	1	4.38541+		Jonathan Viquerat	2026-05
+octintri	2	6.79962+		Jonathan Viquerat	2026-05
+octintri	3	(6+5*sqrt(2)+4*sqrt(3)+3*sqrt(6))/4	6.83693+	Jonathan Viquerat	2026-05
+octintri	4	8.65211+		Jonathan Viquerat	2026-05
+octintri	5	9.28498+		Jonathan Viquerat	2026-05
+octintri	6	9.31576+		Jonathan Viquerat	2026-05
+octintri	7	11.06632+		Jonathan Viquerat	2026-05
+octintri	8	11.51025+		Jonathan Viquerat	2026-05
+octintri	9	11.72998+
+octintri	10	11.80642+		Jonathan Viquerat	2026-05
+octintri	11	13.24689+		Jonathan Viquerat	2026-05
+octintri	12	13.62032+		Bhavithran Ananthan	2026-07
+octintri	13	14.04225+		Jonathan Viquerat	2026-05
+octintri	14	14.23921+		Aristotle Papowitz	2026-07
+octintri	15	14.28169+		Jonathan Viquerat	2026-05
+octintri	16	15.66136+		Jonathan Viquerat	2026-05
+octintri	17	16.06191+		Bhavithran Ananthan	2026-07
+octintri	18	16.40910+		Beppe Björkland	2026-10
+octintri	19	16.54447+		Timo Berthold et al.	2026-05
+octintri	20	16.74196+		Jonathan Viquerat	2026-08
+octintri	21	16.78582+		Bhavithran Ananthan	2026-07
+octintri	22	17.96238+		Bhavithran Ananthan	2026-07
+octintri	23	18.39413+		Jonathan Viquerat	2026-08
+octintri	24	18.55964+		Beppe Björkland	2026-10
+octintri	25	18.92836+		Beppe Björkland	2026-10
+octintri	26	19.06452+		Joost de Winter	2026-09
+octintri	27	19.24375+		Beppe Björkland	2026-10
+octintri	28	19.28459+		Joshua Wolk	2026-09
+octintri	29	20.42576+		Jonathan Gunawan	2026-12
+octintri	30	20.72981+		Joshua Wolk	2026-09
+octintri	31	21.03329+		Beppe Björkland	2026-10
+octintri	32	21.28490+		Joost de Winter	2026-09
+octintri	33	21.42921+		Joshua Wolk	2026-09
+octintri	34	21.58058+		Beppe Björkland	2026-10
+octintri	35	21.73970+		Beppe Björkland	2026-10
+octintri	36	21.77462+		Jonathan Gunawan	2026-12
+octintri	37	22.85235+		Beppe Björkland	2026-10
+octintri	38	23.17428+		Beppe Björkland	2026-10
+octintri	39	23.41010+		Beppe Björkland	2026-10
+octintri	40	23.55970+		Jonathan Gunawan	2026-12
+octintri	41	23.77374+		Beppe Björkland	2026-10
+octintri	42	23.94951+		Beppe Björkland	2026-10
+octintri	43	24.09396+		Beppe Björkland	2026-10
+octintri	44	24.23729+		Beppe Björkland	2026-10
+octintri	45	24.26689+		Beppe Björkland	2026-10
+octintri	46	25.28171+		Beppe Björkland	2026-10
+octintri	47	25.56633+		Beppe Björkland	2026-10
+octintri	48	25.76688+		Beppe Björkland	2026-10
+octintri	49	26.01272+		Beppe Björkland	2026-10
+octintri	50	26.14210+		Jonathan Gunawan	2026-12
+penincir	1	sqrt((5+sqrt(5))/10)	0.85065+
+penincir	2	sqrt(5+2*sqrt(5))/2	1.53884+
+penincir	3	(1+sqrt(5))/2	1.61803+
+penincir	4	1.82971+		Jonathan Viquerat	2026-04
+penincir	5	2.03271+		Jonathan Viquerat	2026-04
+penincir	6	sqrt((25+11*sqrt(5))/10)	2.22703+	Jonathan Viquerat	2026-04
+penincir	7	2.29470+		Jake Loyd	2026-06
+penincir	8	2.48128+		Jonathan Viquerat	2026-04
+penincir	9	2.70169+		Jake Loyd	2026-06
+penincir	10	2.79767+		Yanis Gomes	2026-10
+penincir	11	2.90171+		Jake Loyd	2026-06
+penincir	12	3.01808+		Jake Loyd	2026-06
+penincir	13	3.07768+		Jake Loyd	2026-06
+penincir	14	3.23376+		Aapo Lipponen	2026-10
+penincir	15	3.33877+		Jake Loyd	2026-06
+penincir	16	3.43656+		Aapo Lipponen	2026-10
+penincir	17	3.50888+		Jake Loyd	2026-06
+penincir	18	3.61619+		Jake Loyd	2026-06
+penincir	19	3.67189+		Jake Loyd	2026-06
+penincir	20	3.80052+		Jake Loyd	2026-06
+penincir	21	3.90693+		Haowei Lin	2026-07
+penincir	22	3.99780+		Yanis Gomes	2026-10
+penincir	23	4.07193+		Haowei Lin	2026-07
+penincir	24	4.12402+		Haowei Lin	2026-07
+penincir	25	4.23685+		Yanis Gomes	2026-10
+penincir	26	4.29463+		Joost de Winter	2026-09
+penincir	27	4.35567+		Joost de Winter	2026-09
+penincir	28	4.46120+		Joost de Winter	2026-09
+penincir	29	4.52357+		Joost de Winter	2026-09
+penincir	30	4.59243+		Joshua Wolk	2026-09
+penincir	31	4.68222+		Joshua Wolk	2026-09
+penincir	32	4.74404+		Joost de Winter	2026-09
+penincir	33	4.80575+		Joost de Winter	2026-09
+penincir	34	4.86846+		Joshua Wolk	2026-09
+penincir	35	4.92490+		Joost de Winter	2026-09
+penincir	36	4.99359+		Joshua Wolk	2026-09
+penincir	37	5.06453+		Joshua Wolk	2026-09
+penincir	38	5.14429+		Joshua Wolk	2026-09
+penincir	39	5.21035+		Joshua Wolk	2026-09
+penincir	40	5.26096+		Joshua Wolk	2026-09
+penincir	41	5.32725+		Joshua Wolk	2026-09
+penincir	42	5.39028+		Beppe Björkland	2026-10
+penincir	43	5.44947+		Joshua Wolk	2026-09
+penincir	44	5.50397+		Joshua Wolk	2026-09
+penincir	45	5.56274+		Beppe Björkland	2026-10
+penincir	46	5.61956+		Beppe Björkland	2026-10
+penincir	47	5.67785+		Jonathan Gunawan	2026-12
+penincir	48	5.73547+		Joshua Wolk	2026-09
+penincir	49	5.79341+		Joshua Wolk	2026-09
+penincir	50	5.84585+		Yanis Gomes	2026-10
+penindom	1	1.53884+
+penindom	2	1.55460+		Jonathan Viquerat	2026-05
+penindom	3	2.10051+		Jonathan Viquerat	2026-05
+penindom	4	2.33739+		Jonathan Viquerat	2026-05
+penindom	5	2.47315+		Jonathan Viquerat	2026-05
+penindom	6	2.69228+		Jonathan Viquerat	2026-05
+penindom	7	2.91977+		Jonathan Viquerat	2026-05
+penindom	8	3.07687+		Joshua Wolk	2026-09
+penindom	9	3.33455+		Ryan Chi and d/dx	2026-09
+penindom	10	3.51930+		Bhavithran Ananthan	2026-07
+penindom	11	3.61313+		Jonathan Viquerat	2026-05
+penindom	12	3.74837+		Jonathan Viquerat	2026-05
+penindom	13	3.88151+		Bhavithran Ananthan	2026-07
+penindom	14	3.92745+		Aapo Lipponen	2026-10
+penindom	15	4.11722+		Joshua Wolk	2026-09
+penindom	16	4.27934+		Jonathan Viquerat	2026-05
+penindom	17	4.38232+		Aapo Lipponen	2026-10
+penindom	18	4.54031+		Aapo Lipponen	2026-10
+penindom	19	4.67463+		Joshua Wolk	2026-09
+penindom	20	4.79125+		Thomas Greenleaf	2026-06
+penindom	21	4.87601+		Jonathan Viquerat	2026-09
+penindom	22	4.93220+		Thomas Greenleaf	2026-06
+penindom	23	5.01784+		Yanis Gomes	2026-10
+penindom	24	5.07776+		Joshua Wolk	2026-09
+penindom	25	5.22619+		Joshua Wolk	2026-09
+penindom	26	5.29795+		Joshua Wolk	2026-09
+penindom	27	5.44567+		Yanis Gomes	2026-10
+penindom	28	5.51445+		Joshua Wolk	2026-09
+penindom	29	5.65349+		Joshua Wolk	2026-09
+penindom	30	5.73945+		Joshua Wolk	2026-09
+penindom	31	5.86943+		Joshua Wolk	2026-09
+penindom	32	5.94115+		Joshua Wolk	2026-09
+penindom	33	6.04133+		Joshua Wolk	2026-09
+penindom	34	6.11919+		Joshua Wolk	2026-09
+penindom	35	6.16793+		Joshua Wolk	2026-09
+penindom	36	6.24976+		Joshua Wolk	2026-09
+penindom	37	6.28763+		Yanis Gomes	2026-10
+penindom	38	6.33603+		Joshua Wolk	2026-09
+penindom	39	6.43246+		Joshua Wolk	2026-09
+penindom	40	6.47982+		Joshua Wolk	2026-09
+penindom	41	6.61003+		Joshua Wolk	2026-09
+penindom	42	6.67318+		Yanis Gomes	2026-10
+penindom	43	6.73358+		Joshua Wolk	2026-09
+penindom	44	6.84514+		Yanis Gomes	2026-10
+penindom	45	6.91735+		Joshua Wolk	2026-09
+penindom	46	7.02518+		Joshua Wolk	2026-09
+penindom	47	7.09863+		Joshua Wolk	2026-09
+penindom	48	7.16702+		Joshua Wolk	2026-09
+penindom	49	7.28200+		Joshua Wolk	2026-09
+penindom	50	7.35018+		Joshua Wolk	2026-09
+peninhex	1	0.92905+
+peninhex	2	1.53879+
+peninhex	3	1.73240+
+peninhex	4	1.97666+		Ethan Riddle	2026-05
+peninhex	5	2.21822+		Nicolas Campailla	2026-05
+peninhex	6	2.32293+		Bhavithran Ananthan	2026-07
+peninhex	7	(2*sqrt(5)-1+sqrt(15-6*sqrt(5)))/2	2.36527+	Nicolas Campailla	2026-05
+peninhex	8	2.71922+		Bhavithran Ananthan	2026-07
+peninhex	9	2.86967+		Nicolas Campailla	2026-05
+peninhex	10	2.93664+		Bhavithran Ananthan	2026-07
+peninhex	11	3.16125+		Jonathan Viquerat	2026-05
+peninhex	12	3.21458+		Jake Loyd	2026-06
+peninhex	13	3.40902+		Nicolas Campailla	2026-08
+peninhex	14	3.46639+		Joshua Wolk	2026-09
+peninhex	15	3.63499+		Jake Loyd	2026-06
+peninhex	16	3.69895+		Nicolas Campailla	2026-08
+peninhex	17	3.75773+		Aapo Lipponen	2026-10
+peninhex	18	3.84479+		Jake Loyd	2026-06
+peninhex	19	3.88271+		Jonathan Viquerat	2026-08
+peninhex	20	4.14048+		Jake Loyd	2026-06
+peninhex	21	4.24002+		Beppe Björkland	2026-10
+peninhex	22	4.32443+		Jake Loyd	2026-06
+peninhex	23	4.39703+		Jake Loyd	2026-06
+peninhex	24	4.46360+		Jake Loyd	2026-06
+peninhex	25	4.57861+		Jake Loyd	2026-06
+peninhex	26	4.66000+		Yanis Gomes	2026-10
+peninhex	27	4.71691+		Joshua Wolk	2026-09
+peninhex	28	4.84289+		Yanis Gomes	2026-10
+peninhex	29	4.90986+		Joshua Wolk	2026-09
+peninhex	30	4.96247+		Joshua Wolk	2026-09
+peninhex	31	5.08831+		Joshua Wolk	2026-09
+peninhex	32	5.14524+		Joshua Wolk	2026-09
+peninhex	33	5.18365+		Yanis Gomes	2026-10
+peninhex	34	5.24897+		Beppe Björkland	2026-10
+peninhex	35	5.28817+		Joshua Wolk	2026-09
+peninhex	36	5.35061+		Joshua Wolk	2026-09
+peninhex	37	5.37864+		Joshua Wolk	2026-09
+peninhex	38	5.57198+		Beppe Björkland	2026-10
+peninhex	39	5.64873+		Joshua Wolk	2026-09
+peninhex	40	5.71256+		Joshua Wolk	2026-09
+peninhex	41	5.77980+		Yanis Gomes	2026-10
+peninhex	42	5.82725+		Joshua Wolk	2026-09
+peninhex	43	5.88889+		Yanis Gomes	2026-10
+peninhex	44	5.92845+		Beppe Björkland	2026-10
+peninhex	45	6.03318+		Beppe Björkland	2026-12
+peninhex	46	6.07844+		Beppe Björkland	2026-12
+peninhex	47	6.12896+		Joshua Wolk	2026-09
+peninhex	48	6.16749+		Yanis Gomes	2026-10
+peninhex	49	6.29987+		Yanis Gomes	2026-10
+peninhex	50	6.35105+		Joshua Wolk	2026-09
+peninl	1	1.23172+
+peninl	2	sqrt(5+2*sqrt(5))/2	1.53884+
+peninl	3	1.55424+		Yanis Gomes	2026-10
+peninl	4	1.96918+		Jonathan Viquerat	2026-06
+peninl	5	2.12433+		Jonathan Viquerat	2026-06
+peninl	6	2.30512+		Jonathan Viquerat	2026-06
+peninl	7	2.41732+		Jonathan Viquerat	2026-06
+peninl	8	2.54164+		Jonathan Viquerat	2026-06
+peninl	9	2.67859+		Yanis Gomes	2026-10
+peninl	10	2.80244+
+peninl	11	2.94662+		Jonathan Viquerat	2026-06
+peninl	12	3.07456+		Joshua Wolk	2026-09
+peninl	13	3.22358+		Aapo Lipponen	2026-10
+peninl	14	3.34945+		Joshua Wolk	2026-09
+peninl	15	3.46665+		Joshua Wolk	2026-09
+peninl	16	3.55634+		Yanis Gomes	2026-10
+peninl	17	3.61456+		Joshua Wolk	2026-09
+peninl	18	3.73271+		Yanis Gomes	2026-10
+peninl	19	3.81073+		Yanis Gomes	2026-10
+peninl	20	3.86746+		Joshua Wolk	2026-09
+peninl	21	3.95283+		Joshua Wolk	2026-09
+peninl	22	4.01867+		Joshua Wolk	2026-09
+peninl	23	4.13138+		Joshua Wolk	2026-09
+peninl	24	4.21522+		Joshua Wolk	2026-09
+peninl	25	4.32658+		Yanis Gomes	2026-10
+peninl	26	4.40640+		Joshua Wolk	2026-09
+peninl	27	4.49049+		Joshua Wolk	2026-09
+peninl	28	4.57943+		Joshua Wolk	2026-09
+peninl	29	4.66294+		Joshua Wolk	2026-09
+peninl	30	4.73978+		Joshua Wolk	2026-09
+peninl	31	4.81428+		Joshua Wolk	2026-09
+peninl	32	4.86777+		Joshua Wolk	2026-09
+peninl	33	4.91798+		Yanis Gomes	2026-10
+peninl	34	4.97324+		Yanis Gomes	2026-10
+peninl	35	5.01460+		Joshua Wolk	2026-09
+peninl	36	5.09550+		Joshua Wolk	2026-09
+peninl	37	5.16056+		Yanis Gomes	2026-10
+peninl	38	5.21980+		Joshua Wolk	2026-09
+peninl	39	5.29134+		Joshua Wolk	2026-09
+peninl	40	5.37051+		Joshua Wolk	2026-09
+peninl	41	5.43670+		Joshua Wolk	2026-09
+peninl	42	5.50486+		Joshua Wolk	2026-09
+peninl	43	5.55491+		Joshua Wolk	2026-09
+peninl	44	5.63173+		Joshua Wolk	2026-09
+peninl	45	5.68806+		Joshua Wolk	2026-09
+peninl	46	5.76799+		Yanis Gomes	2026-10
+peninl	47	5.83209+		Joshua Wolk	2026-09
+peninl	48	5.88973+		Joshua Wolk	2026-09
+peninl	49	5.96095+		Skyler Ulrich	2026-11
+peninl	50	6.02381+		Skyler Ulrich	2026-11
+peninoct	1	0.69746+
+peninoct	2	1.17774+
+peninoct	3	1.28954+		Nicolas Campailla	2026-05
+peninoct	4	1.42986+
+peninoct	5	1.61756+		Nicolas Campailla	2026-05
+peninoct	6	1.78003+		Nicolas Campailla	2026-05
+peninoct	7	1.82343+		Timo Berthold et al.	2026-05
+peninoct	8	1.95989+		Nicolas Campailla	2026-05
+peninoct	9	(sqrt(5)+sqrt(5+sqrt(5)))/sqrt(10-2*sqrt(5))	2.09517+	Nicolas Campailla	2026-05
+peninoct	10	2.21135+		Timo Berthold et al.	2026-05
+peninoct	11	2.33111+		Timo Berthold et al.	2026-05
+peninoct	12	2.39327+		Timo Berthold et al.	2026-05
+peninoct	13	2.49776+		Jake Loyd	2026-06
+peninoct	14	2.56564+		Jake Loyd	2026-06
+peninoct	15	2.68122+		Yanis Gomes	2026-10
+peninoct	16	2.75249+		Jake Loyd	2026-06
+peninoct	17	2.81043+		Jake Loyd	2026-06
+peninoct	18	2.89321+		Jake Loyd	2026-06
+peninoct	19	2.95527+		Jake Loyd	2026-06
+peninoct	20	3.04679+		Jake Loyd	2026-06
+peninoct	21	3.11874+		Jake Loyd	2026-06
+peninoct	22	3.19143+		Aapo Lipponen	2026-10
+peninoct	23	3.25129+		Jake Loyd	2026-06
+peninoct	24	3.28718+		Jake Loyd	2026-06
+peninoct	25	3.36617+		Jake Loyd	2026-06
+peninoct	26	3.42775+		Jake Loyd	2026-06
+peninoct	27	3.49923+		Joshua Wolk	2026-09
+peninoct	28	3.55850+		Yanis Gomes	2026-10
+peninoct	29	3.61707+		Joshua Wolk	2026-09
+peninoct	30	3.66643+		Joshua Wolk	2026-09
+peninoct	31	3.73978+		Joshua Wolk	2026-09
+peninoct	32	3.78375+		Joshua Wolk	2026-09
+peninoct	33	3.82191+		Joshua Wolk	2026-09
+peninoct	34	3.90297+		Joshua Wolk	2026-09
+peninoct	35	3.95494+		Joshua Wolk	2026-09
+peninoct	36	4.00890+		Beppe Björkland	2026-12
+peninoct	37	4.06614+		Beppe Björkland	2026-10
+peninoct	38	4.12156+		Yanis Gomes	2026-10
+peninoct	39	4.16995+		Beppe Björkland	2026-10
+peninoct	40	4.21992+		Yanis Gomes	2026-10
+peninoct	41	4.27019+		Joshua Wolk	2026-09
+peninoct	42	4.31591+		Joshua Wolk	2026-09
+peninoct	43	4.36011+		Beppe Björkland	2026-12
+peninoct	44	4.41090+		Joshua Wolk	2026-09
+peninoct	45	4.45493+		Beppe Björkland	2026-10
+peninoct	46	4.50465+		Joshua Wolk	2026-09
+peninoct	47	4.55425+		Beppe Björkland	2026-12
+peninoct	48	4.59735+		Joshua Wolk	2026-09
+peninoct	49	4.65207+		Joshua Wolk	2026-09
+peninoct	50	4.69709+		Beppe Björkland	2026-12
+peninpen	1	1	1
+peninpen	2	2	2			Ethan Brewer	2026-10
+peninpen	3	sqrt(5)	2.23606+	Jonathan Viquerat	2026-04
+peninpen	4	2.44719+		Jonathan Viquerat	2026-04
+peninpen	5-6	(3+sqrt(5))/2	2.61803+
+peninpen	7	3.07866+		Jonathan Viquerat	2026-04
+peninpen	8	3.33514+		Jonathan Viquerat	2026-04
+peninpen	9	3.44956+		Jonathan Viquerat	2026-04
+peninpen	10	3.68324+		Jonathan Viquerat	2026-04
+peninpen	11	3.79704+		Jonathan Viquerat	2026-04
+peninpen	12	3.96926+		Jonathan Viquerat	2026-04
+peninpen	13	4.06523+		Jonathan Viquerat	2026-04
+peninpen	14	4.21111+		Grant Mowry	2026-05
+peninpen	15	2+sqrt(5)	4.23606+
+peninpen	16	4.41636+		Jonathan Viquerat	2026-04
+peninpen	17	4.65535+		Yanis Gomes	2026-10
+peninpen	18	4.77541+		Jonathan Viquerat	2026-04
+peninpen	19	4.95257+		Yanis Gomes	2026-10
+peninpen	20	5.03404+		Jake Loyd	2026-06
+peninpen	21	5.15637+		Aapo Lipponen	2026-10
+peninpen	22	5.26641+		Yanis Gomes	2026-10
+peninpen	23	5.34696+		Jake Loyd	2026-06
+peninpen	24	5.49109+		Jake Loyd	2026-06
+peninpen	25	5.58097+		Joshua Wolk	2026-09
+peninpen	26	5.67202+		Yanis Gomes	2026-10
+peninpen	27	5.75526+		Joshua Wolk	2026-09
+peninpen	28	5.84281+		Joshua Wolk	2026-09
+peninpen	29	5.91809+		Joshua Wolk	2026-09
+peninpen	30	6.00248+		Joshua Wolk	2026-09
+peninpen	31	6.11203+		Joshua Wolk	2026-09
+peninpen	32	6.27628+		Joshua Wolk	2026-09
+peninpen	33	6.34643+		Yanis Gomes	2026-10
+peninpen	34	6.48316+		Joshua Wolk	2026-09
+peninpen	35	6.55251+		Joshua Wolk	2026-09
+peninpen	36	6.65266+		Yanis Gomes	2026-10
+peninpen	37	6.73539+		Beppe Björkland	2026-10
+peninpen	38	6.81208+		Beppe Björkland	2026-10
+peninpen	39	6.89509+		Beppe Björkland	2026-12
+peninpen	40	6.98192+		Joshua Wolk	2026-09
+peninpen	41	7.07977+		Joshua Wolk	2026-09
+peninpen	42	7.14715+		Beppe Björkland	2026-10
+peninpen	43	7.22682+		Joshua Wolk	2026-09
+peninpen	44	7.30056+		Joshua Wolk	2026-09
+peninpen	45	7.36090+		Stepan Vostrotin	2026-10
+peninpen	46	7.42034+		Stepan Vostrotin	2026-12
+peninpen	47	7.46700+		Joshua Wolk	2026-09
+peninpen	48	7.54702+		Joshua Wolk	2026-09
+peninpen	49	7.64420+		Joshua Wolk	2026-09
+peninpen	50	7.73051+		Stepan Vostrotin	2026-12
+peninsqu	1	(3*sqrt(2)+sqrt(10)+2*sqrt(5+sqrt(5)))/8	1.59811+
+peninsqu	2	(1+sqrt(5))*(sqrt(250+110*sqrt(5))-5*(1+sqrt(5)))/8	2.46345+
+peninsqu	3	(4+5*sqrt(5)/2)*sqrt(5+2*sqrt(5))-55/4-23*sqrt(5)/4	2.90811+	Jonathan Viquerat	2026-04
+peninsqu	4	((3-sqrt(5))*sqrt(5-sqrt(5))+7*sqrt(10)+sqrt(2))/8	3.10252+	Jonathan Viquerat	2026-04
+peninsqu	5	3.54903+		Jonathan Viquerat	2026-04
+peninsqu	6	3.88299+		Haowei Lin	2026-07
+peninsqu	7	4.18037+		Nicolas Campailla	2026-05
+peninsqu	8	4.38190+		Aristotle Papowitz	2026-07
+peninsqu	9	4.60032+		Yanis Gomes	2026-10
+peninsqu	10	4.90581+		Jonathan Viquerat	2026-06
+peninsqu	11	5.11555+		Jonathan Viquerat	2026-08
+peninsqu	12	5.23221+		Timo Berthold et al.	2026-05
+peninsqu	13	5.52102+		Jake Loyd	2026-06
+peninsqu	14	5.69659+		Jake Loyd	2026-06
+peninsqu	15	5.90118+		Jonathan Viquerat	2026-08
+peninsqu	16	6.06451+		Aapo Lipponen	2026-10
+peninsqu	17	6.23761+		Jonathan Viquerat	2026-06
+peninsqu	18	6.32565+		Bhavithran Ananthan	2026-07
+peninsqu	19	6.55781+		Jake Loyd	2026-06
+peninsqu	20	6.66135+		Haowei Lin	2026-07
+peninsqu	21	6.85368+		Jake Loyd	2026-06
+peninsqu	22	7.04445+		Haowei Lin	2026-07
+peninsqu	23	7.20624+		Jake Loyd	2026-06
+peninsqu	24	7.33690+		Jake Loyd	2026-06
+peninsqu	25	7.45359+		Aapo Lipponen	2026-10
+peninsqu	26	7.57344+		Beppe Björkland	2026-10
+peninsqu	27	7.66091+		Joshua Wolk	2026-09
+peninsqu	28	7.82006+		Joshua Wolk	2026-09
+peninsqu	29	7.98469+		Joshua Wolk	2026-09
+peninsqu	30	8.08481+		Joshua Wolk	2026-09
+peninsqu	31	8.24522+		Joshua Wolk	2026-09
+peninsqu	32	8.37126+		Beppe Björkland	2026-10
+peninsqu	33	8.53157+		Joshua Wolk	2026-09
+peninsqu	34	8.62755+		Joshua Wolk	2026-09
+peninsqu	35	8.67379+		Beppe Björkland	2026-10
+peninsqu	36	8.83023+		Yanis Gomes	2026-10
+peninsqu	37	8.93171+		Yanis Gomes	2026-10
+peninsqu	38	9.01359+		Joshua Wolk	2026-09
+peninsqu	39	9.07504+		Joshua Wolk	2026-09
+peninsqu	40	9.27374+		Beppe Björkland	2026-10
+peninsqu	41	9.40016+		Beppe Björkland	2026-10
+peninsqu	42	9.50318+		Beppe Björkland	2026-10
+peninsqu	43	9.64452+		Beppe Björkland	2026-12
+peninsqu	44	9.76065+		Beppe Björkland	2026-10
+peninsqu	45	9.85101+		Joshua Wolk	2026-09
+peninsqu	46	9.92458+		Joshua Wolk	2026-09
+peninsqu	47	9.97327+		Joshua Wolk	2026-09
+peninsqu	48	10.00817+		Yanis Gomes	2026-10
+peninsqu	49	10.20364+		Joshua Wolk	2026-09
+peninsqu	50	10.31605+		Yanis Gomes	2026-10
+penintan	1	2.48911+
+penintan	2	3.52014+
+penintan	3	3.97792+
+penintan	4	4.63338+		Jonathan Viquerat	2026-05
+penintan	5	5.16518+		Jonathan Viquerat	2026-05
+penintan	6	5.48233+		Jonathan Viquerat	2026-05
+penintan	7	6.03679+		Jonathan Viquerat	2026-05
+penintan	8	6.30671+		Jonathan Viquerat	2026-05
+penintan	9	6.69536+		Jonathan Viquerat	2026-05
+penintan	10	6.98078+		Jonathan Viquerat	2026-05
+penintan	11	7.34729+		Jonathan Viquerat	2026-05
+penintan	12	7.54006+		Jonathan Viquerat	2026-05
+penintan	13	7.82906+		Jonathan Viquerat	2026-05
+penintan	14	8.16823+		Joshua Wolk	2026-09
+penintan	15	8.45665+		Joshua Wolk	2026-09
+penintan	16	8.66023+		Jonathan Viquerat	2026-05
+penintan	17	8.89679+		Jonathan Viquerat	2026-09
+penintan	18	9.08709+		Joshua Wolk	2026-09
+penintan	19	9.38474+		Yanis Gomes	2026-10
+penintan	20	9.61256+		Yanis Gomes	2026-10
+penintan	21	9.78840+		Joshua Wolk	2026-09
+penintan	22	10.00562+		Yanis Gomes	2026-10
+penintan	23	10.24859+		Jonathan Viquerat	2026-09
+penintan	24	10.43709+		Yanis Gomes	2026-10
+penintan	25	10.63196+		Yanis Gomes	2026-10
+penintan	26	10.82578+		Joshua Wolk	2026-09
+penintan	27	10.97451+		Joshua Wolk	2026-09
+penintan	28	11.20066+		Yanis Gomes	2026-10
+penintan	29	11.37085+		Joshua Wolk	2026-09
+penintan	30	11.55573+		Joshua Wolk	2026-09
+penintan	31	11.77955+		Yanis Gomes	2026-10
+penintan	32	11.94466+		Joshua Wolk	2026-09
+penintan	33	12.11233+		Joshua Wolk	2026-09
+penintan	34	12.27118+		Joshua Wolk	2026-09
+penintan	35	12.43466+		Joshua Wolk	2026-09
+penintan	36	12.61269+		Joshua Wolk	2026-09
+penintan	37	12.76595+		Joshua Wolk	2026-09
+penintan	38	12.92460+		Yanis Gomes	2026-10
+penintan	39	13.09172+		Joshua Wolk	2026-09
+penintan	40	13.25948+		Joshua Wolk	2026-09
+penintan	41	13.38329+		Joshua Wolk	2026-09
+penintan	42	13.53914+		Joshua Wolk	2026-09
+penintan	43	13.70104+		Joshua Wolk	2026-09
+penintan	44	13.84888+		Joshua Wolk	2026-09
+penintan	45	13.98552+		Joshua Wolk	2026-09
+penintan	46	14.14598+		Yanis Gomes	2026-10
+penintan	47	14.29886+		Joshua Wolk	2026-09
+penintan	48	14.44685+		Joshua Wolk	2026-09
+penintan	49	14.56854+		Yanis Gomes	2026-10
+penintan	50	14.69968+		Joshua Wolk	2026-09
+penintri	1	(1+sqrt(5))/2+sqrt((5+sqrt(5))/6)	2.71621+
+penintri	2	sqrt((40+8*sqrt(5))/3)-(3-sqrt(5))/2	4.01077+	Ethan Riddle	2026-05	Nicolas Campailla	2026-05
+penintri	3	sqrt((75+33*sqrt(5))/8)-(3-sqrt(5))/4	4.12164+	Jonathan Viquerat	2026-05
+penintri	4	5.21983+		Jonathan Viquerat	2026-05
+penintri	5	5.55809+		Jonathan Viquerat	2026-05
+penintri	6	5.63540+		Jonathan Viquerat	2026-05
+penintri	7	6.50034+		Jonathan Viquerat	2026-05
+penintri	8	6.81133+		Bhavithran Ananthan	2026-07
+penintri	9	7.08969+		Bhavithran Ananthan	2026-07
+penintri	10	7.17235+		Bhavithran Ananthan	2026-07
+penintri	11	7.93748+		Jonathan Viquerat	2026-05
+penintri	12	8.19117+		Jonathan Viquerat	2026-05
+penintri	13	8.37807+		Jonathan Viquerat	2026-05
+penintri	14	8.58917+		Haowei Lin	2026-07
+penintri	15	8.69161+		Jake Loyd	2026-06
+penintri	16	9.29699+		Beppe Björkland	2026-10
+penintri	17	9.57797+		Jake Loyd	2026-06
+penintri	18	9.78077+		Jake Loyd	2026-06
+penintri	19	9.92567+		Haowei Lin	2026-07
+penintri	20	10.09879+		Jake Loyd	2026-06
+penintri	21	10.17148+		Bhavithran Ananthan	2026-07
+penintri	22	10.75817+		Beppe Björkland	2026-10
+penintri	23	10.99097+		Yanis Gomes	2026-10
+penintri	24	11.17511+		Jake Loyd	2026-06
+penintri	25	11.32392+		Jake Loyd	2026-06
+penintri	26	11.45495+		Beppe Björkland	2026-10
+penintri	27	11.59777+		Joshua Wolk	2026-09
+penintri	28	11.69138+		Beppe Björkland	2026-10
+penintri	29	12.17916+		Beppe Björkland	2026-10
+penintri	30	12.38240+		Yue Huang	2026-08
+penintri	31	12.57719+		Joshua Wolk	2026-09
+penintri	32	12.70488+		Joshua Wolk	2026-09
+penintri	33	12.85817+		Joshua Wolk	2026-09
+penintri	34	12.97324+		Joshua Wolk	2026-09
+penintri	35	13.09886+		Beppe Björkland	2026-12
+penintri	36	13.17841+		Yue Huang	2026-08
+penintri	37	13.62475+		Yanis Gomes	2026-10
+penintri	38	13.81858+		Joost de Winter	2026-09
+penintri	39	13.97521+		Yue Huang	2026-08
+penintri	40	14.12492+		Joshua Wolk	2026-09
+penintri	41	14.23797+		Beppe Björkland	2026-10
+penintri	42	14.37304+		Yanis Gomes	2026-10
+penintri	43	14.47897+		Beppe Björkland	2026-10
+penintri	44	14.59237+		Joshua Wolk	2026-09
+penintri	45	14.66451+		Joshua Wolk	2026-09
+penintri	46	15.05751+		Yanis Gomes	2026-10
+penintri	47	15.23760+		Beppe Björkland	2026-10
+penintri	48	15.40024+		Joshua Wolk	2026-09
+penintri	49	15.51379+		Joshua Wolk	2026-09
+penintri	50	15.66031+		Beppe Björkland	2026-10
+squincir	1	1/sqrt(2)	0.70710+
+squincir	2	sqrt(5)/2	1.11803+
+squincir	3	5*sqrt(17)/16	1.28847+			The-Anh Vu-Le	2026-09
+squincir	4	sqrt(2)	1.41421+			International Math Summer Camp	2026
+squincir	5	sqrt(10)/2	1.58113+			The-Anh Vu-Le	2026-09
+squincir	6	1.688+				The-Anh Vu-Le	2026-09
+squincir	7	sqrt(13)/2	1.80277+			The-Anh Vu-Le	2026-09
+squincir	8	1.97877+		David W. Cantrell	2002-03	The-Anh Vu-Le	2026-10
+squincir	9	sqrt(1105)/16	2.07759+	Erich Friedman	1997
+squincir	10	3/sqrt(2)	2.12132+	Erich Friedman	1997
+squincir	11	2.21386+		Milan Kovacic	2006-05
+squincir	12	sqrt(5)	2.23606+	Erich Friedman	1997
+squincir	13	2.3607+		David W. Cantrell	2010-11
+squincir	14	5/2	2.5+	Erich Friedman	1997
+squincir	15	2.533+		David W. Cantrell	2002-06
+squincir	16	sqrt(11009)/40	2.62309+	Erich Friedman	1997
+squincir	17	2.67687+		Milan Kovacic	2026-05
+squincir	18	sqrt(481)/8	2.74146+	David W. Cantrell	2002-03
+squincir	19	2.80150+		Milan Kovacic	2026-05
+squincir	20	2.893+		David W. Cantrell	2002-06
+squincir	21	sqrt(34)/2	2.91547+	Erich Friedman	1997
+squincir	22	3.03239+		Haowei Lin	2026-07
+squincir	23	3.06738+		Milan Kovacic	2026-05
+squincir	24	3.10940+		Milan Kovacic	2026-05
+squincir	25	3.17450+		Haowei Lin	2026-07
+squincir	26	sqrt(41)/2	3.20156+	Erich Friedman	1997
+squincir	27	3.26050+		Milan Kovacic	2026-05
+squincir	28	3.33147+		Milan Kovacic	2026-05
+squincir	29	3.39309+		Milan Kovacic	2026-05
+squincir	30	3.45962+		Milan Kovacic	2026-05
+squincir	31	3.52279+		Daniel Lu	2026-09
+squincir	32	3.57298+		Beppe Björkland	2026-10
+squincir	33	3.60010+		Haowei Lin	2026-07
+squincir	34	3.62852+		Daniel Lu	2026-09
+squincir	35	sqrt(53)/2	3.64005+	David Eppstein	2002-03
+squincir	36	3.72853+		Joshua Wolk	2026-09
+squincir	37	3.77126+		Ephraim Duncan	2026-09
+squincir	38	3.83514+		Beppe Björkland	2026-09
+squincir	39	3.88461+		Beppe Björkland	2026-09
+squincir	40	3.93833+		Ephraim Duncan	2026-09
+squincir	41	3.98877+		Beppe Björkland	2026-10
+squincir	42	sqrt(65)/2	4.03112+	Yanis Gomes	2026-10
+squincir	43	4.06733+		Joshua Wolk	2026-09
+squincir	44	4.09999+		Joshua Wolk	2026-09
+squincir	45	4.14067+		Beppe Björkland	2026-10
+squincir	46	4.16573+		Joshua Wolk	2026-09
+squincir	47	4.19870+		Joshua Wolk	2026-09
+squincir	48	4.25609+		Beppe Björkland	2026-10
+squincir	49	4.28307+		Joshua Wolk	2026-09
+squincir	50	4.30116+		Joshua Wolk	2026-09
+squindom	1-2	1	1
+squindom	3	3/2	1.5+
+squindom	4	1.930+		Evert Stenlund	2010-06
+squindom	5-8	2	2
+squindom	9	2+sqrt(2)/3	2.471+	Evert Stenlund	2010-06
+squindom	10	5/2	2.5+
+squindom	11	2.779+		Evert Stenlund	2010-06
+squindom	12	6*(1+sqrt(2))/5	2.897+	Maurizio Morandi	2010-06
+squindom	13	2.976+		David W. Cantrell	2012-07
+squindom	14-18	3	3
+squindom	19	3+1/sqrt(5)	3.447+	Maurizio Morandi	2010-06
+squindom	20-21	7/2	3.5+
+squindom	22	3.745+		David W. Cantrell	2012-07
+squindom	23	3.83361+		Joshua Wolk	2026-09
+squindom	24	3.88042+		Joshua Wolk	2026-09
+squindom	25	3.939+		David W. Cantrell	2012-08
+squindom	26	3.97638+		Joshua Wolk	2026-09
+squindom	27-32	4	4
+squindom	33	3+sqrt(2)	4.414+	Maurizio Morandi	2012-07
+squindom	34	4+sqrt(2)/3	4.471+	David W. Cantrell	2012-07
+squindom	35-36	9/2	4.5+
+squindom	37	4.71567+		Joshua Wolk	2026-09
+squindom	38	4.78325+		Joshua Wolk	2026-09
+squindom	39	4.82808+		Joshua Wolk	2026-09
+squindom	40	4.88214+		Yanis Gomes	2026-10
+squindom	41	4.92311+		Joshua Wolk	2026-09
+squindom	42	4.94325+		Yanis Gomes	2026-10
+squindom	43-50	5	5
+squinhex	1	(3+sqrt(3))/6	0.78867+
+squinhex	2	2/sqrt(3)	1.15470+
+squinhex	3	(1+sqrt(3))/2	1.36602+	Maurizio Morandi	2026-03
+squinhex	4	1.51967+		Maurizio Morandi	2026-03
+squinhex	5	sqrt(3)	1.73205+
+squinhex	6	1.821+		Maurizio Morandi	2026-03
+squinhex	7	1.86120+		Maurizio Morandi	2026-03
+squinhex	8	2.15378+		Ian Watson	2026-04
+squinhex	9	1/2+sqrt(3)	2.23205+	Jonathan Viquerat	2026-04
+squinhex	10	4/sqrt(3)	2.30940+
+squinhex	11	2.40944+		Jonathan Viquerat	2026-04
+squinhex	12	1+5*sqrt(3)/6	2.44337+	Maurizio Morandi	2026-03
+squinhex	13	2.572+		Maurizio Morandi	2026-04
+squinhex	14	2.62126+		Jonathan Viquerat	2026-04
+squinhex	15	2.75364+		Grant Mowry	2026-05
+squinhex	16	2.82002+		Spencer Leach	2026-05
+squinhex	17	2.87264+		Jake Loyd	2026-05
+squinhex	18	2.92104+		Haowei Lin	2026-07
+squinhex	19	2.93508+		Haowei Lin	2026-07
+squinhex	20	3.16122+		Leo Strijbos	2026-08
+squinhex	21	3.23481+		Yanis Gomes	2026-10
+squinhex	22	3.31432+		Jake Loyd	2026-06
+squinhex	23	3.36405+		Joshua Wolk	2026-09
+squinhex	24	3.40275+		Joshua Wolk	2026-09
+squinhex	25	2*sqrt(3)	3.46410+
+squinhex	26	3.49276+		Jake Loyd	2026-06
+squinhex	27	(9+7*sqrt(3))/6	3.52072+	Erich Friedman	2026-04
+squinhex	28	3.61976+		Leo Strijbos	2026-08
+squinhex	29	3.66428+		Joshua Wolk	2026-09
+squinhex	30	3.69537+		Beppe Björkland	2026-12
+squinhex	31	3.78143+		Jake Loyd	2026-06
+squinhex	32	3.84137+		Aapo Lipponen	2026-10
+squinhex	33	3.86634+		Jake Loyd	2026-06
+squinhex	34	3.91851+		Joshua Wolk	2026-09
+squinhex	35	3.98199+		Joshua Wolk	2026-09
+squinhex	36	4.02039+		Joshua Wolk	2026-09
+squinhex	37	7/sqrt(3)	4.04145+
+squinhex	38	4.18035+		Leo Strijbos	2026-08
+squinhex	39	4.24511+		Aapo Lipponen	2026-10
+squinhex	40	4.30150+		Joost de Winter	2026-09
+squinhex	41	4.35409+		Michal Krpata	2026-10
+squinhex	42	4.39352+		Joshua Wolk	2026-09
+squinhex	43	4.43247+		Joshua Wolk	2026-09
+squinhex	44	4.46747+		Joshua Wolk	2026-09
+squinhex	45	4.52942+		Michal Krpata	2026-10
+squinhex	46	4.56554+		Joshua Wolk	2026-09
+squinhex	47	4.58758+		Yanis Gomes	2026-10
+squinhex	48	4.59807+		Joshua Wolk	2026-09
+squinhex	49	4.66307+		Joshua Wolk	2026-09
+squinhex	50	4.70585+		Yanis Gomes	2026-10
+squinl	1-3	1	1					The page gives the long side of the L: 2.
+squinl	4-5	3/2						The page gives the long side of the L: 3.
+squinl	6	(5*sqrt(2)+4)/6		David W. Cantrell	2005-06			The page gives the long side of the L: 3.690+.
+squinl	7	(sqrt(2)+5/2)/2		Erich Friedman	2005-06			The page gives the long side of the L: 3.914+.
+squinl	8-12	2	2					The page gives the long side of the L: 4.
+squinl	13	(2+2*sqrt(2))/2		Maurizio Morandi	2008-10			The page gives the long side of the L: 4.828+.
+squinl	14	2.49337+		Jonathan Viquerat	2026-06			The page gives the long side of the L: 4.98674+.
+squinl	15-16	5/2						The page gives the long side of the L: 5.
+squinl	17	(4/3+3*sqrt(2))/2		Maurizio Morandi	2008-10			The page gives the long side of the L: 5.575+.
+squinl	18	(2*sqrt(2)+14)/6		Erich Friedman	2005-06			The page gives the long side of the L: 5.609+.
+squinl	19	2.89552+		Joshua Wolk	2026-09			The page gives the long side of the L: 5.79105+.
+squinl	20	2.968+		David W. Cantrell	2012-07			The page gives the long side of the L: 5.937+.
+squinl	21-27	3	3					The page gives the long side of the L: 6.
+squinl	28	(6+sqrt(2)/2)/2		Maurizio Morandi	2015-09			The page gives the long side of the L: 6.707+.
+squinl	29	3.420+		Maurizio Morandi	2015-09			The page gives the long side of the L: 6.840+.
+squinl	30	3.49269+		Joshua Wolk	2026-09			The page gives the long side of the L: 6.98539+.
+squinl	31-33	7/2						The page gives the long side of the L: 7.
+squinl	34	3.75468+		Joshua Wolk	2026-09			The page gives the long side of the L: 7.50936+.
+squinl	35	3.77786+		Joshua Wolk	2026-09			The page gives the long side of the L: 7.55572+.
+squinl	36	3.81939+		Joshua Wolk	2026-09			The page gives the long side of the L: 7.63878+.
+squinl	37	3.87348+		Joshua Wolk	2026-09			The page gives the long side of the L: 7.74697+.
+squinl	38	3.90478+		Yanis Gomes	2026-10			The page gives the long side of the L: 7.80956+.
+squinl	39	3.97704+		Yanis Gomes	2026-10			The page gives the long side of the L: 7.95408+.
+squinl	40-48	4	4					The page gives the long side of the L: 8.
+squinl	49	4.32757+		Joshua Wolk	2026-09			The page gives the long side of the L: 8.65515+.
+squinl	50	4.40320+		Joshua Wolk	2026-09			The page gives the long side of the L: 8.80640+.
+squinoct	1	1/sqrt(2+sqrt(2))	0.54119+
+squinoct	2	sqrt(6-sqrt(2)-sqrt(20*sqrt(2)-26))/2	0.87669+	Maurizio Morandi	2013-12
+squinoct	3	18-12*sqrt(2)	1.02943+	Erich Friedman	2013-12
+squinoct	4	sqrt(4-2*sqrt(2))	1.08239+
+squinoct	5	3*sqrt(2)-3	1.24264+
+squinoct	6	7-4*sqrt(2)	1.34314+	Maurizio Morandi	2013-12
+squinoct	7	sqrt(5-sqrt(2)-sqrt(8*sqrt(2)-9))	1.43690+	Maurizio Morandi	2013-12
+squinoct	8	1.56962+		Grant Mowry	2026-05
+squinoct	9	3/sqrt(2+sqrt(2))	1.62358+
+squinoct	10	1.68171+		Timo Berthold et al.	2026-05
+squinoct	11	1.73151+		Aapo Lipponen	2026-10
+squinoct	12	sqrt(6-sqrt(2)-sqrt(20*sqrt(2)-26))	1.75339+	Maurizio Morandi	2013-12
+squinoct	13	1.89674+		Grant Mowry	2026-05
+squinoct	14	1.98302+		Timo Berthold et al.	2026-05
+squinoct	15	2.03168+		Jonathan Viquerat	2026-05
+squinoct	16-17	5*sqrt(2)-5	2.07106+
+squinoct	18	2.16732+		Timo Berthold et al.	2026-05
+squinoct	19	2.22435+		Jake Loyd	2026-05
+squinoct	20	2.28598+		Jake Loyd	2026-05
+squinoct	21	sqrt(48-9*sqrt(2)-3*sqrt(104*sqrt(2)-126))/2	2.31833+	Jake Loyd	2026-05
+squinoct	22	2.41575+		Jake Loyd	2026-05
+squinoct	23	2.46879+		Jake Loyd	2026-05
+squinoct	24	6*sqrt(2)-6	2.48528+
+squinoct	25	17*(2-sqrt(2))/4	2.48959+	Jake Loyd	2026-05
+squinoct	26	2.52709+		Aristotle Papowitz	2026-07
+squinoct	27	2.58584+		Jake Loyd	2026-05
+squinoct	28	2.62788+		Jake Loyd	2026-05
+squinoct	29	2.70553+		Jake Loyd	2026-05
+squinoct	30	2*(11-sqrt(2))/7	2.73879+	Maurizio Morandi	2026-05
+squinoct	31	2.78310+		Joshua Wolk	2026-09
+squinoct	32	2.83787+		Joshua Wolk	2026-09
+squinoct	33	2.85864+		Beppe Björkland	2026-10
+squinoct	34	7*sqrt(2)-7	2.89949+	Mohamed Metwalli	2026-06
+squinoct	35	2.90676+		Yanis Gomes	2026-10
+squinoct	36	2.92802+		Jonathan Gunawan	2026-12
+squinoct	37	2.92877+		Joshua Wolk	2026-09
+squinoct	38	3.02032+		Jonathan Gunawan	2026-12
+squinoct	39	3.08125+		Joshua Wolk	2026-09
+squinoct	40	3.13652+		Joshua Wolk	2026-09
+squinoct	41	3.17157+		Joshua Wolk	2026-09
+squinoct	42	3.21320+		Joshua Wolk	2026-09
+squinoct	43	3.24264+		Joshua Wolk	2026-09
+squinoct	44	3.28925+		Joshua Wolk	2026-09
+squinoct	45-46	8*sqrt(2)-8	3.31370+
+squinoct	47	3.31798+		Joshua Wolk	2026-09
+squinoct	48	3.35935+		Joshua Wolk	2026-09
+squinoct	49	3.40876+		Joshua Wolk	2026-09
+squinoct	50	3.43728+		Beppe Björkland	2026-12
+squinpen	1	0.936+
+squinpen	2	4*sqrt(1-2/sqrt(5))+sqrt(5)-2	1.535+	Erich Friedman	2012-03
+squinpen	3	1.695+		David W. Cantrell	2012-07
+squinpen	4	1.861+		Maurizio Morandi	2012-07
+squinpen	5	1.951+		Erich Friedman	2012-03
+squinpen	6	6*sqrt(1-2/sqrt(5))+sqrt(5)-2	2.185+	Erich Friedman	2012-03
+squinpen	7	6*sqrt(1-2/sqrt(5))+2*sqrt(5)-4	2.421+	Erich Friedman	2012-07
+squinpen	8	2.565+		David W. Cantrell	2012-07
+squinpen	9	2.693+		Timo Berthold et al.	2026-01
+squinpen	10	2.793+		Timo Berthold et al.	2026-01
+squinpen	11	2.890+		Timo Berthold et al.	2026-01
+squinpen	12	2.969+		Timo Berthold et al.	2026-01
+squinpen	13	3.12074+		Jake Loyd	2026-06
+squinpen	14	3.187+		David W. Cantrell	2012-07
+squinpen	15	(sqrt(125-38*sqrt(5))+8-2*sqrt(5))/3	3.284+	David W. Cantrell	2012-07
+squinpen	16	3.47850+		Aapo Lipponen	2026-10
+squinpen	17	3.541+		Ignacio Vallejo	2026-03
+squinpen	18	3.62598+		Haowei Lin	2026-07
+squinpen	19	3.70918+		Jake Loyd	2026-06
+squinpen	20	3.79775+		Jake Loyd	2026-06
+squinpen	21	3.86365+		Jake Loyd	2026-06
+squinpen	22	3.93346+		Aapo Lipponen	2026-10
+squinpen	23	4.00109+		Jake Loyd	2026-06
+squinpen	24	4.10100+		Joshua Wolk	2026-09
+squinpen	25	4.16727+		Jake Loyd	2026-06
+squinpen	26	4.22150+		Jake Loyd	2026-06
+squinpen	27	4.34851+		Jake Loyd	2026-06
+squinpen	28	4.41576+		Jake Loyd	2026-06
+squinpen	29	4.49879+		Jake Loyd	2026-06
+squinpen	30	4.54753+		Jake Loyd	2026-06
+squinpen	31	4.62404+		Jake Loyd	2026-06
+squinpen	32	4.70000+		Jake Loyd	2026-06
+squinpen	33	4.75326+		Joshua Wolk	2026-09
+squinpen	34	4.81343+		Joshua Wolk	2026-09
+squinpen	35	4.86283+		Jake Loyd	2026-06
+squinpen	36	4.93131+		Jake Loyd	2026-06
+squinpen	37	4.97801+		Jake Loyd	2026-06
+squinpen	38	5.04838+		Jake Loyd	2026-06
+squinpen	39	5.13561+		Jonathan Gunawan	2026-12
+squinpen	40	5.16849+		Jake Loyd	2026-06
+squinpen	41	5.22163+		Joshua Wolk	2026-09
+squinpen	42	5.30272+		Joshua Wolk	2026-09
+squinpen	43	5.36370+		Joshua Wolk	2026-09
+squinpen	44	5.43731+		Jonathan Gunawan	2026-12
+squinpen	45	5.50068+		Joshua Wolk	2026-09
+squinpen	46	5.55721+		Jonathan Gunawan	2026-12
+squinpen	47	5.61163+		Joshua Wolk	2026-09
+squinpen	48	5.65292+		Joshua Wolk	2026-09
+squinpen	49	5.72082+		Joshua Wolk	2026-09
+squinpen	50	5.77595+		Yanis Gomes	2026-10
+squintan	1	2	2
+squintan	2	2*sqrt(2)	2.828+
+squintan	3	3	3
+squintan	4	5/sqrt(2)	3.535+	Erich Friedman	2005-03
+squintan	5	4	4	Erich Friedman	2005-03
+squintan	6	4	4
+squintan	7	3+sqrt(2)	4.414+	Erich Friedman	2005-03
+squintan	8	2+2*sqrt(2)	4.828+	Erich Friedman	2005-03
+squintan	9	7/sqrt(2)	4.949+	Erich Friedman	2005-03
+squintan	10	5	5
+squintan	11	4+sqrt(2)	5.414+	Erich Friedman	2005-03
+squintan	12	4*sqrt(2)	5.656+	Erich Friedman	2005-03
+squintan	13	3+2*sqrt(2)	5.828+	Erich Friedman	2005-03
+squintan	14	6	6	Erich Friedman	2005-03
+squintan	15	6	6
+squintan	16	9/sqrt(2)	6.363+	Erich Friedman	2005-03
+squintan	17	5+sqrt(2)	6.414+	Erich Friedman	2005-03
+squintan	18	4+2*sqrt(2)	6.828+	Erich Friedman	2005-03
+squintan	19	2+7/sqrt(2)	6.949+	David W. Cantrell	2005-05
+squintan	20	7	7	Erich Friedman	2005-03
+squintan	21	7	7
+squintan	22	1+9/sqrt(2)	7.363+	Erich Friedman	2005-03
+squintan	23	6+sqrt(2)	7.414+	Erich Friedman	2005-03
+squintan	24	7+1/sqrt(2)	7.707+	David W. Cantrell	2005-05
+squintan	25	11/sqrt(2)	7.778+
+squintan	26	5+2*sqrt(2)	7.828+	Erich Friedman	2026-03
+squintan	27-28	8	8
+squintan	29	8.36396+		Joshua Wolk	2026-09
+squintan	30	7+sqrt(2)	8.41421+	Joshua Wolk	2026-09
+squintan	31	8.48528+		Joshua Wolk	2026-09
+squintan	32	8.77817+		Joshua Wolk	2026-09
+squintan	33	6+2*sqrt(2)	8.82842+	Yanis Gomes	2026-10
+squintan	34	4+7/sqrt(2)	8.94974+	Yanis Gomes	2026-10
+squintan	35-36	9	9
+squintan	37	9.24264+		Joshua Wolk	2026-09
+squintan	38-39	8+sqrt(2)	9.41421+	Joshua Wolk	2026-09
+squintan	40	9.72383+		Yanis Gomes	2026-10
+squintan	41-42	7+2*sqrt(2)	9.82842+	Yanis Gomes	2026-10
+squintan	43	9.89949+		Joshua Wolk	2026-09
+squintan	44-45	10	10
+squintan	46	10.24264+		Joshua Wolk	2026-09
+squintan	47-48	9+sqrt(2)	10.41421+	Joshua Wolk	2026-09
+squintan	49	10.60660+		Joshua Wolk	2026-09
+squintan	50	10.65685+		Oihan Barreneche	2026-10
+squintri	1	1+2/sqrt(3)	2.154+
+squintri	2	2+2/sqrt(3)	3.154+			Hiroaki Hosono	2026-10
+squintri	3	3/2+sqrt(3)	3.232+			Hiroaki Hosono	2026-10
+squintri	4	3+2/sqrt(3)	4.154+			Hiroaki Hosono	2026-10
+squintri	5-6	2+4/sqrt(3)	4.309+			Hiroaki Hosono	2026-10
+squintri	7	4+2/sqrt(3)	5.154+			Hiroaki Hosono	2026-10
+squintri	8	5.301+		David W. Cantrell	2002-07
+squintri	9	3+4/sqrt(3)	5.309+	Erich Friedman	1997
+squintri	10	2+2*sqrt(3)	5.464+	Erich Friedman	1997
+squintri	11	5+2/sqrt(3)	6.154+			Hiroaki Hosono	2026-10
+squintri	12	6.301+		David W. Cantrell	2002-07
+squintri	13	4+4/sqrt(3)	6.309+	Erich Friedman	1997
+squintri	14-15	3+2*sqrt(3)	6.464+	Erich Friedman	1997
+squintri	16	6+2/sqrt(3)	7.154+			Hiroaki Hosono	2026-10
+squintri	17	7.301+		David W. Cantrell	2002-07
+squintri	18	5+4/sqrt(3)	7.309+	Erich Friedman	1997
+squintri	19	4+2*sqrt(3)	7.464+	Erich Friedman	1997
+squintri	20	7.61695+		Haowei Lin	2026-07
+squintri	21	3+8/sqrt(3)	7.618+	Erich Friedman	1997
+squintri	22	7+2/sqrt(3)	8.15470+			Hiroaki Hosono	2026-10
+squintri	23	8.301+		David W. Cantrell	2002-07
+squintri	24	6+4/sqrt(3)	8.309+	Erich Friedman	1997
+squintri	25	5+2*sqrt(3)	8.464+	Erich Friedman	1997
+squintri	26	8.60805+		Joshua Wolk	2026-09
+squintri	27	4+8/sqrt(3)	8.618+	Erich Friedman	1997
+squintri	28	3+10/sqrt(3)	8.773+	Erich Friedman	1997
+squintri	29	8+2/sqrt(3)	9.154+			Hiroaki Hosono	2026-10
+squintri	30	9.301+		David W. Cantrell	2002-07
+squintri	31	7+4/sqrt(3)	9.309+	Erich Friedman	1997
+squintri	32	6+2*sqrt(3)	9.464+	Erich Friedman	1997
+squintri	33-34	5+8/sqrt(3)	9.618+	Erich Friedman	1997
+squintri	35-36	4+10/sqrt(3)	9.773+	Erich Friedman	1997
+squintri	37	9+2/sqrt(3)	10.15470+			Hiroaki Hosono	2026-10
+squintri	38	10.30122+		Oihan Barreneche	2026-10
+squintri	39	8+4/sqrt(3)	10.30940+	Bhavithran Ananthan	2026-07
+squintri	40	7+2*sqrt(3)	10.46410+	Bhavithran Ananthan	2026-07
+squintri	41-42	10.61880+		Aristotle Papowitz	2026-07
+squintri	43	10.77350+		Aristotle Papowitz	2026-07
+squintri	44	10.88705+		Jonathan Gunawan	2026-12
+squintri	45	10.92820+		Joshua Wolk	2026-09
+squintri	46	11.15470+				Hiroaki Hosono	2026-10
+squintri	47	11.30122+		Beppe Björkland	2026-12
+squintri	48	11.30940+		Joshua Wolk	2026-09
+squintri	49	11.46410+		Joshua Wolk	2026-09
+squintri	50	11.61880+		Joshua Wolk	2026-09
+tanincir	1-2	1/sqrt(2)	0.707+
+tanincir	3	(6+sqrt(2))/8	0.926+	Serhiy Grabarchuk	2005-04
+tanincir	4	1	1
+tanincir	5	1.125+		Maurizio Morandi	2007-07
+tanincir	6	1.198+		Maurizio Morandi	2007-07
+tanincir	7	1.26287+		Jake Loyd	2026-06
+tanincir	8	sqrt(1+1/sqrt(2))	1.306+	Serhiy Grabarchuk	2005-04
+tanincir	9	1.37381+		Thomas Greenleaf	2026-06
+tanincir	10	1.42227+		Joshua Wolk	2026-09
+tanincir	11	1.480+		David W. Cantrell	2007-08
+tanincir	12	1.50878+		Jake Loyd	2026-06
+tanincir	13	1.55348+		Jake Loyd	2026-06
+tanincir	14	sqrt(10)/2	1.581+	Serhiy Grabarchuk	2005-04
+tanincir	15	1.66443+		Jake Loyd	2026-06
+tanincir	16	1.73529+		Joshua Wolk	2026-09
+tanincir	17	1.79658+		Joshua Wolk	2026-09
+tanincir	18	1.83366+		Jake Loyd	2026-06
+tanincir	19	1.88814+		Jake Loyd	2026-06
+tanincir	20	1.93426+		Yanis Gomes	2026-10
+tanincir	21	1.97214+		Yanis Gomes	2026-10
+tanincir	22	2.02209+		Yanis Gomes	2026-10
+tanincir	23	2.05996+		Yanis Gomes	2026-10
+tanincir	24	2.10305+		Yanis Gomes	2026-10
+tanincir	25	2.14386+		Yanis Gomes	2026-10
+tanincir	26	2.18226+		Yanis Gomes	2026-10
+tanincir	27	2.21049+		Yanis Gomes	2026-10
+tanincir	28	sqrt(5)	2.23606+
+tanincir	29	2.27984+		Joost de Winter	2026-10
+tanincir	30	sqrt(13+6*sqrt(2))/2	2.31761+	Maurizio Morandi	2026-10
+tanincir	31	2.36468+		Yanis Gomes	2026-10
+tanincir	32	2.41211+		Yanis Gomes	2026-10
+tanincir	33	2.44464+		Yanis Gomes	2026-10
+tanincir	34	2.47732+		Joost de Winter	2026-10
+tanincir	35	2.50945+		Yanis Gomes	2026-10
+tanincir	36	2.54026+		Yanis Gomes	2026-10
+tanincir	37	2.57708+		Yanis Gomes	2026-10
+tanincir	38	2.60543+		Yanis Gomes	2026-10
+tanincir	39	2.65278+		Yanis Gomes	2026-10
+tanincir	40	2.68550+		Yanis Gomes	2026-10
+tanincir	41	2.71822+		Yanis Gomes	2026-10
+tanincir	42	2.74013+		Yanis Gomes	2026-10
+tanincir	43	2.77805+		Yanis Gomes	2026-10
+tanincir	44	sqrt(5+2*sqrt(2))	2.79793+	Yanis Gomes	2026-10
+tanincir	45	2.83056+		Joshua Wolk	2026-09
+tanincir	46	2.85425+		Yanis Gomes	2026-10
+tanincir	47	2.88442+		Joost de Winter	2026-10
+tanincir	48	2.91444+		Joost de Winter	2026-10
+tanincir	49	2.93949+		Joost de Winter	2026-10
+tanincir	50	2.97772+		Joost de Winter	2026-10
+tanindom	1	1/sqrt(2)	0.70710+
+tanindom	2	2*sqrt(2)/3	0.94280+	Maurizio Morandi	2026-06
+tanindom	3	0.99900+		Maurizio Morandi	2026-06
+tanindom	4	1	1
+tanindom	5	1.30157+		Jonathan Viquerat	2026-06
+tanindom	6	4/3	1.33333+	Maurizio Morandi	2026-06
+tanindom	7-8	sqrt(2)	1.41421+
+tanindom	9	1.60607+		Joshua Wolk	2026-09
+tanindom	10	1.69605+		Joshua Wolk	2026-09
+tanindom	11	1.74198+		Joshua Wolk	2026-09
+tanindom	12	3*(1+sqrt(2))/4	1.81066+	Maurizio Morandi	2026-06
+tanindom	13	1.89902+		Joshua Wolk	2026-09
+tanindom	14	1.94908+		Joshua Wolk	2026-09
+tanindom	15	1.99763+		Joshua Wolk	2026-09
+tanindom	16	2	2
+tanindom	17	2.10826+		Yanis Gomes	2026-10
+tanindom	18	2.15821+		Joshua Wolk	2026-09
+tanindom	19	2.25295+		Joshua Wolk	2026-09
+tanindom	20	2.30938+		Yanis Gomes	2026-10
+tanindom	21	2.35355+		Yanis Gomes	2026-10
+tanindom	22	2.39914+		Yanis Gomes	2026-10
+tanindom	23	1+sqrt(2)	2.41421+	Maurizio Morandi	2026-10
+tanindom	24	2.49791+		Joshua Wolk	2026-09
+tanindom	25	2.56882+		Yanis Gomes	2026-10
+tanindom	26	2.60945+		Yanis Gomes	2026-10
+tanindom	27	2.68244+		Yanis Gomes	2026-10
+tanindom	28	2.70710+		Yanis Gomes	2026-10
+tanindom	29	2.74715+		Yanis Gomes	2026-10
+tanindom	30	2.79011+		Yanis Gomes	2026-10
+tanindom	31	2.82824+		Joshua Wolk	2026-09
+tanindom	32	2*sqrt(2)	2.82842+
+tanindom	33	2.90961+		Oihan Barreneche	2026-11
+tanindom	34	2.94482+		Oihan Barreneche	2026-11
+tanindom	35	2.98443+		Yanis Gomes	2026-10
+tanindom	36	3	3
+tanindom	37	2+3*sqrt(2)/4	3.06066+	Maurizio Morandi	2026-10
+tanindom	38	3.12518+		Joshua Wolk	2026-09
+tanindom	39	3.17330+		Yanis Gomes	2026-10
+tanindom	40	(26+27*sqrt(2))/20	3.20918+	Maurizio Morandi	2026-11
+tanindom	41	3.27171+		Joshua Wolk	2026-09
+tanindom	42	3.29664+		Joshua Wolk	2026-09
+tanindom	43	3.34429+		Yanis Gomes	2026-10
+tanindom	44	3.37726+		Yanis Gomes	2026-10
+tanindom	45	3.40295+		Oihan Barreneche	2026-11
+tanindom	46	3.41405+		Yanis Gomes	2026-10
+tanindom	47	(11+2*sqrt(2))/4	3.45710+	Maurizio Morandi	2026-11
+tanindom	48	3.48307+		Aaden Abraham	2026-12
+tanindom	49	3.52804+		Yanis Gomes	2026-10
+tanindom	50	3.57848+		Yanis Gomes	2026-10
+taninhex	1	0.74062+
+taninhex	2	(3+sqrt(3))/6	0.78867+	Jonathan Viquerat	2026-05
+taninhex	3	0.98882+		Aapo Lipponen	2026-07
+taninhex	4	1.05845+		Jonathan Viquerat	2026-05
+taninhex	5	1.13975+		Aapo Lipponen	2026-10
+taninhex	6	1.20610+		Jonathan Viquerat	2026-05
+taninhex	7	1.30322+		Thomas Greenleaf	2026-06
+taninhex	8	1.37728+		Thomas Greenleaf	2026-06
+taninhex	9	1.44631+		Thomas Greenleaf	2026-06
+taninhex	10	1.51366+		Thomas Greenleaf	2026-06
+taninhex	11	1.59198+		Jake Loyd	2026-06
+taninhex	12	1.64554+		Joshua Wolk	2026-09
+taninhex	13	1.70429+		Jake Loyd	2026-06
+taninhex	14	1.76521+		Joshua Wolk	2026-09
+taninhex	15	1.82645+		Joshua Wolk	2026-09
+taninhex	16	1.88055+		Yanis Gomes	2026-10
+taninhex	17	1.93777+		Joshua Wolk	2026-09
+taninhex	18	1.98872+		Yanis Gomes	2026-10
+taninhex	19	2.03177+		Yanis Gomes	2026-10
+taninhex	20	2.08094+		Joost de Winter	2026-10
+taninhex	21	2.12983+		Yanis Gomes	2026-10
+taninhex	22	2.17632+		Yanis Gomes	2026-10
+taninhex	23	2.22067+		Yanis Gomes	2026-10
+taninhex	24	2.26820+		Yanis Gomes	2026-10
+taninhex	25	2.30705+		Yanis Gomes	2026-10
+taninhex	26	2.35346+		Joost de Winter	2026-10
+taninhex	27	2.40333+		Yanis Gomes	2026-10
+taninhex	28	2.43743+		Joost de Winter	2026-10
+taninhex	29	2.48544+		Joost de Winter	2026-10
+taninhex	30	2.53024+		Yanis Gomes	2026-10
+taninhex	31	2.58163+		Yanis Gomes	2026-10
+taninhex	32	2.60995+		Yanis Gomes	2026-10
+taninhex	33	2.64864+		Joost de Winter	2026-10
+taninhex	34	2.68968+		Joost de Winter	2026-10
+taninhex	35	2.73169+		Yanis Gomes	2026-10
+taninhex	36	2.76534+		Yanis Gomes	2026-10
+taninhex	37	2.79993+		Yanis Gomes	2026-10
+taninhex	38	2.84321+		Yanis Gomes	2026-10
+taninhex	39	2.87334+		Yanis Gomes	2026-10
+taninhex	40	2.91382+		Yanis Gomes	2026-10
+taninhex	41	2.93946+		Joshua Wolk	2026-09
+taninhex	42	2.97045+		Yanis Gomes	2026-10
+taninhex	43	2.99840+		Joost de Winter	2026-10
+taninhex	44	3.03489+		Yanis Gomes	2026-10
+taninhex	45	3.07167+		Yanis Gomes	2026-10
+taninhex	46	3.10228+		Yanis Gomes	2026-10
+taninhex	47	3.13224+		Joost de Winter	2026-10
+taninhex	48	3.17173+		Joost de Winter	2026-10
+taninhex	49	3.20376+		Yanis Gomes	2026-10
+taninhex	50	3.23241+		Yanis Gomes	2026-10
+taninl	1	1/2
+taninl	2	1/sqrt(2)	0.707+
+taninl	3	(1+sqrt(7))/4	0.911+	Erich Friedman	2011-07
+taninl	4	(sqrt(6)+sqrt(2))/4	0.965+	Maurizio Morandi	2012-07
+taninl	5	0.99960+		Joshua Wolk	2026-09
+taninl	6	1	1
+taninl	7	(2+sqrt(2))/3	1.138+	David W. Cantrell	2012-07
+taninl	8	(1+2*sqrt(2))/3	1.276+	Maurizio Morandi	2012-07
+taninl	9	4/3	1.333+	Maurizio Morandi	2012-07
+taninl	10	1.400+		Maurizio Morandi	2012-07
+taninl	11-12	sqrt(2)	1.414+
+taninl	13	1.499+		Maurizio Morandi	2012-07
+taninl	14	1.607+		Maurizio Morandi	2012-08
+taninl	15	1.67761+		Yanis Gomes	2026-10
+taninl	16	1+1/sqrt(2)		Edoardo Gnaldi	2026-09
+taninl	17	1.76578+		Joshua Wolk	2026-09
+taninl	18	1.80474+		Yanis Gomes	2026-10
+taninl	19	1.86222+		Yanis Gomes	2026-10
+taninl	20	1.90090+		Yanis Gomes	2026-10
+taninl	21	1.94108+		Yanis Gomes	2026-10
+taninl	22	1.96522+		Yanis Gomes	2026-10
+taninl	23	1.98423+		Yanis Gomes	2026-10
+taninl	24	2	2
+taninl	25	2.07159+		Yanis Gomes	2026-10
+taninl	26	2.11643+		Yanis Gomes	2026-10
+taninl	27	2.16377+		Yanis Gomes	2026-10
+taninl	28	2.19608+		Yanis Gomes	2026-10
+taninl	29	2.26752+		Yanis Gomes	2026-10
+taninl	30	2.30302+		Yanis Gomes	2026-10
+taninl	31	7/3	2.33333+	Joshua Wolk	2026-09
+taninl	32	2.37620+		Yanis Gomes	2026-10
+taninl	33	2.40384+		Yanis Gomes	2026-10
+taninl	34	1+sqrt(2)	2.41421+	Maurizio Morandi	2026-10
+taninl	35	(9+4*sqrt(2))/6	2.44280+	Maurizio Morandi	2026-11
+taninl	36	(23+19*sqrt(2))/20	2.49350+	Maurizio Morandi	2026-11
+taninl	37	2.55143+		Yanis Gomes	2026-10
+taninl	38	2.59165+		Yanis Gomes	2026-10
+taninl	39	2.62581+		Yanis Gomes	2026-10
+taninl	40	2.66176+		Yanis Gomes	2026-10
+taninl	41	2.69000+		Yanis Gomes	2026-10
+taninl	42	2.72294+		Yanis Gomes	2026-10
+taninl	43	2.74447+		Yanis Gomes	2026-10
+taninl	44	2.76115+		Yanis Gomes	2026-10
+taninl	45	2.78453+		Yanis Gomes	2026-10
+taninl	46	2.80328+		Oihan Barreneche	2026-11
+taninl	47-48	2*sqrt(2)	2.82842+
+taninl	49	1+4*sqrt(2)/3	2.88561+	Maurizio Morandi	2026-10
+taninl	50	2.91143+		Oihan Barreneche	2026-11
+taninoct	1-2	1/sqrt(2+sqrt(2))	0.54119+
+taninoct	3	0.72389+		Thomas Greenleaf	2026-06
+taninoct	4	sqrt(2-sqrt(2))	0.76536+	Thomas Greenleaf	2026-06
+taninoct	5	0.88072+		Thomas Greenleaf	2026-06
+taninoct	6	sqrt(2+sqrt(2))/2	0.92387+	Thomas Greenleaf	2026-06
+taninoct	7	0.98622+		Yanis Gomes	2026-10
+taninoct	8	1	1
+taninoct	9	1.08295+		Jake Loyd	2026-06
+taninoct	10	1.09348+		Jake Loyd	2026-06
+taninoct	11	1.15384+		Jake Loyd	2026-06
+taninoct	12	4-2*sqrt(2)	1.17157+	Thomas Greenleaf	2026-06
+taninoct	13	1.21868+		Jake Loyd	2026-06
+taninoct	14	3*(sqrt(2)-1)	1.24264+	Maurizio Morandi	2026-06
+taninoct	15	1.31145+		Jake Loyd	2026-06
+taninoct	16	1.36380+		Yanis Gomes	2026-10
+taninoct	17	1.39954+		Jake Loyd	2026-06
+taninoct	18	sqrt(2)	1.41421+	Jake Loyd	2026-06
+taninoct	19	1.47759+		Yanis Gomes	2026-10
+taninoct	20	1.51210+		Yanis Gomes	2026-10
+taninoct	21	1.55762+		Yanis Gomes	2026-10
+taninoct	22	1.58542+		Joshua Wolk	2026-09
+taninoct	23	1.61495+		Yanis Gomes	2026-10
+taninoct	24	1.63944+		Yanis Gomes	2026-10
+taninoct	25	1.67606+		Yanis Gomes	2026-10
+taninoct	26	1.70406+		Yanis Gomes	2026-10
+taninoct	27	1.73499+		Yanis Gomes	2026-10
+taninoct	28	6-3*sqrt(2)	1.75735+	Yanis Gomes	2026-10
+taninoct	29	(5-sqrt(2))/2	1.79289+	Maurizio Morandi	2026-10
+taninoct	30	2*sqrt(2)-1	1.82842+	Maurizio Morandi	2026-10
+taninoct	31	1.84927+		Yanis Gomes	2026-10
+taninoct	32	1.87653+		Yanis Gomes	2026-10
+taninoct	33	7*sqrt(2)-8	1.89949+	Maurizio Morandi	2026-10
+taninoct	34	1.92893+		Joshua Wolk	2026-09
+taninoct	35	1.95837+		Joshua Wolk	2026-09
+taninoct	36	1.98857+		Joshua Wolk	2026-09
+taninoct	37	1.99877+		Joshua Wolk	2026-09
+taninoct	38	2.02716+		Joshua Wolk	2026-09
+taninoct	39	2.06177+		Yanis Gomes	2026-10
+taninoct	40	2.09678+		Yanis Gomes	2026-10
+taninoct	41	2.12213+		Joshua Wolk	2026-09
+taninoct	42	2.14501+		Yanis Gomes	2026-10
+taninoct	43	2.16577+		Yanis Gomes	2026-10
+taninoct	44	2.18804+		Yanis Gomes	2026-10
+taninoct	45	2.21935+		Yanis Gomes	2026-10
+taninoct	46	(51-25*sqrt(2))/7	2.23495+	Maurizio Morandi	2026-11
+taninoct	47	2.26171+		Yanis Gomes	2026-10
+taninoct	48	20*sqrt(2)-26	2.28427+	Maurizio Morandi	2026-11
+taninoct	49	2.31923+		Yanis Gomes	2026-10
+taninoct	50	2.34184+		Yanis Gomes	2026-10
+taninpen	1	0.87403+
+taninpen	2	0.93685+		Jonathan Viquerat	2026-05
+taninpen	3	1.10579+		Yanis Gomes	2026-10
+taninpen	4	1.28055+		Aapo Lipponen	2026-07
+taninpen	5	1.38606+		Jonathan Viquerat	2026-05
+taninpen	6	1.50657+		Jonathan Viquerat	2026-05
+taninpen	7	1.62694+		Jonathan Viquerat	2026-05
+taninpen	8	1.71963+		Yanis Gomes	2026-10
+taninpen	9	1.79908+		Aapo Lipponen	2026-10
+taninpen	10	1.87388+		Joshua Wolk	2026-09
+taninpen	11	1.95640+		Jake Loyd	2026-06
+taninpen	12	2.02754+		Jake Loyd	2026-06
+taninpen	13	2.10941+		Jake Loyd	2026-06
+taninpen	14	2.16639+		Jake Loyd	2026-06
+taninpen	15	2.25559+		Joshua Wolk	2026-09
+taninpen	16	2.32426+		Joshua Wolk	2026-09
+taninpen	17	2.38607+		Jake Loyd	2026-06
+taninpen	18	2.44563+		Joshua Wolk	2026-09
+taninpen	19	2.51505+		Yanis Gomes	2026-10
+taninpen	20	2.57725+		Yanis Gomes	2026-10
+taninpen	21	2.63084+		Joshua Wolk	2026-09
+taninpen	22	2.69529+		Yanis Gomes	2026-10
+taninpen	23	2.74818+		Yanis Gomes	2026-10
+taninpen	24	2.79758+		Yanis Gomes	2026-10
+taninpen	25	2.85047+		Yanis Gomes	2026-10
+taninpen	26	2.88931+		Yanis Gomes	2026-10
+taninpen	27	2.96189+		Yanis Gomes	2026-10
+taninpen	28	3.00187+		Yanis Gomes	2026-10
+taninpen	29	3.05595+		Yanis Gomes	2026-10
+taninpen	30	3.11641+		Yanis Gomes	2026-10
+taninpen	31	3.16514+		Yanis Gomes	2026-10
+taninpen	32	3.21098+		Yanis Gomes	2026-10
+taninpen	33	3.26109+		Yanis Gomes	2026-10
+taninpen	34	3.31476+		Yanis Gomes	2026-10
+taninpen	35	3.35728+		Yanis Gomes	2026-10
+taninpen	36	3.39675+		Yanis Gomes	2026-10
+taninpen	37	3.44126+		Yanis Gomes	2026-10
+taninpen	38	3.48519+		Yanis Gomes	2026-10
+taninpen	39	3.53630+		Yanis Gomes	2026-10
+taninpen	40	3.58230+		Yanis Gomes	2026-10
+taninpen	41	3.62939+		Joshua Wolk	2026-09
+taninpen	42	3.67663+		Yanis Gomes	2026-10
+taninpen	43	3.70842+		Yanis Gomes	2026-10
+taninpen	44	3.74070+		Joshua Wolk	2026-09
+taninpen	45	3.77743+		Yanis Gomes	2026-10
+taninpen	46	3.82469+		Yanis Gomes	2026-10
+taninpen	47	3.87206+		Yanis Gomes	2026-10
+taninpen	48	3.90882+		Yanis Gomes	2026-10
+taninpen	49	3.94573+		Yanis Gomes	2026-10
+taninpen	50	3.98225+		Yanis Gomes	2026-10
+taninsqu	1-2	1	1
+taninsqu	3-4	sqrt(2)	1.414+
+taninsqu	5	1.788+		Maurizio Morandi	2007-08
+taninsqu	6	1.937+		Maurizio Morandi	2008-02
+taninsqu	7	1.999+		Maurizio Morandi	2007-08
+taninsqu	8	2	2
+taninsqu	9	3/2+1/sqrt(2)	2.207+	Erich Friedman	2005-03
+taninsqu	10	2.39057+		Joshua Wolk	2026-09
+taninsqu	11	1+sqrt(2)	2.414+	Maurizio Morandi	2007-08
+taninsqu	12	2.61005+		Joshua Wolk	2026-09
+taninsqu	13	2.688+		Maurizio Morandi	2008-03
+taninsqu	14	2.76246+		Joshua Wolk	2026-09
+taninsqu	15	2.82714+		Joshua Wolk	2026-09
+taninsqu	16	2*sqrt(2)	2.828+
+taninsqu	17	2.970+		David W. Cantrell	2007-08
+taninsqu	18	3	3
+taninsqu	19	3.19001+		Joshua Wolk	2026-09
+taninsqu	20	3.26733+		Joshua Wolk	2026-09
+taninsqu	21	3.340+		Maurizio Morandi	2008-03
+taninsqu	22	3.392+		Maurizio Morandi	2007-12
+taninsqu	23	3.45801+		Yanis Gomes	2026-10
+taninsqu	24	3.51127+		Joshua Wolk	2026-09
+taninsqu	25	3.61745+		Yanis Gomes	2026-10
+taninsqu	26	3.68984+		Yanis Gomes	2026-10
+taninsqu	27	3.76354+		Yanis Gomes	2026-10
+taninsqu	28	3.82100+		Yanis Gomes	2026-10
+taninsqu	29	3.86655+		Yanis Gomes	2026-10
+taninsqu	30	3.91421+		Joost de Winter	2026-10
+taninsqu	31	3.97562+		Yanis Gomes	2026-10
+taninsqu	32	4	4
+taninsqu	33	4.11315+		Joshua Wolk	2026-09
+taninsqu	34	48/37+68*sqrt(2)/37+sqrt(82+16*sqrt(2))/37	4.17284+	Yanis Gomes	2026-10
+taninsqu	35	4.22226+		Oihan Barreneche	2026-11
+taninsqu	36	3*sqrt(2)	4.24264+
+taninsqu	37	3/2+2*sqrt(2)	4.32842+	Maurizio Morandi	2026-10
+taninsqu	38	4.39753+		Joshua Wolk	2026-09
+taninsqu	39	4.48157+		Oihan Barreneche	2026-11
+taninsqu	40	4.53517+		Yanis Gomes	2026-10
+taninsqu	41	4.61969+		Joshua Wolk	2026-09
+taninsqu	42	4.67928+		Yanis Gomes	2026-10
+taninsqu	43	4.73137+		Joshua Wolk	2026-09
+taninsqu	44	4.76744+		Yanis Gomes	2026-10
+taninsqu	45	4.81182+		Oihan Barreneche	2026-11
+taninsqu	46	2+2*sqrt(2)	4.82842+	Maurizio Morandi	2026-10
+taninsqu	47	4.90187+		Oihan Barreneche	2026-11
+taninsqu	48	4.93923+		Oihan Barreneche	2026-11
+taninsqu	49	4.98296+		Joshua Wolk	2026-09
+taninsqu	50	5	5
+tanintan	1	1	1
+tanintan	2	sqrt(2)	1.414+
+tanintan	3	(4+sqrt(2)+2*sqrt(2+2*sqrt(2)))/5	1.96179+	Ed Pegg	2005-03
+tanintan	4	2	2
+tanintan	5	2.405+		David W. Cantrell	2005-05
+tanintan	6	(12+sqrt(6)+5*sqrt(2))/8	2.690+	Maurizio Morandi	2007-10
+tanintan	7	2.82434+		Maurizio Morandi	2007-08
+tanintan	8	2*sqrt(2)	2.828+
+tanintan	9	3	3
+tanintan	10	3.30742+		Joshua Wolk	2026-09
+tanintan	11	2+sqrt(2)	3.414+	Erich Friedman	2005-03
+tanintan	12	3.53106+		Maurizio Morandi	2007-08
+tanintan	13	3+sqrt(2)/2	3.707+	Erich Friedman	2005-03
+tanintan	14	3.82807+		Yanis Gomes	2026-10
+tanintan	15	5/2+sqrt(2)	3.914+	Maurizio Morandi	2007-08
+tanintan	16	4	4
+tanintan	17	4.181+		Maurizio Morandi	2007-08
+tanintan	18	3*sqrt(2)	4.242+
+tanintan	19	4.41299+		Yanis Gomes	2026-10
+tanintan	20	4.535+		Maurizio Morandi	2007-08
+tanintan	21	(6+9*sqrt(2))/4	4.681+	Maurizio Morandi	2007-10
+tanintan	22	3+5*sqrt(2)/4	4.767+	Maurizio Morandi	2009-07
+tanintan	23	4.82843+		Yanis Gomes	2026-10
+tanintan	24	4.947+		Maurizio Morandi	2007-10
+tanintan	25	5	5
+tanintan	26	3+3/sqrt(2)	5.121+	Maurizio Morandi	2009-07
+tanintan	27	5.241+		Maurizio Morandi	2009-07
+tanintan	28	5.36947+		Yanis Gomes	2026-10
+tanintan	29	5.44952+		Maurizio Morandi	2026-10
+tanintan	30	5.53530+		Yanis Gomes	2026-10
+tanintan	31	5.61622+		Maurizio Morandi	2026-10
+tanintan	32	4*sqrt(2)	5.65685+
+tanintan	33	5.78559+		Yanis Gomes	2026-10
+tanintan	34	5.88566+		Yanis Gomes	2026-10
+tanintan	35	5.95710+		Joshua Wolk	2026-09
+tanintan	36	6	6
+tanintan	37	6.12105+		Maurizio Morandi	2026-10
+tanintan	38	6.23546+		Oihan Barreneche	2026-11
+tanintan	39	6.30325+		Maurizio Morandi	2026-10
+tanintan	40	9/sqrt(2)	6.36396+
+tanintan	41	6.41418+		Aaden Abraham	2026-12
+tanintan	42	3+5/sqrt(2)	6.53553+	Maurizio Morandi	2026-10
+tanintan	43	3*(3+sqrt(2))/2	6.62132+	Maurizio Morandi	2026-10
+tanintan	44	6.69032+		Maurizio Morandi	2026-10
+tanintan	45	6.77087+		Maurizio Morandi	2026-10
+tanintan	46	4+2*sqrt(2)		William Li	2026-11
+tanintan	47	6.91405+		Maurizio Morandi	2026-10
+tanintan	48	6.98311+		Beckett Kaplinski	2026-10
+tanintan	49	7	7
+tanintan	50	5*sqrt(2)
+tanintri	1	sqrt(2)	1.41421+
+tanintri	2	(1+sqrt(3))/sqrt(2)	1.93185+
+tanintri	3	3/sqrt(2)	2.12132+
+tanintri	4	2.53732+		Jonathan Viquerat	2026-05
+tanintri	5	2.74147+		Jonathan Viquerat	2026-05
+tanintri	6	2.93781+		Jonathan Viquerat	2026-05
+tanintri	7	3.17427+		Jonathan Loyd	2026-06
+tanintri	8	3.35224+		Jonathan Viquerat	2026-05
+tanintri	9	3.51439+		Jonathan Loyd	2026-06
+tanintri	10	3.69367+		Aapo Lipponen	2026-07
+tanintri	11	3.82731+		Jonathan Loyd	2026-06
+tanintri	12	4	4	Jonathan Loyd	2026-06
+tanintri	13	4.14927+		Jonathan Loyd	2026-06
+tanintri	14	4.29538+		Jonathan Loyd	2026-06
+tanintri	15	4.41075+		Joshua Wolk	2026-09
+tanintri	16	4.57988+		Joshua Wolk	2026-09
+tanintri	17	4.70881+		Yanis Gomes	2026-10
+tanintri	18	4.82316+		Yanis Gomes	2026-10
+tanintri	19	4.94492+		Joshua Wolk	2026-09
+tanintri	20	5.06281+		Joshua Wolk	2026-09
+tanintri	21	5.18862+		Yanis Gomes	2026-10
+tanintri	22	5.31277+		Yanis Gomes	2026-10
+tanintri	23	5.40625+		Yanis Gomes	2026-10
+tanintri	24	5.54013+		Joshua Wolk	2026-09
+tanintri	25	5.62896+		Yanis Gomes	2026-10
+tanintri	26	5.74813+		Yanis Gomes	2026-10
+tanintri	27	5.84200+		Yanis Gomes	2026-10
+tanintri	28	5.94881+		Yanis Gomes	2026-10
+tanintri	29	6.07057+		Yanis Gomes	2026-10
+tanintri	30	6.16017+		Yanis Gomes	2026-10
+tanintri	31	6.26346+		Yanis Gomes	2026-10
+tanintri	32	6.34145+		Yanis Gomes	2026-10
+tanintri	33	8/11+75*sqrt(2)/22+sqrt(4422-2880*sqrt(2))/22	6.39769+	Yanis Gomes	2026-10
+tanintri	34	6.54412+		Yanis Gomes	2026-10
+tanintri	35	6.65367+		Joshua Wolk	2026-09
+tanintri	36	6.75069+		Yanis Gomes	2026-10
+tanintri	37	6.80779+		Yanis Gomes	2026-10
+tanintri	38	6.91794+		Yanis Gomes	2026-10
+tanintri	39	7.00960+		Yanis Gomes	2026-10
+tanintri	40	7.10140+		Joshua Wolk	2026-09
+tanintri	41	7.19804+		Yanis Gomes	2026-10
+tanintri	42	7.28688+		Yanis Gomes	2026-10
+tanintri	43	7.36614+		Yanis Gomes	2026-10
+tanintri	44	7.44739+		Yanis Gomes	2026-10
+tanintri	45	7.53766+		Yanis Gomes	2026-10
+tanintri	46	7.61743+		Yanis Gomes	2026-10
+tanintri	47	7.68191+		Yanis Gomes	2026-10
+tanintri	48	7.73924+		Yanis Gomes	2026-10
+tanintri	49	7.82011+		Yanis Gomes	2026-10
+tanintri	50	7.90406+		Yanis Gomes	2026-10
+triincir	1	1/sqrt(3)	0.577+
+triincir	2	sqrt(3)/2	0.866+
+triincir	3	3*sqrt(3)-3*sqrt(2)	0.953+	Erich Friedman	1997
+triincir	4	0.980+		Erich Friedman	1997
+triincir	5-6	1	1
+triincir	7	1.152+		Erich Friedman	1997
+triincir	8	1.263+		Maurizio Morandi	2008-04
+triincir	9	1.314+		David W. Cantrell	2002-07
+triincir	10	1.38468+		Jonathan Viquerat	2026-06
+triincir	11	1.466+		David W. Cantrell	2012-08
+triincir	12	1.507+		David W. Cantrell	2005-10
+triincir	13	sqrt(7/3)	1.527+	Erich Friedman	1997
+triincir	14	1.60448+		Jake Loyd	2026-06
+triincir	15	1.636+		David W. Cantrell	2002-07
+triincir	16	1.687+		Maurizio Morandi	2008-04
+triincir	17	1.730+		David W. Cantrell	2005-07
+triincir	18	1.80176+		Jake Loyd	2026-06
+triincir	19	sqrt(10/3)	1.825+	Haym Hirsh	2019-08
+triincir	20	1.874+		Erich Friedman	1997
+triincir	21	1.910+		Maurizio Morandi	2008-05
+triincir	22	1.943+		Maurizio Morandi	2008-06
+triincir	23	1.98467+		Jake Loyd	2026-06
+triincir	24	2	2
+triincir	25	2.055+		David W. Cantrell	2005-07
+triincir	26	2.10664+		Thomas Schadt	2026-08
+triincir	27	2.138+		David W. Cantrell	2005-07
+triincir	28	2.18805+		Thomas Schadt	2026-08
+triincir	29	2.20935+		Jake Loyd	2026-06
+triincir	30	2.25124+		Thomas Schadt	2026-08
+triincir	31	2.272+		Maurizio Morandi	2008-07
+triincir	32	2.31295+		Thomas Schadt	2026-08
+triincir	33	2.34169+		Thomas Schadt	2026-08
+triincir	34	2.37504+		Thomas Schadt	2026-08
+triincir	35	2.39906+		Thomas Schadt	2026-08
+triincir	36	2.43969+		Thomas Schadt	2026-08
+triincir	37	2.46349+		Thomas Schadt	2026-08
+triincir	38	2.49002+		Yanis Gomes	2026-10
+triincir	39	2.51938+		Thomas Schadt	2026-08
+triincir	40	2.55674+		Yanis Gomes	2026-10
+triincir	41	2.58499+		Joshua Wolk	2026-09
+triincir	42	2.61123+		Joshua Wolk	2026-09
+triincir	43	2.63978+		Beppe Björkland	2026-10
+triincir	44	2.66619+		Yanis Gomes	2026-10
+triincir	45	2.69808+		Yanis Gomes	2026-10
+triincir	46	2.72454+		Joshua Wolk	2026-09
+triincir	47	2.74862+		Joost de Winter	2026-09
+triincir	48	2.77439+		Joshua Wolk	2026-09
+triincir	49	2.80218+		Beppe Björkland	2026-10
+triincir	50	2.82717+		Beppe Björkland	2026-10
+triindom	1-2	sqrt(3)/2
+triindom	3	0.96796+		Jonathan Viquerat	2026-04
+triindom	4	1.12036+		Jonathan Viquerat	2026-04
+triindom	5	1.26315+		Jonathan Viquerat	2026-04
+triindom	6	1.37629+		Jonathan Viquerat	2026-04
+triindom	7	1.49076+		Jonathan Viquerat	2026-04
+triindom	8	1.56293+		Jonathan Viquerat	2026-04
+triindom	9	1.64882+		Bhavithran Ananthan	2026-07
+triindom	10	1.68302+		Aapo Lipponen	2026-07
+triindom	11	1.72969+		Joshua Wolk	2026-09
+triindom	12	1.74022+		Jonathan Viquerat	2026-09
+triindom	13	1.85319+		Jonathan Viquerat	2026-04
+triindom	14	3*(3-sqrt(3))/2	1.90192+	Jonathan Viquerat	2026-04
+triindom	15	1.97875+		Joshua Wolk	2026-09
+triindom	16	2	2	Jonathan Viquerat	2026-04
+triindom	17	2.10306+		Jonathan Viquerat	2026-04
+triindom	18	2.14913+		Jonathan Viquerat	2026-04
+triindom	19	2.24321+		Thomas Schadt	2026-09
+triindom	20	2.29729+		Aapo Lipponen	2026-07
+triindom	21	2.36065+		Thomas Schadt	2026-09
+triindom	22	2.40089+		Joshua Wolk	2026-09
+triindom	23	2.45223+		Joshua Wolk	2026-09
+triindom	24	2.47803+		Joshua Wolk	2026-09
+triindom	25	2.51458+		Joshua Wolk	2026-09
+triindom	26	2.54759+		Thomas Schadt	2026-09
+triindom	27	2.56837+		Thomas Schadt	2026-09
+triindom	28	2.59434+		Thomas Schadt	2026-09
+triindom	29	2.64841+		Thomas Schadt	2026-09
+triindom	30	2.69222+		Thomas Schadt	2026-09
+triindom	31	2.72707+		Aapo Lipponen	2026-10
+triindom	32	2.77019+		Yanis Gomes	2026-10
+triindom	33	2.84138+		Yanis Gomes	2026-10
+triindom	34	2.87515+		Thomas Schadt	2026-09
+triindom	35	2.91827+		Thomas Schadt	2026-09
+triindom	36	2.96585+		Thomas Schadt	2026-09
+triindom	37	3.00891+		Thomas Schadt	2026-09
+triindom	38	3.05486+		Joshua Wolk	2026-09
+triindom	39	3.10039+		Thomas Schadt	2026-09
+triindom	40	3.13895+		Thomas Schadt	2026-09
+triindom	41	3.17722+		Thomas Schadt	2026-09
+triindom	42	3.21189+		Yanis Gomes	2026-10
+triindom	43	3.24871+		Joshua Wolk	2026-09
+triindom	44	80*sqrt(3)/13-96/13	3.27415+	Yanis Gomes	2026-10
+triindom	45	3.30581+		Joshua Wolk	2026-09
+triindom	46	3.33134+		Thomas Schadt	2026-09
+triindom	47	3.36423+		Joshua Wolk	2026-09
+triindom	48	3.38447+		Joshua Wolk	2026-09
+triindom	49	3.41123+		Joshua Wolk	2026-09
+triindom	50	3.43805+		Thomas Schadt	2026-09
+triinhex	1	1/sqrt(3)	0.577+
+triinhex	2	sqrt(3)/2	0.866+
+triinhex	3	sqrt((6+sqrt(33))/12)	0.989+	Erich Friedman	2005-04
+triinhex	4-6	1	1
+triinhex	7	1.277+		David W. Cantrell	2005-05
+triinhex	8	1.356+		David W. Cantrell	2012-07
+triinhex	9	1.434+		Erich Friedman	2005-04
+triinhex	10	1.497+		Timo Berthold et al.	2026-01
+triinhex	11	3/2	1.500+	Erich Friedman	2005-04
+triinhex	12	1.623+		Timo Berthold et al.	2026-01
+triinhex	13	1.663829+		Ian Watson	2026-04
+triinhex	14	1.725+		David W. Cantrell	2012-08
+triinhex	15	7/4	1.750+	Erich Friedman	2005-04
+triinhex	16	9/5	1.800+	Maurizio Morandi	2008-04
+triinhex	17	11/6	1.833+	Maurizio Morandi	2008-04
+triinhex	18	17/9	1.888+	Maurizio Morandi	2008-04
+triinhex	19	1.953+		Alex Adrián Nieto	2026-04
+triinhex	20	1.97591+		Aaden Abraham	2026-04
+triinhex	21	1.99868+		Yanis Gomes	2026-10
+triinhex	22-24	2	2
+triinhex	25	13/6	2.16666+	Ignacio Vallejo	2026-04
+triinhex	26	2.21991+		Ian Watson	2026-04
+triinhex	27	2.29540+		Haowei Lin	2026-07
+triinhex	28	2.32251+		Jake Loyd	2026-06
+triinhex	29	7/3	2.33333+	Ignacio Vallejo	2026-04
+triinhex	30	19/8	2.375+	Ignacio Vallejo	2026-04
+triinhex	31	12/5	2.4+	Emerson Connelly	2026-04
+triinhex	32	2.46096+		Joost de Winter	2026-09
+triinhex	33	2.49038+		Jake Loyd	2026-06
+triinhex	34-35	5/2	2.5+	Emerson Connelly	2026-04
+triinhex	36	2.58307+		Aristotle Papowitz	2026-07
+triinhex	37	2.61436+		Jake Loyd	2026-06
+triinhex	38	2.65997+		Joost de Winter	2026-09
+triinhex	39	8/3	2.66666+	Emerson Connelly	2026-04
+triinhex	40	2.71128+		Joost de Winter	2026-09
+triinhex	41	2.73671+		Joshua Wolk	2026-09
+triinhex	42	11/4	2.75+	Maurizio Morandi	2026-05
+triinhex	43	14/5	2.8+	Thomas Greenleaf	2026-06
+triinhex	44-45	17/6	2.833+	Emerson Connelly	2026-05
+triinhex	46	2.88829+		Joost de Winter	2026-09
+triinhex	47	2.91666+		Emerson Connelly	2026-05
+triinhex	48	47/16	2.9375+	Thomas Greenleaf	2026-06
+triinhex	49	2.97685+		Beppe Björkland	2026-12
+triinhex	50	2.98645+		Joshua Wolk	2026-09
+triinl	1	sqrt(6)/4	0.61237+
+triinl	2-3	sqrt(3)/2	0.86602+
+triinl	4	0.92423+		Jonathan Viquerat	2026-06
+triinl	5	1	1	Jonathan Viquerat	2026-06
+triinl	6	1.12036+		Aapo Lipponen	2026-10
+triinl	7	1.17127+		Jonathan Viquerat	2026-06
+triinl	8	1.27526+		Aapo Lipponen	2026-10
+triinl	9	1.32891+		Joshua Wolk	2026-09
+triinl	10	1.39368+		Joshua Wolk	2026-09
+triinl	11	1.46003+		Joshua Wolk	2026-09
+triinl	12	3/2	1.5+	Jonathan Viquerat	2026-06
+triinl	13	1.56560+		Joshua Wolk	2026-09
+triinl	14	1.62220+		Joshua Wolk	2026-09
+triinl	15	1.67348+		Joshua Wolk	2026-09
+triinl	16	1.71574+		Joshua Wolk	2026-09
+triinl	17	1.73051+		Joshua Wolk	2026-09
+triinl	18	1.75029+		Jonathan Viquerat	2026-06
+triinl	19	1.80851+		Joshua Wolk	2026-09
+triinl	20	1.85964+		Joshua Wolk	2026-09
+triinl	21	1.89414+		Joshua Wolk	2026-09
+triinl	22	1.93268+		Joshua Wolk	2026-09
+triinl	23	1.97533+		Joshua Wolk	2026-09
+triinl	24	2.01523+		Joshua Wolk	2026-09
+triinl	25	2.05630+		Joshua Wolk	2026-09
+triinl	26	2.10264+		Yanis Gomes	2026-10
+triinl	27	2.15366+		Joshua Wolk	2026-09
+triinl	28	2.18639+		Joshua Wolk	2026-09
+triinl	29	2.22120+		Yanis Gomes	2026-10
+triinl	30	2.25527+		Joshua Wolk	2026-09
+triinl	31	2.29242+		Joshua Wolk	2026-09
+triinl	32	2.33835+		Joshua Wolk	2026-09
+triinl	33	2.36326+		Joshua Wolk	2026-09
+triinl	34	2.39980+		Joshua Wolk	2026-09
+triinl	35	2.43473+		Joshua Wolk	2026-09
+triinl	36	2.45655+		Yanis Gomes	2026-10
+triinl	37	2.48819+		Joshua Wolk	2026-09
+triinl	38	2.51836+		Joshua Wolk	2026-09
+triinl	39	2.54228+		Joshua Wolk	2026-09
+triinl	40	2.56143+		Joshua Wolk	2026-09
+triinl	41	2.58230+		Joshua Wolk	2026-09
+triinl	42	2.59244+		Joshua Wolk	2026-09
+triinl	43	2.61839+		Joshua Wolk	2026-09
+triinl	44	2.64944+		Joshua Wolk	2026-09
+triinl	45	2.69004+		Joshua Wolk	2026-09
+triinl	46	2.71496+		Yanis Gomes	2026-10
+triinl	47	2.73874+		Joshua Wolk	2026-09
+triinl	48	2.76929+		Joshua Wolk	2026-09
+triinl	49	2.79863+		Joshua Wolk	2026-09
+triinl	50	2.83599+		Yanis Gomes	2026-10
+triinoct	1	0.46473+
+triinoct	2	sqrt(3)/sqrt(4+2*sqrt(2))	0.66282+
+triinoct	3	0.73651+		Ignacio Vallejo	2026-03
+triinoct	4	0.77731+		Timo Berthold et al.	2026-05
+triinoct	5	0.80366+		Nicolas Campailla	2026-05
+triinoct	6	0.81574+		Ignacio Vallejo	2026-03
+triinoct	7	0.92453+		Ignacio Vallejo	2026-03
+triinoct	8	0.98777+		Timo Berthold et al.	2026-05
+triinoct	9	1.00871+		Grant Mowry	2026-04
+triinoct	10	1.07515+		Jake Loyd	2026-05
+triinoct	11	1.14562+		Grant Mowry	2026-04
+triinoct	12	1.19914+		Timo Berthold et al.	2026-05
+triinoct	13	1.23726+		Jake Loyd	2026-06
+triinoct	14	1.27629+		Jake Loyd	2026-06
+triinoct	15	1.30240+		Timo Berthold et al.	2026-05
+triinoct	16	1.34566+		Jake Loyd	2026-06
+triinoct	17	1.38854+		Jake Loyd	2026-06
+triinoct	18	1.41763+		Jake Loyd	2026-06
+triinoct	19	1.46678+		Jake Loyd	2026-06
+triinoct	20	1.49689+		Jake Loyd	2026-06
+triinoct	21	1.52519+		Jake Loyd	2026-06
+triinoct	22	1.55435+		Jake Loyd	2026-06
+triinoct	23	1.58348+		Jake Loyd	2026-06
+triinoct	24	1.60180+		Jake Loyd	2026-06
+triinoct	25	1.63703+		Jake Loyd	2026-06
+triinoct	26	1.67455+		Jake Loyd	2026-06
+triinoct	27	1.70616+		Jake Loyd	2026-06
+triinoct	28	1.73796+		Jake Loyd	2026-06
+triinoct	29	1.75284+		Yanis Gomes	2026-10
+triinoct	30	1.77911+		Jake Loyd	2026-06
+triinoct	31	1.80220+		Joshua Wolk	2026-09
+triinoct	32	1.82564+		Joshua Wolk	2026-09
+triinoct	33	1.84435+		Joshua Wolk	2026-09
+triinoct	34	1.86212+		Joshua Wolk	2026-09
+triinoct	35	1.88967+		Joshua Wolk	2026-09
+triinoct	36	1.91394+		Beppe Björkland	2026-10
+triinoct	37	1.94215+		Joshua Wolk	2026-09
+triinoct	38	1.96425+		Joshua Wolk	2026-09
+triinoct	39	1.98891+		Joshua Wolk	2026-09
+triinoct	40	2.01498+		Beppe Björkland	2026-12
+triinoct	41	2.04334+		Joshua Wolk	2026-09
+triinoct	42	2.06702+		Beppe Björkland	2026-10
+triinoct	43	2.09506+		Yanis Gomes	2026-10
+triinoct	44	2.11786+		Joshua Wolk	2026-09
+triinoct	45	2.13826+		Yanis Gomes	2026-10
+triinoct	46	2.14996+		Yanis Gomes	2026-10
+triinoct	47	2.17778+		Yanis Gomes	2026-10
+triinoct	48	2.18891+		Beppe Björkland	2026-10
+triinoct	49	2.22355+		Joshua Wolk	2026-09
+triinoct	50	2.25143+		Yanis Gomes	2026-10
+triinpen	1	0.781+
+triinpen	2	sqrt(6/(3+sqrt(5)))	1.070+
+triinpen	3	1.143+		Maurizio Morandi	2012-08
+triinpen	4	1.199+		Maurizio Morandi	2012-07
+triinpen	5	1.240+		Erich Friedman	2012-03
+triinpen	6	1.393+		Dominik Kamp	2026-04
+triinpen	7	1.581+		David W. Cantrell	2012-07
+triinpen	8	1.659+		Maurizio Morandi	2012-07
+triinpen	9	1.767+		Maurizio Morandi	2012-07			Improved slightly by David W. Cantrell in August 2012.
+triinpen	10	1.815+		Timo Berthold et al.	2026-01
+triinpen	11	1.871+		Timo Berthold et al.	2026-01
+triinpen	12	1.973+		Ignacio Vallejo	2026-03
+triinpen	13	2.017+		Timo Berthold et al.	2026-01
+triinpen	14	2.088+		Ignacio Vallejo	2026-04
+triinpen	15	2.123+		Ignacio Vallejo	2026-03
+triinpen	16	2.17596+		Jake Loyd	2026-06
+triinpen	17	2.23656+		Jake Loyd	2026-06
+triinpen	18	2.29381+		Jake Loyd	2026-06
+triinpen	19	2.344+		Ignacio Vallejo	2026-03
+triinpen	20	2.43343+		Yanis Gomes	2026-10
+triinpen	21	2.479+		Ignacio Vallejo	2026-03
+triinpen	22	2.56734+		Joshua Wolk	2026-09
+triinpen	23	2.61825+		Jake Loyd	2026-06
+triinpen	24	2.66641+		Ian Watson	2026-04
+triinpen	25	2.71860+		Jake Loyd	2026-06
+triinpen	26	2.76864+		Yanis Gomes	2026-10
+triinpen	27	2.81741+		Jake Loyd	2026-06
+triinpen	28	2.86579+		Joshua Wolk	2026-09
+triinpen	29	2.90026+		Joshua Wolk	2026-09
+triinpen	30	2.95002+		Joshua Wolk	2026-09
+triinpen	31	2.98363+		Joshua Wolk	2026-09
+triinpen	32	3.02686+		Jake Loyd	2026-06
+triinpen	33	3.06581+		Joshua Wolk	2026-09
+triinpen	34	3.10991+		Joshua Wolk	2026-09
+triinpen	35	3.14591+		Yanis Gomes	2026-10
+triinpen	36	3.17447+		Joshua Wolk	2026-09
+triinpen	37	3.21120+		Jake Loyd	2026-06
+triinpen	38	3.24848+		Joshua Wolk	2026-09
+triinpen	39	3.29216+		Beppe Björkland	2026-10
+triinpen	40	3.32605+		Jake Loyd	2026-06
+triinpen	41	3.36440+		Joshua Wolk	2026-09
+triinpen	42	3.42199+		Joshua Wolk	2026-09
+triinpen	43	3.46374+		Beppe Björkland	2026-12
+triinpen	44	3.51155+		Beppe Björkland	2026-12
+triinpen	45	3.57741+		Emerson Connelly	2026-05
+triinpen	46	3.58961+		Yanis Gomes	2026-10
+triinpen	47	3.63266+		Joshua Wolk	2026-09
+triinpen	48	3.66939+		Joshua Wolk	2026-09
+triinpen	49	3.70568+		Joshua Wolk	2026-09
+triinpen	50	3.74139+		Beppe Björkland	2026-12
+triinsqu	1	(sqrt(2)+sqrt(6))/4	0.965+
+triinsqu	2	sqrt(6)/2	1.224+
+triinsqu	3	sqrt(3)/2+sqrt(6)/4	1.478+			Omer Zalman	2026-10
+triinsqu	4	1+1/sqrt(3)	1.577+	Erich Friedman	1996
+triinsqu	5	1.803+		Erich Friedman	1996
+triinsqu	6	9/2-3*sqrt(3)/2	1.901+	Erich Friedman	1996
+triinsqu	7	2	2	Erich Friedman	1996
+triinsqu	8	3*sqrt(3)/2-1/2	2.098+	Erich Friedman	1996
+triinsqu	9	2.287+		Maurizio Morandi	2008-07
+triinsqu	10	2.377+		David W. Cantrell	2002-07
+triinsqu	11	2.490+		Maurizio Morandi	2008-06
+triinsqu	12	2.558+		Dominik Kamp	2026-04
+triinsqu	13	2.595+		David W. Cantrell	2002-07
+triinsqu	14	2.726+		David W. Cantrell	2002-07
+triinsqu	15	2.82989+		Jake Loyd	2026-06
+triinsqu	16	2.9000+		Ian Watson	2026-04
+triinsqu	17	2.982+		Maurizio Morandi	2008-07
+triinsqu	18	3.051+		Maurizio Morandi	2008-07
+triinsqu	19	3.12929+		Jake Loyd	2026-06
+triinsqu	20	3.2305+		Ian Watson	2026-04
+triinsqu	21	3.31102+		Thomas Schadt	2026-06
+triinsqu	22	3.3757+		Ian Watson	2026-04
+triinsqu	23	3.4311+		Ian Watson	2026-04
+triinsqu	24	3.46780+		Thomas Schadt	2026-06
+triinsqu	25	3.537+		David W. Cantrell	2012-08
+triinsqu	26	3.575+		Maurizio Morandi	2008-09
+triinsqu	27	3.6726+		Ian Watson	2026-04
+triinsqu	28	3.75707+		Jake Loyd	2026-06
+triinsqu	29	3.81711+		Jake Loyd	2026-06
+triinsqu	30	3.86619+		Jake Loyd	2026-06
+triinsqu	31	3.93107+		Jake Loyd	2026-06
+triinsqu	32	3.97880+		Jake Loyd	2026-06
+triinsqu	33	4.05164+		Jake Loyd	2026-06
+triinsqu	34	4.09088+		Jake Loyd	2026-06
+triinsqu	35	4.14123+		Jake Loyd	2026-06
+triinsqu	36	4.20791+		Jake Loyd	2026-06
+triinsqu	37	4.26871+		Yanis Gomes	2026-10
+triinsqu	38	4.32007+		Beppe Björkland	2026-10
+triinsqu	39	4.36792+		Jake Loyd	2026-06
+triinsqu	40	4.41057+		Thomas Schadt	2026-07
+triinsqu	41	4.46431+		Thomas Schadt	2026-07
+triinsqu	42	4.51172+		Thomas Schadt	2026-07
+triinsqu	43	4.55032+		Beppe Björkland	2026-10
+triinsqu	44	4.60023+		Thomas Schadt	2026-06
+triinsqu	45	4.67594+		Beppe Björkland	2026-10
+triinsqu	46	4.72726+		Joshua Wolk	2026-09
+triinsqu	47	4.78201+		Beppe Björkland	2026-10
+triinsqu	48	4.82629+		Joshua Wolk	2026-09
+triinsqu	49	4.87131+		Beppe Björkland	2026-10
+triinsqu	50	4.92190+		Beppe Björkland	2026-10
+triintan	1	sqrt(3/2)	1.22474+
+triintan	2	sqrt(3)	1.73205+
+triintan	3	(sqrt(3)+1)/sqrt(2)	1.93185+
+triintan	4	(3+sqrt(3))/2	2.36602+	Jonathan Viquerat	2026-05
+triintan	5	(3*sqrt(2)+sqrt(6)+2*sqrt(3))/4	2.53905+	Jonathan Viquerat	2026-05
+triintan	6	sqrt(2)+sqrt(3/2)	2.63895+	Jonathan Viquerat	2026-05
+triintan	7	2.78972+		Jonathan Viquerat	2026-05
+triintan	8	3.07313+		Jonathan Viquerat	2026-05
+triintan	9	3.18252+		Jonathan Viquerat	2026-05
+triintan	10	3.34054+		Joshua Wolk	2026-09
+triintan	11	3.46951+		Jonathan Viquerat	2026-05
+triintan	12	3.62482+		Joshua Wolk	2026-09
+triintan	13	3.71162+		Yanis Gomes	2026-10
+triintan	14	3.88268+		Jonathan Viquerat	2026-05
+triintan	15	3.98382+		Thomas Greenleaf	2026-06
+triintan	16	5/4+3*sqrt(2)-sqrt(177+90*sqrt(2))/12	4.03900+	Yanis Gomes	2026-10
+triintan	17	4.20065+		Aapo Lipponen	2026-10
+triintan	18	4.27119+		Aapo Lipponen	2026-10
+triintan	19	4.45699+		Joshua Wolk	2026-09
+triintan	20	4.56123+		Yanis Gomes	2026-10
+triintan	21	4.64137+		Joshua Wolk	2026-09
+triintan	22	4.73161+		Joshua Wolk	2026-09
+triintan	23	4.82957+		Yanis Gomes	2026-10
+triintan	24	4.88409+		Jonathan Viquerat	2026-09
+triintan	25	5.01708+		Joshua Wolk	2026-09
+triintan	26	5.09949+		Joshua Wolk	2026-09
+triintan	27	5.19744+		Joshua Wolk	2026-09
+triintan	28	1/8+23*sqrt(2)/8+sqrt(363+252*sqrt(2))/24	5.30841+	Yanis Gomes	2026-10
+triintan	29	5.36431+		Joshua Wolk	2026-09
+triintan	30	5.44418+		Joshua Wolk	2026-09
+triintan	31	5.49091+		Joshua Wolk	2026-09
+triintan	32	5.60591+		Joshua Wolk	2026-09
+triintan	33	5.69919+		Joshua Wolk	2026-09
+triintan	34	5.75394+		Joshua Wolk	2026-09
+triintan	35	5.86274+		Joshua Wolk	2026-09
+triintan	36	5.94643+		Joshua Wolk	2026-09
+triintan	37	6.02387+		Joshua Wolk	2026-09
+triintan	38	6.09773+		Joshua Wolk	2026-09
+triintan	39	6.13509+		Joshua Wolk	2026-09
+triintan	40	6.23627+		Joshua Wolk	2026-09
+triintan	41	6.28514+		Joshua Wolk	2026-09
+triintan	42	6.33921+		Yanis Gomes	2026-10
+triintan	43	6.45222+		Joshua Wolk	2026-09
+triintan	44	6.52167+		Yanis Gomes	2026-10
+triintan	45	6.60810+		Joshua Wolk	2026-09
+triintan	46	6.65465+		Yanis Gomes	2026-10
+triintan	47	6.73663+		Yanis Gomes	2026-10
+triintan	48	6.78174+		Joshua Wolk	2026-09
+triintan	49	6.85189+		Joshua Wolk	2026-09
+triintan	50	6.91746+		Joshua Wolk	2026-09
+triintri	1	1	1
+triintri	2-4	2	2
+triintri	5	1+sqrt(3)	2.732+			Erich Friedman	1997
+triintri	6	13/8+3*sqrt(13)/8	2.977+	Maurizio Morandi	2008-08
+triintri	7-9	3	3
+triintri	10	7/2	3.5+	Erich Friedman	1997
+triintri	11	9/4+9*sqrt(21)/28	3.722+	Erich Friedman	1997
+triintri	12	3.879+		David W. Cantrell	2007-07
+triintri	13	3.992+		Maurizio Morandi	2008-05
+triintri	14-16	4	4
+triintri	17	4.465+		Maurizio Morandi	2008-05
+triintri	18	9/2	4.5+	Erich Friedman	1997
+triintri	19	14/3	4.666+	Maurizio Morandi	2008-05
+triintri	20	33/8+9*sqrt(21)/56	4.861+	Maurizio Morandi	2008-05
+triintri	21	4.923+		Maurizio Morandi	2008-05
+triintri	22	4.996+		Maurizio Morandi	2008-05
+triintri	23-25	5	5
+triintri	26	5.406+		Joah Frenzley	2026-04
+triintri	27-28	11/2	5.5+	Erich Friedman	1997
+triintri	29	17/3	5.666+	David W. Cantrell	2007-07
+triintri	30	23/4	5.75+	Maurizio Morandi	2008-05
+triintri	31	5.90751+		Yanis Gomes	2026-10
+triintri	32	5.94593+		Maurizio Morandi	2026-05
+triintri	33	5.99740+		Beppe Björkland	2026-12
+triintri	34-36	6	6
+triintri	37	19/3	6.333+	Ian Watson	2026-04
+triintri	38	6.42812+		Beppe Björkland	2026-10
+triintri	39-40	13/2	6.5+	Erich Friedman	2026-04
+triintri	41	20/3	6.666+	Emerson Connelly	2026-05
+triintri	42	27/4	6.75+	Emerson Connelly	2026-05
+triintri	43	34/5	6.8+	Emerson Connelly	2026-05
+triintri	44	6.93069+		Yanis Gomes	2026-10
+triintri	45	6.95922+		Maurizio Morandi	2026-05
+triintri	46	6.99802+		Joost de Winter	2026-09
+triintri	47-49	7	7
+triintri	50	7.31972+		Beppe Björkland	2026-10

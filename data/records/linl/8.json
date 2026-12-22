@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "l-tromino",
+    "n": 8
+  },
+  "best": {
+    "value": "3",
+    "published": "3",
+    "trivial": true,
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/LinL/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "3.000000003",
+      "placements": [
+        {"x": "3.0000000028333", "y": "3.0000000028333"},
+        {"x": "1.0000000011667", "y": "2.0000000021667", "quarter": 2},
+        {"x": "1.0000000011667", "y": "5.0000000051667", "quarter": 2},
+        {"x": "1.0000000008333", "y": "4.0000000038333"},
+        {"x": "1.0000000008333", "y": "1.0000000008333"},
+        {"x": "3.0000000028333", "y": "1.0000000008333"},
+        {"x": "5.0000000048333", "y": "1.0000000008333"},
+        {"x": "5.0000000051667", "y": "2.0000000021667", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

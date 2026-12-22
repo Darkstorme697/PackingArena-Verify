@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "triangle",
+    "n": 6
+  },
+  "best": {
+    "value": "4+4/sqrt(3)",
+    "published": "6.30940+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-04"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/domintri/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "6.3094011398525",
+      "placements": [
+        {"x": "1.2216878482461", "y": "1.1160254149722", "turn": "0.5773502694631"},
+        {"x": "2.2216878589566", "y": "2.8480762394514", "turn": "0.5773502694631"},
+        {"x": "3.5103630061855", "y": "3.8480762498341", "turn": "0.2679491924311", "quarter": 1},
+        {"x": "2.3999677265719", "y": "1.1568660069993", "turn": "0.5773502694631"},
+        {"x": "4.5103630161855", "y": "2.1160254249447", "turn": "0.2679491924311", "quarter": 1},
+        {"x": "4.3976119928773", "y": "0.500000005"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

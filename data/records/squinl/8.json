@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "l-tromino",
+    "n": 8
+  },
+  "best": {
+    "value": "2",
+    "published": "2",
+    "trivial": true,
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinl/", "accessed": "2026-12-22"}
+    ],
+    "note": "The page gives the long side of the L: 4.",
+    "certificate": {
+      "field": "Q",
+      "side": "2.000000002",
+      "placements": [
+        {"x": "0.5000000005", "y": "0.5000000005"},
+        {"x": "0.5000000005", "y": "1.5000000015"},
+        {"x": "0.5000000005", "y": "2.5000000025"},
+        {"x": "0.5000000005", "y": "3.5000000035"},
+        {"x": "1.5000000015", "y": "3.5000000035"},
+        {"x": "1.5000000015", "y": "2.5000000025"},
+        {"x": "1.6290078249094", "y": "0.5000000005"},
+        {"x": "1.5000000015", "y": "1.5000000015"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

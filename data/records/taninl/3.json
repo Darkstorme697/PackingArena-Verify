@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "tan",
+    "container": "l-tromino",
+    "n": 3
+  },
+  "best": {
+    "value": "(1+sqrt(7))/4",
+    "published": "0.911+",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "2011-07"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninL/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

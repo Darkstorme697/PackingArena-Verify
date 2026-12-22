@@ -1,0 +1,30 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "triangle",
+    "n": 2
+  },
+  "best": {
+    "value": "sqrt((40+8*sqrt(5))/3)-(3-sqrt(5))/2",
+    "published": "4.01077+",
+    "found": {
+      "name": "Ethan Riddle",
+      "date": "2026-05"
+    },
+    "proved": {
+      "name": "Nicolas Campailla",
+      "date": "2026-05"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintri/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

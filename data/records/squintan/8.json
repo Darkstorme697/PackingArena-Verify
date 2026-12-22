@@ -1,0 +1,42 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "tan",
+    "n": 8
+  },
+  "best": {
+    "value": "2+2*sqrt(2)",
+    "published": "4.828+",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "2005-03"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintan/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4.8284271297196",
+      "placements": [
+        {"x": "0.5000000005", "y": "0.5000000005"},
+        {"x": "0.5000000005", "y": "1.5000000015"},
+        {"x": "1.6767766969734", "y": "0.5000000005"},
+        {"x": "1.5000000015", "y": "1.5000000015"},
+        {"x": "2.7071067838937", "y": "1.4142135637873", "turn": "0.4142135622529"},
+        {"x": "3.4142135657873", "y": "0.7071067818937", "turn": "0.4142135622529"},
+        {"x": "0.7071067818937", "y": "3.4142135657873", "turn": "0.4142135622529"},
+        {"x": "1.4142135637873", "y": "2.7071067838937", "turn": "0.4142135622529"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

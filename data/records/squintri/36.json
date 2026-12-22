@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "triangle",
+    "n": 36
+  },
+  "best": {
+    "value": "4+10/sqrt(3)",
+    "published": "9.773+",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "1997"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

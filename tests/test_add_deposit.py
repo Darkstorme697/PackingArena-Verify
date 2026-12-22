@@ -4,15 +4,19 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import add_deposit  # noqa: E402
-from packing_verify.records import check_record  # noqa: E402
+from packing_verify.records import check_record, fills, proved_value  # noqa: E402
 
-TANS = json.loads((ROOT / "data/records/tans-in-square/8.json").read_text(encoding="utf-8"))
+TANS = json.loads((ROOT / "data/records/taninsqu/8.json").read_text(encoding="utf-8"))
+SEVEN = dict(TANS, case=dict(TANS["case"], n=7), best={"value": "2", "trivial": True, "sources": [{"name": "Somewhere"}]})
+SOURCE = {"name": "Packing Arena", "id": "deposit-7", "license": "CC BY 4.0"}
+LINK = "https://arxiv.org/abs/2601.00001"
 
 
 def deposit(**changes):
@@ -23,48 +27,164 @@ def deposit(**changes):
     return d
 
 
-def record(value, certificate=None):
+def scaled(side):
+    """The same 8 tans, in a square a little larger than 2."""
+    d = deposit()
+    d["payload"]["certificate"]["side"] = side
+    return d
+
+
+def proof(kind="optimality", **changes):
+    own = {"value": "2"} if kind == "optimality" else {}
+    return deposit(payload=dict({"format": "packing-arena-contribution-1", "case": dict(TANS["case"]), "kind": kind, "url": LINK, **own}, **changes))
+
+
+def record(value, certificate=None, **credits):
     r = copy.deepcopy(TANS)
-    r["best"] = {"value": value, "status": "found", "holder": "Bob", "date": "2020", "sources": [{"name": "Somewhere"}]}
+    r["best"] = {"value": value, "found": {"name": "Bob", "date": "2020"}, "sources": [{"name": "Somewhere"}]}
+    if fills(r["case"], value):
+        r["best"]["fills"] = True
     if certificate:
         r["best"]["certificate"] = certificate
+    r["credits"].update(credits)
     return r
 
 
 class AddDeposit(unittest.TestCase):
     def test_better_value_becomes_the_record(self):
         new, _ = add_deposit.merge(record("2.1+"), deposit())
-        self.assertEqual((new["best"]["value"], new["best"]["holder"], new["best"]["date"]), ("2", "Ada", "2026-12-21"))
-        self.assertEqual(new["history"][0]["holder"], "Bob")
+        self.assertEqual((new["best"]["value"], new["best"]["found"]), ("2", {"name": "Ada", "date": "2026-12-21"}))
+        self.assertEqual(new["history"][0]["found"]["name"], "Bob")
         self.assertTrue(check_record(new).ok)
+
+    def test_history_keeps_its_order(self):
+        rec = record("2.1+")
+        older = [dict(rec["best"], value="2.2+"), dict(rec["best"], value="2.3+")]
+        new, _ = add_deposit.merge(dict(rec, history=older), deposit())
+        self.assertEqual([e["value"] for e in new["history"]], ["2.1+", "2.2+", "2.3+"])
+
+    def test_credit_and_note_of_the_file_are_not_published(self):
+        dep = deposit()
+        dep["payload"]["certificate"].update(credit={"name": "Mallory"}, note="See https://example.org")
+        kept = dict(deposit()["payload"]["certificate"])
+        for rec in (None, record("2.1+")):
+            self.assertEqual(add_deposit.merge(rec, dep)[0]["best"]["certificate"], kept)
+        self.assertEqual(add_deposit.merge(record("2"), dep)[0]["best"]["certificate"], dict(kept, credit={"name": "Ada", "sources": [SOURCE]}))
+
+    def test_a_side_that_cannot_be_told_from_the_value(self):
+        with self.assertRaisesRegex(add_deposit.Refused, "cannot be told"):
+            add_deposit.merge(record("sqrt(28)/sqrt(7)"), deposit())
 
     def test_same_value_adds_missing_coordinates_only(self):
         for value in ("2", "2.00+"):
             new, _ = add_deposit.merge(record(value), deposit())
-            self.assertEqual((new["best"]["value"], new["best"]["holder"]), (value, "Bob"))
+            self.assertEqual((new["best"]["value"], new["best"]["found"]["name"]), (value, "Bob"))
             self.assertEqual(new["best"]["certificate"]["credit"]["name"], "Ada")
             self.assertEqual(new["history"], [])
 
     def test_refused(self):
         overlap = deposit()
         overlap["payload"]["certificate"]["placements"] = [{"x": "1/2", "y": "1/2"}] * 8
-        filled = record("2.1+")
-        filled["credits"]["lower_bound"] = {"name": "Eve"}
+        proved = record("2.1+")
+        proved["best"]["proved"] = {"name": "Eve"}
         for rec, dep in ((TANS, deposit()), (record("1.9+"), deposit()), (record("2.1+"), overlap),
-                         (record("2.1+"), deposit(display_name=" ")), (filled, deposit())):
+                         (record("2.1+"), deposit(display_name=" ")), (record("2.1+"), deposit(display_name="Ada\x1b[2J\n\u202ex")), (proved, deposit()), 
+                         (record("2.2+", lower_bound={"name": "Eve", "value": "2.01"}), deposit())):
             with self.assertRaises(add_deposit.Refused):
                 add_deposit.merge(rec, dep)
 
+    def test_credits_of_an_improved_record(self):
+        bound = {"name": "Eve", "value": "2"}
+        rec = record("2.1+", lower_bound=bound, regularization={"name": "Zoe"}, first_lean_proof={"name": "Max"})
+        before = copy.deepcopy(rec)
+        new, what = add_deposit.merge(rec, deposit())
+        self.assertEqual({k: v for k, v in new["credits"].items() if v}, {"lower_bound": bound})
+        self.assertEqual(list(new["credits"]), list(rec["credits"]))
+        self.assertIn("credits dropped: first_lean_proof (Max), regularization (Zoe)", what)
+        self.assertEqual(rec, before)
+
+    def test_more_precise_coordinates_replace_the_others(self):
+        rec = record("2", scaled("2.0000005")["payload"]["certificate"], regularization={"name": "Zoe"})
+        new, what = add_deposit.merge(rec, scaled("2.0000004"))
+        self.assertIn("credit kept: regularization (Zoe)", what)
+        self.assertEqual((new["best"]["value"], new["best"]["found"]["name"], new["best"]["certificate"]["side"]), ("2", "Bob", "2.0000004"))
+        self.assertEqual(new["best"]["certificate"]["credit"], {"name": "Ada", "sources": [SOURCE]})
+        self.assertEqual((new["credits"], new["history"]), (rec["credits"], []))
+
+    def test_simpler_arrangement_needs_a_decision(self):
+        rec = record("2", scaled("2.0000005")["payload"]["certificate"], regularization={"name": "Zoe"})
+        for side in ("2.0000005", "2.0000006"):
+            with self.assertRaisesRegex(add_deposit.Refused, "--simpler"):
+                add_deposit.merge(rec, scaled(side))
+            new, what = add_deposit.merge(rec, scaled(side), simpler=True)
+            credit = {"name": "Ada", "sources": [SOURCE]}
+            self.assertEqual((new["best"]["value"], new["best"]["found"]["name"], new["best"]["certificate"]["side"]), ("2", "Bob", side))
+            self.assertEqual((new["best"]["certificate"]["credit"], new["credits"]["regularization"]), (credit, credit))
+            self.assertIn("(Zoe)", what)
+        with self.assertRaisesRegex(add_deposit.Refused, "worse"):
+            add_deposit.merge(rec, scaled("2.000001"), simpler=True)
+
+    def test_proof_of_optimality(self):
+        # Eight tans fill their square; seven do not.
+        about_seven = lambda **changes: proof(**{"case": SEVEN["case"], **changes})
+        source = [{"name": "arxiv.org", "url": LINK}]
+        for changes, name in (({}, "Ada"), ({"author": " Eve "}, "Eve")):
+            new, what = add_deposit.merge(SEVEN, about_seven(**changes))
+            self.assertEqual(new, dict(SEVEN, best=dict(SEVEN["best"], proved={"name": name, "sources": source})))
+            self.assertEqual(what, "proof that 2 is optimal by %s" % name)
+        with self.assertRaisesRegex(add_deposit.Refused, "about the value 2.1, and the record is now 2"):  # improved since the proof was sent
+            add_deposit.merge(SEVEN, about_seven(value="2.1"))
+        self.assertEqual(add_deposit.merge(SEVEN, about_seven(author="Eve") | {"display_name": ""})[0]["best"]["proved"]["name"], "Eve")
+        proved = add_deposit.merge(SEVEN, about_seven(author="Eve"))[0]
+        for rec, dep in ((proved, about_seven()), (SEVEN, about_seven() | {"display_name": ""}), (SEVEN, about_seven(bound="2")),
+                         (SEVEN, about_seven(url="http://arxiv.org")), (SEVEN, about_seven(case=dict(SEVEN["case"], n=6)))):
+            with self.assertRaises(add_deposit.Refused):
+                add_deposit.merge(rec, dep)
+
+    def test_no_proof_when_the_pieces_fill_the_container(self):
+        self.assertIs(TANS["best"]["fills"], True)
+        with self.assertRaisesRegex(add_deposit.Refused, "the pieces fill the container"):
+            add_deposit.merge(TANS, proof())
+        self.assertIs(add_deposit.merge(record("2.1+"), deposit())[0]["best"]["fills"], True)
+
+    def test_lower_bound(self):
+        new, _ = add_deposit.merge(record("2.1+"), proof("lower_bound", bound="3/2"))
+        self.assertEqual(new["credits"]["lower_bound"], {"name": "Ada", "sources": [{"name": "arxiv.org", "url": LINK}], "value": "3/2"})
+        new, what = add_deposit.merge(new, proof("lower_bound", bound="1.5000000000000000000000001", author="Eve"))
+        self.assertEqual(new["credits"]["lower_bound"]["name"], "Eve")
+        self.assertIn("was 3/2 by Ada", what)
+        for bound in ("1.5000000000000000000000001", "15000000000000000000000001/10000000000000000000000000", "3/2", "1", "2.2", "3"):
+            with self.assertRaises(add_deposit.Refused):
+                add_deposit.merge(new, proof("lower_bound", bound=bound))
+        for value, bound, ok in (("2", "2", True), ("2", "2.0000000001", False), ("2.1+", "2.1", True), ("2.1+", "2.2", False)):
+            if ok:
+                add_deposit.merge(record(value), proof("lower_bound", bound=bound))
+            else:
+                with self.assertRaises(add_deposit.Refused):
+                    add_deposit.merge(record(value), proof("lower_bound", bound=bound))
+
+    def test_first_record_of_a_case(self):
+        new, what = add_deposit.merge(None, deposit())
+        self.assertEqual((new["case"], new["best"]["value"], new["best"]["found"]["name"], new["best"]["sources"]), (TANS["case"], "2", "Ada", [SOURCE]))
+        self.assertEqual((new["history"], new["credits"]), ([], dict.fromkeys(TANS["credits"])))
+        self.assertIn("first record 2 by Ada", what)
+        overlap = deposit()
+        overlap["payload"]["certificate"]["placements"] = [{"x": "1/2", "y": "1/2"}] * 8
+        for dep in (proof(), overlap, deposit(display_name=" ")):
+            with self.assertRaises(add_deposit.Refused):
+                add_deposit.merge(None, dep)
+
     def test_value_expression(self):
         for cert, value in (({"side": "2"}, "2"), ({"side": "1", "unit": "0.126"}, "1/0.126"),
-                            ({"side": "1", "unit": "0.1*sqrt(3)"}, "1/(0.1*sqrt(3))"), ({"side": "1/2", "unit": "3"}, "(1/2)/3")):
-            self.assertEqual(add_deposit.proved_value(cert), value)
+                            ({"side": "1", "unit": "0.1*sqrt(3)"}, "1/(0.1*sqrt(3))"), ({"side": "1/2", "unit": "3"}, "(1/2)/3"),
+                            ({"side": "\n 2\t+  1 ", "unit": " 1.0"}, "2 + 1"), ({"side": " 2 ", "unit": "3 "}, "2/3")):
+            self.assertEqual(proved_value(cert), value)
 
     def test_file_is_written_only_when_accepted(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp)
             (data / "families.json").write_text((ROOT / "data/families.json").read_text(encoding="utf-8"), encoding="utf-8")
-            path = data / "records/tans-in-square/8.json"
+            path = data / "records/taninsqu/8.json"
             path.parent.mkdir(parents=True)
             path.write_text(json.dumps(record("2.1+")), encoding="utf-8")
             dep = data / "deposit.json"
@@ -73,6 +193,29 @@ class AddDeposit(unittest.TestCase):
             accepted = path.read_bytes()
             self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 1)
             self.assertEqual(path.read_bytes(), accepted)
+            self.assertEqual(add_deposit.main([str(dep), "--simpler", "--data", tmp]), 0)
+            simpler = path.read_bytes()
+            self.assertNotEqual(simpler, accepted)
+            dep.write_text(json.dumps(proof("lower_bound", bound="2")), encoding="utf-8")
+            self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 0)
+            self.assertEqual(json.loads(path.read_bytes())["credits"]["lower_bound"]["value"], "2")
+            accepted = path.read_bytes()
+            dep.write_text(json.dumps(proof(author="\ud800")), encoding="utf-8")
+            self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 1)
+            dep.write_text(json.dumps(proof() | {"display_name": "\ud800"}), encoding="utf-8")
+            self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 1)
+            dep.write_text(json.dumps(proof()), encoding="utf-8")
+            with mock.patch.object(add_deposit, "MAX_FILE_BYTES", len(accepted)):
+                self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 1)
+            self.assertEqual(path.read_bytes(), accepted)
+            path.unlink()  # a covered case without a record
+            for payload, status in ((proof()["payload"], 1), (deposit()["payload"], 0)):
+                dep.write_text(json.dumps(deposit(payload=payload)), encoding="utf-8")
+                self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), status)
+                self.assertEqual(path.is_file(), status == 0)
+            self.assertTrue(check_record(json.loads(path.read_bytes())).ok)
+            dep.write_text(json.dumps(deposit(payload=dict(deposit()["payload"], case=dict(TANS["case"], n=1001)))), encoding="utf-8")
+            self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 1)
 
 
 if __name__ == "__main__":

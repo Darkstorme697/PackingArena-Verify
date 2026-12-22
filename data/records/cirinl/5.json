@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "l-tromino",
+    "n": 5
+  },
+  "best": {
+    "value": "2.890+",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2005-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinl/", "accessed": "2026-12-22"}
+    ],
+    "note": "The page gives the long side of the L: 5.780+.",
+    "certificate": {
+      "field": "Q",
+      "side": "2.8904464493007",
+      "placements": [
+        {"x": "2.9900536718501", "y": "1.8904464483007"},
+        {"x": "1.000000001", "y": "2.9900536718501"},
+        {"x": "4.7808928976014", "y": "1.000000001"},
+        {"x": "1.8904464483007", "y": "4.7808928976014"},
+        {"x": "1.1992144460988", "y": "1.000000001"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

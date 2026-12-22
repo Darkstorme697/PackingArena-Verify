@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "tan",
+    "container": "octagon",
+    "n": 46
+  },
+  "best": {
+    "value": "(51-25*sqrt(2))/7",
+    "published": "2.23495+",
+    "found": {
+      "name": "Maurizio Morandi",
+      "date": "2026-11"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninoct/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

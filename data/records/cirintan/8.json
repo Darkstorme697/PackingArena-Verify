@@ -1,0 +1,43 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "tan",
+    "n": 8
+  },
+  "best": {
+    "value": "2+3*sqrt(2)+sqrt(6)",
+    "published": "8.692+",
+    "found": {
+      "name": "Hans Melissen",
+      "date": "1997"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintan/", "accessed": "2026-12-22"},
+      {"name": "Packomania", "url": "https://www.packomania.com/crt/crt.html", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "8.6921304385946",
+      "placements": [
+        {"x": "1.000000001", "y": "3.8284271285746"},
+        {"x": "1.1037960576776", "y": "5.9447828296078"},
+        {"x": "3.8284271285746", "y": "1.000000001"},
+        {"x": "6.0550587828525", "y": "1.2228580919548"},
+        {"x": "2.4142135647873", "y": "2.4142135647873"},
+        {"x": "4.3460652192973", "y": "2.93185165551"},
+        {"x": "2.93185165551", "y": "4.3460652192973"},
+        {"x": "1.000000001", "y": "1.000000001"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

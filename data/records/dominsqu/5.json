@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "square",
+    "n": 5
+  },
+  "best": {
+    "value": "2+5*sqrt(2)/4",
+    "published": "3.76776+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-05"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

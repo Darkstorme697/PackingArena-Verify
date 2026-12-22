@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "square",
+    "n": 27
+  },
+  "best": {
+    "value": "5+sqrt(2)/2",
+    "published": "5.70710+",
+    "found": {
+      "name": "Frits Göbel",
+      "date": "1979"
+    },
+    "sources": [
+      {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+    ],
+    "proved": {
+      "name": "wlo2",
+      "date": "2026-12-02",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/27.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/wlo2/s27-exact-proof/tree/679c718d91e3c7b2df69f1d180cf96c46df082ab"}
+      ]
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

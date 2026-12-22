@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "square",
+    "n": 8
+  },
+  "best": {
+    "value": "4",
+    "published": "4",
+    "trivial": true,
+    "fills": true,
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4",
+      "placements": [
+        {"x": "1", "y": "1/2", "quarter": 0},
+        {"x": "7/2", "y": "1", "quarter": 1},
+        {"x": "3", "y": "7/2", "quarter": 0},
+        {"x": "1/2", "y": "3", "quarter": 1},
+        {"x": "5/2", "y": "1", "quarter": 1},
+        {"x": "3", "y": "5/2", "quarter": 0},
+        {"x": "3/2", "y": "3", "quarter": 1},
+        {"x": "1", "y": "3/2", "quarter": 0}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Construction written for Packing Arena; it reaches the published value. A pinwheel tiling of the 4 x 4 square. Optimal: the dominoes cover the whole area."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

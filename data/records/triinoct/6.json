@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "octagon",
+    "n": 6
+  },
+  "best": {
+    "value": "0.81574+",
+    "found": {
+      "name": "Ignacio Vallejo",
+      "date": "2026-03"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinoct/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "0.8157487925999",
+      "placements": [
+        {"x": "-0.0083815436113", "y": "-0.6045157231870", "turn": "0.9610943395315"},
+        {"x": "0.4736399184599", "y": "-0.2806592011264", "turn": "0.2467985164673"},
+        {"x": "0.0083815436113", "y": "0.6045157231870", "turn": "0.2467985164673"},
+        {"x": "-0.4965387214517", "y": "-0.2962367850111", "turn": "0.2467985164673"},
+        {"x": "0.4965387214517", "y": "0.2962367850111", "turn": "0.9610943395315"},
+        {"x": "-0.4736399184599", "y": "0.2806592011264", "turn": "0.9610943395315"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

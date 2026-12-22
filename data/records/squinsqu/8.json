@@ -1,0 +1,42 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "square",
+    "n": 8
+  },
+  "best": {
+    "value": "3",
+    "published": "3",
+    "proved": {
+      "name": "Erich Friedman",
+      "date": "1999"
+    },
+    "sources": [
+      {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "3.000000003",
+      "placements": [
+        {"x": "0.5000000005", "y": "0.5000000005"},
+        {"x": "1.5000000015", "y": "0.5000000005"},
+        {"x": "2.5000000025", "y": "0.5000000005"},
+        {"x": "0.5000000005", "y": "1.5000000015"},
+        {"x": "1.5000000015", "y": "1.5000000015"},
+        {"x": "2.5000000025", "y": "1.5000000015"},
+        {"x": "0.5000000005", "y": "2.5000000025"},
+        {"x": "1.5000000015", "y": "2.5000000025"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

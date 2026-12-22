@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "l-tromino",
+    "n": 39
+  },
+  "best": {
+    "value": "3.97704+",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-10"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinl/", "accessed": "2026-12-22"}
+    ],
+    "note": "The page gives the long side of the L: 7.95408+."
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "triangle",
+    "n": 6
+  },
+  "best": {
+    "value": "4+2*sqrt(3)",
+    "published": "7.46410+",
+    "found": {
+      "name": "Maurizio Morandi",
+      "date": "2026-05"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintri/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "7.4641016243441",
+      "placements": [
+        {"x": "1.6547005411571", "y": "0.8660254052883", "turn": "0.5773502697366", "quarter": 2},
+        {"x": "2.6547005416995", "y": "2.5980762153864", "turn": "0.5773502692066", "quarter": 3},
+        {"x": "3.6547005439013", "y": "4.598076216068", "turn": "0.2679491924311", "quarter": 1},
+        {"x": "4.6547005446596", "y": "2.8660254067756", "turn": "0.267949192541", "quarter": 2},
+        {"x": "5.8867513534104", "y": "1.0000000008333"},
+        {"x": "3.8867513515387", "y": "1.0000000032612", "turn": "0.0000000001026", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

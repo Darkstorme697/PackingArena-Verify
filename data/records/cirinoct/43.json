@@ -1,0 +1,24 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "octagon",
+    "n": 43
+  },
+  "best": {
+    "value": "5.98454+",
+    "found": {
+      "name": "Paolo Amore"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/coc/coc.html", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

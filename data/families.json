@@ -1,59 +1,579 @@
 {
   "format": "packing-arena-families-1",
+  "n_max": 1000,
   "families": [
     {
-      "id": "squares-in-triangle",
+      "id": "squintri",
       "piece": "square",
       "container": "triangle",
-      "n_max": 50,
       "logo_n": 7,
       "logo_reason": "Proved optimal (Hiroaki Hosono); rows of 4, 2 and 1 squares.",
       "links": {"friedman": "https://erich-friedman.github.io/packing/squintri/", "minmax": "https://minmaxarena.com/en/problems/squares-in-triangle"}
     },
     {
-      "id": "dominoes-in-square",
+      "id": "dominsqu",
       "piece": "domino",
       "container": "square",
-      "n_max": 50,
       "logo_n": 8,
       "logo_reason": "Optimal (the dominoes fill the square); a pinwheel tiling.",
       "links": {"friedman": "https://erich-friedman.github.io/packing/dominsqu/", "minmax": "https://minmaxarena.com/en/problems/dominoes-in-square"}
     },
     {
-      "id": "l-trominoes-in-square",
+      "id": "linsqu",
       "piece": "l-tromino",
       "container": "square",
-      "n_max": 50,
       "logo_n": 12,
       "logo_reason": "Optimal (the L's fill the square).",
       "links": {"friedman": "https://erich-friedman.github.io/packing/linsqu/", "minmax": "https://minmaxarena.com/en/problems/ells-in-square"}
     },
     {
-      "id": "triangles-in-square",
+      "id": "triinsqu",
       "piece": "triangle",
       "container": "square",
-      "n_max": 50,
       "logo_n": 7,
       "logo_reason": "Side exactly 2; no optimality proof is known from 5 to 15 triangles.",
       "links": {"friedman": "https://erich-friedman.github.io/packing/triinsqu/", "minmax": "https://minmaxarena.com/en/problems/triangles-in-square"}
     },
     {
-      "id": "pentagons-in-square",
+      "id": "peninsqu",
       "piece": "pentagon",
       "container": "square",
-      "n_max": 50,
       "logo_n": 5,
       "logo_reason": "Smallest n from 5 to 15; no optimality proof is known in that range.",
       "links": {"friedman": "https://erich-friedman.github.io/packing/peninsqu/", "minmax": "https://minmaxarena.com/en/problems/pentagons-in-square"}
     },
     {
-      "id": "tans-in-square",
+      "id": "taninsqu",
       "piece": "tan",
       "container": "square",
-      "n_max": 50,
       "logo_n": 8,
       "logo_reason": "Optimal (the tans fill the square).",
       "links": {"friedman": "https://erich-friedman.github.io/packing/taninsqu/", "minmax": "https://minmaxarena.com/en/problems/tans-in-square"}
+    },
+    {
+      "id": "cirincir",
+      "piece": "circle",
+      "container": "circle",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirincir/", "packomania": "https://www.packomania.com/cci/cci.html"}
+    },
+    {
+      "id": "triincir",
+      "piece": "triangle",
+      "container": "circle",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triincir/"}
+    },
+    {
+      "id": "squincir",
+      "piece": "square",
+      "container": "circle",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squincir/"}
+    },
+    {
+      "id": "penincir",
+      "piece": "pentagon",
+      "container": "circle",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/penincir/"}
+    },
+    {
+      "id": "hexincir",
+      "piece": "hexagon",
+      "container": "circle",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexincir/"}
+    },
+    {
+      "id": "octincir",
+      "piece": "octagon",
+      "container": "circle",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/octincir/"}
+    },
+    {
+      "id": "tanincir",
+      "piece": "tan",
+      "container": "circle",
+      "logo_n": 4,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/tanincir/"}
+    },
+    {
+      "id": "domincir",
+      "piece": "domino",
+      "container": "circle",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/domincir/"}
+    },
+    {
+      "id": "lincir",
+      "piece": "l-tromino",
+      "container": "circle",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/lincir/"}
+    },
+    {
+      "id": "cirintri",
+      "piece": "circle",
+      "container": "triangle",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirintri/"}
+    },
+    {
+      "id": "triintri",
+      "piece": "triangle",
+      "container": "triangle",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triintri/"}
+    },
+    {
+      "id": "penintri",
+      "piece": "pentagon",
+      "container": "triangle",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/penintri/"}
+    },
+    {
+      "id": "hexintri",
+      "piece": "hexagon",
+      "container": "triangle",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexintri/"}
+    },
+    {
+      "id": "octintri",
+      "piece": "octagon",
+      "container": "triangle",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/octintri/"}
+    },
+    {
+      "id": "tanintri",
+      "piece": "tan",
+      "container": "triangle",
+      "logo_n": 5,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/tanintri/"}
+    },
+    {
+      "id": "domintri",
+      "piece": "domino",
+      "container": "triangle",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/domintri/"}
+    },
+    {
+      "id": "lintri",
+      "piece": "l-tromino",
+      "container": "triangle",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/Lintri/"}
+    },
+    {
+      "id": "cirinsqu",
+      "piece": "circle",
+      "container": "square",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinsqu/", "packomania": "https://www.packomania.com/csq/csq.html"}
+    },
+    {
+      "id": "squinsqu",
+      "piece": "square",
+      "container": "square",
+      "logo_n": 8,
+      "links": {"ellsworth": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "squaremath": "https://squaremath.org/"}
+    },
+    {
+      "id": "hexinsqu",
+      "piece": "hexagon",
+      "container": "square",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexinsqu/"}
+    },
+    {
+      "id": "octinsqu",
+      "piece": "octagon",
+      "container": "square",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/octinsqu/"}
+    },
+    {
+      "id": "cirinpen",
+      "piece": "circle",
+      "container": "pentagon",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinpen/", "packomania": "https://www.packomania.com/cpt/cpt.html"}
+    },
+    {
+      "id": "triinpen",
+      "piece": "triangle",
+      "container": "pentagon",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triinpen/"}
+    },
+    {
+      "id": "squinpen",
+      "piece": "square",
+      "container": "pentagon",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squinpen/"}
+    },
+    {
+      "id": "peninpen",
+      "piece": "pentagon",
+      "container": "pentagon",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/peninpen/"}
+    },
+    {
+      "id": "hexinpen",
+      "piece": "hexagon",
+      "container": "pentagon",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexinpen/"}
+    },
+    {
+      "id": "octinpen",
+      "piece": "octagon",
+      "container": "pentagon",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/octinpen/"}
+    },
+    {
+      "id": "taninpen",
+      "piece": "tan",
+      "container": "pentagon",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/taninpen/"}
+    },
+    {
+      "id": "dominpen",
+      "piece": "domino",
+      "container": "pentagon",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/dominpen/"}
+    },
+    {
+      "id": "linpen",
+      "piece": "l-tromino",
+      "container": "pentagon",
+      "logo_n": 4,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/Linpen/"}
+    },
+    {
+      "id": "cirinhex",
+      "piece": "circle",
+      "container": "hexagon",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinhex/", "packomania": "https://www.packomania.com/chx/chx.html"}
+    },
+    {
+      "id": "triinhex",
+      "piece": "triangle",
+      "container": "hexagon",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triinhex/"}
+    },
+    {
+      "id": "squinhex",
+      "piece": "square",
+      "container": "hexagon",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squinhex/"}
+    },
+    {
+      "id": "peninhex",
+      "piece": "pentagon",
+      "container": "hexagon",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/peninhex/"}
+    },
+    {
+      "id": "hexinhex",
+      "piece": "hexagon",
+      "container": "hexagon",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexinhex/"}
+    },
+    {
+      "id": "octinhex",
+      "piece": "octagon",
+      "container": "hexagon",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/octinhex/"}
+    },
+    {
+      "id": "taninhex",
+      "piece": "tan",
+      "container": "hexagon",
+      "logo_n": 4,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/taninhex/"}
+    },
+    {
+      "id": "dominhex",
+      "piece": "domino",
+      "container": "hexagon",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/dominhex/"}
+    },
+    {
+      "id": "linhex",
+      "piece": "l-tromino",
+      "container": "hexagon",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/Linhex/"}
+    },
+    {
+      "id": "cirinoct",
+      "piece": "circle",
+      "container": "octagon",
+      "logo_n": 8,
+      "links": {"packomania": "https://www.packomania.com/coc/coc.html"}
+    },
+    {
+      "id": "triinoct",
+      "piece": "triangle",
+      "container": "octagon",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triinoct/"}
+    },
+    {
+      "id": "squinoct",
+      "piece": "square",
+      "container": "octagon",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squinoct/"}
+    },
+    {
+      "id": "peninoct",
+      "piece": "pentagon",
+      "container": "octagon",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/peninoct/"}
+    },
+    {
+      "id": "hexinoct",
+      "piece": "hexagon",
+      "container": "octagon",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexinoct/"}
+    },
+    {
+      "id": "octinoct",
+      "piece": "octagon",
+      "container": "octagon",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/octinoct/"}
+    },
+    {
+      "id": "taninoct",
+      "piece": "tan",
+      "container": "octagon",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/taninoct/"}
+    },
+    {
+      "id": "dominoct",
+      "piece": "domino",
+      "container": "octagon",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/dominoct/"}
+    },
+    {
+      "id": "linoct",
+      "piece": "l-tromino",
+      "container": "octagon",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/Linoct/"}
+    },
+    {
+      "id": "cirintan",
+      "piece": "circle",
+      "container": "tan",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirintan/", "packomania": "https://www.packomania.com/crt/crt.html"}
+    },
+    {
+      "id": "triintan",
+      "piece": "triangle",
+      "container": "tan",
+      "logo_n": 4,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triintan/"}
+    },
+    {
+      "id": "squintan",
+      "piece": "square",
+      "container": "tan",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squintan/"}
+    },
+    {
+      "id": "penintan",
+      "piece": "pentagon",
+      "container": "tan",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/penintan/"}
+    },
+    {
+      "id": "hexintan",
+      "piece": "hexagon",
+      "container": "tan",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexintan/"}
+    },
+    {
+      "id": "octintan",
+      "piece": "octagon",
+      "container": "tan",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/octintan/"}
+    },
+    {
+      "id": "tanintan",
+      "piece": "tan",
+      "container": "tan",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/tanintan/"}
+    },
+    {
+      "id": "domintan",
+      "piece": "domino",
+      "container": "tan",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/domintan/"}
+    },
+    {
+      "id": "lintan",
+      "piece": "l-tromino",
+      "container": "tan",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/Lintan/"}
+    },
+    {
+      "id": "cirindom",
+      "piece": "circle",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {"packomania": "https://www.packomania.com/crc_500/crc.html"}
+    },
+    {
+      "id": "triindom",
+      "piece": "triangle",
+      "container": "domino",
+      "logo_n": 4,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triindom/"}
+    },
+    {
+      "id": "squindom",
+      "piece": "square",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squindom/"}
+    },
+    {
+      "id": "penindom",
+      "piece": "pentagon",
+      "container": "domino",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/penindom/"}
+    },
+    {
+      "id": "hexindom",
+      "piece": "hexagon",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexindom/"}
+    },
+    {
+      "id": "octindom",
+      "piece": "octagon",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/octindom/"}
+    },
+    {
+      "id": "tanindom",
+      "piece": "tan",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/tanindom/"}
+    },
+    {
+      "id": "domindom",
+      "piece": "domino",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/domindom/"}
+    },
+    {
+      "id": "lindom",
+      "piece": "l-tromino",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/Lindom/"}
+    },
+    {
+      "id": "cirinl",
+      "piece": "circle",
+      "container": "l-tromino",
+      "logo_n": 5,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinl/"}
+    },
+    {
+      "id": "triinl",
+      "piece": "triangle",
+      "container": "l-tromino",
+      "logo_n": 6,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triinL/"}
+    },
+    {
+      "id": "squinl",
+      "piece": "square",
+      "container": "l-tromino",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squinl/"}
+    },
+    {
+      "id": "peninl",
+      "piece": "pentagon",
+      "container": "l-tromino",
+      "logo_n": 5,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/peninL/"}
+    },
+    {
+      "id": "hexinl",
+      "piece": "hexagon",
+      "container": "l-tromino",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexinL/"}
+    },
+    {
+      "id": "octinl",
+      "piece": "octagon",
+      "container": "l-tromino",
+      "logo_n": 7,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/octinL/"}
+    },
+    {
+      "id": "taninl",
+      "piece": "tan",
+      "container": "l-tromino",
+      "logo_n": 9,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/taninL/"}
+    },
+    {
+      "id": "dominl",
+      "piece": "domino",
+      "container": "l-tromino",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/dominL/"}
+    },
+    {
+      "id": "linl",
+      "piece": "l-tromino",
+      "container": "l-tromino",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/LinL/"}
     }
   ]
 }

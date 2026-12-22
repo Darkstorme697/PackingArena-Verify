@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "octagon",
+    "container": "pentagon",
+    "n": 7
+  },
+  "best": {
+    "value": "5.25544+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-05"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octinpen/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin72)",
+      "side": "5.2554480715293",
+      "placements": [
+        {"x": "0.0406533155867", "y": "-0.0943465115974", "turn": "0.0798185417371"},
+        {"x": "-1.3828536025569", "y": "1.9737804493026", "turn": "0.3249221211147"},
+        {"x": "-2.4337728543769", "y": "-0.3073861672800", "turn": "0.1583864820632"},
+        {"x": "2.5560231626392", "y": "0.0688688221787", "turn": "0.2400832281077"},
+        {"x": "1.7276743718682", "y": "-2.2755170042577", "turn": "0.1583845513324"},
+        {"x": "-0.9868611427246", "y": "-2.4096449653350", "turn": "0.0000001082913"},
+        {"x": "1.1288309291515", "y": "2.1583175326716", "turn": "0.0786822482166"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

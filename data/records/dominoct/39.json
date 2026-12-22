@@ -1,0 +1,25 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "octagon",
+    "n": 39
+  },
+  "best": {
+    "value": "4.25853+",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominoct/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "circle",
+    "n": 6
+  },
+  "best": {
+    "value": "sqrt(8249)/32",
+    "published": "2.838+",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "2005-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/lincir/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2.8382501791285",
+      "placements": [
+        {"x": "1.6562500016708", "y": "1.0000000007064"},
+        {"x": "-0.3437500004061", "y": "1.5000000018751", "turn": "0.0000000002051", "quarter": 2},
+        {"x": "-0.3437500009831", "y": "-0.5000000000727", "turn": "0.0000000002051", "quarter": 2},
+        {"x": "-1.3437500015729", "y": "-1.5000000014829", "turn": "0.0000000002051", "quarter": 2},
+        {"x": "1.6562500012861", "y": "-1.000000001345", "turn": "0.9999999996153", "quarter": 2},
+        {"x": "-1.4094945677533", "y": "0.5000000004902", "turn": "0.9999999996153", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

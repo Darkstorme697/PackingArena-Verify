@@ -1,0 +1,35 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "tan",
+    "container": "circle",
+    "n": 4
+  },
+  "best": {
+    "value": "1",
+    "published": "1",
+    "trivial": true,
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanincir/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.000000001",
+      "placements": [
+        {"x": "-0.7070887712871", "y": "-0.0050467996204", "turn": "0.4184007107247", "quarter": 1},
+        {"x": "0.0050467996205", "y": "-0.7070887712871", "turn": "0.4184007107247", "quarter": 2},
+        {"x": "0.7070887712871", "y": "0.0050467996204", "turn": "0.4184007107247", "quarter": 3},
+        {"x": "-0.0050467996204", "y": "0.7070887712871", "turn": "0.4184007107247"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

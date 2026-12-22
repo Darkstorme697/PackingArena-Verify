@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "pentagon",
+    "n": 2
+  },
+  "best": {
+    "value": "4*sqrt(1-2/sqrt(5))+sqrt(5)-2",
+    "published": "1.535+",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "2012-03"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinpen/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

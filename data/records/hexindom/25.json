@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "hexagon",
+    "container": "domino",
+    "n": 25
+  },
+  "best": {
+    "value": "477/46-53*sqrt(3)/23",
+    "published": "6.37831+",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-10"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexindom/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

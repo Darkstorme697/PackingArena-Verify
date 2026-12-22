@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "square",
+    "n": 43
+  },
+  "best": {
+    "value": "650/71-23*sqrt(6)/71+sqrt(4076+2902*sqrt(6))/71",
+    "published": "9.85095+",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [
+    {
+      "value": "9.87098+",
+      "found": {"name": "Grigory Merzon", "date": "2026-10"},
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
+      ]
+    }
+  ],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

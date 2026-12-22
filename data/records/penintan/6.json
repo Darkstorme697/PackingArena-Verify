@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "tan",
+    "n": 6
+  },
+  "best": {
+    "value": "5.48233+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-05"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintan/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "5.4823386220845",
+      "placements": [
+        {"x": "2.3445895914895", "y": "0.8401778853280", "turn": "0.4142135623731"},
+        {"x": "3.7511542125672", "y": "0.7579354200485", "turn": "0.0787017068246"},
+        {"x": "0.8401778853280", "y": "2.3445895914895", "turn": "0.4142135623731"},
+        {"x": "2.2498251265178", "y": "2.2528059076189", "turn": "0.0787017068246"},
+        {"x": "0.7579354200485", "y": "3.7511542125673", "turn": "0.0787017068246"},
+        {"x": "0.7579354200485", "y": "0.7579354200485", "turn": "0.0787017068246"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

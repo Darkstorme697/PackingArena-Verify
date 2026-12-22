@@ -1,0 +1,52 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "square",
+    "n": 7
+  },
+  "best": {
+    "value": "2",
+    "published": "2",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "1996"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinsqu/", "accessed": "2026-12-21"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "2",
+      "placements": [
+        {"x": "1/2", "y": "2-sqrt(3)/6", "turn": "2-sqrt(3)"},
+        {"x": "1", "y": "2-sqrt(3)/3", "turn": "sqrt(3)-2"},
+        {"x": "3/2", "y": "2-sqrt(3)/6", "turn": "2-sqrt(3)"},
+        {"x": "sqrt(3)/6", "y": "3/2-sqrt(3)/3", "turn": "0"},
+        {"x": "2-sqrt(3)/6", "y": "3/2-sqrt(3)/3", "turn": "-sqrt(3)/3"},
+        {"x": "1-sqrt(3)/6", "y": "1/2", "turn": "-sqrt(3)/3"},
+        {"x": "1+sqrt(3)/6", "y": "1/2", "turn": "0"}
+      ],
+      "credit": {
+        "name": "邱仲普",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/triangles-in-square/p83-n7-v1",
+            "id": "p83-n7-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-21"
+          }
+        ]
+      },
+      "note": "Exact form of MinMax Arena certificate p83-n7-v1 (nine decimals, side 2.000000005): same arrangement, coordinates in Q(sqrt3), side exactly 2."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

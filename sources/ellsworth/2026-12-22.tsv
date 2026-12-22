@@ -1,0 +1,43 @@
+# Values shown on David Ellsworth's page (https://kingbird.myphotos.cc/packing/squares_in_squares.html), n = 1 to 50.
+# Facts only (value, credit, date). The n that the page does not picture have the trivial packing, as it says.
+# family	n (or a-b)	value (exact expression, or published decimal ending in +)	published decimal	found by	date	proved by	date	note
+squinsqu	1	1	1
+squinsqu	2-3	2	2			Frits Göbel	1979
+squinsqu	4	2	2
+squinsqu	5	2+sqrt(2)/2	2.70710+			Frits Göbel	1979
+squinsqu	6	3	3			Michael Kearney and Peter Shiu	2001-06
+squinsqu	7-8	3	3			Erich Friedman	1999
+squinsqu	9	3	3
+squinsqu	10	3+sqrt(2)/2	3.70710+	Frits Göbel	1979	Walter Stromquist	2003
+squinsqu	11	3.87708+		Walter Trump	1979
+squinsqu	12	4	4
+squinsqu	13	4	4			Wolfram Bentz	2009-08
+squinsqu	14-15	4	4			Erich Friedman	1999
+squinsqu	16	4	4
+squinsqu	17	4.67553+		John Bidwell	1998
+squinsqu	18	7/2+sqrt(7)/2	4.82287+	Pertti Hämäläinen	1980
+squinsqu	19	3+4*sqrt(2)/3	4.88561+	Robert Wainwright	1979
+squinsqu	20-21	5	5
+squinsqu	22	5	5			Wolfram Bentz	2018-10
+squinsqu	23	5	5			Hiroshi Nagamochi	2005
+squinsqu	24	5	5			Erich Friedman	1999
+squinsqu	25	5	5
+squinsqu	26	7/2+3*sqrt(2)/2	5.62132+	Erich Friedman	1997
+squinsqu	27	5+sqrt(2)/2	5.70710+	Frits Göbel	1979
+squinsqu	28	5.82444+		David Ellsworth	2025-12
+squinsqu	29	5.93383+		Thomas Schadt	2025-12
+squinsqu	30-32	6	6
+squinsqu	33	6	6			Wolfram Bentz	2018-10
+squinsqu	34	6	6			Hiroshi Nagamochi	2005
+squinsqu	35	6	6			Erich Friedman	1999
+squinsqu	36	6	6
+squinsqu	37	6.59861+		David W. Cantrell	2002-09
+squinsqu	38	6+sqrt(2)/2	6.70710+	Frits Göbel	1979
+squinsqu	39	6.81072+		Thomas Schadt	2026-01
+squinsqu	40	4+2*sqrt(2)	6.82842+	Frits Göbel	1979
+squinsqu	41	6.92669+		Thomas Schadt	2025-12
+squinsqu	42-45	7	7
+squinsqu	46	7	7			Wolfram Bentz	2009-08
+squinsqu	47-48	7	7			Hiroshi Nagamochi	2005
+squinsqu	49	7	7
+squinsqu	50	7+4/7	7.57142+	Thomas Schadt	2025-12

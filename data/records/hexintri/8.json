@@ -1,0 +1,42 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "hexagon",
+    "container": "triangle",
+    "n": 8
+  },
+  "best": {
+    "value": "25/3",
+    "published": "8.3333+",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "2015-04"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexintri/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "8.3333333416667",
+      "placements": [
+        {"x": "3.1666666698333", "y": "3.7527767534853"},
+        {"x": "5.5000000055000", "y": "2.0207259441844"},
+        {"x": "6.8333333401667", "y": "0.8660254046505"},
+        {"x": "1.5000000015000", "y": "0.8660254046505"},
+        {"x": "5.1666666718333", "y": "3.7527767534853"},
+        {"x": "4.1666666708333", "y": "0.8660254046505"},
+        {"x": "4.1666666708333", "y": "5.4848275627863"},
+        {"x": "2.8333333361667", "y": "2.0207259441844"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

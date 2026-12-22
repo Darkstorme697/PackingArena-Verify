@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "octagon",
+    "n": 21
+  },
+  "best": {
+    "value": "sqrt(48-9*sqrt(2)-3*sqrt(104*sqrt(2)-126))/2",
+    "published": "2.31833+",
+    "found": {
+      "name": "Jake Loyd",
+      "date": "2026-05"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinoct/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

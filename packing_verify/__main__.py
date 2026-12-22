@@ -1,7 +1,8 @@
 """Command line: python -m packing_verify [--json] PATH...
 
-Each PATH is a record file, a submission file, families.json, or a folder
-(checked recursively). The exit status is 0 only if every file is valid.
+Each PATH is a record file, a submission file, a contribution file,
+families.json, or a folder (checked recursively). The exit status is 0 only if
+every file is valid.
 """
 
 from __future__ import annotations
@@ -12,9 +13,9 @@ import os
 import sys
 
 from . import __version__
-from .records import FAMILIES_FORMAT, RECORD_FORMAT, SUBMISSION_FORMAT, Report, check_families, check_record, check_submission
-
-MAX_FILE_BYTES = 2_000_000
+from .deposits import CONTRIBUTION_FORMAT, check_contribution
+from .records import (FAMILIES_FORMAT, MAX_FILE_BYTES, RECORD_FORMAT, SUBMISSION_FORMAT, Report, check_families, check_record,
+                      check_submission)
 
 
 def check_file(path):
@@ -25,7 +26,7 @@ def check_file(path):
             return rep, None
         with open(path, encoding="utf-8") as f:
             doc = json.load(f)
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, RecursionError) as e:  # RecursionError: nested too deeply
         rep.error("", "cannot read JSON: %s" % e)
         return rep, None
     fmt = doc.get("format") if isinstance(doc, dict) else None
@@ -40,9 +41,11 @@ def check_file(path):
     if fmt == SUBMISSION_FORMAT:
         rep, _side = check_submission(doc, path)
         return rep, None
+    if fmt == CONTRIBUTION_FORMAT:
+        return check_contribution(doc, name=path), None
     if fmt == FAMILIES_FORMAT:
         return check_families(doc, path), None
-    rep.error("", "unknown format %r" % (fmt,))
+    rep.error("", "unknown format %s" % ascii(fmt)[:80])
     return rep, None
 
 

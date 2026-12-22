@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "hexagon",
+    "n": 27
+  },
+  "best": {
+    "value": "(9+7*sqrt(3))/6",
+    "published": "3.52072+",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "2026-04"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinhex/", "accessed": "2026-12-22"}
+    ]
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

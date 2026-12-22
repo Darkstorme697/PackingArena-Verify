@@ -1,6 +1,7 @@
 # Packing Arena data format
 
-Version 1 (`packing-arena-record-1`, `packing-arena-submission-1`, `packing-arena-families-1`).
+Version 1 (`packing-arena-record-1`, `packing-arena-submission-1`,
+`packing-arena-contribution-1`, `packing-arena-families-1`).
 
 A **case** is a piece, a container and a number n: pack n identical pieces in
 the smallest container. A **record file** holds the best known value of one
@@ -9,22 +10,35 @@ case, who found it, where it was published, its history, and the coordinates
 
 ## 1. Conventions
 
-Pieces have unit size, as on Erich's Packing Center. The **value** of a packing
-is the side of the container, in piece units. Smaller is better.
+The same nine shapes serve as pieces and as containers. Pieces have unit size,
+as on Erich's Packing Center. The container is the unit shape enlarged s times,
+and s is the **value** of the packing: the radius of a circle, the side of a
+regular polygon, the leg of a tan, the short side of a domino, the side of the
+cells of an L. Smaller is better.
 
-| piece        | unit size                          | reference point            | rest orientation (rotation 0)                     |
+| shape        | unit size                          | reference point            | rest orientation (rotation 0)                     |
 |--------------|------------------------------------|----------------------------|---------------------------------------------------|
+| `circle`     | radius 1                           | centre                     | none: a rotation is allowed and changes nothing   |
+| `triangle`   | equilateral, side 1                | centre                     | one vertex pointing right (+x), one side vertical |
 | `square`     | side 1                             | centre                     | sides horizontal and vertical                     |
+| `pentagon`   | regular, side 1                    | centre                     | one vertex pointing right (+x), one side vertical |
+| `hexagon`    | regular, side 1                    | centre                     | one vertex pointing right (+x), two sides horizontal |
+| `octagon`    | regular, side 1                    | centre                     | two sides horizontal, two vertical                |
+| `tan`        | right isosceles triangle, legs 1   | centre of its 1 × 1 box    | right angle at bottom-left                        |
 | `domino`     | 1 × 2 rectangle                    | centre                     | long side horizontal                              |
 | `l-tromino`  | three unit squares in an L         | centre of its 2 × 2 box    | cells at bottom-left, bottom-right and top-left   |
-| `triangle`   | equilateral, side 1                | centre                     | one vertex pointing right (+x), one side vertical |
-| `pentagon`   | regular, side 1                    | centre                     | one vertex pointing right (+x), one side vertical |
-| `tan`        | right isosceles triangle, legs 1   | centre of its 1 × 1 box    | right angle at bottom-left                        |
 
-| container  | vertices for side s                              |
-|------------|--------------------------------------------------|
-| `square`   | (0, 0), (s, 0), (s, s), (0, s)                   |
-| `triangle` | (0, 0), (s, 0), (s/2, s·√3/2) (equilateral)      |
+| container   | for the value s                                                              |
+|-------------|------------------------------------------------------------------------------|
+| `circle`    | centre (0, 0), radius s                                                      |
+| `triangle`  | (0, 0), (s, 0), (s/2, s·√3/2)                                                |
+| `square`    | (0, 0), (s, 0), (s, s), (0, s)                                               |
+| `pentagon`  | centre (0, 0), side s, bottom side horizontal                                |
+| `hexagon`   | centre (0, 0), side s, bottom side horizontal                                |
+| `octagon`   | centre (0, 0), side s, bottom side horizontal                                |
+| `tan`       | (0, 0), (s, 0), (0, s)                                                       |
+| `domino`    | (0, 0), (2s, 0), (2s, s), (0, s)                                             |
+| `l-tromino` | (0, 0), (2s, 0), (2s, s), (s, s), (s, 2s), (0, 2s)                           |
 
 A placement `{x, y, turn, quarter}` moves the reference point of the piece to
 (x, y) and turns the piece about it, counterclockwise, by
@@ -34,8 +48,9 @@ A placement `{x, y, turn, quarter}` moves the reference point of the piece to
 `quarter` is 0, 1, 2 or 3 (default 0) and `turn` is the tangent of half the
 remaining angle (default `"0"`). With a rational `turn`, cos and sin are
 rational: cos = (1 − t²)/(1 + t²), sin = 2t/(1 + t²). This is the format of
-MinMax Arena, and the rest orientations above are theirs, so their certificates
-are read as they are (§ 7). Pieces are never mirrored: all six are symmetric.
+MinMax Arena, and the rest orientations of the six pieces that they have are
+theirs, so their certificates are read as they are (§ 7). Pieces are never
+mirrored: all nine are symmetric.
 
 Pieces may touch each other and the container. Their interiors must be
 disjoint and they must lie in the closed container.
@@ -48,19 +63,26 @@ rounded on the way:
     "0.128452388"   "3/7"   "-1/2"   "2 + 5*sqrt(2)/4"   "1/0.126145484"   "(3+3*sqrt(2))/2"
 
 Grammar: integers and decimals (`12`, `0.5`, `.5`), `+ - * /`, parentheses and
-`sqrt(...)`. No exponent notation, no implicit multiplication. Decimals are
-read exactly: `"0.1"` is 1/10.
+`sqrt(...)`, in ASCII characters. No exponent notation, no implicit
+multiplication. Decimals are read exactly: `"0.1"` is 1/10.
 
 In a certificate, all numbers live in one **field**, declared by the
-certificate. Square roots are allowed when the result is in that field.
+certificate. Square roots are allowed when the result is found in that field.
+Browsers compute with double-precision numbers after an irrational root, so a
+number must keep its value (to 10⁻⁹) that way: a difference of two huge numbers
+with roots is refused.
 
-| field              | contains                        | needed for                                  |
-|--------------------|---------------------------------|---------------------------------------------|
-| `Q`                | rationals                       | squares, dominoes, L's, tans in a square    |
-| `Q(sqrt2)`         | a + b√2                         | e.g. 45° rotations (turn = √2 − 1)          |
-| `Q(sqrt3)`         | a + b√3                         | triangles; the triangle container           |
-| `Q(sqrt2,sqrt3)`   | rationals, √2, √3, √6 combined  | squares turned by 45° in a triangle         |
-| `Q(sin72)`         | rationals, √5, √(10 ± 2√5)      | pentagons                                   |
+| field              | contains                                    | needed for                                    |
+|--------------------|---------------------------------------------|-----------------------------------------------|
+| `Q`                | rationals                                   | circles, squares, tans, dominoes, L's         |
+| `Q(sqrt2)`         | a + b√2                                     | octagons; 45° rotations (turn = √2 − 1)       |
+| `Q(sqrt3)`         | a + b√3                                     | triangles, hexagons                           |
+| `Q(sqrt2,sqrt3)`   | rationals, √2, √3, √6 combined              | octagons with triangles or hexagons           |
+| `Q(sin72)`         | rationals, √5, √(10 ± 2√5)                  | pentagons                                     |
+| `Q(sqrt2,sin72)`   | the roots of `Q(sin72)`, √2, their products | pentagons with octagons                       |
+| `Q(sqrt3,sin72)`   | the roots of `Q(sin72)`, √3, their products | pentagons with triangles or hexagons          |
+
+A field that contains more than the shapes need is allowed.
 
 Record **values** (§ 4) may use any expression, for example
 `(3*sqrt(2)+sqrt(10)+2*sqrt(5+sqrt(5)))/8`; they are only evaluated with
@@ -87,10 +109,11 @@ rigorous rational intervals.
   (default `"1"`). All coordinates and `side` are in that frame; the value
   proved is `side / unit`. It lets a certificate written in another frame be
   kept verbatim: MinMax Arena uses a unit container and a `radius` (§ 7).
-* `side`: the side of the container.
+* `side`: the size of the container (s in § 1), at most 10⁶ units.
 * `placements`: exactly n placements (§ 1).
-* `credit`, `note`: who wrote these coordinates, when it is not the record
-  holder (optional).
+* `credit`: who wrote these coordinates, when it is not who found the packing
+  (optional).
+* `note`: a text (optional).
 
 ## 4. Record file
 
@@ -103,8 +126,8 @@ rigorous rational intervals.
   "best": { "...": "an entry" },
   "history": [ "older entries, newest first" ],
   "credits": {
-    "arrangement": null, "proof_idea": null, "first_lean_proof": null,
-    "shortest_lean_proof": null, "regularization": null, "lower_bound": null
+    "first_lean_proof": null, "shortest_lean_proof": null,
+    "regularization": null, "lower_bound": null
   }
 }
 ```
@@ -115,9 +138,10 @@ An **entry**:
 |---------------|---------------------------------------------------------------------------------------------------|
 | `value`       | an exact expression (`"2 + 5*sqrt(2)/4"`, `"1/0.126145484"`), or a published decimal ending in `+` (`"5.301+"`): the true value v then satisfies 5.301 ≤ v < 5.302, as on Erich's Packing Center |
 | `published`   | for an exact value, the decimal shown by the source (`"3.76776+"`); checked against `value`        |
-| `status`      | `trivial` (an obvious construction), `found` (found by `holder`), `proved` (proved optimal by `holder`) |
-| `holder`      | the person credited by the source; `null` only for `trivial`                                       |
-| `date`        | `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, as precise as the source                                        |
+| `found`       | who found the packing: `{name, date, sources}`; left out when the source names nobody             |
+| `proved`      | who proved it optimal: `{name, date, sources}`; left out when no proof is listed                  |
+| `trivial`     | `true` for an obvious construction, for which nobody is credited; it says nothing about a proof; left out otherwise |
+| `fills`       | `true` when the pieces fill the container exactly: the areas alone prove that the value is optimal; left out otherwise. The verifier computes it and refuses a file that says something else |
 | `sources`     | list of `{name, url, id, license, accessed, note}` (name required)                                 |
 | `certificate` | the coordinates, when known (§ 3). Without it the site says "coordinates missing".               |
 | `note`        | free text                                                                                          |
@@ -132,14 +156,35 @@ has no tolerance):
 * value `"D+"`: the certificate side must lie in [D, D + one unit of the last digit);
 * a certificate smaller than its value is an error: the value must be updated.
 
-`credits` are the reserved credit slots of the case page (arrangement, idea of
-the proof, first Lean proof, shortest Lean proof, regularisation — same value,
-simpler arrangement —, best proved lower bound). They are all empty in
-version 1; a filled slot is `{"name": …, "sources": […]}`.
+`credits` are the credit slots of the case page, `null` when empty:
 
-## 5. Submission file
+| slot                  | who gets it                                                       |
+|-----------------------|-------------------------------------------------------------------|
+| `first_lean_proof`    | the author of the first Lean proof                                |
+| `shortest_lean_proof` | the author of the shortest Lean proof                             |
+| `regularization`      | the author of a simpler arrangement of the same value             |
+| `lower_bound`         | the author of the best proved lower bound                         |
 
-What a user deposits on the site:
+A filled slot is `{"name": …, "date": …, "sources": […]}`, with the date and the
+sources optional and written as in an entry. `lower_bound` also has a `value`: a positive exact
+expression (§ 2) of at most 200 characters, never above the best value nor above
+the side of its certificate.
+
+The people of `found` and `proved` have a name; `date` (`YYYY`, `YYYY-MM` or
+`YYYY-MM-DD`, as precise as the source) and `sources` are optional: they are where
+that person's work is, when the sources of the entry do not say it. An entry has at
+least one of `found`, `proved` and `trivial`, and never `found` with `trivial`.
+
+Names (`name` of a person or of a credit) are on one line, without hidden characters
+or direction marks.
+
+The `url` of a source is an `https://` link of at most 500 characters, without
+spaces or `user:password@`, to a host name such as `arxiv.org` (not an address,
+and no `xn--` name).
+
+## 5. Deposits
+
+### A packing (submission file)
 
 ```json
 {
@@ -150,14 +195,62 @@ What a user deposits on the site:
 }
 ```
 
-The server runs this verifier on it. The site owner then checks the credit and
-the history by hand before the record file is changed.
+The server runs this verifier on it. A valid packing is then compared with the
+record of its case; "same value" follows the rule that ties a certificate to a
+value (§ 4). If the two cannot be told apart, a person decides:
+
+| outcome       | when                                                                               | effect                                       |
+|---------------|------------------------------------------------------------------------------------|----------------------------------------------|
+| `record`      | the side is smaller than the best value                                            | a new best entry                             |
+| `coordinates` | same value, and the record has no certificate or one with a larger side            | the certificate is added or replaced         |
+| `simpler`     | same value, and a certificate on file that it does not improve                     | a candidate for a simpler arrangement        |
+| `worse`       | none of these                                                                      | none                                         |
+
+A covered case (§ 6) that has no record yet gets one from its first valid
+packing (outcome `first`). A deposit for a case that is not covered is refused.
+
+The `credit` and `note` of a deposited certificate and the `comment` are texts
+for the site owner; they are not published.
+
+### A proof (contribution file)
+
+A link to a proof about the best value of one case; the text itself stays where
+it is.
+
+```json
+{
+  "format": "packing-arena-contribution-1",
+  "case": {"piece": "domino", "container": "square", "n": 27},
+  "kind": "lower_bound",
+  "bound": "15/2",
+  "url": "https://arxiv.org/abs/...",
+  "author": "optional",
+  "comment": "optional"
+}
+```
+
+* `kind`: `optimality` (the best value cannot be improved) or `lower_bound`.
+* `value`: for `optimality` only, the record value that the proof is about,
+  written as in the record. The proof is refused if the record has changed since.
+* `bound`: for `lower_bound` only, the value proved, with the rules of § 4.
+* `url`: the proof, a link as in § 4.
+* `author`: who gets the credit when it is not the depositor, 80 characters at most.
+* `comment`: 1000 characters at most.
+
+The verifier checks the form of a contribution, not the proof.
+
+In both cases the site owner checks the credit, the history and the proof by
+hand before the record file is changed (`tools/add_deposit.py`). A new record
+keeps the lower bound on file; the other credits were about the old value and
+are emptied.
 
 ## 6. Families file
 
-`data/families.json` lists the families shown on the site: `id`, `piece`,
-`container`, `n_max`, `logo_n` (the n whose arrangement is the family logo) and
-links to the source pages.
+`data/families.json` says which cases the site covers: n from 1 to `n_max`, for
+each family of `families`. A family has an `id` (its short name on Erich's
+Packing Center, such as `taninsqu`), a `piece`, a `container`, `logo_n` (the n
+whose arrangement is the family logo) and links to the source pages. The record
+of a case is `data/records/<id>/<n>.json`; a covered case may have none.
 
 ## 7. MinMax Arena certificates
 
@@ -179,8 +272,7 @@ published under CC BY 4.0; every imported certificate cites its MinMax page.
 
 `valid` means proved, with exact arithmetic, that
 
-1. every vertex of every piece lies in the closed container — and since the
-   container is convex, that every piece lies in it;
+1. every piece lies in the closed container;
 2. any two pieces have disjoint interiors.
 
 **Exact arithmetic.** A certificate's numbers are elements of a real number
@@ -194,17 +286,39 @@ number is not zero, this ends. No floating-point number takes part in any
 decision. If a sign could not be decided (it never happens), the certificate is
 refused: valid only when proved.
 
+Most signs of cross products are read from integer bounds of the coordinates
+(2⁶⁴ times larger, rounded outwards): when the bounds of the two products do not
+meet, the sign of their difference is known. The others are computed as above.
+
 **Why the overlap test is complete.** Each piece is cut into convex parts (the
-L into two rectangles, the others are convex). Two convex polygons have disjoint
-interiors if and only if they can be separated by a line, and that line can be
-chosen through an edge of one of them (the edges of their Minkowski difference
-are parallel to their edges). So the program tries, for every edge of each
-polygon, whether the other polygon lies entirely on its outer closed side: a
-yes proves disjointness and a no on every edge proves an overlap. Two pieces
-have disjoint interiors if and only if all their parts do: if the interiors met,
-some part of one and some part of the other would meet on a set of positive
-area. Boxes around the parts, with exact rational bounds, skip pairs that are
-far apart; strictly separated boxes are a proof of disjointness by themselves.
+L into two rectangles, the others are convex). Two pieces have disjoint
+interiors if and only if all their parts do: if the interiors met, some part of
+one and some part of the other would meet on a set of positive area. For two
+parts:
+
+* Two convex polygons have disjoint interiors if and only if they can be
+  separated by a line, and that line can be chosen through an edge of one of
+  them (the edges of their Minkowski difference are parallel to their edges). So
+  the program tries, for every edge of each polygon, whether the other polygon
+  lies entirely on its outer closed side: a yes proves disjointness and a no on
+  every edge proves an overlap.
+* Two circles have disjoint interiors if and only if their centres are at least
+  the sum of the radii apart.
+* A circle and a convex polygon have disjoint interiors if and only if the
+  centre is not inside the polygon and no edge is nearer to it than the radius.
+
+Distances are compared through their squares, so no root is taken. Boxes around
+the parts, with exact rational bounds, skip pairs that are far apart; strictly
+separated boxes are a proof of disjointness by themselves.
+
+**Why the container test is complete.** A polygon lies in a convex polygon, or in
+a circle, if and only if its vertices do. A circle lies in a convex polygon if
+and only if its centre is inside, at least the radius away from the line of each
+edge; it lies in a circle of radius R if and only if the centres are at most
+R − r apart, with r ≤ R. The L is the only container that is not convex: it is a
+square without a smaller one, its notch. A part that lies in the square lies in
+the closed L if and only if its interior does not meet the interior of the
+notch, which is the overlap test above.
 
 **No tolerance.** Moving a piece by 10⁻⁴⁰ into another one makes the
-certificate invalid (see `tests/test_verify.py`).
+certificate invalid (see `tests/test_verify.py` and `tests/test_shapes.py`).

@@ -5,18 +5,21 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from fractions import Fraction
 
-from .numbers import MAX_BITS, NotInFieldError, ParseError, enclose_expression, evaluate, parse, parse_published
+from .numbers import (FIELDS, MAX_BITS, NotInFieldError, ParseError, enclose_expression, evaluate, keeps_its_value, parse,
+                      parse_published)
 from .shapes import CONTAINERS, PIECES
-from .verify import check_certificate
+from .verify import MAX_PIECES, check_certificate
 
 RECORD_FORMAT = "packing-arena-record-1"
 SUBMISSION_FORMAT = "packing-arena-submission-1"
 FAMILIES_FORMAT = "packing-arena-families-1"
 
-STATUSES = ("trivial", "found", "proved")
-CREDIT_SLOTS = ("arrangement", "proof_idea", "first_lean_proof", "shortest_lean_proof", "regularization", "lower_bound")
+MAX_FILE_BYTES = 2_000_000
+
+CREDIT_SLOTS = ("first_lean_proof", "shortest_lean_proof", "regularization", "lower_bound")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 
 # A certificate attached to an exact value that it does not reach exactly (its
@@ -24,6 +27,20 @@ DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 # tolerance of the packing check, which is exact: it only ties a rounded
 # certificate to the value it illustrates.
 ROUNDED_CERTIFICATE_GAP = Fraction(1, 10 ** 6)
+
+# An https link to a host name with a dot: no address, no user:password@. The
+# host is ASCII, and "xn--" (its form for other letters) is refused, so that no
+# letter can pass for another one.
+MAX_LINK = 500
+LINK = re.compile(r"https://((?:(?!xn--)[a-z0-9-]+\.)+(?!xn--)[a-z][a-z0-9-]+)(?::([0-9]{1,5}))?(?:[/?#].*)?", re.IGNORECASE | re.ASCII)
+
+# Joiners that some scripts and emoji need, and letters that show nothing.
+JOINERS = "\u200c\u200d"
+BLANKS = "\u115f\u1160\u2800\u3164\uffa0"
+
+# Real bounds are far shorter. A long chain of roots that no field holds would
+# be enclosed at full precision for minutes.
+MAX_BOUND = 200
 
 
 class Report:
@@ -52,7 +69,8 @@ def is_truncated(value):
 
 
 def value_interval(value, bits=64):
-    """Rationals (lo, hi) with lo <= value <= hi (or < hi for a truncated value)."""
+    """Rationals (lo, hi) with lo <= value <= hi (or < hi for a truncated value).
+    A value is a string of a record file or a syntax tree of numbers.parse."""
     if is_truncated(value):
         return parse_published(value)
     return enclose_expression(value, bits)
@@ -84,46 +102,174 @@ def check_published(value, published):
     return _prove(test)
 
 
+def _in_one_field(a, b):
+    """Two exact values as numbers of the first field that holds both, or None."""
+    for field in FIELDS.values():
+        try:
+            return evaluate(a, field), evaluate(b, field)
+        except NotInFieldError:
+            pass
+    return None
+
+
 def compare_values(a, b):
-    """-1, 0 or 1 when a < b, a and b may be equal, a > b; None if unknown."""
+    """-1, 0 or 1 when a < b, a == b, a > b; None if unknown: b lies within the
+    published digits of a (or a of b), or no field holds two values that seem equal."""
+    if not is_truncated(a) and not is_truncated(b):
+        pair = _in_one_field(a, b)
+        if pair:
+            return (pair[0] - pair[1]).sign()
 
     def test(bits):
-        al, ah = value_interval(a, bits)
-        bl, bh = value_interval(b, bits)
+        try:
+            al, ah = value_interval(a, bits)
+            bl, bh = value_interval(b, bits)
+        except ZeroDivisionError:  # a divisor not yet told from zero
+            return None
         if ah < bl or (is_truncated(a) and ah <= bl):
             return -1
         if bh < al or (is_truncated(b) and bh <= al):
             return 1
-        if al == ah == bl == bh:
-            return 0
         return None
 
     return _prove(test)
+
+
+# Areas of the unit shapes. Two shapes can only fill each other when their areas have a rational ratio.
+AREAS = {"square": (2, "tan"), "tan": (1, "tan"), "domino": (4, "tan"), "l-tromino": (6, "tan"), "triangle": (1, "triangle"),
+         "hexagon": (6, "triangle"), "circle": (1, "circle"), "pentagon": (1, "pentagon"), "octagon": (1, "octagon")}
+
+
+def fills(case, value):
+    """Do the pieces have exactly the area of the container? Then no smaller container can hold them."""
+    (piece, unit), (container, other) = AREAS[case["piece"]], AREAS[case["container"]]
+    return (unit == other and not is_truncated(value)
+            and compare_values(value, "sqrt(%d/%d)" % (case["n"] * piece, container)) == 0)
+
+
+def _tree(op, a, b):
+    # A list and not a tuple, which numbers.py would unpack in its messages.
+    return [op, a, b]
+
+
+def certificate_side(cert):
+    """The side in piece units, side / unit, as a syntax tree: as a string it may
+    be longer than numbers.parse accepts."""
+    return _tree("/", parse(cert["side"]), parse(cert.get("unit", "1")))
+
+
+def proved_value(cert):
+    """The value side / unit, as an expression."""
+    side, unit = (" ".join(cert.get(key, "1").split()) for key in ("side", "unit"))
+    if parse(unit) == ("num", 1):
+        return side
+
+    def factor(s):
+        return s if s.replace(".", "", 1).isdigit() else "(%s)" % s
+
+    return "%s/%s" % (factor(side), factor(unit))
+
+
+def side_against(side, value):
+    """Where the side of a certificate stands against the value of an entry:
+    "below" or "above"; or, when it ties to the value, "exact", "digits" (inside
+    the published digits) or "rounded". None if it could not be decided."""
+    if is_truncated(value):
+        lower, upper = parse_published(value)
+        if compare_values(side, ("num", lower)) == -1:
+            return "below"
+        return "digits" if compare_values(side, ("num", upper)) == -1 else "above"
+    c = compare_values(side, value)
+    if c != 1:
+        return {-1: "below", 0: "exact"}.get(c)
+    c = compare_values(side, _tree("+", parse(value), ("num", ROUNDED_CERTIFICATE_GAP)))
+    return {-1: "rounded", 0: "above", 1: "above"}.get(c)
 
 
 # ----------------------------------------------------------------------------
 # entries
 
 
+def check_keys(rep, where, obj, allowed):
+    extra = set(obj) - set(allowed)
+    if extra:
+        rep.error(where, "unknown keys: %s" % ascii(", ".join(sorted(extra)))[1:-1][:200])
+
+
+def link_host(url):
+    """The host of a link that may be published, or None if it may not."""
+    if not isinstance(url, str) or len(url) > MAX_LINK or " " in url or not url.isprintable():
+        return None
+    m = LINK.fullmatch(url)
+    return m.group(1).lower() if m and int(m.group(2) or 0) < 65536 else None
+
+
+def check_link(rep, where, url):
+    if link_host(url) is None:
+        rep.error(where, "url must be an https link of at most %d characters, without spaces or "
+                         "user:password@, to a host such as arxiv.org" % MAX_LINK)
+
+
+def is_name(text):
+    """A name that may be published: on one line, with something to see, and no
+    character that hides or reorders text (controls, direction marks...)."""
+    if not isinstance(text, str):
+        return False
+    kinds = [unicodedata.category(c) for c in text if c not in JOINERS]
+    return (any(k[0] in "LNPS" for k in kinds) and not any(k in ("Cc", "Cf", "Co", "Cs", "Zl", "Zp") for k in kinds)
+            and not any(c in text for c in BLANKS))
+
+
 def _check_source(rep, where, src):
     if not isinstance(src, dict) or not isinstance(src.get("name"), str) or not src["name"].strip():
         rep.error(where, "a source is an object with at least a name")
         return
-    url = src.get("url")
-    if url is not None and not (isinstance(url, str) and url.startswith("https://")):
-        rep.error(where, "source url must start with https://")
-    extra = set(src) - {"name", "url", "license", "id", "accessed", "note"}
-    if extra:
-        rep.error(where, "unknown source keys: %s" % ", ".join(sorted(extra)))
+    if src.get("url") is not None:
+        check_link(rep, where, src["url"])
+    check_keys(rep, where, src, ("name", "url", "license", "id", "accessed", "note"))
+
+
+def _check_credit(rep, where, credit, *more_keys):
+    if not isinstance(credit, dict) or not is_name(credit.get("name")):
+        rep.error(where, "a credit is an object with a name, on one line and without hidden characters")
+        return
+    check_keys(rep, where, credit, ("name", "date", "sources") + more_keys)
+    sources = credit.get("sources", [])
+    if not isinstance(sources, list):
+        rep.error(where, "sources must be a list")
+        return
+    for k, src in enumerate(sources):
+        _check_source(rep, "%s source %d" % (where, k + 1), src)
+    date = credit.get("date")
+    if date is not None and not (isinstance(date, str) and DATE.match(date)):
+        rep.error(where, "date must be YYYY, YYYY-MM or YYYY-MM-DD")
+
+
+def check_lower_bound(rep, where, bound, best=None):
+    """A lower bound is a positive exact number, not above the value of the best
+    entry, nor above the side of its certificate."""
+    if not isinstance(bound, str) or not (len(bound) <= MAX_BOUND and bound.isascii() and bound.isprintable()):
+        rep.error(where, "a bound is a string such as \"15/2\", of at most %d characters" % MAX_BOUND)
+        return
+    try:
+        parse(bound)  # refuses "7.5+", which is for best values only
+        if compare_values(bound, "0") != 1:
+            rep.error(where, "a bound must be positive")
+        elif not keeps_its_value(bound, float(sum(enclose_expression(bound, 1024)) / 2)):
+            rep.error(where, "the bound is lost to rounding in double precision; write it in a simpler form")
+        elif best is not None and compare_values(bound, best["value"]) == 1:
+            rep.error(where, "the lower bound %s is above the record %s" % (bound, best["value"]))
+        elif best is not None and best.get("certificate") and compare_values(bound, certificate_side(best["certificate"])) == 1:
+            rep.error(where, "the lower bound %s is above the side of the packing on file" % bound)
+    except (ValueError, ArithmeticError) as e:
+        rep.error(where, str(e))
 
 
 def _check_entry(rep, where, entry, case, with_certificate=True):
     if not isinstance(entry, dict):
         rep.error(where, "an entry is a JSON object")
         return
-    extra = set(entry) - {"value", "published", "status", "holder", "date", "sources", "certificate", "note"}
-    if extra:
-        rep.error(where, "unknown keys: %s" % ", ".join(sorted(extra)))
+    check_keys(rep, where, entry, ("value", "published", "trivial", "found", "proved", "fills", "sources", "certificate", "note"))
     value = entry.get("value")
     try:
         if is_truncated(value):
@@ -146,17 +292,18 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
             else:
                 if ok is not True:
                     rep.error(where, "value %s does not match the published %s" % (value, published))
-    status = entry.get("status")
-    if status not in STATUSES:
-        rep.error(where, "status must be one of %s" % ", ".join(STATUSES))
-    holder = entry.get("holder")
-    if holder is not None and not (isinstance(holder, str) and holder.strip()):
-        rep.error(where, "holder must be a name or null")
-    if holder is None and status != "trivial":
-        rep.error(where, "only a trivial value may have no holder")
-    date = entry.get("date")
-    if date is not None and not (isinstance(date, str) and DATE.match(date)):
-        rep.error(where, "date must be YYYY, YYYY-MM or YYYY-MM-DD")
+    for key in ("found", "proved"):
+        if key in entry:
+            _check_credit(rep, "%s %s" % (where, key), entry[key])
+    if entry.get("trivial", True) is not True:
+        rep.error(where, "trivial is true or left out")
+    elif "trivial" in entry and "found" in entry:
+        rep.error(where, "nobody is credited for a trivial packing")
+    elif not {"trivial", "found", "proved"} & set(entry):
+        rep.error(where, "an entry says who found the packing, who proved it optimal, or that it is trivial")
+    full = fills(case, value)
+    if entry.get("fills", False) is not full:
+        rep.error(where, "fills must be %s" % ("true: the pieces fill the container" if full else "left out: the container is not full"))
     sources = entry.get("sources")
     if not isinstance(sources, list) or not sources:
         rep.error(where, "sources must be a nonempty list")
@@ -179,67 +326,27 @@ def _check_entry_certificate(rep, where, cert, case, value):
         rep.error(where + " certificate", e)
     if not res.valid:
         return
-    credit = cert.get("credit")
-    if credit is not None:
-        if not isinstance(credit, dict) or not isinstance(credit.get("name"), str):
-            rep.error(where, "certificate credit must be an object with a name")
-        else:
-            for k, src in enumerate(credit.get("sources", [])):
-                _check_source(rep, "%s certificate credit source %d" % (where, k + 1), src)
-    side = res.side
-    if is_truncated(value):
-        lower, upper = parse_published(value)
-
-        def test(bits):
-            lo, hi = side.enclose(bits)
-            if lower <= lo and hi < upper:
-                return True
-            if hi < lower or lo >= upper:
-                return False
-            return None
-
-        if _prove(test) is not True:
-            rep.error(where, "certificate side %.12g does not match the value %s" % (float(side), value))
-        else:
-            rep.notes.append("%s: certificate side %.12g, within the published digits" % (where, float(side)))
-        return
-    try:
-        exact = evaluate(value, res.field)
-    except NotInFieldError:
-        exact = None
-    if exact is not None:
-        gap = side - exact
-        sign = gap.sign()
-        if sign < 0:
-            rep.error(where, "the certificate (side %.12g) beats the value %s: update the value" % (float(side), value))
-            return
-        if sign == 0:
-            rep.notes.append("%s: certificate realises the value exactly" % where)
-            return
-        if gap.enclose()[1] >= ROUNDED_CERTIFICATE_GAP:
-            rep.error(where, "certificate side %.12g is too far above the value %s" % (float(side), value))
-            return
-        rep.notes.append("%s: certificate side %.12g (rounded coordinates)" % (where, float(side)))
-        return
-
-    def test(bits):
-        lo, hi = side.enclose(bits)
-        vlo, vhi = enclose_expression(value, bits)
-        if hi < vlo:
-            return False
-        if lo > vhi:
-            return hi - vlo < ROUNDED_CERTIFICATE_GAP
-        return None
-
-    if _prove(test) is not True:
-        rep.error(where, "cannot tie the certificate (side %.12g) to the value %s" % (float(side), value))
+    if cert.get("credit") is not None:
+        _check_credit(rep, where + " certificate credit", cert["credit"])
+    shown = "certificate side %.12g" % float(res.side)
+    tie = side_against(certificate_side(cert), value)
+    if tie == "below":
+        rep.error(where, "%s beats the value %s: update the value" % (shown, value))
+    elif tie == "above":
+        rep.error(where, "%s is too far above the value %s" % (shown, value))
+    elif tie is None:
+        rep.error(where, "cannot tie the %s to the value %s" % (shown, value))
+    else:
+        rep.notes.append("%s: %s" % (where, {"exact": "certificate realises the value exactly",
+                                             "digits": shown + ", within the published digits",
+                                             "rounded": shown + " (rounded coordinates)"}[tie]))
 
 
 # ----------------------------------------------------------------------------
 # files
 
 
-def _check_case(rep, case):
+def check_case(rep, case):
     if not isinstance(case, dict) or set(case) != {"piece", "container", "n"}:
         rep.error("case", "case is {piece, container, n}")
         return False
@@ -247,8 +354,8 @@ def _check_case(rep, case):
         rep.error("case", "unknown piece or container")
         return False
     n = case["n"]
-    if not isinstance(n, int) or isinstance(n, bool) or n < 1:
-        rep.error("case", "n must be a positive integer")
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= MAX_PIECES:
+        rep.error("case", "n must be an integer from 1 to %d" % MAX_PIECES)
         return False
     return True
 
@@ -258,11 +365,9 @@ def check_record(record, name="record"):
     if not isinstance(record, dict) or record.get("format") != RECORD_FORMAT:
         rep.error("", "format must be %r" % RECORD_FORMAT)
         return rep
-    extra = set(record) - {"format", "case", "best", "history", "credits", "note"}
-    if extra:
-        rep.error("", "unknown keys: %s" % ", ".join(sorted(extra)))
+    check_keys(rep, "", record, ("format", "case", "best", "history", "credits", "note"))
     case = record.get("case")
-    if not _check_case(rep, case):
+    if not check_case(rep, case):
         return rep
     best = record.get("best")
     _check_entry(rep, "best", best, case)
@@ -281,9 +386,13 @@ def check_record(record, name="record"):
     if not isinstance(credits, dict) or set(credits) - set(CREDIT_SLOTS):
         rep.error("credits", "credits may only have the slots %s" % ", ".join(CREDIT_SLOTS))
     else:
-        for slot, v in credits.items():
-            if v is not None and not (isinstance(v, dict) and isinstance(v.get("name"), str)):
-                rep.error("credits", "%s must be null or an object with a name" % slot)
+        for slot, credit in credits.items():
+            if credit is None:
+                continue
+            where = "credits %s" % slot
+            _check_credit(rep, where, credit, *(["value"] if slot == "lower_bound" else []))
+            if slot == "lower_bound" and rep.ok:
+                check_lower_bound(rep, where, credit.get("value"), best)
     return rep
 
 
@@ -293,17 +402,26 @@ def check_submission(sub, name="submission"):
     if not isinstance(sub, dict) or sub.get("format") != SUBMISSION_FORMAT:
         rep.error("", "format must be %r" % SUBMISSION_FORMAT)
         return rep, None
-    extra = set(sub) - {"format", "case", "certificate", "comment"}
-    if extra:
-        rep.error("", "unknown keys: %s" % ", ".join(sorted(extra)))
-    if not _check_case(rep, sub.get("case")):
+    check_keys(rep, "", sub, ("format", "case", "certificate", "comment"))
+    if not check_case(rep, sub.get("case")):
         return rep, None
     res = check_certificate(sub["case"], sub.get("certificate"))
     for e in res.errors:
         rep.error("certificate", e)
     if res.valid:
+        cert = sub["certificate"]
+        try:
+            parse(proved_value(cert))
+        except ParseError as e:
+            rep.error("certificate", "side / unit: %s" % e)
+        for where, holder, key in (("comment", sub, "comment"), ("certificate note", cert, "note")):
+            if key in holder and not isinstance(holder[key], str):
+                rep.error(where, "%s must be a text" % key)
+        if "credit" in cert:
+            _check_credit(rep, "certificate credit", cert["credit"])
+    if rep.ok:
         rep.notes.append("valid: container side %.12g" % float(res.side))
-    return rep, (res.side if res.valid else None)
+    return rep, (res.side if rep.ok else None)
 
 
 def check_families(doc, name="families.json"):
@@ -311,6 +429,9 @@ def check_families(doc, name="families.json"):
     if not isinstance(doc, dict) or doc.get("format") != FAMILIES_FORMAT:
         rep.error("", "format must be %r" % FAMILIES_FORMAT)
         return rep
+    n_max = doc.get("n_max")
+    if not isinstance(n_max, int) or isinstance(n_max, bool) or not 1 <= n_max <= MAX_PIECES:
+        rep.error("n_max", "n_max must be an integer from 1 to %d" % MAX_PIECES)
     seen = set()
     for f in doc.get("families", []):
         fid = f.get("id")
@@ -322,6 +443,16 @@ def check_families(doc, name="families.json"):
         if not isinstance(f.get("logo_n"), int):
             rep.error(fid, "logo_n must be an integer")
     return rep
+
+
+def record_path(data, case):
+    """Where the record of a case is in the folder data (a Path), or will be if
+    it has none yet. None for a case that the families file does not cover."""
+    doc = json.loads((data / "families.json").read_text(encoding="utf-8"))
+    for f in doc["families"]:
+        if (f["piece"], f["container"]) == (case["piece"], case["container"]) and case["n"] <= doc["n_max"]:
+            return data / "records" / f["id"] / ("%d.json" % case["n"])
+    return None
 
 
 # ----------------------------------------------------------------------------

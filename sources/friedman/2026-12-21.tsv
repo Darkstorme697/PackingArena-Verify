@@ -1,250 +1,250 @@
 # Values shown on Erich's Packing Center (https://erich-friedman.github.io/packing/), read on 2026-12-21.
 # Facts only (value, credit, date); no picture or text of the pages is reproduced.
-# family	n (or a-b)	value (exact expression, or published decimal ending in +)	published decimal	status	holder	date	note
-squares-in-triangle	1	1+2/sqrt(3)	2.154+	trivial
-squares-in-triangle	2	2+2/sqrt(3)	3.154+	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	3	3/2+sqrt(3)	3.232+	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	4	3+2/sqrt(3)	4.154+	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	5-6	2+4/sqrt(3)	4.309+	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	7	4+2/sqrt(3)	5.154+	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	8	5.301+		found	David W. Cantrell	2002-07
-squares-in-triangle	9	3+4/sqrt(3)	5.309+	found	Erich Friedman	1997
-squares-in-triangle	10	2+2*sqrt(3)	5.464+	found	Erich Friedman	1997
-squares-in-triangle	11	5+2/sqrt(3)	6.154+	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	12	6.301+		found	David W. Cantrell	2002-07
-squares-in-triangle	13	4+4/sqrt(3)	6.309+	found	Erich Friedman	1997
-squares-in-triangle	14-15	3+2*sqrt(3)	6.464+	found	Erich Friedman	1997
-squares-in-triangle	16	6+2/sqrt(3)	7.154+	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	17	7.301+		found	David W. Cantrell	2002-07
-squares-in-triangle	18	5+4/sqrt(3)	7.309+	found	Erich Friedman	1997
-squares-in-triangle	19	4+2*sqrt(3)	7.464+	found	Erich Friedman	1997
-squares-in-triangle	20	7.61695+		found	Haowei Lin	2026-07
-squares-in-triangle	21	3+8/sqrt(3)	7.618+	found	Erich Friedman	1997
-squares-in-triangle	22	7+2/sqrt(3)	8.15470+	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	23	8.301+		found	David W. Cantrell	2002-07
-squares-in-triangle	24	6+4/sqrt(3)	8.309+	found	Erich Friedman	1997
-squares-in-triangle	25	5+2*sqrt(3)	8.464+	found	Erich Friedman	1997
-squares-in-triangle	26	8.60805+		found	Joshua Wolk	2026-09
-squares-in-triangle	27	4+8/sqrt(3)	8.618+	found	Erich Friedman	1997
-squares-in-triangle	28	3+10/sqrt(3)	8.773+	found	Erich Friedman	1997
-squares-in-triangle	29	8+2/sqrt(3)	9.154+	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	30	9.301+		found	David W. Cantrell	2002-07
-squares-in-triangle	31	7+4/sqrt(3)	9.309+	found	Erich Friedman	1997
-squares-in-triangle	32	6+2*sqrt(3)	9.464+	found	Erich Friedman	1997
-squares-in-triangle	33-34	5+8/sqrt(3)	9.618+	found	Erich Friedman	1997
-squares-in-triangle	35-36	4+10/sqrt(3)	9.773+	found	Erich Friedman	1997
-squares-in-triangle	37	9+2/sqrt(3)	10.15470	proved	Hiroaki Hosono	2026-10
-squares-in-triangle	38	10.30122+		found	Oihan Barreneche	2026-10
-squares-in-triangle	39	8+4/sqrt(3)	10.30940+	found	Bhavithran Ananthan	2026-07
-squares-in-triangle	40	7+2*sqrt(3)	10.46410+	found	Bhavithran Ananthan	2026-07
-squares-in-triangle	41-42	10.61880+		found	Aristotle Papowitz	2026-07
-squares-in-triangle	43	10.77350+		found	Aristotle Papowitz	2026-07
-squares-in-triangle	44	10.88705+		found	Jonathan Gunawan	2026-12
-squares-in-triangle	45	10.92820+		found	Joshua Wolk	2026-09
-squares-in-triangle	46	11.15470+		proved	Hiroaki Hosono	2026-10
-squares-in-triangle	47	11.30122+		found	Beppe Björkland	2026-12
-squares-in-triangle	48	11.30940+		found	Joshua Wolk	2026-09
-squares-in-triangle	49	11.46410+		found	Joshua Wolk	2026-09
-squares-in-triangle	50	11.61880+		found	Joshua Wolk	2026-09
-dominoes-in-square	1-2	2	2	trivial
-dominoes-in-square	3-4	3	3	trivial
-dominoes-in-square	5	2+5*sqrt(2)/4	3.76776+	found	Jonathan Viquerat	2026-05
-dominoes-in-square	6-8	4	4	trivial
-dominoes-in-square	9	4.86784+		found	Aapo Lipponen	2026-07
-dominoes-in-square	10-12	5	5	trivial
-dominoes-in-square	13	5+1/sqrt(2)	5.70710+	found	Jonathan Viquerat	2026-05
-dominoes-in-square	14	3+2*sqrt(2)	5.82842+	found	Maurizio Morandi	2026-06
-dominoes-in-square	15-18	6	6	trivial
-dominoes-in-square	19	47/7	6.71428+	found	Maurizio Morandi	2026-06
-dominoes-in-square	20	(9+sqrt(23))/2	6.89791+	found	Joshua Wolk	2026-09
-dominoes-in-square	21-24	7	7	trivial
-dominoes-in-square	25	5+sqrt(7)	7.64575+	found	Joshua Wolk	2026-09
-dominoes-in-square	26	7.78498+		found	Yanis Gomes	2026-12
-dominoes-in-square	27	7.95092+		found	Yanis Gomes	2026-10
-dominoes-in-square	28-32	8	8	trivial
-dominoes-in-square	33	8+1/sqrt(2)	8.70710+	found	Joshua Wolk	2026-09
-dominoes-in-square	34	(15+sqrt(7))/2	8.82287+	found	Grigory Merzon	2026-10
-dominoes-in-square	35	8.95027+		found	Grigory Merzon	2026-10
-dominoes-in-square	36-40	9	9	trivial
-dominoes-in-square	41	3*(5+sqrt(2))/2	9.62132+	found	Joshua Wolk	2026-09
-dominoes-in-square	42	9+1/sqrt(2)	9.70710+	found	Grigory Merzon	2026-10
-dominoes-in-square	43	9.87098+		found	Grigory Merzon	2026-10
-dominoes-in-square	44	9.96212+		found	Grigory Merzon	2026-10
-dominoes-in-square	45-50	10	10	trivial
-l-trominoes-in-square	1	2	2	trivial
-l-trominoes-in-square	2	3	3	trivial
-l-trominoes-in-square	3	(3+3*sqrt(2))/2	3.621+	found	Serhiy Grabarchuk	2005-07
-l-trominoes-in-square	4-5	4	4	trivial
-l-trominoes-in-square	6	7/sqrt(2)	4.949+	found	Erich Friedman	2005-06
-l-trominoes-in-square	7-8	5	5	trivial
-l-trominoes-in-square	9	5.81901+		found	Junzhe You	2026-10
-l-trominoes-in-square	10-12	6	6	trivial
-l-trominoes-in-square	13	4+2*sqrt(2)	6.828+	found	Maurizio Morandi	2012-06
-l-trominoes-in-square	14-16	7	7	trivial
-l-trominoes-in-square	17	19/3+sqrt(2)	7.747+	found	Maurizio Morandi	2012-06
-l-trominoes-in-square	18	13/2+sqrt(2)	7.914+	found	Maurizio Morandi	2012-06
-l-trominoes-in-square	19-21	8	8	trivial
-l-trominoes-in-square	22	3+4*sqrt(2)	8.656+	found	Maurizio Morandi	2012-06
-l-trominoes-in-square	23	15/2+sqrt(2)	8.914+	found	Maurizio Morandi	2012-06
-l-trominoes-in-square	24-27	9	9	trivial
-l-trominoes-in-square	28	9.79450+		found	Joshua Wolk	2026-09
-l-trominoes-in-square	29	27/4+9*sqrt(2)/4	9.93198+	found	Yanis Gomes	2026-10
-l-trominoes-in-square	30-33	10	10	trivial			The page labels this group "29.-33."; n = 29 has its own, smaller value.
-l-trominoes-in-square	34	5+4*sqrt(2)	10.65685+	found	Maurizio Morandi	2026-10
-l-trominoes-in-square	35	9*(1+sqrt(2))/2	10.86396+	found	Maurizio Morandi	2026-10
-l-trominoes-in-square	36-40	11	11	trivial
-l-trominoes-in-square	41	(19+3*sqrt(2))/2	11.62132+	found	Maurizio Morandi	2026-11
-l-trominoes-in-square	42	9+2*sqrt(2)	11.82842+	found	Maurizio Morandi	2026-11
-l-trominoes-in-square	43	(35+9*sqrt(2))/4	11.93198+	found	Maurizio Morandi	2026-10
-l-trominoes-in-square	44-48	12	12	trivial
-l-trominoes-in-square	49	7+4*sqrt(2)	12.65685+	found	Maurizio Morandi	2026-10
-l-trominoes-in-square	50	10+2*sqrt(2)	12.82842+	found	Maurizio Morandi	2026-10
-triangles-in-square	1	(sqrt(2)+sqrt(6))/4	0.965+	trivial
-triangles-in-square	2	sqrt(6)/2	1.224+	trivial
-triangles-in-square	3	sqrt(3)/2+sqrt(6)/4	1.478+	proved	Omer Zalman	2026-10
-triangles-in-square	4	1+1/sqrt(3)	1.577+	found	Erich Friedman	1996
-triangles-in-square	5	1.803+		found	Erich Friedman	1996
-triangles-in-square	6	9/2-3*sqrt(3)/2	1.901+	found	Erich Friedman	1996
-triangles-in-square	7	2	2	found	Erich Friedman	1996
-triangles-in-square	8	3*sqrt(3)/2-1/2	2.098+	found	Erich Friedman	1996
-triangles-in-square	9	2.287+		found	Maurizio Morandi	2008-07
-triangles-in-square	10	2.377+		found	David W. Cantrell	2002-07
-triangles-in-square	11	2.490+		found	Maurizio Morandi	2008-06
-triangles-in-square	12	2.558+		found	Dominik Kamp	2026-04
-triangles-in-square	13	2.595+		found	David W. Cantrell	2002-07
-triangles-in-square	14	2.726+		found	David W. Cantrell	2002-07
-triangles-in-square	15	2.82989+		found	Jake Loyd	2026-06
-triangles-in-square	16	2.9000+		found	Ian Watson	2026-04
-triangles-in-square	17	2.982+		found	Maurizio Morandi	2008-07
-triangles-in-square	18	3.051+		found	Maurizio Morandi	2008-07
-triangles-in-square	19	3.12929+		found	Jake Loyd	2026-06
-triangles-in-square	20	3.2305+		found	Ian Watson	2026-04
-triangles-in-square	21	3.31102+		found	Thomas Schadt	2026-06
-triangles-in-square	22	3.3757+		found	Ian Watson	2026-04
-triangles-in-square	23	3.4311+		found	Ian Watson	2026-04
-triangles-in-square	24	3.46780+		found	Thomas Schadt	2026-06
-triangles-in-square	25	3.537+		found	David W. Cantrell	2012-08
-triangles-in-square	26	3.575+		found	Maurizio Morandi	2008-09
-triangles-in-square	27	3.6726+		found	Ian Watson	2026-04
-triangles-in-square	28	3.75707+		found	Jake Loyd	2026-06
-triangles-in-square	29	3.81711+		found	Jake Loyd	2026-06
-triangles-in-square	30	3.86619+		found	Jake Loyd	2026-06
-triangles-in-square	31	3.93107+		found	Jake Loyd	2026-06
-triangles-in-square	32	3.97880+		found	Jake Loyd	2026-06
-triangles-in-square	33	4.05164+		found	Jake Loyd	2026-06
-triangles-in-square	34	4.09088+		found	Jake Loyd	2026-06
-triangles-in-square	35	4.14123+		found	Jake Loyd	2026-06
-triangles-in-square	36	4.20791+		found	Jake Loyd	2026-06
-triangles-in-square	37	4.26871+		found	Yanis Gomes	2026-10
-triangles-in-square	38	4.32007+		found	Beppe Björkland	2026-10
-triangles-in-square	39	4.36792+		found	Jake Loyd	2026-06
-triangles-in-square	40	4.41057+		found	Thomas Schadt	2026-07
-triangles-in-square	41	4.46431+		found	Thomas Schadt	2026-07
-triangles-in-square	42	4.51172+		found	Thomas Schadt	2026-07
-triangles-in-square	43	4.55032+		found	Beppe Björkland	2026-10
-triangles-in-square	44	4.60023+		found	Thomas Schadt	2026-06
-triangles-in-square	45	4.67594+		found	Beppe Björkland	2026-10
-triangles-in-square	46	4.72726+		found	Joshua Wolk	2026-09
-triangles-in-square	47	4.78201+		found	Beppe Björkland	2026-10
-triangles-in-square	48	4.82629+		found	Joshua Wolk	2026-09
-triangles-in-square	49	4.87131+		found	Beppe Björkland	2026-10
-triangles-in-square	50	4.92190+		found	Beppe Björkland	2026-10
-pentagons-in-square	1	(3*sqrt(2)+sqrt(10)+2*sqrt(5+sqrt(5)))/8	1.59811+	trivial
-pentagons-in-square	2	(1+sqrt(5))*(sqrt(250+110*sqrt(5))-5*(1+sqrt(5)))/8	2.46345+	trivial
-pentagons-in-square	3	(4+5*sqrt(5)/2)*sqrt(5+2*sqrt(5))-55/4-23*sqrt(5)/4	2.90811+	found	Jonathan Viquerat	2026-04
-pentagons-in-square	4	((3-sqrt(5))*sqrt(5-sqrt(5))+7*sqrt(10)+sqrt(2))/8	3.10252+	found	Jonathan Viquerat	2026-04
-pentagons-in-square	5	3.54903+		found	Jonathan Viquerat	2026-04
-pentagons-in-square	6	3.88299+		found	Haowei Lin	2026-07
-pentagons-in-square	7	4.18037+		found	Nicolas Campailla	2026-05
-pentagons-in-square	8	4.38190+		found	Aristotle Papowitz	2026-07
-pentagons-in-square	9	4.60032+		found	Yanis Gomes	2026-10
-pentagons-in-square	10	4.90581+		found	Jonathan Viquerat	2026-06
-pentagons-in-square	11	5.11555+		found	Jonathan Viquerat	2026-08
-pentagons-in-square	12	5.23221+		found	Timo Berthold et al.	2026-05
-pentagons-in-square	13	5.52102+		found	Jake Loyd	2026-06
-pentagons-in-square	14	5.69659+		found	Jake Loyd	2026-06
-pentagons-in-square	15	5.90118+		found	Jonathan Viquerat	2026-08
-pentagons-in-square	16	6.06451+		found	Aapo Lipponen	2026-10
-pentagons-in-square	17	6.23761+		found	Jonathan Viquerat	2026-06
-pentagons-in-square	18	6.32565+		found	Bhavithran Ananthan	2026-07
-pentagons-in-square	19	6.55781+		found	Jake Loyd	2026-06
-pentagons-in-square	20	6.66135+		found	Haowei Lin	2026-07
-pentagons-in-square	21	6.85368+		found	Jake Loyd	2026-06
-pentagons-in-square	22	7.04445+		found	Haowei Lin	2026-07
-pentagons-in-square	23	7.20624+		found	Jake Loyd	2026-06
-pentagons-in-square	24	7.33690+		found	Jake Loyd	2026-06
-pentagons-in-square	25	7.45359+		found	Aapo Lipponen	2026-10
-pentagons-in-square	26	7.57344+		found	Beppe Björkland	2026-10
-pentagons-in-square	27	7.66091+		found	Joshua Wolk	2026-09
-pentagons-in-square	28	7.82006+		found	Joshua Wolk	2026-09
-pentagons-in-square	29	7.98469+		found	Joshua Wolk	2026-09
-pentagons-in-square	30	8.08481+		found	Joshua Wolk	2026-09
-pentagons-in-square	31	8.24522+		found	Joshua Wolk	2026-09
-pentagons-in-square	32	8.37126+		found	Beppe Björkland	2026-10
-pentagons-in-square	33	8.53157+		found	Joshua Wolk	2026-09
-pentagons-in-square	34	8.62755+		found	Joshua Wolk	2026-09
-pentagons-in-square	35	8.67379+		found	Beppe Björkland	2026-10
-pentagons-in-square	36	8.83023+		found	Yanis Gomes	2026-10
-pentagons-in-square	37	8.93171+		found	Yanis Gomes	2026-10
-pentagons-in-square	38	9.01359+		found	Joshua Wolk	2026-09
-pentagons-in-square	39	9.07504+		found	Joshua Wolk	2026-09
-pentagons-in-square	40	9.27374+		found	Beppe Björkland	2026-10
-pentagons-in-square	41	9.40016+		found	Beppe Björkland	2026-10
-pentagons-in-square	42	9.50318+		found	Beppe Björkland	2026-10
-pentagons-in-square	43	9.64452+		found	Beppe Björkland	2026-12
-pentagons-in-square	44	9.76065+		found	Beppe Björkland	2026-10
-pentagons-in-square	45	9.85101+		found	Joshua Wolk	2026-09
-pentagons-in-square	46	9.92458+		found	Joshua Wolk	2026-09
-pentagons-in-square	47	9.97327+		found	Joshua Wolk	2026-09
-pentagons-in-square	48	10.00817+		found	Yanis Gomes	2026-10
-pentagons-in-square	49	10.20364+		found	Joshua Wolk	2026-09
-pentagons-in-square	50	10.31605+		found	Yanis Gomes	2026-10
-tans-in-square	1	1	1	trivial
-tans-in-square	2	1	1	trivial
-tans-in-square	3-4	sqrt(2)	1.414+	trivial
-tans-in-square	5	1.788+		found	Maurizio Morandi	2007-08
-tans-in-square	6	1.937+		found	Maurizio Morandi	2008-02
-tans-in-square	7	1.999+		found	Maurizio Morandi	2007-08
-tans-in-square	8	2	2	trivial
-tans-in-square	9	3/2+1/sqrt(2)	2.207+	found	Erich Friedman	2005-03
-tans-in-square	10	2.39057+		found	Joshua Wolk	2026-09
-tans-in-square	11	1+sqrt(2)	2.414+	found	Maurizio Morandi	2007-08
-tans-in-square	12	2.61005+		found	Joshua Wolk	2026-09
-tans-in-square	13	2.688+		found	Maurizio Morandi	2008-03
-tans-in-square	14	2.76246+		found	Joshua Wolk	2026-09
-tans-in-square	15	2.82714+		found	Joshua Wolk	2026-09
-tans-in-square	16	2*sqrt(2)	2.828+	trivial
-tans-in-square	17	2.970+		found	David W. Cantrell	2007-08
-tans-in-square	18	3	3	trivial
-tans-in-square	19	3.19001+		found	Joshua Wolk	2026-09
-tans-in-square	20	3.26733+		found	Joshua Wolk	2026-09
-tans-in-square	21	3.340+		found	Maurizio Morandi	2008-03
-tans-in-square	22	3.392+		found	Maurizio Morandi	2007-12
-tans-in-square	23	3.45801+		found	Yanis Gomes	2026-10
-tans-in-square	24	3.51127+		found	Joshua Wolk	2026-09
-tans-in-square	25	3.61745+		found	Yanis Gomes	2026-10
-tans-in-square	26	3.68984+		found	Yanis Gomes	2026-10
-tans-in-square	27	3.76354+		found	Yanis Gomes	2026-10
-tans-in-square	28	3.82100+		found	Yanis Gomes	2026-10
-tans-in-square	29	3.86655+		found	Yanis Gomes	2026-10
-tans-in-square	30	3.91421+		found	Joost de Winter	2026-10
-tans-in-square	31	3.97562+		found	Yanis Gomes	2026-10
-tans-in-square	32	4	4	trivial
-tans-in-square	33	4.11315+		found	Joshua Wolk	2026-09
-tans-in-square	34	48/37+68*sqrt(2)/37+sqrt(82+16*sqrt(2))/37	4.17284+	found	Yanis Gomes	2026-10
-tans-in-square	35	4.22226+		found	Oihan Barreneche	2026-11
-tans-in-square	36	3*sqrt(2)	4.24264+	trivial
-tans-in-square	37	3/2+2*sqrt(2)	4.32842+	found	Maurizio Morandi	2026-10
-tans-in-square	38	4.39753+		found	Joshua Wolk	2026-09
-tans-in-square	39	4.48157+		found	Oihan Barreneche	2026-11
-tans-in-square	40	4.53517+		found	Yanis Gomes	2026-10
-tans-in-square	41	4.61969+		found	Joshua Wolk	2026-09
-tans-in-square	42	4.67928+		found	Yanis Gomes	2026-10
-tans-in-square	43	4.73137+		found	Joshua Wolk	2026-09
-tans-in-square	44	4.76744+		found	Yanis Gomes	2026-10
-tans-in-square	45	4.81182+		found	Oihan Barreneche	2026-11
-tans-in-square	46	2+2*sqrt(2)	4.82842+	found	Maurizio Morandi	2026-10
-tans-in-square	47	4.90187+		found	Oihan Barreneche	2026-11
-tans-in-square	48	4.93923+		found	Oihan Barreneche	2026-11
-tans-in-square	49	4.98296+		found	Joshua Wolk	2026-09
-tans-in-square	50	5	5	trivial
+# family	n (or a-b)	value (exact expression, or published decimal ending in +)	published decimal	found by	date	proved by	date	note
+squintri	1	1+2/sqrt(3)	2.154+
+squintri	2	2+2/sqrt(3)	3.154+			Hiroaki Hosono	2026-10
+squintri	3	3/2+sqrt(3)	3.232+			Hiroaki Hosono	2026-10
+squintri	4	3+2/sqrt(3)	4.154+			Hiroaki Hosono	2026-10
+squintri	5-6	2+4/sqrt(3)	4.309+			Hiroaki Hosono	2026-10
+squintri	7	4+2/sqrt(3)	5.154+			Hiroaki Hosono	2026-10
+squintri	8	5.301+		David W. Cantrell	2002-07
+squintri	9	3+4/sqrt(3)	5.309+	Erich Friedman	1997
+squintri	10	2+2*sqrt(3)	5.464+	Erich Friedman	1997
+squintri	11	5+2/sqrt(3)	6.154+			Hiroaki Hosono	2026-10
+squintri	12	6.301+		David W. Cantrell	2002-07
+squintri	13	4+4/sqrt(3)	6.309+	Erich Friedman	1997
+squintri	14-15	3+2*sqrt(3)	6.464+	Erich Friedman	1997
+squintri	16	6+2/sqrt(3)	7.154+			Hiroaki Hosono	2026-10
+squintri	17	7.301+		David W. Cantrell	2002-07
+squintri	18	5+4/sqrt(3)	7.309+	Erich Friedman	1997
+squintri	19	4+2*sqrt(3)	7.464+	Erich Friedman	1997
+squintri	20	7.61695+		Haowei Lin	2026-07
+squintri	21	3+8/sqrt(3)	7.618+	Erich Friedman	1997
+squintri	22	7+2/sqrt(3)	8.15470+			Hiroaki Hosono	2026-10
+squintri	23	8.301+		David W. Cantrell	2002-07
+squintri	24	6+4/sqrt(3)	8.309+	Erich Friedman	1997
+squintri	25	5+2*sqrt(3)	8.464+	Erich Friedman	1997
+squintri	26	8.60805+		Joshua Wolk	2026-09
+squintri	27	4+8/sqrt(3)	8.618+	Erich Friedman	1997
+squintri	28	3+10/sqrt(3)	8.773+	Erich Friedman	1997
+squintri	29	8+2/sqrt(3)	9.154+			Hiroaki Hosono	2026-10
+squintri	30	9.301+		David W. Cantrell	2002-07
+squintri	31	7+4/sqrt(3)	9.309+	Erich Friedman	1997
+squintri	32	6+2*sqrt(3)	9.464+	Erich Friedman	1997
+squintri	33-34	5+8/sqrt(3)	9.618+	Erich Friedman	1997
+squintri	35-36	4+10/sqrt(3)	9.773+	Erich Friedman	1997
+squintri	37	9+2/sqrt(3)	10.15470			Hiroaki Hosono	2026-10
+squintri	38	10.30122+		Oihan Barreneche	2026-10
+squintri	39	8+4/sqrt(3)	10.30940+	Bhavithran Ananthan	2026-07
+squintri	40	7+2*sqrt(3)	10.46410+	Bhavithran Ananthan	2026-07
+squintri	41-42	10.61880+		Aristotle Papowitz	2026-07
+squintri	43	10.77350+		Aristotle Papowitz	2026-07
+squintri	44	10.88705+		Jonathan Gunawan	2026-12
+squintri	45	10.92820+		Joshua Wolk	2026-09
+squintri	46	11.15470+				Hiroaki Hosono	2026-10
+squintri	47	11.30122+		Beppe Björkland	2026-12
+squintri	48	11.30940+		Joshua Wolk	2026-09
+squintri	49	11.46410+		Joshua Wolk	2026-09
+squintri	50	11.61880+		Joshua Wolk	2026-09
+dominsqu	1-2	2	2
+dominsqu	3-4	3	3
+dominsqu	5	2+5*sqrt(2)/4	3.76776+	Jonathan Viquerat	2026-05
+dominsqu	6-8	4	4
+dominsqu	9	4.86784+		Aapo Lipponen	2026-07
+dominsqu	10-12	5	5
+dominsqu	13	5+1/sqrt(2)	5.70710+	Jonathan Viquerat	2026-05
+dominsqu	14	3+2*sqrt(2)	5.82842+	Maurizio Morandi	2026-06
+dominsqu	15-18	6	6
+dominsqu	19	47/7	6.71428+	Maurizio Morandi	2026-06
+dominsqu	20	(9+sqrt(23))/2	6.89791+	Joshua Wolk	2026-09
+dominsqu	21-24	7	7
+dominsqu	25	5+sqrt(7)	7.64575+	Joshua Wolk	2026-09
+dominsqu	26	7.78498+		Yanis Gomes	2026-12
+dominsqu	27	7.95092+		Yanis Gomes	2026-10
+dominsqu	28-32	8	8
+dominsqu	33	8+1/sqrt(2)	8.70710+	Joshua Wolk	2026-09
+dominsqu	34	(15+sqrt(7))/2	8.82287+	Grigory Merzon	2026-10
+dominsqu	35	8.95027+		Grigory Merzon	2026-10
+dominsqu	36-40	9	9
+dominsqu	41	3*(5+sqrt(2))/2	9.62132+	Joshua Wolk	2026-09
+dominsqu	42	9+1/sqrt(2)	9.70710+	Grigory Merzon	2026-10
+dominsqu	43	9.87098+		Grigory Merzon	2026-10
+dominsqu	44	9.96212+		Grigory Merzon	2026-10
+dominsqu	45-50	10	10
+linsqu	1	2	2
+linsqu	2	3	3
+linsqu	3	(3+3*sqrt(2))/2	3.621+	Serhiy Grabarchuk	2005-07
+linsqu	4-5	4	4
+linsqu	6	7/sqrt(2)	4.949+	Erich Friedman	2005-06
+linsqu	7-8	5	5
+linsqu	9	5.81901+		Junzhe You	2026-10
+linsqu	10-12	6	6
+linsqu	13	4+2*sqrt(2)	6.828+	Maurizio Morandi	2012-06
+linsqu	14-16	7	7
+linsqu	17	19/3+sqrt(2)	7.747+	Maurizio Morandi	2012-06
+linsqu	18	13/2+sqrt(2)	7.914+	Maurizio Morandi	2012-06
+linsqu	19-21	8	8
+linsqu	22	3+4*sqrt(2)	8.656+	Maurizio Morandi	2012-06
+linsqu	23	15/2+sqrt(2)	8.914+	Maurizio Morandi	2012-06
+linsqu	24-27	9	9
+linsqu	28	9.79450+		Joshua Wolk	2026-09
+linsqu	29	27/4+9*sqrt(2)/4	9.93198+	Yanis Gomes	2026-10
+linsqu	30-33	10	10					The page labels this group "29.-33."; n = 29 has its own, smaller value.
+linsqu	34	5+4*sqrt(2)	10.65685+	Maurizio Morandi	2026-10
+linsqu	35	9*(1+sqrt(2))/2	10.86396+	Maurizio Morandi	2026-10
+linsqu	36-40	11	11
+linsqu	41	(19+3*sqrt(2))/2	11.62132+	Maurizio Morandi	2026-11
+linsqu	42	9+2*sqrt(2)	11.82842+	Maurizio Morandi	2026-11
+linsqu	43	(35+9*sqrt(2))/4	11.93198+	Maurizio Morandi	2026-10
+linsqu	44-48	12	12
+linsqu	49	7+4*sqrt(2)	12.65685+	Maurizio Morandi	2026-10
+linsqu	50	10+2*sqrt(2)	12.82842+	Maurizio Morandi	2026-10
+triinsqu	1	(sqrt(2)+sqrt(6))/4	0.965+
+triinsqu	2	sqrt(6)/2	1.224+
+triinsqu	3	sqrt(3)/2+sqrt(6)/4	1.478+			Omer Zalman	2026-10
+triinsqu	4	1+1/sqrt(3)	1.577+	Erich Friedman	1996
+triinsqu	5	1.803+		Erich Friedman	1996
+triinsqu	6	9/2-3*sqrt(3)/2	1.901+	Erich Friedman	1996
+triinsqu	7	2	2	Erich Friedman	1996
+triinsqu	8	3*sqrt(3)/2-1/2	2.098+	Erich Friedman	1996
+triinsqu	9	2.287+		Maurizio Morandi	2008-07
+triinsqu	10	2.377+		David W. Cantrell	2002-07
+triinsqu	11	2.490+		Maurizio Morandi	2008-06
+triinsqu	12	2.558+		Dominik Kamp	2026-04
+triinsqu	13	2.595+		David W. Cantrell	2002-07
+triinsqu	14	2.726+		David W. Cantrell	2002-07
+triinsqu	15	2.82989+		Jake Loyd	2026-06
+triinsqu	16	2.9000+		Ian Watson	2026-04
+triinsqu	17	2.982+		Maurizio Morandi	2008-07
+triinsqu	18	3.051+		Maurizio Morandi	2008-07
+triinsqu	19	3.12929+		Jake Loyd	2026-06
+triinsqu	20	3.2305+		Ian Watson	2026-04
+triinsqu	21	3.31102+		Thomas Schadt	2026-06
+triinsqu	22	3.3757+		Ian Watson	2026-04
+triinsqu	23	3.4311+		Ian Watson	2026-04
+triinsqu	24	3.46780+		Thomas Schadt	2026-06
+triinsqu	25	3.537+		David W. Cantrell	2012-08
+triinsqu	26	3.575+		Maurizio Morandi	2008-09
+triinsqu	27	3.6726+		Ian Watson	2026-04
+triinsqu	28	3.75707+		Jake Loyd	2026-06
+triinsqu	29	3.81711+		Jake Loyd	2026-06
+triinsqu	30	3.86619+		Jake Loyd	2026-06
+triinsqu	31	3.93107+		Jake Loyd	2026-06
+triinsqu	32	3.97880+		Jake Loyd	2026-06
+triinsqu	33	4.05164+		Jake Loyd	2026-06
+triinsqu	34	4.09088+		Jake Loyd	2026-06
+triinsqu	35	4.14123+		Jake Loyd	2026-06
+triinsqu	36	4.20791+		Jake Loyd	2026-06
+triinsqu	37	4.26871+		Yanis Gomes	2026-10
+triinsqu	38	4.32007+		Beppe Björkland	2026-10
+triinsqu	39	4.36792+		Jake Loyd	2026-06
+triinsqu	40	4.41057+		Thomas Schadt	2026-07
+triinsqu	41	4.46431+		Thomas Schadt	2026-07
+triinsqu	42	4.51172+		Thomas Schadt	2026-07
+triinsqu	43	4.55032+		Beppe Björkland	2026-10
+triinsqu	44	4.60023+		Thomas Schadt	2026-06
+triinsqu	45	4.67594+		Beppe Björkland	2026-10
+triinsqu	46	4.72726+		Joshua Wolk	2026-09
+triinsqu	47	4.78201+		Beppe Björkland	2026-10
+triinsqu	48	4.82629+		Joshua Wolk	2026-09
+triinsqu	49	4.87131+		Beppe Björkland	2026-10
+triinsqu	50	4.92190+		Beppe Björkland	2026-10
+peninsqu	1	(3*sqrt(2)+sqrt(10)+2*sqrt(5+sqrt(5)))/8	1.59811+
+peninsqu	2	(1+sqrt(5))*(sqrt(250+110*sqrt(5))-5*(1+sqrt(5)))/8	2.46345+
+peninsqu	3	(4+5*sqrt(5)/2)*sqrt(5+2*sqrt(5))-55/4-23*sqrt(5)/4	2.90811+	Jonathan Viquerat	2026-04
+peninsqu	4	((3-sqrt(5))*sqrt(5-sqrt(5))+7*sqrt(10)+sqrt(2))/8	3.10252+	Jonathan Viquerat	2026-04
+peninsqu	5	3.54903+		Jonathan Viquerat	2026-04
+peninsqu	6	3.88299+		Haowei Lin	2026-07
+peninsqu	7	4.18037+		Nicolas Campailla	2026-05
+peninsqu	8	4.38190+		Aristotle Papowitz	2026-07
+peninsqu	9	4.60032+		Yanis Gomes	2026-10
+peninsqu	10	4.90581+		Jonathan Viquerat	2026-06
+peninsqu	11	5.11555+		Jonathan Viquerat	2026-08
+peninsqu	12	5.23221+		Timo Berthold et al.	2026-05
+peninsqu	13	5.52102+		Jake Loyd	2026-06
+peninsqu	14	5.69659+		Jake Loyd	2026-06
+peninsqu	15	5.90118+		Jonathan Viquerat	2026-08
+peninsqu	16	6.06451+		Aapo Lipponen	2026-10
+peninsqu	17	6.23761+		Jonathan Viquerat	2026-06
+peninsqu	18	6.32565+		Bhavithran Ananthan	2026-07
+peninsqu	19	6.55781+		Jake Loyd	2026-06
+peninsqu	20	6.66135+		Haowei Lin	2026-07
+peninsqu	21	6.85368+		Jake Loyd	2026-06
+peninsqu	22	7.04445+		Haowei Lin	2026-07
+peninsqu	23	7.20624+		Jake Loyd	2026-06
+peninsqu	24	7.33690+		Jake Loyd	2026-06
+peninsqu	25	7.45359+		Aapo Lipponen	2026-10
+peninsqu	26	7.57344+		Beppe Björkland	2026-10
+peninsqu	27	7.66091+		Joshua Wolk	2026-09
+peninsqu	28	7.82006+		Joshua Wolk	2026-09
+peninsqu	29	7.98469+		Joshua Wolk	2026-09
+peninsqu	30	8.08481+		Joshua Wolk	2026-09
+peninsqu	31	8.24522+		Joshua Wolk	2026-09
+peninsqu	32	8.37126+		Beppe Björkland	2026-10
+peninsqu	33	8.53157+		Joshua Wolk	2026-09
+peninsqu	34	8.62755+		Joshua Wolk	2026-09
+peninsqu	35	8.67379+		Beppe Björkland	2026-10
+peninsqu	36	8.83023+		Yanis Gomes	2026-10
+peninsqu	37	8.93171+		Yanis Gomes	2026-10
+peninsqu	38	9.01359+		Joshua Wolk	2026-09
+peninsqu	39	9.07504+		Joshua Wolk	2026-09
+peninsqu	40	9.27374+		Beppe Björkland	2026-10
+peninsqu	41	9.40016+		Beppe Björkland	2026-10
+peninsqu	42	9.50318+		Beppe Björkland	2026-10
+peninsqu	43	9.64452+		Beppe Björkland	2026-12
+peninsqu	44	9.76065+		Beppe Björkland	2026-10
+peninsqu	45	9.85101+		Joshua Wolk	2026-09
+peninsqu	46	9.92458+		Joshua Wolk	2026-09
+peninsqu	47	9.97327+		Joshua Wolk	2026-09
+peninsqu	48	10.00817+		Yanis Gomes	2026-10
+peninsqu	49	10.20364+		Joshua Wolk	2026-09
+peninsqu	50	10.31605+		Yanis Gomes	2026-10
+taninsqu	1	1	1
+taninsqu	2	1	1
+taninsqu	3-4	sqrt(2)	1.414+
+taninsqu	5	1.788+		Maurizio Morandi	2007-08
+taninsqu	6	1.937+		Maurizio Morandi	2008-02
+taninsqu	7	1.999+		Maurizio Morandi	2007-08
+taninsqu	8	2	2
+taninsqu	9	3/2+1/sqrt(2)	2.207+	Erich Friedman	2005-03
+taninsqu	10	2.39057+		Joshua Wolk	2026-09
+taninsqu	11	1+sqrt(2)	2.414+	Maurizio Morandi	2007-08
+taninsqu	12	2.61005+		Joshua Wolk	2026-09
+taninsqu	13	2.688+		Maurizio Morandi	2008-03
+taninsqu	14	2.76246+		Joshua Wolk	2026-09
+taninsqu	15	2.82714+		Joshua Wolk	2026-09
+taninsqu	16	2*sqrt(2)	2.828+
+taninsqu	17	2.970+		David W. Cantrell	2007-08
+taninsqu	18	3	3
+taninsqu	19	3.19001+		Joshua Wolk	2026-09
+taninsqu	20	3.26733+		Joshua Wolk	2026-09
+taninsqu	21	3.340+		Maurizio Morandi	2008-03
+taninsqu	22	3.392+		Maurizio Morandi	2007-12
+taninsqu	23	3.45801+		Yanis Gomes	2026-10
+taninsqu	24	3.51127+		Joshua Wolk	2026-09
+taninsqu	25	3.61745+		Yanis Gomes	2026-10
+taninsqu	26	3.68984+		Yanis Gomes	2026-10
+taninsqu	27	3.76354+		Yanis Gomes	2026-10
+taninsqu	28	3.82100+		Yanis Gomes	2026-10
+taninsqu	29	3.86655+		Yanis Gomes	2026-10
+taninsqu	30	3.91421+		Joost de Winter	2026-10
+taninsqu	31	3.97562+		Yanis Gomes	2026-10
+taninsqu	32	4	4
+taninsqu	33	4.11315+		Joshua Wolk	2026-09
+taninsqu	34	48/37+68*sqrt(2)/37+sqrt(82+16*sqrt(2))/37	4.17284+	Yanis Gomes	2026-10
+taninsqu	35	4.22226+		Oihan Barreneche	2026-11
+taninsqu	36	3*sqrt(2)	4.24264+
+taninsqu	37	3/2+2*sqrt(2)	4.32842+	Maurizio Morandi	2026-10
+taninsqu	38	4.39753+		Joshua Wolk	2026-09
+taninsqu	39	4.48157+		Oihan Barreneche	2026-11
+taninsqu	40	4.53517+		Yanis Gomes	2026-10
+taninsqu	41	4.61969+		Joshua Wolk	2026-09
+taninsqu	42	4.67928+		Yanis Gomes	2026-10
+taninsqu	43	4.73137+		Joshua Wolk	2026-09
+taninsqu	44	4.76744+		Yanis Gomes	2026-10
+taninsqu	45	4.81182+		Oihan Barreneche	2026-11
+taninsqu	46	2+2*sqrt(2)	4.82842+	Maurizio Morandi	2026-10
+taninsqu	47	4.90187+		Oihan Barreneche	2026-11
+taninsqu	48	4.93923+		Oihan Barreneche	2026-11
+taninsqu	49	4.98296+		Joshua Wolk	2026-09
+taninsqu	50	5	5

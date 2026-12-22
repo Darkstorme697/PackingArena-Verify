@@ -1,0 +1,258 @@
+"""The nine pieces in the nine containers: exact contacts, and random placements
+compared with a second computation that shares nothing with the verifier (points
+sampled on the pieces, in floating point)."""
+
+import random
+import unittest
+from fractions import Fraction
+from itertools import combinations
+from math import atan, cos, hypot, pi, radians, sin, sqrt, tan
+
+from packing_verify.numbers import FIELDS, evaluate
+from packing_verify.shapes import SHAPES
+from packing_verify.verify import check_certificate, cross, turn
+
+TINY = "0." + "0" * 39 + "1"  # 1e-40
+ROOTS = {"triangle": {3}, "hexagon": {3}, "octagon": {2}, "pentagon": {5}}
+FIELD = {(): "Q", (2,): "Q(sqrt2)", (3,): "Q(sqrt3)", (5,): "Q(sin72)",
+         (2, 3): "Q(sqrt2,sqrt3)", (2, 5): "Q(sqrt2,sin72)", (3, 5): "Q(sqrt3,sin72)"}
+
+
+def field_of(*shapes):
+    return FIELD[tuple(sorted(set().union(*(ROOTS.get(s, set()) for s in shapes))))]
+
+
+def check(piece, container, side, placements, field=None):
+    case = {"piece": piece, "container": container, "n": len(placements)}
+    return check_certificate(case, {"field": field or field_of(piece, container), "side": side, "placements": placements})
+
+
+class Contacts(unittest.TestCase):
+    """Valid when the pieces touch, refused 1e-40 further."""
+
+    def tight(self, piece, container, side, placements, field=None):
+        name = "%s in %s" % (piece, container)
+        self.assertEqual(check(piece, container, side, placements, field).errors, [], name)
+        self.assertIn("is not inside the container", " ".join(check(piece, container, "(%s)-%s" % (side, TINY), placements, field).errors), name)
+
+    def test_every_shape_fills_itself(self):
+        r3, r5 = "sqrt(3)", "sqrt(5)"
+        middle = {"triangle": {"x": "1/2", "y": r3 + "/6", "quarter": 1}, "square": {"x": "1/2", "y": "1/2"},
+                  "pentagon": {"x": "0", "y": "0", "quarter": 1}, "tan": {"x": "1/2", "y": "1/2"},
+                  "domino": {"x": "1", "y": "1/2"}, "l-tromino": {"x": "1", "y": "1"}}
+        for shape in SHAPES:
+            self.tight(shape, shape, "1", [middle.get(shape, {"x": "0", "y": "0"})])
+
+    def test_one_disc(self):
+        for container, side, x, y, field in (
+                ("triangle", "2*sqrt(3)", "sqrt(3)", "1", None), ("square", "2", "1", "1", None),
+                ("pentagon", "2*sqrt(10-2*sqrt(5))/(1+sqrt(5))", "0", "0", None),  # 2 tan 36
+                ("hexagon", "2/sqrt(3)", "0", "0", None), ("octagon", "2*sqrt(2)-2", "0", "0", None),
+                ("tan", "2+sqrt(2)", "1", "1", "Q(sqrt2)"), ("domino", "2", "3/2", "1", None),
+                ("l-tromino", "1+sqrt(2)/2", "1", "1", "Q(sqrt2)")):  # against the inner corner
+            self.tight("circle", container, side, [{"x": x, "y": y}], field)
+
+    def test_two_discs(self):
+        self.tight("circle", "circle", "2", [{"x": "-1", "y": "0"}, {"x": "1", "y": "0"}])
+        diagonal = [{"x": "1", "y": "1"}, {"x": "1+sqrt(2)", "y": "1+sqrt(2)"}]
+        self.tight("circle", "square", "2+sqrt(2)", diagonal, "Q(sqrt2)")
+        diagonal[1]["x"] += "-" + TINY
+        self.assertEqual(check("circle", "square", "2+sqrt(2)", diagonal, "Q(sqrt2)").errors, ["pieces 1 and 2 overlap"])
+
+    def test_one_polygon_in_a_circle(self):
+        zero = {"x": "0", "y": "0"}
+        for piece, side, field in (("triangle", "1/sqrt(3)", None), ("square", "sqrt(2)/2", "Q(sqrt2)"),
+                                   ("pentagon", "2/sqrt(10-2*sqrt(5))", None), ("hexagon", "1", None)):
+            self.tight(piece, "circle", side, [zero], field)
+        self.tight("tan", "circle", "sqrt(2)/2", [zero], "Q(sqrt2)")
+
+    def test_the_inner_corner_of_the_l(self):
+        # Two dominoes, one in each arm; and a square turned by 45 degrees whose side leans on the inner corner.
+        self.assertEqual(check("domino", "l-tromino", "1", [{"x": "1", "y": "1/2"}]).errors, [])
+        self.assertFalse(check("domino", "l-tromino", "1", [{"x": "1", "y": "1/2+" + TINY}]).valid)
+        self.assertFalse(check("square", "l-tromino", "1", [{"x": "1", "y": "1"}]).valid)
+        self.assertFalse(check("square", "l-tromino", "2", [{"x": "3", "y": "3"}]).valid)  # in the missing square
+        leaning = {"turn": "sqrt(2)-1", "x": "2-sqrt(2)/4", "y": "2-sqrt(2)/4"}
+        self.assertEqual(check("square", "l-tromino", "2", [leaning], "Q(sqrt2)").errors, [])
+        self.assertFalse(check("square", "l-tromino", "2", [dict(leaning, y=leaning["y"] + "+" + TINY)], "Q(sqrt2)").valid)
+
+    def test_a_disc_on_each_side_of_the_notch(self):
+        # Over its left side, over its bottom side, at its corner, then in it.
+        for x, y, good in (("1", "3", True), ("3", "1", True), ("1+" + TINY, "3", False), ("3", "1+" + TINY, False),
+                           ("7/5", "6/5", True), ("7/5", "6/5+" + TINY, False), ("3", "3", False)):
+            self.assertEqual(check("circle", "l-tromino", "2", [{"x": x, "y": y}]).valid, good, (x, y))
+
+    def test_shapes_side_by_side(self):
+        # Hexagons share their upper side, octagons their right side.
+        for piece, dx, dy in (("hexagon", "0", "sqrt(3)"), ("octagon", "1+sqrt(2)", "0"), ("circle", "8/5", "6/5")):
+            pair = [{"x": "9", "y": "9"}, {"x": "9+" + dx, "y": "9+" + dy}]
+            self.assertEqual(check(piece, "square", "20", pair).errors, [], piece)
+            for p in (dict(pair[1], x=pair[1]["x"] + "-" + TINY), dict(pair[1], y=pair[1]["y"] + "-" + TINY)):
+                apart = piece == "hexagon" and "-" not in p["y"] or piece == "octagon" and "-" not in p["x"]
+                self.assertEqual(check(piece, "square", "20", [pair[0], p]).valid, apart, piece)
+
+    def test_turns_do_not_change_a_disc(self):
+        for turn in ({}, {"turn": "1/3"}, {"quarter": 3}):
+            self.assertTrue(check("circle", "square", "2", [dict(x="1", y="1", **turn)]).valid)
+
+    def test_the_field_must_hold_the_roots_of_both_shapes(self):
+        for piece, container, field, root in (("hexagon", "square", "Q", 3), ("square", "octagon", "Q(sqrt3)", 2),
+                                              ("pentagon", "octagon", "Q(sin72)", 2), ("triangle", "pentagon", "Q(sqrt3)", 5)):
+            self.assertIn("needs sqrt(%d)" % root, check(piece, container, "9", [{"x": "1", "y": "1"}], field).errors[0])
+
+
+# ----------------------------------------------------------------------------
+# A second computation, in floating point
+
+
+def ring(k, first=0.0):
+    r = 1 / (2 * sin(pi / k))
+    return [(r * cos(first + 2 * pi * i / k), r * sin(first + 2 * pi * i / k)) for i in range(k)]
+
+
+CONVEX = {"triangle": [ring(3)], "square": [ring(4, pi / 4)], "pentagon": [ring(5)], "hexagon": [ring(6)], "octagon": [ring(8, pi / 8)],
+          "tan": [[(-.5, -.5), (.5, -.5), (-.5, .5)]], "domino": [[(-1, -.5), (1, -.5), (1, .5), (-1, .5)]],
+          "l-tromino": [[(-1, -1), (1, -1), (1, 0), (-1, 0)], [(-1, -1), (0, -1), (0, 1), (-1, 1)]]}
+FRAME = {"triangle": [[(0, 0), (1, 0), (.5, sqrt(3) / 2)]], "square": [[(0, 0), (1, 0), (1, 1), (0, 1)]],
+         "pentagon": [ring(5, pi / 2)], "hexagon": [ring(6)], "octagon": [ring(8, pi / 8)], "tan": [[(0, 0), (1, 0), (0, 1)]],
+         "domino": [[(0, 0), (2, 0), (2, 1), (0, 1)]], "l-tromino": [[(0, 0), (2, 0), (2, 1), (0, 1)], [(0, 0), (1, 0), (1, 2), (0, 2)]]}
+
+
+def depth_in(p, polygons):
+    """How deep p is in the union of convex polygons (negative outside), up to their common sides."""
+    best = -9e9
+    for poly in polygons:
+        d = 9e9
+        for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+            d = min(d, ((bx - ax) * (p[1] - ay) - (by - ay) * (p[0] - ax)) / hypot(bx - ax, by - ay))
+        best = max(best, d)
+    return best
+
+
+def boundary(piece, x, y, angle, per_edge):
+    if piece == "circle":
+        k = 8 * per_edge
+        return [(x + cos(2 * pi * i / k), y + sin(2 * pi * i / k)) for i in range(k)]
+    out = []
+    for poly in placed(piece, x, y, angle):
+        for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+            out += [(ax + (bx - ax) * i / per_edge, ay + (by - ay) * i / per_edge) for i in range(per_edge)]
+    return out
+
+
+def placed(piece, x, y, angle):
+    c, s = cos(angle), sin(angle)
+    return [[(x + c * u - s * v, y + s * u + c * v) for u, v in poly] for poly in CONVEX[piece]]
+
+
+class SecondOpinion(unittest.TestCase):
+    CLEAR = 0.06  # closer than this to a contact, the samples do not decide
+
+    def setUp(self):
+        self.random = random.Random(20261222)
+
+    def pose(self, lo, hi):
+        r = self.random
+        p = {"x": "%.3f" % r.uniform(lo, hi), "y": "%.3f" % r.uniform(lo, hi), "turn": "%.3f" % r.uniform(-1, 1), "quarter": r.randrange(4)}
+        return p, (float(p["x"]), float(p["y"]), p["quarter"] * pi / 2 + 2 * atan(float(p["turn"])))
+
+    def test_one_piece_in_each_container(self):
+        for piece in SHAPES:
+            for container in SHAPES:
+                seen = {True: 0, False: 0}
+                while min(seen.values()) < 5:
+                    size = self.random.choice((5, 6))
+                    p, pose = self.pose(*((0, 2 * size) if container in ("domino", "l-tromino") else (0, size) if (0, 0) in FRAME.get(container, [[]])[0]
+                                          else (-1.2 * size, 1.2 * size)))
+                    points = boundary(piece, *pose, 12)
+                    if container == "circle":
+                        depth = min(size - hypot(*q) for q in points)
+                    else:
+                        depth = min(depth_in(q, [[(size * u, size * v) for u, v in poly] for poly in FRAME[container]]) for q in points)
+                    if abs(depth) < self.CLEAR or seen[depth > 0] >= 5:
+                        continue
+                    seen[depth > 0] += 1
+                    self.assertEqual(check(piece, container, str(size), [p]).valid, depth > 0, (piece, container, size, p, depth))
+
+    def test_two_pieces(self):
+        for piece in SHAPES:
+            seen = {True: 0, False: 0}
+            while min(seen.values()) < 12:
+                (p, a), (q, b) = self.pose(4, 7), self.pose(4, 7)
+                if piece == "circle":
+                    gap = hypot(a[0] - b[0], a[1] - b[1]) - 2
+                else:
+                    # The deepest point of one piece in the other, from its boundary to its middle.
+                    gap = -max(depth_in(m, placed(piece, *other)) for one, other in ((a, b), (b, a)) for m in self.inner(piece, *one))
+                if abs(gap) < self.CLEAR or seen[gap > 0] >= 12:
+                    continue
+                seen[gap > 0] += 1
+                r = check(piece, "square", "12", [p, q])
+                self.assertEqual(r.errors, [] if gap > 0 else ["pieces 1 and 2 overlap"], (piece, p, q, gap))
+
+    @staticmethod
+    def inner(piece, x, y, angle):
+        out = []
+        for poly in placed(piece, x, y, angle):
+            cx, cy = sum(v[0] for v in poly) / len(poly), sum(v[1] for v in poly) / len(poly)
+            for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+                for i in range(12):
+                    ex, ey = ax + (bx - ax) * i / 12, ay + (by - ay) * i / 12
+                    out += [(ex + (cx - ex) * k, ey + (cy - ey) * k) for k in (0, .25, .5, 1)]
+        return out
+
+
+class IntegerBounds(unittest.TestCase):
+    def test_bounds_never_change_a_sign(self):
+        """turn, which looks at integer bounds first, against the exact cross product,
+        on points in line, 1e-40 off the line, or anywhere."""
+        r = random.Random(7)
+        for name, field in FIELDS.items():
+            seen = set()
+            for _ in range(150):
+                a, b = ([field([Fraction(r.randint(-99, 99), r.randint(1, 99)) for _ in range(field.degree)]) for _ in "xy"] for _ in "ab")
+                t = Fraction(r.randint(-300, 300), 100)
+                c = [a[k] + t * (b[k] - a[k]) + r.choice((0, 0, 1, -1, 10 ** 38)) * Fraction(TINY) for k in (0, 1)]
+                sign = cross(a, b, c).sign()
+                seen.add(sign)
+                self.assertEqual(turn(a, b, c), sign, name)
+                lo, hi = c[0].bounds()
+                self.assertTrue(lo <= c[0] * 2 ** 64 <= hi and hi - lo < 10 ** 6, name)
+            self.assertEqual(seen, {-1, 0, 1}, name)
+
+
+class Fields(unittest.TestCase):
+    def test_minimal_polynomials_are_irreducible(self):
+        """A factor would be a monic integer polynomial whose roots are some of the
+        roots (all real): no smaller set of roots has an integer sum and product and
+        integer elementary functions."""
+        for name, roots in (("Q(sqrt2,sin72)", [2 * cos(radians(9 * k)) for k in range(1, 40, 2) if k % 5 and k < 20]),
+                            ("Q(sqrt3,sin72)", [2 * cos(radians(6 * k)) for k in range(1, 30) if k % 2 and k % 3 and k % 5])):
+            field = FIELDS[name]
+            self.assertEqual(field.degree, 8)
+            self.assertEqual(len(roots), 8)
+            self.assertEqual([round(c) for c in self.coefficients(roots)], [int(c) for c in field.minpoly])
+            self.assertEqual({c.denominator for c in field.minpoly}, {1})
+            for size in range(1, 5):
+                for some in combinations(roots, size):
+                    self.assertTrue(any(abs(c - round(c)) > 1e-6 for c in self.coefficients(some)), (name, some))
+
+    @staticmethod
+    def coefficients(roots):
+        p = [1.0]
+        for r in roots:
+            p = [(p[i - 1] if i else 0) - r * (p[i] if i < len(p) else 0) for i in range(len(p) + 1)]
+        return p
+
+    def test_the_roots_they_hold(self):
+        for name, values in (("Q(sqrt2,sin72)", {"sqrt(2)": sqrt(2), "sqrt(5)": sqrt(5), "sqrt(10)": sqrt(10), "sqrt(5+sqrt(5))": sqrt(5 + sqrt(5)),
+                                                 "sqrt(20-4*sqrt(5))": sqrt(20 - 4 * sqrt(5))}),
+                             ("Q(sqrt3,sin72)", {"sqrt(3)": sqrt(3), "sqrt(15)": sqrt(15), "sqrt(1-2*sqrt(5)/5)": tan(radians(18)),
+                                                 "sqrt(30+6*sqrt(5))": sqrt(30 + 6 * sqrt(5))})):
+            for text, value in values.items():
+                x = evaluate(text, FIELDS[name])
+                self.assertAlmostEqual(float(x), value, 12, text)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,38 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "l-tromino",
+    "n": 5
+  },
+  "best": {
+    "value": "2.12433+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninL/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2.1243386684891",
+      "placements": [
+        {"x": "0.8090190688962", "y": "2.2270331658578", "turn": "0.1583884853358"},
+        {"x": "1.3153195481231", "y": "3.5604823328403", "turn": "0.5095305432971"},
+        {"x": "0.8153032280024", "y": "0.6881914468359", "turn": "0.1583849391312"},
+        {"x": "3.4396605984235", "y": "0.6881914468359", "turn": "0.1583849391312"},
+        {"x": "2.1274644744069", "y": "1.4361476017739", "turn": "0.5095040754617"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

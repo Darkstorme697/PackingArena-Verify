@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "pentagon",
+    "n": 8
+  },
+  "best": {
+    "value": "2.565+",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2012-07"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinpen/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2.5654387976835",
+      "placements": [
+        {"x": "1.2843658900506", "y": "-0.1423901591834", "turn": "0.7265329612015"},
+        {"x": "0.7167136436222", "y": "1.0191020096955", "turn": "0.5352119588966"},
+        {"x": "-0.5680428627225", "y": "1.1515300125334", "turn": "0.3249387374530"},
+        {"x": "-1.0521610746201", "y": "-0.4362560759862", "turn": "0.3249194321978"},
+        {"x": "-0.1546870940699", "y": "-1.2655091197628", "turn": "0.9999946603197"},
+        {"x": "-1.3770800567126", "y": "0.5637479594197", "turn": "0.3249227490915"},
+        {"x": "0.9753446582422", "y": "-1.0934587729321", "turn": "0.7265525406145"},
+        {"x": "0.1292703334744", "y": "-0.0235165596409", "turn": "0.0000027613341"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

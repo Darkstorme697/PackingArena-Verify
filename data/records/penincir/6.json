@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "circle",
+    "n": 6
+  },
+  "best": {
+    "value": "sqrt((25+11*sqrt(5))/10)",
+    "published": "2.22703+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-04"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penincir/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2.2270328887113",
+      "placements": [
+        {"x": "1.3733234026421", "y": "0.0917085602246", "turn": "0.0333523359307"},
+        {"x": "-1.0571369555913", "y": "-0.8814131184043", "turn": "0.0333524307032"},
+        {"x": "-1.1649469097627", "y": "0.7330254605859", "turn": "0.033352257161"},
+        {"x": "0.511600262131", "y": "-1.2777686803877", "turn": "0.0333522123551"},
+        {"x": "0.3371601530745", "y": "1.3344476983486", "turn": "0.033352407209"},
+        {"x": "0.0000000637873", "y": "0.0000000837302", "turn": "0.3621972007041"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

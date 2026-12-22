@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "hexagon",
+    "container": "l-tromino",
+    "n": 7
+  },
+  "best": {
+    "value": "3.08493+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinL/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3.0849364905420",
+      "placements": [
+        {"x": "5.1698729810830", "y": "0.8660254037853"},
+        {"x": "3.9509618943273", "y": "2.2189110867567"},
+        {"x": "2.7320508075716", "y": "0.8660254037853"},
+        {"x": "2.2183985609518", "y": "5.1698735073833", "turn": "0.2673994558336"},
+        {"x": "0.8660254037853", "y": "1.3573293750562", "turn": "0.2679491924311"},
+        {"x": "2.0853818489334", "y": "2.6534431950882", "turn": "0.2673994558336"},
+        {"x": "0.8665379295902", "y": "3.9510345465774", "turn": "0.2673994558336"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

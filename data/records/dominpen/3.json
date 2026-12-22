@@ -1,0 +1,30 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "pentagon",
+    "n": 3
+  },
+  "best": {
+    "value": "2.31933+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-05"
+    },
+    "proved": {
+      "name": "Rowan Jones",
+      "date": "2026-09"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominpen/", "accessed": "2026-12-22"}
+    ],
+    "note": "Proved optimal to the accuracy shown."
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

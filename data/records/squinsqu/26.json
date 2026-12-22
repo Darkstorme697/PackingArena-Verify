@@ -1,0 +1,35 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "square",
+    "n": 26
+  },
+  "best": {
+    "value": "7/2+3*sqrt(2)/2",
+    "published": "5.62132+",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "1997"
+    },
+    "sources": [
+      {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+    ],
+    "note": "A proof that this value is optimal was announced in November 2026 (Michael Lingzhi Li); The Squares Project has not confirmed it yet."
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": {
+      "name": "Michael Lingzhi Li",
+      "date": "2026-11-27",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/26.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/MichaelLLi/packing-26-unit-squares/tree/00d2fe1a"}
+      ],
+      "value": "1113/200"
+    }
+  }
+}

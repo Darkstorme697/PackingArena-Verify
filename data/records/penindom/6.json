@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "domino",
+    "n": 6
+  },
+  "best": {
+    "value": "2.69228+",
+    "found": {
+      "name": "Jonathan Viquerat",
+      "date": "2026-05"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penindom/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2.692286758192",
+      "placements": [
+        {"x": "0.8090147129857", "y": "0.688195301839", "turn": "0.1583799904912"},
+        {"x": "1.3395048642996", "y": "2.004089359539", "turn": "0.5095173403813"},
+        {"x": "4.0450733272728", "y": "0.6881921488424", "turn": "0.1583832226045"},
+        {"x": "2.9575308751633", "y": "2.0040930854006", "turn": "0.509522033574"},
+        {"x": "2.4270453237861", "y": "0.6882081387563", "turn": "0.1583852119356"},
+        {"x": "4.575550819619", "y": "2.0040849520165", "turn": "0.5095391106284"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

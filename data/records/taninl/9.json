@@ -1,0 +1,43 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "tan",
+    "container": "l-tromino",
+    "n": 9
+  },
+  "best": {
+    "value": "4/3",
+    "published": "1.333+",
+    "found": {
+      "name": "Maurizio Morandi",
+      "date": "2012-07"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninL/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.333333346849",
+      "placements": [
+        {"x": "2.1666666904254", "y": "0.8333333437283", "turn": "0.0000000002051", "quarter": 2},
+        {"x": "0.8333333433105", "y": "2.1666666901595", "turn": "0.0000000002051", "quarter": 2},
+        {"x": "0.5000000033333", "y": "0.5000000031434"},
+        {"x": "2.1666666870313", "y": "0.8333333400456"},
+        {"x": "1.5000000137435", "y": "0.5000000033333"},
+        {"x": "0.5000000068718", "y": "0.5000000064616", "turn": "0.0000000002051", "quarter": 2},
+        {"x": "1.1666666801595", "y": "0.8333333433105", "turn": "0.0000000002051", "quarter": 2},
+        {"x": "0.5000000031434", "y": "1.5000000131434"},
+        {"x": "0.8333333401823", "y": "2.1666666860665"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

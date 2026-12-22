@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "l-tromino",
+    "n": 8
+  },
+  "best": {
+    "value": "5/2",
+    "published": "2.5+",
+    "trivial": true,
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominL/", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2.5000000025",
+      "placements": [
+        {"x": "4.5000000046052", "y": "1.486909324118", "turn": "0.0000000001026", "quarter": 1},
+        {"x": "3.5000000037051", "y": "1.0000000011026", "turn": "0.0000000001026", "quarter": 1},
+        {"x": "1.220491504033", "y": "4.5000000045"},
+        {"x": "1.5000000015", "y": "3.5000000035"},
+        {"x": "2.5000000027051", "y": "1.0000000011026", "turn": "0.0000000001026", "quarter": 1},
+        {"x": "1.000000001", "y": "0.5000000005"},
+        {"x": "1.000000001", "y": "1.5000000015"},
+        {"x": "1.000000001", "y": "2.5000000025"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

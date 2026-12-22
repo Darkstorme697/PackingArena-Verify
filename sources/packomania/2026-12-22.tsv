@@ -1,0 +1,101 @@
+# Values of Packomania (https://www.packomania.com/, Eckard Specht), n = 1 to 50, in the units of FORMAT.md:
+# cirinoct is ratio * 2 * sin(22.5 deg) of the page coc, cirindom the ratio of the page crc_500 (rectangle 1 x 0.5).
+# Facts only (value, credit). The pages give no date.
+# family	n (or a-b)	value (exact expression, or published decimal ending in +)	published decimal	found by	date	proved by	date	note
+cirinoct	1	2*sqrt(2)-2	0.82842+
+cirinoct	2	1.59379+
+cirinoct	3	1.75789+		Eckard Specht
+cirinoct	4	1.91081+		Eckard Specht
+cirinoct	5	2.19804+		Eckard Specht
+cirinoct	6	2.40887+		Paolo Amore
+cirinoct	7	2.46142+		Eckard Specht
+cirinoct	8	2.67748+		Eckard Specht
+cirinoct	9	2.82842+		Eckard Specht
+cirinoct	10	3.03798+		Eckard Specht
+cirinoct	11	3.19492+		Eckard Specht
+cirinoct	12	3.26938+		Paolo Amore
+cirinoct	13	3.42388+		Eckard Specht
+cirinoct	14	3.48926+		Eckard Specht
+cirinoct	15	3.64049+		Eckard Specht
+cirinoct	16	3.74653+		Paolo Amore
+cirinoct	17	3.86170+		Eckard Specht
+cirinoct	18	3.95137+		Eckard Specht
+cirinoct	19	3.99652+		Eckard Specht
+cirinoct	20	4.12528+		Paolo Amore
+cirinoct	21	4.23626+		Eckard Specht
+cirinoct	22	4.36104+		Paolo Amore
+cirinoct	23	4.43532+		Eckard Specht
+cirinoct	24	4.53811+		Paolo Amore
+cirinoct	25	4.59815+		Paolo Amore
+cirinoct	26	4.67810+		Paolo Amore
+cirinoct	27	4.74219+		Paolo Amore
+cirinoct	28	4.77148+		Eckard Specht
+cirinoct	29	4.94008+		Stefan Zorcic
+cirinoct	30	5.02474+		Eckard Specht
+cirinoct	31	5.10659+		Eckard Specht
+cirinoct	32	5.19606+		Stefan Zorcic
+cirinoct	33	5.26725+		Paolo Amore
+cirinoct	34	5.33440+		Eckard Specht
+cirinoct	35	5.38019+		Eckard Specht
+cirinoct	36	5.46946+		Eckard Specht
+cirinoct	37	5.53692+		Eckard Specht
+cirinoct	38	5.62364+		Paolo Amore
+cirinoct	39	5.67094+		Stefan Zorcic
+cirinoct	40	5.76841+		Paolo Amore
+cirinoct	41	5.83027+		Arhan Canli
+cirinoct	42	5.91848+		Eckard Specht
+cirinoct	43	5.98454+		Paolo Amore
+cirinoct	44	6.03957+		Paolo Amore
+cirinoct	45	6.10072+		Eckard Specht
+cirinoct	46	6.15219+		Eckard Specht
+cirinoct	47	6.21124+		Stefan Zorcic
+cirinoct	48	6.27204+
+cirindom	1-2	2	2
+cirindom	3	2.82287+		Eckard Specht
+cirindom	4	3.29112+		Eckard Specht
+cirindom	5	3.54355+		Eckard Specht
+cirindom	6	3.68672+		Eckard Specht
+cirindom	7	3.93185+		Eckard Specht
+cirindom	8	4	4	Eckard Specht
+cirindom	9	4.51860+		Eckard Specht
+cirindom	10	4.72664+		Eckard Specht
+cirindom	11	4.98835+		Eckard Specht
+cirindom	12	5.18523+		Eckard Specht
+cirindom	13	5.31110+		Eckard Specht
+cirindom	14	5.35527+		Eckard Specht
+cirindom	15	5.48904+		Eckard Specht
+cirindom	16	5.81698+		Eckard Specht
+cirindom	17	5.90650+		Eckard Specht
+cirindom	18	6	6	Eckard Specht
+cirindom	19	6.33854+		Eckard Specht
+cirindom	20	6.53095+		Eckard Specht
+cirindom	21	6.66189+		Eckard Specht
+cirindom	22	6.83517+		Eckard Specht
+cirindom	23	6.94573+		Eckard Specht
+cirindom	24	7.01807+		Eckard Specht
+cirindom	25	7.11577+		Eckard Specht
+cirindom	26	7.15047+		Eckard Specht
+cirindom	27	7.33017+		Eckard Specht
+cirindom	28	7.42661+		Eckard Specht
+cirindom	29	7.66122+		Eckard Specht
+cirindom	30	7.81241+		Eckard Specht
+cirindom	31	7.90650+		Eckard Specht
+cirindom	32	7.99826+		Eckard Specht
+cirindom	33	8.14828+		Milos Tatarevic
+cirindom	34	8.34537+		Eckard Specht
+cirindom	35	8.46410+		Eckard Specht
+cirindom	36	8.54291+		Eckard Specht
+cirindom	37	8.61990+		Eckard Specht
+cirindom	38	8.68060+		Eckard Specht
+cirindom	39	8.79203+		Eckard Specht
+cirindom	40	8.82397+		Eckard Specht
+cirindom	41	8.91280+		Eckard Specht
+cirindom	42	8.96807+		Milos Tatarevic
+cirindom	43	8.99866+		David W. Cantrell
+cirindom	44	9.28040+		Eckard Specht
+cirindom	45	9.38461+		Eckard Specht
+cirindom	46	9.56659+		Eckard Specht
+cirindom	47	9.67475+		Eckard Specht
+cirindom	48	9.74105+		David W. Cantrell
+cirindom	49	9.90057+		David W. Cantrell
+cirindom	50	9.97162+		David W. Cantrell

@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "l-tromino",
+    "n": 7
+  },
+  "best": {
+    "value": "(sqrt(2)+5/2)/2",
+    "found": {
+      "name": "Erich Friedman",
+      "date": "2005-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinl/", "accessed": "2026-12-22"}
+    ],
+    "note": "The page gives the long side of the L: 3.914+."
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}

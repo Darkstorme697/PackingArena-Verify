@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "domino",
+    "n": 8
+  },
+  "best": {
+    "value": "4",
+    "published": "4",
+    "found": {
+      "name": "Eckard Specht"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/crc_500/crc.html", "accessed": "2026-12-22"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4.000000004",
+      "placements": [
+        {"x": "7.0000000068185", "y": "3.0000000029093"},
+        {"x": "1.000000001", "y": "1.000000001"},
+        {"x": "3.000000003", "y": "1.000000001"},
+        {"x": "5.0000000048185", "y": "3.000000003"},
+        {"x": "5.000000005", "y": "1.000000001"},
+        {"x": "3.0000000028185", "y": "3.0000000030907"},
+        {"x": "7.000000007", "y": "1.0000000009093"},
+        {"x": "1.0000000008185", "y": "3.000000003"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
+    }
+  },
+  "history": [],
+  "credits": {
+    "first_lean_proof": null,
+    "shortest_lean_proof": null,
+    "regularization": null,
+    "lower_bound": null
+  }
+}
