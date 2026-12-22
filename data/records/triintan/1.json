@@ -13,10 +13,10 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "1.224744872004",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "sqrt(6)/2",
       "placements": [
-        {"x": "0.4082482905689", "y": "0.4082482905688", "turn": "-0.1316524975874"}
+        {"x": "sqrt(6)/6", "y": "sqrt(6)/6", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

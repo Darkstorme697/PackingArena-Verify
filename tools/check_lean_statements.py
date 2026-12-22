@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from packing_verify import lean  # noqa: E402
 from packing_verify.numbers import parse  # noqa: E402
+from packing_verify.records import is_exact  # noqa: E402
 
 BOUND = "3/2-sqrt(2)/3"     # any number will do: the statement of a lower bound, once per family
 SP = "SquarePacking."
@@ -53,7 +54,7 @@ def claims():
     bounded = set()
     for family, n, value in records():
         yield family, n, "arrangement", value
-        if not value.endswith("+"):
+        if is_exact(value):
             yield family, n, "optimal", value
         if family["id"] not in bounded:
             bounded.add(family["id"])

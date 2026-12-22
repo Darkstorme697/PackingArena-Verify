@@ -6,11 +6,21 @@
     "n": 2
   },
   "best": {
-    "value": "1.17774+",
+    "value": "1.17777849974",
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninoct/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 1.17774+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt2,sin72)",
+      "side": "1.17777849974",
+      "placements": [
+        {"x": "0.63580554262098", "y": "0.26335927878554", "turn": "0.0392901070077", "quarter": 1},
+        {"x": "-0.63580554262098", "y": "-0.26335927878554", "turn": "0.0392901070077", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

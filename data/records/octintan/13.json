@@ -6,14 +6,35 @@
     "n": 13
   },
   "best": {
-    "value": "13.21750+",
+    "value": "13/2+19*sqrt(2)/4",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-05"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 13.21750+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "13/2+19*sqrt(2)/4",
+      "placements": [
+        {"x": "3+7*sqrt(2)/4", "y": "2+5*sqrt(2)/4"},
+        {"x": "3/2+sqrt(2)", "y": "3+7*sqrt(2)/4"},
+        {"x": "7/4+9*sqrt(2)/8", "y": "5/4+7*sqrt(2)/8"},
+        {"x": "1/2+sqrt(2)/2", "y": "2+5*sqrt(2)/4"},
+        {"x": "5/2+2*sqrt(2)", "y": "3+9*sqrt(2)/4"},
+        {"x": "1/2+sqrt(2)/2", "y": "1/2+sqrt(2)/2"},
+        {"x": "5+15*sqrt(2)/4", "y": "1/2+sqrt(2)/2"},
+        {"x": "1/2+sqrt(2)/2", "y": "7182380517/1000000000"},
+        {"x": "4+11*sqrt(2)/4", "y": "3/2+3*sqrt(2)/2"},
+        {"x": "3/2+3*sqrt(2)/2", "y": "4+11*sqrt(2)/4"},
+        {"x": "3+7*sqrt(2)/4", "y": "1/2+sqrt(2)/2"},
+        {"x": "4+11*sqrt(2)/4", "y": "1/2+sqrt(2)/2"},
+        {"x": "15408173/12500000", "y": "301391121/31250000", "turn": "-27144589/1000000000"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

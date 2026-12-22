@@ -17,15 +17,15 @@
     ],
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "2.3652722636846",
+      "side": "sqrt(5)-1/2+sqrt(3)*sqrt(10+2*sqrt(5))/4-sqrt(3)*sqrt(10-2*sqrt(5))/4",
       "placements": [
-        {"x": "0.6826361318418", "y": "-1.3601949069813", "turn": "0.1583844403245"},
-        {"x": "0.0468395522273", "y": "-0.0977519021929", "turn": "0.5095254494944"},
-        {"x": "1.5192814094649", "y": "-0.0889172217745", "turn": "0.0524077792830"},
-        {"x": "-1.5192814094649", "y": "0.0889172217745", "turn": "0.3838640350354"},
-        {"x": "-0.6826361318418", "y": "1.3601949069813", "turn": "0.5095254494944"},
-        {"x": "0.8366452776231", "y": "1.2712776852068", "turn": "0.6494075931975"},
-        {"x": "-0.8366452776231", "y": "-1.2712776852068", "turn": "0.2679491924311"}
+        {"x": "-3/4+sqrt(5)/2+sqrt(3)*sqrt(10+2*sqrt(5))/8-sqrt(3)*sqrt(10-2*sqrt(5))/8", "y": "-9*sqrt(10+2*sqrt(5))/40+17*sqrt(10-2*sqrt(5))/40+sqrt(3)/4-sqrt(15)/2", "quarter": 1},
+        {"x": "362809/7812500", "y": "-49075951/500000000", "turn": "-812852063/2500000000", "quarter": 1},
+        {"x": "-3/4+sqrt(5)+7*sqrt(3)*sqrt(10+2*sqrt(5))/40-11*sqrt(3)*sqrt(10-2*sqrt(5))/40", "y": "3*sqrt(10+2*sqrt(5))/40+sqrt(10-2*sqrt(5))/40-sqrt(3)/4", "turn": "2+sqrt(5)-sqrt(10+2*sqrt(5))-sqrt(10-2*sqrt(5))/2-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10+2*sqrt(5))/2+sqrt(3)*sqrt(10-2*sqrt(5))/2"},
+        {"x": "3/4-sqrt(5)-7*sqrt(3)*sqrt(10+2*sqrt(5))/40+11*sqrt(3)*sqrt(10-2*sqrt(5))/40", "y": "-3*sqrt(10+2*sqrt(5))/40-sqrt(10-2*sqrt(5))/40+sqrt(3)/4", "turn": "2+sqrt(5)-sqrt(10+2*sqrt(5))-sqrt(10-2*sqrt(5))/2-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10+2*sqrt(5))/2+sqrt(3)*sqrt(10-2*sqrt(5))/2", "quarter": 2},
+        {"x": "3/4-sqrt(5)/2-sqrt(3)*sqrt(10+2*sqrt(5))/8+sqrt(3)*sqrt(10-2*sqrt(5))/8", "y": "9*sqrt(10+2*sqrt(5))/40-17*sqrt(10-2*sqrt(5))/40-sqrt(3)/4+sqrt(15)/2", "quarter": 3},
+        {"x": "sqrt(5)/2+sqrt(3)*sqrt(10+2*sqrt(5))/20-3*sqrt(3)*sqrt(10-2*sqrt(5))/20", "y": "3*sqrt(10+2*sqrt(5))/10-2*sqrt(10-2*sqrt(5))/5-sqrt(3)/2+sqrt(15)/2", "turn": "-2-sqrt(5)+sqrt(10+2*sqrt(5))+sqrt(10-2*sqrt(5))/2+3*sqrt(3)/2+sqrt(15)/2-sqrt(3)*sqrt(10+2*sqrt(5))/2-sqrt(3)*sqrt(10-2*sqrt(5))/2"},
+        {"x": "-sqrt(5)/2-sqrt(3)*sqrt(10+2*sqrt(5))/20+3*sqrt(3)*sqrt(10-2*sqrt(5))/20", "y": "-3*sqrt(10+2*sqrt(5))/10+2*sqrt(10-2*sqrt(5))/5+sqrt(3)/2-sqrt(15)/2", "turn": "-2-sqrt(5)+sqrt(10+2*sqrt(5))+sqrt(10-2*sqrt(5))/2+3*sqrt(3)/2+sqrt(15)/2-sqrt(3)*sqrt(10+2*sqrt(5))/2-sqrt(3)*sqrt(10-2*sqrt(5))/2", "quarter": 2}
       ],
       "credit": {"name": "Packing Arena"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."

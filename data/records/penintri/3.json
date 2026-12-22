@@ -17,11 +17,11 @@
     ],
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "4.121647333593",
+      "side": "sqrt(5)/4-3/4+sqrt(3)*sqrt(10+2*sqrt(5))/2+sqrt(3)*sqrt(10-2*sqrt(5))/4",
       "placements": [
-        {"x": "1.9777596560617", "y": "2.0491982866755", "turn": "0.052407779283", "quarter": 2},
-        {"x": "1.3581097319088", "y": "0.6881909613917", "quarter": 1},
-        {"x": "2.8466016124177", "y": "0.8320620482641", "turn": "-0.052407779283"}
+        {"x": "-1/2+17*sqrt(3)*sqrt(10+2*sqrt(5))/60+3*sqrt(3)*sqrt(10-2*sqrt(5))/20", "y": "11*sqrt(10+2*sqrt(5))/20+7*sqrt(10-2*sqrt(5))/20-sqrt(3)/2", "turn": "2+sqrt(5)-sqrt(10+2*sqrt(5))-sqrt(10-2*sqrt(5))/2-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10+2*sqrt(5))/2+sqrt(3)*sqrt(10-2*sqrt(5))/2", "quarter": 2},
+        {"x": "1/4+sqrt(5)/4+sqrt(3)*sqrt(10+2*sqrt(5))/12", "y": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "quarter": 1},
+        {"x": "-7/8+sqrt(5)/8+23*sqrt(3)*sqrt(10+2*sqrt(5))/60+9*sqrt(3)*sqrt(10-2*sqrt(5))/40", "y": "sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/40+sqrt(3)/8+sqrt(15)/8", "turn": "-2-sqrt(5)+sqrt(10+2*sqrt(5))+sqrt(10-2*sqrt(5))/2+3*sqrt(3)/2+sqrt(15)/2-sqrt(3)*sqrt(10+2*sqrt(5))/2-sqrt(3)*sqrt(10-2*sqrt(5))/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

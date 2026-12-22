@@ -6,18 +6,19 @@
     "n": 3
   },
   "best": {
-    "value": "4.94974+",
+    "value": "7*sqrt(2)/2",
+    "published": "4.94974+",
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "4.949747473256",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "7*sqrt(2)/2",
       "placements": [
-        {"x": "0.965925827548", "y": "0.965925827548", "turn": "0.1316524975874"},
-        {"x": "0.965925827548", "y": "2.7590767723943", "turn": "0.1316524975874"},
-        {"x": "2.7590767723943", "y": "0.965925827548", "turn": "0.1316524975874"}
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "13*sqrt(2)/4-3*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "13*sqrt(2)/4-3*sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

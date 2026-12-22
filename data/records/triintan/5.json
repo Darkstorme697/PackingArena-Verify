@@ -16,14 +16,14 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "2.5390580138",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "3*sqrt(2)/4+sqrt(3)/2+sqrt(6)/4",
       "placements": [
-        {"x": "1.6730326085526", "y": "0.2886751352705", "quarter": 1},
-        {"x": "0.2886751362919", "y": "0.5000000011787"},
-        {"x": "0.4082482910199", "y": "1.7225614313598", "turn": "-0.1316524975874"},
-        {"x": "1.1153550724977", "y": "1.015454649882", "turn": "-0.1316524975874"},
-        {"x": "0.5576775362319", "y": "1.1648838950939", "turn": "-0.1316524975874", "quarter": 2}
+        {"x": "3*sqrt(2)/4+sqrt(6)/4", "y": "sqrt(3)/6", "quarter": 1},
+        {"x": "2256837/7812500", "y": "500200001/1000000000", "turn": "-1/10000"},
+        {"x": "sqrt(6)/6", "y": "3*sqrt(2)/4+sqrt(3)/2-sqrt(6)/12", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"},
+        {"x": "sqrt(2)/2+sqrt(6)/6", "y": "sqrt(2)/4+sqrt(3)/2-sqrt(6)/12", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"},
+        {"x": "sqrt(2)/4+sqrt(6)/12", "y": "sqrt(2)/2+sqrt(3)/2-sqrt(6)/6", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

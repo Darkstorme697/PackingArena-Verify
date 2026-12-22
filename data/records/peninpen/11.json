@@ -6,14 +6,33 @@
     "n": 11
   },
   "best": {
-    "value": "3.79704+",
+    "value": "2*sqrt(5)+sqrt(25-10*sqrt(5))/5-1",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-04"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninpen/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 3.79704+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2*sqrt(5)+sqrt(25-10*sqrt(5))/5-1",
+      "placements": [
+        {"x": "1", "y": "-1/2-sqrt(5)/10+2*sqrt(10+2*sqrt(5))/5+3*sqrt(10-2*sqrt(5))/10"},
+        {"x": "1+sqrt(5)/2-sqrt(10+2*sqrt(5))/5-3*sqrt(10-2*sqrt(5))/20", "y": "-3/4-7*sqrt(5)/20+sqrt(10+2*sqrt(5))/4+sqrt(10-2*sqrt(5))/4", "quarter": 3},
+        {"x": "1/2+sqrt(5)/2", "y": "-1/2-sqrt(5)/10-sqrt(10+2*sqrt(5))/5+sqrt(10-2*sqrt(5))/10", "quarter": 1},
+        {"x": "1-sqrt(5)+sqrt(10+2*sqrt(5))/20-3*sqrt(10-2*sqrt(5))/20", "y": "-sqrt(5)/10-sqrt(10+2*sqrt(5))/5-2*sqrt(10-2*sqrt(5))/5", "quarter": 1},
+        {"x": "-1-3*sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/20", "y": "-sqrt(5)/10+3*sqrt(10+2*sqrt(5))/10+sqrt(10-2*sqrt(5))/10", "quarter": 1},
+        {"x": "-1/4+sqrt(5)/4-3*sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/20", "y": "-sqrt(5)/10+11*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/10", "quarter": 1},
+        {"x": "-1/4+sqrt(5)/4-3*sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/20", "y": "-sqrt(5)/10+sqrt(10+2*sqrt(5))/4", "quarter": 3},
+        {"x": "1/2-sqrt(5)+sqrt(10+2*sqrt(5))/20-3*sqrt(10-2*sqrt(5))/20", "y": "-sqrt(5)/10+sqrt(10+2*sqrt(5))/20-3*sqrt(10-2*sqrt(5))/20", "quarter": 1},
+        {"x": "3/2-sqrt(5)/2+sqrt(10+2*sqrt(5))/20-3*sqrt(10-2*sqrt(5))/20", "y": "-sqrt(5)/10-sqrt(10+2*sqrt(5))/5-2*sqrt(10-2*sqrt(5))/5", "quarter": 1},
+        {"x": "5/4-3*sqrt(5)/4+sqrt(10+2*sqrt(5))/20-3*sqrt(10-2*sqrt(5))/20", "y": "-sqrt(5)/10-sqrt(10-2*sqrt(5))/4", "quarter": 3},
+        {"x": "5/4+3*sqrt(5)/4-3*sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/20", "y": "-3/2-3*sqrt(5)/5+11*sqrt(10+2*sqrt(5))/20+3*sqrt(10-2*sqrt(5))/5", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

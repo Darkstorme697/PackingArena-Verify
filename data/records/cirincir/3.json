@@ -14,12 +14,12 @@
       {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "2.154700540534",
+      "field": "Q(sqrt3)",
+      "side": "1+2*sqrt(3)/3",
       "placements": [
-        {"x": "-0.5773806545446", "y": "0.9999824568797"},
-        {"x": "1.1547005382688", "y": "0.0000350860494"},
-        {"x": "-0.5773198837243", "y": "-1.0000175429291"}
+        {"x": "1", "y": "-sqrt(3)/3"},
+        {"x": "-1", "y": "-sqrt(3)/3"},
+        {"x": "0", "y": "2*sqrt(3)/3"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

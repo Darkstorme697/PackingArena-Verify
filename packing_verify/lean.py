@@ -27,7 +27,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from .numbers import ParseError, enclose_expression, parse
-from .records import is_truncated
+from .records import is_exact, is_truncated
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFINITIONS = ROOT / "lean" / "Definitions.lean"
@@ -92,9 +92,9 @@ def statement(family, n, kind, value):
         raise ValueError("unknown kind of statement %r" % (kind,))
     if isinstance(n, bool) or not isinstance(n, int) or n < 1:
         raise ValueError("n is a positive integer, got %r" % (n,))
+    if kind == "optimal" and not is_exact(value) or kind != "arrangement" and is_truncated(value):
+        raise ValueError("%s: a decimal is only close to the optimum, an exact number is needed" % value)
     if is_truncated(value):
-        if kind != "arrangement":
-            raise ValueError("%s: only the first digits of the value are known, an exact number is needed" % value)
         tree = rounded_up(value)
     else:
         tree = parse(value)

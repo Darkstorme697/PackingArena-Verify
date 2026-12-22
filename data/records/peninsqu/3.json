@@ -17,12 +17,11 @@
     ],
     "certificate": {
       "field": "Q(sin72)",
-      "unit": "0.292509113*sqrt(10-2*sqrt(5))/2",
-      "side": "1",
+      "side": "sqrt(1745+778*sqrt(5))/2-55/4-23*sqrt(5)/4",
       "placements": [
-        {"turn": "-0.158384441", "x": "0.641553342", "y": "0.763355156"},
-        {"turn": "-0.000000001", "x": "0.236644844", "y": "0.444769950"},
-        {"turn": "0.158384441", "x": "0.721807302", "y": "0.236644844"}
+        {"x": "9/2+2*sqrt(5)-5*sqrt(10+2*sqrt(5))/4-sqrt(10-2*sqrt(5))", "y": "-55/4-23*sqrt(5)/4+28*sqrt(10+2*sqrt(5))/5+16*sqrt(10-2*sqrt(5))/5", "quarter": 3},
+        {"x": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "y": "-39/2-17*sqrt(5)/2+153*sqrt(10+2*sqrt(5))/20+91*sqrt(10-2*sqrt(5))/20"},
+        {"x": "-14-6*sqrt(5)+23*sqrt(10+2*sqrt(5))/4+13*sqrt(10-2*sqrt(5))/4", "y": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "quarter": 1}
       ],
       "credit": {
         "name": "NUE_13",
@@ -35,7 +34,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

@@ -11,7 +11,9 @@ is an overlap.
 
 from __future__ import annotations
 
-from .numbers import FIELDS, NotInFieldError, ParseError, UndecidedError, evaluate, keeps_its_value
+from math import sqrt
+
+from .numbers import FIELDS, NotInFieldError, ParseError, UndecidedError, enclose_expression, evaluate, evaluate_square, keeps_its_value
 from .shapes import CONTAINERS, PIECES, Disc, container_shape, piece_parts
 
 MAX_PIECES = 2000
@@ -28,7 +30,7 @@ class Result:
     def __init__(self):
         self.valid = False
         self.errors = []
-        self.side = None       # size of the container in piece units (a Num), when readable
+        self.side = None       # size of the container in piece units (a float, to be shown), when readable
         self.field = None
 
     def fail(self, message):
@@ -104,9 +106,9 @@ def inside(part, hull):
         if isinstance(part, Disc):
             room = hull.r - part.r
             return room.sign() >= 0 and distance2((part.x, part.y), centre) <= room * room
-        return all(distance2(v, centre) <= hull.r * hull.r for v in part)
+        return all(distance2(v, centre) <= hull.r2 for v in part)
     if isinstance(part, Disc):
-        c, r2 = (part.x, part.y), part.r * part.r
+        c, r2 = (part.x, part.y), part.r2
         for a, b in edges(hull):
             d = cross(a, b, c)  # distance from c to the edge line, times the length of the edge
             if d.sign() < 0 or d * d < r2 * distance2(a, b):
@@ -129,7 +131,7 @@ def separated(p, q):
 
 def _disc_apart(disc, polygon):
     """Is the centre of the disc out of the polygon, and no nearer to it than the radius?"""
-    c, r2 = (disc.x, disc.y), disc.r * disc.r
+    c, r2 = (disc.x, disc.y), disc.r2
     out = False
     for a, b in edges(polygon):
         d = cross(a, b, c)
@@ -163,12 +165,13 @@ def _boxes_apart(a, b):
     return a[1] < b[0] or b[1] < a[0] or a[3] < b[2] or b[3] < a[2]
 
 
-def _read(text, field, what):
+def _read(text, field, what, squared=False):
+    """The value of a number string, or its square."""
     if not isinstance(text, str):
         raise CertificateError("%s must be a string such as \"0.25\", got %r" % (what, text))
     try:
-        value = evaluate(text, field)
-        shown = keeps_its_value(text, float(value))
+        value = evaluate_square(text, field) if squared else evaluate(text, field)
+        shown = keeps_its_value(text, sqrt(value) if squared else float(value))
     except (ParseError, NotInFieldError, ZeroDivisionError) as e:
         raise CertificateError("%s: %s" % (what, e)) from None
     except OverflowError:
@@ -211,18 +214,21 @@ def _check(case, cert, res):
     field = FIELDS[name]
     res.field = field
     unit = _read(cert.get("unit", "1"), field, "unit")
-    side = _read(cert.get("side"), field, "side")
     if unit.sign() <= 0:
         raise CertificateError("unit must be positive")
-    if side.sign() <= 0:
+    # A polygon is in a circle when its corners are: that takes the square of the radius
+    # only, and sqrt(65)/2 is a side for rational coordinates.
+    squared = container == "circle" and piece != "circle"
+    side = _read(cert.get("side"), field, "side", squared)
+    if side.sign() <= 0 or squared and enclose_expression(cert["side"])[1] <= 0:
         raise CertificateError("side must be positive")
-    res.side = side / unit
-    if res.side > MAX_SIDE:
+    if side > (MAX_SIDE * unit) * (MAX_SIDE * unit if squared else 1):
         raise CertificateError("side must be at most %d units" % MAX_SIDE)
+    res.side = (sqrt(side) if squared else float(side)) / float(unit)
 
     try:
         unit_parts = piece_parts(piece, field)
-        hull, notch = container_shape(container, side, field)
+        hull, notch = (Disc(field(0), field(0), None, side), None) if squared else container_shape(container, side, field)
     except NotInFieldError as e:
         raise CertificateError(str(e)) from None
 

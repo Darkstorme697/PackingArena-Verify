@@ -80,6 +80,9 @@ isosceles triangle), domino (1 × 2 rectangle) and L-tromino. Values for n = 1 t
 * Certificates from [MinMax Arena](https://minmaxarena.com), published under
   CC BY 4.0, and the proofs it lists for dominoes, L-trominoes and tans in a square;
   each record cites its page.
+* Most coordinates were tightened here by computation on 2026-12-22, to about 10⁻¹², and
+  replaced by exact ones where the contacts allow it. The `note` of a certificate says so when its
+  coordinates come from somebody else.
 
 ## Français
 

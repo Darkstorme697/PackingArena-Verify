@@ -6,7 +6,8 @@
     "n": 5
   },
   "best": {
-    "value": "3.41569+",
+    "value": "sqrt(5)+3*sqrt(5-2*sqrt(5))-1",
+    "published": "3.41569+",
     "found": {
       "name": "Jake Loyd",
       "date": "2026-06"
@@ -16,13 +17,13 @@
     ],
     "certificate": {
       "field": "Q(sin72)",
-      "side": "3.415695563224",
+      "side": "sqrt(5)+3*sqrt(5-2*sqrt(5))-1",
       "placements": [
-        {"x": "0.0354158374613", "y": "-1.3506508087357"},
-        {"x": "1.2954893485329", "y": "-0.383691590368", "turn": "-0.1583844403245", "quarter": 1},
-        {"x": "0.7652406119955", "y": "1.1135163646908", "turn": "-0.3249196962329", "quarter": 2},
-        {"x": "-0.8225446407479", "y": "1.0718825507761", "turn": "0.3249196962329", "quarter": 2},
-        {"x": "-1.2736011572418", "y": "-0.4510565163632", "turn": "0.1583844403245", "quarter": 3}
+        {"x": "1/2+sqrt(5)/10-3*sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/20", "y": "-1/2-sqrt(10+2*sqrt(5))/10-sqrt(10-2*sqrt(5))/5"},
+        {"x": "1/4+7*sqrt(5)/20+sqrt(10+2*sqrt(5))/10-sqrt(10-2*sqrt(5))/20", "y": "-1/4-sqrt(5)/4+sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/10", "turn": "-1-sqrt(5)+sqrt(10+2*sqrt(5))/2+sqrt(10-2*sqrt(5))/2", "quarter": 1},
+        {"x": "1/4-3*sqrt(5)/20+sqrt(10+2*sqrt(5))/10+sqrt(10-2*sqrt(5))/5", "y": "sqrt(10+2*sqrt(5))/5+3*sqrt(10-2*sqrt(5))/20", "turn": "sqrt(10+2*sqrt(5))/10-3*sqrt(10-2*sqrt(5))/10", "quarter": 2},
+        {"x": "-3/4-3*sqrt(5)/20+sqrt(10+2*sqrt(5))/10-sqrt(10-2*sqrt(5))/20", "y": "1/4+sqrt(5)/4+sqrt(10+2*sqrt(5))/10-sqrt(10-2*sqrt(5))/20", "turn": "-sqrt(10+2*sqrt(5))/10+3*sqrt(10-2*sqrt(5))/10", "quarter": 2},
+        {"x": "-1/4-3*sqrt(5)/20-3*sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/20", "y": "1/2-sqrt(10+2*sqrt(5))/4", "turn": "1+sqrt(5)-sqrt(10+2*sqrt(5))/2-sqrt(10-2*sqrt(5))/2", "quarter": 3}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

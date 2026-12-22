@@ -19,9 +19,11 @@ def certificate(side, unit="1", field="Q"):
     return {"field": field, "unit": unit, "side": side, "placements": [{"x": unit, "y": "(%s)/2" % unit}]}
 
 
-def record(value, cert=None, **credits):
+def record(value, cert=None, published=None, **credits):
     slots = ("first_lean_proof", "best_proof", "lower_bound")
     best = {"value": value, "found": {"name": "Bob", "date": "2020"}, "sources": [{"name": "Somewhere"}]}
+    if published:
+        best["published"] = published
     if cert:
         best["certificate"] = cert
     return {"format": "packing-arena-record-1", "case": dict(CASE), "best": best,
@@ -41,8 +43,8 @@ def contribution(**changes):
 
 
 class Outcome(unittest.TestCase):
-    def check(self, expected, value, *cert, on_file=None):
-        rec = record(value, on_file)
+    def check(self, expected, value, *cert, on_file=None, published=None):
+        rec = record(value, on_file, published)
         self.assertTrue(check_record(rec).ok, check_record(rec).errors)
         self.assertEqual(outcome(submission(*cert), rec), expected, (value, cert))
 
@@ -75,7 +77,7 @@ class Outcome(unittest.TestCase):
             self.check(expected, value, side)
 
     def test_equal_values_written_differently(self):
-        for value, cert in (("3", ("6/2",)), ("3", ("1.5", "0.5")), ("1/0.4", ("1", "0.4")), ("sqrt(9)", ("3",)),
+        for value, cert in (("3", ("6/2",)), ("3", ("1.5", "0.5")), ("5/2", ("1", "0.4")), ("sqrt(9)", ("3",)),
                             ("sqrt(6)*sqrt(6)/2", ("3",)), ("sqrt(6)/sqrt(3)*2", ("sqrt(8)", "1", "Q(sqrt2)")),
                             ("3", ("3*sqrt(2)", "sqrt(2)", "Q(sqrt2)")), ("1+sqrt(5)", ("8/(2*sqrt(5)-2)", "1", "Q(sin72)"))):
             self.check("coordinates", value, *cert)
@@ -87,8 +89,18 @@ class Outcome(unittest.TestCase):
                                ("known", "30000005/10000000"), ("known", "3.0000005000000000001"), ("known", "3.0000009"),
                                ("worse", "3.000001"), ("coordinates", "2.9999999"), ("coordinates", "2.9999991"), ("record", "2.999998")):
             self.check(expected, "3", side, on_file=on_file)
-        for expected, side in (("coordinates", "3.0"), ("known", "3.0000005"), ("known", "3.0000014"), ("worse", "3.0000016"), ("worse", "3.0999"), ("worse", "3.1")):
-            self.check(expected, "3.0+", side, on_file=on_file)
+
+    def test_a_decimal_value_is_beaten_by_more_than_rounding_explains(self):
+        for expected, side in (("record", "3"), ("record", "3.04999899"), ("coordinates", "3.04999901"), ("coordinates", "3.0499999989"),
+                               ("known", "3.0499999991"), ("known", "3.05"), ("known", "3.0500009"), ("worse", "3.050001"), ("worse", "3.0999")):
+            self.check(expected, "3.05", side, on_file=certificate("3.05"))
+
+    def test_the_finder_keeps_a_value_with_the_published_digits(self):
+        # Only "3.0+" is known of the packing found: it may have been as small as 3.
+        for expected, side in (("record", "2.9999999999999"), ("coordinates", "3"), ("coordinates", "3.0499999989"),
+                               ("known", "3.0499999991"), ("known", "3.0500009"), ("worse", "3.050001"), ("worse", "3.0999"), ("worse", "3.1")):
+            self.check(expected, "3.05", side, on_file=certificate("3.05"), published="3.0+")
+        self.check("record", "61/20", "3.049", on_file=certificate("3.05"), published="3.05+")  # an exact value says it all
 
     def test_side_and_unit_of_any_length(self):
         side, unit = "3." + "0" * 1000 + "1", "1." + "0" * 900
@@ -119,7 +131,7 @@ class Outcome(unittest.TestCase):
 
     def test_the_verifier_ties_the_same_sides(self):
         for value, side, ok in (("3", "3", True), ("3", "3.000000999", True), ("3", "3.000001", False), ("3", "2.999999999", False),
-                                ("3.5+", "3.5", True), ("3.5+", "3.5999", True), ("3.5+", "3.6", False), ("3.5+", "3.4999", False),
+                                ("3.5+", "3.5", False), ("3.5", "3.5", True), ("3.5", "7/2", True), ("3.5", "3.5000000001", False), ("3.5", "3.4999999999", False),
                                 ("(3+sqrt(7))/2", "2.8228757", True), ("(3+sqrt(7))/2", "2.822877", False)):
             self.assertEqual(check_record(record(value, certificate(side))).ok, ok, (value, side))
 
@@ -142,7 +154,7 @@ class Contribution(unittest.TestCase):
         self.assertLess(len(self.errors(record("3"), value="\ud800" * 100_000)[0]), 200)
 
     def test_bound_above_the_packing_on_file(self):
-        rec = record("2.5+", certificate("2.50001"))
+        rec = record("2.50001", certificate("2.50001"), "2.5+")
         self.assertTrue(check_record(rec).ok)
         for bound, ok in (("2.5", True), ("2.50001", True), ("2.500010000001", False), ("2.59", False)):
             self.assertEqual(not self.errors(rec, kind="lower_bound", bound=bound), ok, bound)

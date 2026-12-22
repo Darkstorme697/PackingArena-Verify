@@ -15,7 +15,7 @@
     ],
     "certificate": {
       "field": "Q(sqrt3)",
-      "side": "1.154700539426",
+      "side": "2*sqrt(3)/3",
       "placements": [
         {"x": "0", "y": "0"}
       ],
@@ -30,7 +30,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

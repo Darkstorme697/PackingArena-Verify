@@ -8,7 +8,7 @@ import re
 import unicodedata
 from fractions import Fraction
 
-from .numbers import (FIELDS, MAX_BITS, NotInFieldError, ParseError, enclose_expression, evaluate, keeps_its_value, parse,
+from .numbers import (FIELDS, MAX_BITS, NotInFieldError, ParseError, enclose_expression, evaluate, evaluate_square, keeps_its_value, parse,
                       parse_published)
 from .shapes import CONTAINERS, PIECES
 from .verify import MAX_PIECES, check_certificate
@@ -70,6 +70,20 @@ def is_truncated(value):
     return isinstance(value, str) and value.endswith("+")
 
 
+def is_exact(value):
+    """Is it an exact form ("27/8", "3+sqrt(2)/2")? A decimal ("3.304764870963", "1/0.126145484") is the
+    side of coordinates, close to the best one."""
+    return isinstance(value, str) and "." not in value and not is_truncated(value)
+
+
+def known_digits(entry):
+    """The digits D+ published by the source, when they are all that is known of the
+    value reached by the person who found the packing, or None."""
+    if is_truncated(entry["value"]):
+        return entry["value"]
+    return None if is_exact(entry["value"]) else entry.get("published")
+
+
 def value_interval(value, bits=64):
     """Rationals (lo, hi) with lo <= value <= hi (or < hi for a truncated value).
     A value is a string of a record file or a syntax tree of numbers.parse."""
@@ -105,12 +119,18 @@ def check_published(value, published):
 
 
 def _in_one_field(a, b):
-    """Two exact values as numbers of the first field that holds both, or None."""
-    for field in FIELDS.values():
+    """Two exact values as numbers of the first field that holds both, or two positive ones by their squares, or None."""
+    for read in (evaluate, evaluate_square):
+        for field in FIELDS.values():
+            try:
+                return read(a, field), read(b, field)
+            except NotInFieldError:
+                pass
         try:
-            return evaluate(a, field), evaluate(b, field)
-        except NotInFieldError:
-            pass
+            if enclose_expression(a)[0] <= 0 or enclose_expression(b)[0] <= 0:
+                return None
+        except ZeroDivisionError:  # a divisor not yet told from zero
+            return None
     return None
 
 
@@ -290,7 +310,9 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
     published = entry.get("published")
     if published is not None:
         if is_truncated(value):
-            rep.error(where, "published is only for exact values")
+            rep.error(where, "published goes with the value of a certificate or with an exact value")
+        elif not is_exact(value) and not is_truncated(published):
+            rep.error(where, "published must end in + beside a decimal value")
         else:
             try:
                 ok = check_published(value, published)
@@ -320,6 +342,8 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
     if "note" in entry and not isinstance(entry["note"], str):
         rep.error(where, "note must be a string")
     cert = entry.get("certificate")
+    if cert is None and not is_exact(value) and not is_truncated(value):
+        rep.error(where, "a decimal value is the side of its coordinates, and there are none; digits published without coordinates end in +")
     if cert is not None:
         if not with_certificate:
             rep.error(where, "certificate not allowed here")
@@ -335,8 +359,14 @@ def _check_entry_certificate(rep, where, cert, case, value):
         return
     if cert.get("credit") is not None:
         _check_credit(rep, where + " certificate credit", cert["credit"])
-    shown = "certificate side %.12g" % float(res.side)
+    shown = "certificate side %.12g" % res.side
+    if is_truncated(value):
+        rep.error(where, "the value of a packing with coordinates is their side: write %s in published" % value)
+        return
     tie = side_against(certificate_side(cert), value)
+    if not is_exact(value) and tie != "exact":
+        rep.error(where, "the decimal value %s must be the side of the coordinates; %s" % (value, shown))
+        return
     if tie == "below":
         rep.error(where, "%s beats the value %s: update the value" % (shown, value))
     elif tie == "above":
@@ -344,9 +374,7 @@ def _check_entry_certificate(rep, where, cert, case, value):
     elif tie is None:
         rep.error(where, "cannot tie the %s to the value %s" % (shown, value))
     else:
-        rep.notes.append("%s: %s" % (where, {"exact": "certificate realises the value exactly",
-                                             "digits": shown + ", within the published digits",
-                                             "rounded": shown + " (rounded coordinates)"}[tie]))
+        rep.notes.append("%s: %s" % (where, {"exact": "certificate realises the value exactly", "rounded": shown + " (rounded coordinates)"}[tie]))
 
 
 # ----------------------------------------------------------------------------
@@ -418,7 +446,7 @@ def check_submission(sub, name="submission"):
         if "credit" in cert:
             _check_credit(rep, "certificate credit", cert["credit"])
     if rep.ok:
-        rep.notes.append("valid: container side %.12g" % float(res.side))
+        rep.notes.append("valid: container side %.12g" % res.side)
     return rep, (res.side if rep.ok else None)
 
 

@@ -6,17 +6,18 @@
     "n": 2
   },
   "best": {
-    "value": "4.46410+",
+    "value": "1+2*sqrt(3)",
+    "published": "4.46410+",
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
       "field": "Q(sqrt3)",
-      "side": "4.464101619602",
+      "side": "1+2*sqrt(3)",
       "placements": [
-        {"x": "0.8660254050717", "y": "2.2320508090665", "quarter": 1},
-        {"x": "2.2320508090665", "y": "0.8660254050717"}
+        {"x": "sqrt(3)/2", "y": "1/2+sqrt(3)", "quarter": 1},
+        {"x": "1/2+sqrt(3)", "y": "sqrt(3)/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

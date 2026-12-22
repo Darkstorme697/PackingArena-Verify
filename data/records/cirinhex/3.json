@@ -15,11 +15,11 @@
     ],
     "certificate": {
       "field": "Q(sqrt3)",
-      "side": "2.309401081518",
+      "side": "4*sqrt(3)/3",
       "placements": [
-        {"x": "0.5773502703793", "y": "-1.0000000023094"},
-        {"x": "-1.1547005407585", "y": "0"},
-        {"x": "0.5773502703793", "y": "1.0000000023094"}
+        {"x": "sqrt(3)/3", "y": "-1"},
+        {"x": "-2*sqrt(3)/3", "y": "0"},
+        {"x": "sqrt(3)/3", "y": "1"}
       ],
       "credit": {
         "name": "MinMax Arena",
@@ -32,7 +32,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

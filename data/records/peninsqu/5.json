@@ -6,7 +6,8 @@
     "n": 5
   },
   "best": {
-    "value": "3.54903+",
+    "value": "29/4+15*sqrt(5)/4-3*sqrt(130+58*sqrt(5))/4",
+    "published": "3.54903+",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-04"
@@ -16,14 +17,13 @@
     ],
     "certificate": {
       "field": "Q(sin72)",
-      "unit": "0.239685116*sqrt(10-2*sqrt(5))/2",
-      "side": "1",
+      "side": "29/4+15*sqrt(5)/4-3*sqrt(130+58*sqrt(5))/4",
       "placements": [
-        {"x": "0.227954092", "y": "0.193909333", "turn": "0.158384441"},
-        {"x": "0.500000000", "y": "0.475626644", "turn": "-0.158384439"},
-        {"x": "0.772045908", "y": "0.193909333", "turn": "0.158384442"},
-        {"x": "0.193909333", "y": "0.772045909", "turn": "-0.000000003"},
-        {"x": "0.806090667", "y": "0.772045909", "turn": "-0.324919693"}
+        {"x": "1/4+sqrt(5)/4", "y": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "quarter": 1},
+        {"x": "29/8+15*sqrt(5)/8-9*sqrt(10+2*sqrt(5))/8-3*sqrt(10-2*sqrt(5))/4", "y": "15/8+9*sqrt(5)/8-21*sqrt(10+2*sqrt(5))/40-3*sqrt(10-2*sqrt(5))/10", "quarter": 3},
+        {"x": "7+7*sqrt(5)/2-9*sqrt(10+2*sqrt(5))/4-3*sqrt(10-2*sqrt(5))/2", "y": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "quarter": 1},
+        {"x": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "y": "7+7*sqrt(5)/2-9*sqrt(10+2*sqrt(5))/4-3*sqrt(10-2*sqrt(5))/2"},
+        {"x": "29/4+15*sqrt(5)/4-12*sqrt(10+2*sqrt(5))/5-31*sqrt(10-2*sqrt(5))/20", "y": "7+7*sqrt(5)/2-9*sqrt(10+2*sqrt(5))/4-3*sqrt(10-2*sqrt(5))/2", "quarter": 2}
       ],
       "credit": {
         "name": "joegun",
@@ -37,7 +37,7 @@
           }
         ]
       },
-      "note": "Coordinates from MinMax Arena; same value to the digits shown."
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

@@ -16,13 +16,12 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
     ],
     "certificate": {
-      "field": "Q",
-      "unit": "0.276142374",
-      "side": "1",
+      "field": "Q(sqrt2)",
+      "side": "3/2+3*sqrt(2)/2",
       "placements": [
-        {"quarter": 2, "turn": "-0.000000000", "x": "0.723857625", "y": "0.723857625"},
-        {"quarter": 2, "turn": "-0.414213562", "x": "0.195262146", "y": "0.585786438"},
-        {"quarter": 3, "turn": "-0.414213562", "x": "0.585786438", "y": "0.195262146"}
+        {"x": "1/2+3*sqrt(2)/2", "y": "1/2+3*sqrt(2)/2", "quarter": 2},
+        {"x": "sqrt(2)/2", "y": "3*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "3*sqrt(2)/2", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2}
       ],
       "credit": {
         "name": "Joost de Winter",
@@ -35,7 +34,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

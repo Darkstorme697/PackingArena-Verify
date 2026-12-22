@@ -39,11 +39,13 @@ def proof(kind="optimality", **changes):
     return deposit(payload=dict({"format": "packing-arena-contribution-1", "case": dict(TANS["case"]), "kind": kind, "url": LINK, **own}, **changes))
 
 
-def record(value, certificate=None, **credits):
+def record(value, certificate=None, published=None, **credits):
     r = copy.deepcopy(TANS)
     r["best"] = {"value": value, "found": {"name": "Bob", "date": "2020"}, "sources": [{"name": "Somewhere"}]}
     if fills(r["case"], value):
         r["best"]["fills"] = True
+    if published:
+        r["best"]["published"] = published
     if certificate:
         r["best"]["certificate"] = certificate
     r["credits"].update(credits)
@@ -66,13 +68,22 @@ class AddDeposit(unittest.TestCase):
 
     def test_a_side_that_cannot_be_told_from_the_value(self):
         with self.assertRaisesRegex(add_deposit.Refused, "cannot be told"):
-            add_deposit.merge(record("sqrt(28)/sqrt(7)"), deposit())
+            add_deposit.merge(record("1+sqrt(28)/sqrt(7)/2"), deposit())
 
     def test_same_value_adds_missing_coordinates_only(self):
-        for value in ("2", "2.00+"):
-            new, _ = add_deposit.merge(record(value), deposit())
-            self.assertEqual((new["best"]["value"], new["best"]["found"]["name"]), (value, "Bob"))
+        for value, side, after, digits in (("2", "2", "2", None), ("2", "2.0000004", "2", None), ("2.00+", "2", "2", "2.00+"), ("2.00+", "2.0004", "2.0004", "2.00+")):
+            new, _ = add_deposit.merge(record(value), scaled(side))
+            self.assertEqual((new["best"]["value"], new["best"].get("published"), new["best"]["found"]["name"]), (after, digits, "Bob"))
             self.assertEqual(new["best"]["certificate"]["credit"]["name"], "Ada")
+            self.assertEqual(check_record(new).errors, [])
+
+    def test_the_finder_keeps_a_value_with_the_published_digits(self):
+        rec = record("2.0004", scaled("2.0004")["payload"]["certificate"], "2.00+")
+        rec["best"]["proved"] = {"name": "Eve"}
+        new, what = add_deposit.merge(rec, scaled("2.0001"))
+        self.assertEqual((new["best"]["value"], new["best"]["published"], new["best"]["found"]["name"], new["best"]["certificate"]["credit"]["name"]),
+                         ("2.0001", "2.00+", "Bob", "Ada"))
+        self.assertIn("now 2.0001", what)
 
     def test_refused(self):
         overlap = deposit()
@@ -111,6 +122,9 @@ class AddDeposit(unittest.TestCase):
         new, what = add_deposit.merge(rec, deposit())
         self.assertEqual((new["best"]["value"], new["best"]["found"]["name"], new["best"]["certificate"]["credit"]["name"]), ("2", "Bob", "Ada"))
         self.assertIn("now 2", what)
+        # Not even an exact value may be: here 2.00000049999994.
+        rec = record("sqrt(4000002)/1000")
+        self.assertEqual(add_deposit.merge(rec, deposit())[0]["best"]["value"], "2")
         rec["best"]["proved"] = {"name": "Eve"}
         with self.assertRaisesRegex(add_deposit.Unclear, "proved optimal by Eve"):
             add_deposit.merge(rec, deposit())

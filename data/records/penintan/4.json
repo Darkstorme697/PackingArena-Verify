@@ -6,14 +6,26 @@
     "n": 4
   },
   "best": {
-    "value": "4.63338+",
+    "value": "3*sqrt(5)/4-11/4+3*sqrt(10+2*sqrt(5))/2",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-05"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 4.63338+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "3*sqrt(5)/4-11/4+3*sqrt(10+2*sqrt(5))/2",
+      "placements": [
+        {"x": "-5/2+sqrt(5)/2+17*sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/20", "y": "-3/4+sqrt(5)/4+sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "29981921/40000000", "y": "110171929/40000000", "turn": "-59473657/1000000000"},
+        {"x": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "y": "1/4+sqrt(5)/4"},
+        {"x": "-3+sqrt(5)/2+5*sqrt(10+2*sqrt(5))/4", "y": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

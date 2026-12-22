@@ -16,15 +16,15 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "4.949747473256",
+      "field": "Q(sqrt2)",
+      "side": "7*sqrt(2)/2",
       "placements": [
-        {"x": "1.4142135644589", "y": "2.1213203463881", "turn": "0.4142135623731", "quarter": 2},
-        {"x": "1.4142135644589", "y": "0.7071067825297", "turn": "0.4142135623731", "quarter": 2},
-        {"x": "3.5355339087967", "y": "2.8284271268675", "turn": "0.4142135623731"},
-        {"x": "3.5355339087967", "y": "1.4142135630091", "turn": "0.4142135623731"},
-        {"x": "3.5355339087967", "y": "4.2426406907259", "turn": "-0.4142135623731", "quarter": 1},
-        {"x": "1.4142135644589", "y": "3.5355339102464", "turn": "0.4142135623731", "quarter": 2}
+        {"x": "sqrt(2)", "y": "3*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "5*sqrt(2)/2", "y": "2*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "5*sqrt(2)/2", "y": "sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "5*sqrt(2)/2", "y": "3*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "sqrt(2)", "y": "5*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

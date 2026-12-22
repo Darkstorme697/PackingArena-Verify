@@ -6,14 +6,29 @@
     "n": 7
   },
   "best": {
-    "value": "6.03679+",
+    "value": "6.036800447083",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-05"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 6.03679+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "6.036800447083",
+      "placements": [
+        {"x": "0.84017788532716", "y": "2.76408802587805", "turn": "0.078701706824618", "quarter": 2},
+        {"x": "2.2213436163276", "y": "2.84220784128674", "turn": "0.078701706824618"},
+        {"x": "3.22398134977121", "y": "1.62462813707527", "quarter": 3},
+        {"x": "4.27672693641195", "y": "0.6881909602356", "quarter": 1},
+        {"x": "0.6881909602356", "y": "1.19415722000352"},
+        {"x": "0.69593639562221", "y": "4.24506732111119", "turn": "0.007778093418032"},
+        {"x": "2.17123576313048", "y": "0.6881909602356", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

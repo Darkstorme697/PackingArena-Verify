@@ -6,7 +6,8 @@
     "n": 15
   },
   "best": {
-    "value": "5.945+",
+    "value": "sqrt(10+2*sqrt(5))-sqrt(3)+sqrt(15)",
+    "published": "5.945+",
     "found": {
       "name": "George Sicherman",
       "date": "2012-07"
@@ -16,24 +17,24 @@
       {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "5.945158614829",
+      "field": "Q(sqrt3,sin72)",
+      "side": "sqrt(10+2*sqrt(5))-sqrt(3)+sqrt(15)",
       "placements": [
-        {"x": "-2.0262213157106", "y": "-3.0914044139955"},
-        {"x": "0.3249196978869", "y": "-3.0914044139955"},
-        {"x": "2.3139634909148", "y": "-2.8823474870768"},
-        {"x": "-0.8506508089118", "y": "-1.47337042229"},
-        {"x": "-2.8396946019397", "y": "-1.2643134953713"},
-        {"x": "1.1383929841161", "y": "-1.2643134953713"},
-        {"x": "3.0405060201349", "y": "-0.6462795036657"},
-        {"x": "-1.6641240951409", "y": "0.3537204963343"},
-        {"x": "1.5542163671673", "y": "0.6919817106635"},
-        {"x": "-3.5662371362171", "y": "0.9717544880398"},
-        {"x": "3.4563294082434", "y": "1.3100156973118"},
-        {"x": "-0.1778344421734", "y": "1.6919817106635"},
-        {"x": "-2.0799474781922", "y": "2.310015702369"},
-        {"x": "1.5542163722246", "y": "2.6919817106635"},
-        {"x": "-0.1778344421734", "y": "3.6919817157207"}
+        {"x": "-sqrt(10+2*sqrt(5))/10-7*sqrt(10-2*sqrt(5))/10", "y": "-1/2-sqrt(5)/2-sqrt(3)*sqrt(10+2*sqrt(5))/10-sqrt(3)*sqrt(10-2*sqrt(5))/5"},
+        {"x": "-sqrt(10+2*sqrt(5))/10+3*sqrt(10-2*sqrt(5))/10", "y": "-1/2-sqrt(5)/2-sqrt(3)*sqrt(10+2*sqrt(5))/10-sqrt(3)*sqrt(10-2*sqrt(5))/5"},
+        {"x": "-sqrt(10+2*sqrt(5))/10+11*sqrt(10-2*sqrt(5))/20+sqrt(3)/4+sqrt(15)/4", "y": "-3/4-3*sqrt(5)/4-sqrt(3)*sqrt(10+2*sqrt(5))/10+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "-sqrt(10+2*sqrt(5))/10-sqrt(10-2*sqrt(5))/5", "y": "-sqrt(3)*sqrt(10+2*sqrt(5))/10-sqrt(3)*sqrt(10-2*sqrt(5))/5"},
+        {"x": "-sqrt(10+2*sqrt(5))/10-9*sqrt(10-2*sqrt(5))/20-sqrt(3)/4-sqrt(15)/4", "y": "-1/4-sqrt(5)/4-sqrt(3)*sqrt(10+2*sqrt(5))/10+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "-sqrt(10+2*sqrt(5))/10+sqrt(10-2*sqrt(5))/20+sqrt(3)/4+sqrt(15)/4", "y": "-1/4-sqrt(5)/4-sqrt(3)*sqrt(10+2*sqrt(5))/10+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "2*sqrt(10+2*sqrt(5))/5+sqrt(10-2*sqrt(5))/20+sqrt(3)/4+sqrt(15)/4", "y": "-3/4+sqrt(5)/4-sqrt(3)*sqrt(10+2*sqrt(5))/10+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "-sqrt(10+2*sqrt(5))/10+sqrt(10-2*sqrt(5))/20-sqrt(3)/4-sqrt(15)/4", "y": "1/4+sqrt(5)/4-sqrt(3)*sqrt(10+2*sqrt(5))/10+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20+sqrt(3)/2", "y": "-1/2+3*sqrt(3)*sqrt(10+2*sqrt(5))/20+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "-3*sqrt(10+2*sqrt(5))/5+sqrt(10-2*sqrt(5))/20-sqrt(3)/4-sqrt(15)/4", "y": "-1/4+3*sqrt(5)/4-sqrt(3)*sqrt(10+2*sqrt(5))/10+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "13*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20+sqrt(3)/2", "y": "-1+sqrt(5)/2+3*sqrt(3)*sqrt(10+2*sqrt(5))/20+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20-sqrt(3)/2", "y": "1/2+3*sqrt(3)*sqrt(10+2*sqrt(5))/20+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "-7*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20-sqrt(3)/2", "y": "sqrt(5)/2+3*sqrt(3)*sqrt(10+2*sqrt(5))/20+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20+sqrt(3)/2", "y": "3/2+3*sqrt(3)*sqrt(10+2*sqrt(5))/20+sqrt(3)*sqrt(10-2*sqrt(5))/20"},
+        {"x": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20-sqrt(3)/2", "y": "5/2+3*sqrt(3)*sqrt(10+2*sqrt(5))/20+sqrt(3)*sqrt(10-2*sqrt(5))/20"}
       ],
       "credit": {
         "name": "w33d",
@@ -46,7 +47,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

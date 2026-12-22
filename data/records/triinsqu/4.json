@@ -17,13 +17,12 @@
     ],
     "certificate": {
       "field": "Q(sqrt3)",
-      "unit": "0.366025403*sqrt(3)",
-      "side": "1",
+      "side": "1+sqrt(3)/3",
       "placements": [
-        {"turn": "0.267949192", "x": "0.683012702", "y": "0.816987298"},
-        {"turn": "0.000000000", "x": "0.183012702", "y": "0.683012702"},
-        {"turn": "0.577350269", "x": "0.816987298", "y": "0.316987298"},
-        {"turn": "-0.267949192", "x": "0.316987298", "y": "0.183012702"}
+        {"x": "1/2+sqrt(3)/3", "y": "1+sqrt(3)/6", "quarter": 3},
+        {"x": "sqrt(3)/6", "y": "1/2+sqrt(3)/3"},
+        {"x": "1+sqrt(3)/6", "y": "1/2", "quarter": 2},
+        {"x": "1/2", "y": "sqrt(3)/6", "quarter": 1}
       ],
       "credit": {
         "name": "MinMax Arena",
@@ -36,7 +35,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

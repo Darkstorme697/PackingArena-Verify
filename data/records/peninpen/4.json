@@ -6,14 +6,26 @@
     "n": 4
   },
   "best": {
-    "value": "2.44719+",
+    "value": "2+sqrt(5)/5",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-04"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninpen/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 2.44719+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2+sqrt(5)/5",
+      "placements": [
+        {"x": "-1/4-sqrt(5)/4", "y": "-sqrt(10+2*sqrt(5))/10-3*sqrt(10-2*sqrt(5))/20", "quarter": 1},
+        {"x": "1/2+sqrt(5)/5", "y": "sqrt(10+2*sqrt(5))/20+3*sqrt(10-2*sqrt(5))/20", "quarter": 1},
+        {"x": "-1/4-3*sqrt(5)/20", "y": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/10", "quarter": 1},
+        {"x": "1/2+sqrt(5)/10", "y": "-sqrt(10+2*sqrt(5))/5-sqrt(10-2*sqrt(5))/10", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

@@ -6,11 +6,22 @@
     "n": 3
   },
   "best": {
-    "value": "1.73240+",
+    "value": "1.73245463678",
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninhex/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 1.73240+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt3,sin72)",
+      "side": "1.73245463678",
+      "placements": [
+        {"x": "0.88646378256035", "y": "0.08891722177443", "turn": "-0.052407779283041"},
+        {"x": "-0.52023646417076", "y": "0.72324154434489", "turn": "0.052407779283041", "quarter": 2},
+        {"x": "-0.36622731838958", "y": "-0.81215876611932", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

@@ -6,14 +6,15 @@
     "n": 1
   },
   "best": {
-    "value": "1.49578+",
+    "value": "1/2+sqrt(2)/2+sqrt(3)/6",
+    "published": "1.49578+",
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octinhex/", "accessed": "2026-12-22"}
     ],
     "certificate": {
       "field": "Q(sqrt2,sqrt3)",
-      "side": "1.495781915782",
+      "side": "1/2+sqrt(2)/2+sqrt(3)/6",
       "placements": [
         {"x": "0", "y": "0"}
       ],

@@ -14,13 +14,13 @@
       {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "2.414213564548",
+      "field": "Q(sqrt2)",
+      "side": "1+sqrt(2)",
       "placements": [
-        {"x": "-1", "y": "-1"},
-        {"x": "1", "y": "-1"},
+        {"x": "1", "y": "1"},
         {"x": "-1", "y": "1"},
-        {"x": "1", "y": "1"}
+        {"x": "1", "y": "-1"},
+        {"x": "-1", "y": "-1"}
       ],
       "credit": {
         "name": "MinMax Arena",
@@ -33,7 +33,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

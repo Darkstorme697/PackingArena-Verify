@@ -19,14 +19,14 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
     ],
+    "note": "3 dominoes are 6 unit squares.",
     "certificate": {
       "field": "Q",
-      "unit": "0.333333333",
-      "side": "1",
+      "side": "3",
       "placements": [
-        {"turn": "0.000000000", "x": "0.333333333", "y": "0.166666667"},
-        {"quarter": 1, "turn": "0.000000000", "x": "0.833333333", "y": "0.333333333"},
-        {"turn": "0.000000000", "x": "0.666666667", "y": "0.833333333"}
+        {"x": "1", "y": "250100001/500000000"},
+        {"x": "5/2", "y": "1", "quarter": 1},
+        {"x": "1999600003/1000000000", "y": "5/2"}
       ],
       "credit": {
         "name": "MinMax Arena",
@@ -39,9 +39,9 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
-    },
-    "note": "3 dominoes are 6 unit squares."
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
+    }
   },
   "credits": {
     "first_lean_proof": null,

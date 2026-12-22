@@ -6,14 +6,26 @@
     "n": 5
   },
   "best": {
-    "value": "3.24870+",
+    "value": "3.248710274876",
     "found": {
       "name": "Yanis Gomes",
       "date": "2026-10"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexindom/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 3.24870+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3.248710274876",
+      "placements": [
+        {"x": "3.24871027487528", "y": "0.86602540378446"},
+        {"x": "0.99999552613335", "y": "0.86751716573281", "turn": "0.001495639776188"},
+        {"x": "4.373066523157", "y": "2.38268487109083"},
+        {"x": "2.12435402659357", "y": "2.38268487109083"},
+        {"x": "5.49742502361722", "y": "0.86751716573281", "turn": "-0.001495639776188"}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

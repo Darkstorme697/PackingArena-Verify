@@ -46,7 +46,7 @@ from packing_verify import certificates  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.numbers import parse_published  # noqa: E402
 from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, _tree, certificate_side, check_record,  # noqa: E402
-                                    check_submission, compare_values, dumps, fills, is_truncated, link_host, proved_value,
+                                    check_submission, compare_values, dumps, fills, is_exact, is_truncated, known_digits, link_host, proved_value,
                                     record_path, side_against)
 
 
@@ -110,7 +110,7 @@ def merge_packing(record, deposit):
     credit = {"name": name, "sources": [deposit_source(deposit)]}
 
     if result == "record":
-        if is_truncated(best["value"]) and "certificate" not in best:
+        if is_truncated(best["value"]):
             lower, upper = parse_published(best["value"])
             if compare_values(_tree("+", certificate_side(deposit["payload"]["certificate"]), ("num", upper - lower)), ("num", lower)) == 1:
                 raise Unclear("below %s by less than its last digit, which the source may have rounded" % best["value"])
@@ -131,11 +131,14 @@ def merge_packing(record, deposit):
     certificate = dict(certificate_of(deposit), credit=credit)
     what = "coordinates by %s for the value %s" % (name, best["value"])
     new = {k: v for k, v in best.items() if k not in ("certificate", "note")}
-    if side_against(certificate_side(certificate), best["value"]) == "below":  # by less than rounding explains
-        if "proved" in best:
+    against = side_against(certificate_side(certificate), best["value"])
+    if against in ("below", "digits"):
+        if "proved" in best and is_exact(best["value"]):  # by less than rounding explains
             raise Unclear("below %s, proved optimal by %s" % (best["value"], best["proved"]["name"]))
-        new["value"] = proved_value(certificate)
+        new["value"], digits = proved_value(certificate), known_digits(best)
         new.pop("published", None)
+        if digits:
+            new["published"] = digits
         if fills(case, new["value"]):
             new["fills"] = True
         what += ", now %s" % new["value"]

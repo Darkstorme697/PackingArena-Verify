@@ -14,11 +14,11 @@
       {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "3.414213571856",
+      "field": "Q(sqrt2)",
+      "side": "2+sqrt(2)",
       "placements": [
         {"x": "1", "y": "1"},
-        {"x": "2.4142135718554", "y": "2.4142135718554"}
+        {"x": "1+sqrt(2)", "y": "1+sqrt(2)"}
       ],
       "credit": {
         "name": "SneakyZero",
@@ -31,7 +31,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

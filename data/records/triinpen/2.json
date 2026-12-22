@@ -14,10 +14,10 @@
     ],
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "1.070466269855",
+      "side": "sqrt(15)/2-sqrt(3)/2",
       "placements": [
-        {"x": "-0.2886751346787", "y": "0.2813887108735", "quarter": 2},
-        {"x": "0.2886751346787", "y": "0.2813887108735"}
+        {"x": "-sqrt(3)/6", "y": "-sqrt(3)*sqrt(10+2*sqrt(5))/20+3*sqrt(3)*sqrt(10-2*sqrt(5))/20", "quarter": 2},
+        {"x": "sqrt(3)/6", "y": "-sqrt(3)*sqrt(10+2*sqrt(5))/20+3*sqrt(3)*sqrt(10-2*sqrt(5))/20"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

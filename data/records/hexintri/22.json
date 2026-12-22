@@ -6,14 +6,44 @@
     "n": 22
   },
   "best": {
-    "value": "12.99518+",
+    "value": "13/2+15*sqrt(3)/4",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-05"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexintri/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 12.99518+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "13/2+15*sqrt(3)/4",
+      "placements": [
+        {"x": "3+3*sqrt(3)", "y": "sqrt(3)/2"},
+        {"x": "3+33*sqrt(3)/8", "y": "-9/8+5*sqrt(3)/2"},
+        {"x": "3/2", "y": "sqrt(3)/2"},
+        {"x": "13/4+11*sqrt(3)/8", "y": "-7/8+13*sqrt(3)/4", "quarter": 1},
+        {"x": "4717591447/1000000000", "y": "159387651/50000000", "turn": "-20735271/625000000", "quarter": 1},
+        {"x": "13/4+11*sqrt(3)/8", "y": "17/8+13*sqrt(3)/4", "quarter": 1},
+        {"x": "13/4+3*sqrt(3)/8", "y": "-7/8+13*sqrt(3)/4", "quarter": 1},
+        {"x": "13/4+15*sqrt(3)/8", "y": "-19/8+13*sqrt(3)/4", "quarter": 1},
+        {"x": "5+15*sqrt(3)/4", "y": "sqrt(3)/2"},
+        {"x": "8229966023/1000000000", "y": "1365382861/500000000", "turn": "-141223977/5000000000", "quarter": 1},
+        {"x": "13/4+15*sqrt(3)/8", "y": "-27/8+11*sqrt(3)/4"},
+        {"x": "5/2+3*sqrt(3)/8", "y": "-9/8+3*sqrt(3)/2"},
+        {"x": "13/4+7*sqrt(3)/8", "y": "5/8+13*sqrt(3)/4", "quarter": 1},
+        {"x": "13/4+19*sqrt(3)/8", "y": "-7/8+13*sqrt(3)/4", "quarter": 1},
+        {"x": "7/2+3*sqrt(3)/4", "y": "sqrt(3)/2"},
+        {"x": "7/2-3*sqrt(3)/8", "y": "-9/8+5*sqrt(3)/2"},
+        {"x": "13/4+15*sqrt(3)/8", "y": "5/8+13*sqrt(3)/4", "quarter": 1},
+        {"x": "4+27*sqrt(3)/8", "y": "-9/8+3*sqrt(3)/2"},
+        {"x": "13/4+19*sqrt(3)/8", "y": "17/8+13*sqrt(3)/4", "quarter": 1},
+        {"x": "13/4+23*sqrt(3)/8", "y": "5/8+13*sqrt(3)/4", "quarter": 1},
+        {"x": "3234517951/500000000", "y": "2356042997/250000000", "turn": "249716627/10000000000"},
+        {"x": "13/4+27*sqrt(3)/8", "y": "-7/8+13*sqrt(3)/4", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

@@ -6,14 +6,25 @@
     "n": 3
   },
   "best": {
-    "value": "2.88958+",
+    "value": "1/2+sqrt(2)/2+sqrt(3)/2+sqrt(6)/3",
     "found": {
       "name": "Mohamed Metwalli",
       "date": "2026-06"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octinhex/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 2.88958+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "1/2+sqrt(2)/2+sqrt(3)/2+sqrt(6)/3",
+      "placements": [
+        {"x": "-1/4-sqrt(2)/4+sqrt(3)/4+sqrt(6)/3", "y": "-1/4-sqrt(3)/4-sqrt(6)/4"},
+        {"x": "-1/4-sqrt(2)/4-sqrt(3)/4-sqrt(6)/6", "y": "-1/4-sqrt(2)/2+sqrt(3)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "1/2+sqrt(2)/2-sqrt(6)/6", "y": "1/2+sqrt(2)/2", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

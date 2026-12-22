@@ -65,11 +65,15 @@ class Mutations(unittest.TestCase):
         bad["best"]["value"] = "4-0.000000000001"
         self.assertFalse(check_record(bad).ok)
 
-    def test_certificate_must_match_truncated_value(self):
+    def test_a_decimal_value_is_the_side_of_its_coordinates(self):
         rec = load("triinsqu", 25)
-        bad = copy.deepcopy(rec)
-        bad["best"]["value"] = "3.536+"
-        self.assertFalse(check_record(bad).ok)
+        side, digits = rec["best"]["certificate"]["side"], rec["best"]["published"]
+        self.assertEqual((rec["best"]["value"], digits[-1]), (side, "+"))
+        for changes, ok in (({}, True), ({"value": side + "0"}, True), ({"value": digits}, False), ({"value": digits, "published": None}, False),
+                            ({"value": side + "1"}, False), ({"value": side[:-1]}, False), ({"certificate": None}, False),
+                            ({"value": digits, "published": None, "certificate": None}, True), ({"published": side}, False), ({"published": "3.536+"}, False)):
+            best = {k: v for k, v in dict(rec["best"], **changes).items() if v is not None}
+            self.assertEqual(check_record(dict(rec, best=best)).ok, ok, changes)
 
     def test_invalid_certificate_makes_the_record_invalid(self):
         rec = load("taninsqu", 8)
@@ -135,7 +139,7 @@ class Mutations(unittest.TestCase):
             self.assertIs(fills({"piece": piece, "container": container, "n": n}, value), full, (piece, container, n))
 
     def test_credits(self):
-        rec = load("dominsqu", 27)  # 1/0.126145484 = 7.92735473590160389729052...
+        rec = load("dominsqu", 27)  # 7.927354698427; 1000000000/126145485 = 7.9273546730...
         src = [{"name": "arxiv.org", "url": "https://arxiv.org/abs/2601.00001"}]
         for slot, credit, ok in (
                 ("first_lean_proof", {"name": "Ada"}, True), ("first_lean_proof", {"name": "Ada", "sources": src}, True), ("first_lean_proof", None, True),
@@ -146,7 +150,7 @@ class Mutations(unittest.TestCase):
                 ("lower_bound", {"name": "Ada", "sources": src, "value": "15/2"}, True), ("lower_bound", {"name": "Ada"}, False),
                 ("lower_bound", {"name": "Ada", "value": 7}, False), ("lower_bound", {"name": "Ada", "value": "7.9+"}, False),
                 ("lower_bound", {"name": "Ada", "value": "7", "bound": "7"}, False),
-                ("lower_bound", {"name": "Ada", "value": "1000000000/126145484"}, True), ("lower_bound", {"name": "Ada", "value": "7.92735473590160389730"}, False),
+                ("lower_bound", {"name": "Ada", "value": "1000000000/126145485"}, True), ("lower_bound", {"name": "Ada", "value": "7.92735473590160389730"}, False),
                 ("lower_bound", {"name": "Ada", "value": "1" + "0" * 40 + "*sqrt(2)-14142135623730950488016887242096980785689"}, False)):
             new = copy.deepcopy(rec)
             new["credits"][slot] = credit
@@ -154,9 +158,12 @@ class Mutations(unittest.TestCase):
 
     def test_lower_bound_against_the_packing_on_file(self):
         rec = load("dominsqu", 27)
-        rec["best"].update(value="7.9+")
-        rec["best"].pop("published", None)
-        for bound, ok in (("7.927", True), ("1/0.126145484", True), ("7.92735474", False), ("7.95", False)):  # all below 8
+        for bound, ok in (("7.927", True), (rec["best"]["value"], True), ("7.92735474", False), ("7.95", False)):
+            rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
+            self.assertEqual(check_record(rec).ok, ok, (bound, check_record(rec).errors))
+        rec["best"].update(value=rec["best"].pop("published", "7.9+"))
+        del rec["best"]["certificate"]
+        for bound, ok in ((rec["best"]["value"][:-1], True), ("8", False)):
             rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
             self.assertEqual(check_record(rec).ok, ok, (bound, check_record(rec).errors))
 
@@ -177,7 +184,9 @@ class Mutations(unittest.TestCase):
         self.assertEqual(compare_values("sqrt(8)+0." + "0" * 80 + "1", "2*sqrt(2)"), 1)
         self.assertEqual(compare_values("sqrt(6)/sqrt(3)", "sqrt(2)"), 0)
         self.assertEqual(compare_values("sqrt(7)+sqrt(2)", "4.06"), -1)  # sqrt(7) is in no field
-        self.assertEqual(compare_values("sqrt(7)", "sqrt(28)/2"), None)
+        self.assertEqual(compare_values("sqrt(7)", "sqrt(28)/2"), 0)  # but its square is
+        self.assertEqual(compare_values("1+sqrt(7)", "1+sqrt(28)/2"), None)
+        self.assertEqual(compare_values("-sqrt(7)", "sqrt(7)"), -1)
 
 
 class Submissions(unittest.TestCase):
@@ -186,8 +195,8 @@ class Submissions(unittest.TestCase):
         sub = {"format": "packing-arena-submission-1", "case": rec["case"], "certificate": rec["best"]["certificate"]}
         rep, side = check_submission(sub)
         self.assertTrue(rep.ok, rep.errors)
-        self.assertAlmostEqual(float(side), 8.909307437, places=8)
-        sub["certificate"] = dict(sub["certificate"], side="0.99999")
+        self.assertAlmostEqual(side, 14 / 3 + 3 * 2 ** 0.5, places=12)
+        sub["certificate"] = dict(sub["certificate"], side="8.9093")
         rep, side = check_submission(sub)
         self.assertFalse(rep.ok)
         self.assertIsNone(side)

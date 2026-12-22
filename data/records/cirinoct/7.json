@@ -6,7 +6,8 @@
     "n": 7
   },
   "best": {
-    "value": "2.46142+",
+    "value": "2*sqrt(2)-2+2*sqrt(6)/3",
+    "published": "2.46142+",
     "found": {
       "name": "Eckard Specht"
     },
@@ -14,16 +15,16 @@
       {"name": "Packomania", "url": "https://www.packomania.com/coc/coc.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sqrt2)",
-      "side": "2.461420293182",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "2*sqrt(2)-2+2*sqrt(6)/3",
       "placements": [
-        {"x": "0.3382039593219", "y": "-1.9711971253483"},
-        {"x": "-1.6329931674499", "y": "-1.1547005413285"},
-        {"x": "1.9711971225699", "y": "-0.8164965822793"},
+        {"x": "2*sqrt(3)/3-sqrt(6)/3", "y": "-2*sqrt(3)/3-sqrt(6)/3"},
+        {"x": "-2*sqrt(6)/3", "y": "-2*sqrt(3)/3"},
+        {"x": "2*sqrt(3)/3+sqrt(6)/3", "y": "-sqrt(6)/3"},
         {"x": "0", "y": "0"},
-        {"x": "-1.9711971225699", "y": "0.8164965822793"},
-        {"x": "1.6329931674499", "y": "1.1547005413285"},
-        {"x": "-0.3382039593219", "y": "1.9711971253483"}
+        {"x": "-2*sqrt(3)/3-sqrt(6)/3", "y": "sqrt(6)/3"},
+        {"x": "2*sqrt(6)/3", "y": "2*sqrt(3)/3"},
+        {"x": "-2*sqrt(3)/3+sqrt(6)/3", "y": "2*sqrt(3)/3+sqrt(6)/3"}
       ],
       "credit": {
         "name": "MinMax Arena",
@@ -36,7 +37,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

@@ -16,11 +16,11 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanindom/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "0.942809042525",
+      "field": "Q(sqrt2)",
+      "side": "2*sqrt(2)/3",
       "placements": [
-        {"x": "0.7071067815243", "y": "0.0000000010448", "turn": "0.4142135623731", "quarter": 2},
-        {"x": "1.1785113035255", "y": "0.9428090414801", "turn": "0.4142135623731"}
+        {"x": "sqrt(2)/2", "y": "0", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "5*sqrt(2)/6", "y": "2*sqrt(2)/3", "turn": "-1+sqrt(2)"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

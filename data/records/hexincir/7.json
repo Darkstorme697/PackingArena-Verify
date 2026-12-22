@@ -14,15 +14,15 @@
     ],
     "certificate": {
       "field": "Q(sqrt3)",
-      "side": "2.6457513137103",
+      "side": "sqrt(7)",
       "placements": [
-        {"x": "0", "y": "1.7320508093009"},
-        {"x": "-1.5000000015", "y": "0.8660254046505"},
-        {"x": "1.5000000015", "y": "0.8660254046505"},
-        {"x": "-1.5000000015", "y": "-0.8660254046505"},
-        {"x": "-0", "y": "-0"},
-        {"x": "1.5000000015", "y": "-0.8660254046505"},
-        {"x": "-0", "y": "-1.7320508093009"}
+        {"x": "sqrt(3)/2", "y": "3/2", "quarter": 1},
+        {"x": "-sqrt(3)/2", "y": "3/2", "quarter": 1},
+        {"x": "sqrt(3)", "y": "0", "quarter": 1},
+        {"x": "-sqrt(3)", "y": "0", "quarter": 1},
+        {"x": "0", "y": "0", "quarter": 1},
+        {"x": "sqrt(3)/2", "y": "-3/2", "quarter": 1},
+        {"x": "-sqrt(3)/2", "y": "-3/2", "quarter": 1}
       ],
       "credit": {"name": "Packing Arena"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."

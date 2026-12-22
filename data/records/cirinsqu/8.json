@@ -17,17 +17,17 @@
       {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "5.86370331102",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "2+sqrt(2)+sqrt(6)",
       "placements": [
-        {"x": "2.93185165551", "y": "4.3460652192973"},
-        {"x": "1.5176380917227", "y": "2.93185165551"},
-        {"x": "1.000000001", "y": "1.000000001"},
-        {"x": "4.86370331002", "y": "1.000000001"},
-        {"x": "4.3460652192973", "y": "2.93185165551"},
-        {"x": "4.86370331002", "y": "4.86370331002"},
-        {"x": "2.93185165551", "y": "1.5176380917227"},
-        {"x": "1.000000001", "y": "4.86370331002"}
+        {"x": "1+sqrt(2)/2+sqrt(6)/2", "y": "1+3*sqrt(2)/2+sqrt(6)/2"},
+        {"x": "1-sqrt(2)/2+sqrt(6)/2", "y": "1+sqrt(2)/2+sqrt(6)/2"},
+        {"x": "1", "y": "1"},
+        {"x": "1+sqrt(2)+sqrt(6)", "y": "1"},
+        {"x": "1+3*sqrt(2)/2+sqrt(6)/2", "y": "1+sqrt(2)/2+sqrt(6)/2"},
+        {"x": "1+sqrt(2)+sqrt(6)", "y": "1+sqrt(2)+sqrt(6)"},
+        {"x": "1+sqrt(2)/2+sqrt(6)/2", "y": "1-sqrt(2)/2+sqrt(6)/2"},
+        {"x": "1", "y": "1+sqrt(2)+sqrt(6)"}
       ],
       "credit": {"name": "Packing Arena"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."

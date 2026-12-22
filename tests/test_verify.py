@@ -204,6 +204,14 @@ class Malformed(unittest.TestCase):
         self.assertFalse(check_certificate(case("square", "square", 1), cert([{"x": "1/2", "y": "1/2"}], "-1")).valid)
         self.assertFalse(check_certificate(case("heptagon", "square", 1), cert([{"x": "1/2", "y": "1/2"}], "1")).valid)
 
+    def test_a_radius_whose_square_is_in_the_field(self):
+        for side, x, ok in (("sqrt(5)/2", "1/2", True), ("3*sqrt(5)/6", "1/2", True), ("sqrt(5/4)", "1/2", True), ("sqrt(4999)/sqrt(4000)", "1/2", False),
+                            ("sqrt(5)/2", "1/2+" + TINY, False), ("sqrt(5)/2-0.1", "1/2", False), ("-sqrt(5)/2", "1/2", False),
+                            ("sqrt(5)/(-2)", "1/2", False), ("sqrt(-5)/2", "1/2", False), ("0*sqrt(5)", "1/2", False), ("sqrt(5)*1000000", "1/2", False)):
+            self.assertIs(check_certificate(case("square", "circle", 1), cert([{"x": x, "y": "0"}], side)).valid, ok, side)
+        self.assertFalse(check_certificate(case("circle", "circle", 1), cert([{"x": "0", "y": "0"}], "sqrt(5)")).valid)  # a disc needs the radius itself
+        self.assertFalse(check_certificate(case("square", "square", 1), cert([{"x": "1", "y": "1"}], "sqrt(5)")).valid)
+
     def test_field_and_side(self):
         one = [{"x": "1/2", "y": "1/2"}]
         for field in ([], {}, None, 3, "Q(sqrt7)"):

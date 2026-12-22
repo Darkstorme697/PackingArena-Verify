@@ -628,6 +628,26 @@ def evaluate(text, field):
     return _walk(parse(text) if isinstance(text, str) else text, field, lambda a: -a, field.sqrt, operate)
 
 
+def evaluate_square(text, field):
+    """Exact square of a number string. It may be in the field when the number is not: sqrt(65)/2."""
+
+    def square(t):
+        chain = []
+        while t[0] in ("*", "/"):
+            chain.append(t)
+            t = t[1]
+        v = evaluate(t[1] if t[0] == "sqrt" else t, field)
+        if t[0] != "sqrt":
+            v = v * v
+        elif v.sign() < 0:
+            raise NotInFieldError("square root of a negative number")
+        for op, _left, right in reversed(chain):
+            v = v * square(right) if op == "*" else v / square(right)
+        return v
+
+    return square(parse(text) if isinstance(text, str) else text)
+
+
 def keeps_its_value(text, exact):
     """Is a number string still worth its exact value (a float) as a browser computes
     it to show and draw it: exactly while it is rational, in double precision after an

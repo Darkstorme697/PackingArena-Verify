@@ -6,14 +6,29 @@
     "n": 7
   },
   "best": {
-    "value": "1.49076+",
+    "value": "1.490775100486",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-04"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triindom/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 1.49076+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "1.490775100486",
+      "placements": [
+        {"x": "1.16099770870272", "y": "0.43546652881181", "turn": "0.067885956707619", "quarter": 1},
+        {"x": "1.88181041033409", "y": "0.91342483129553", "quarter": 1},
+        {"x": "0.58787360688827", "y": "0.99385006699076", "turn": "-0.0052778982112", "quarter": 2},
+        {"x": "2.58172367368325", "y": "0.41649979761208", "turn": "0.1212781421031", "quarter": 2},
+        {"x": "2.3818104103341", "y": "1.20209996589035", "quarter": 3},
+        {"x": "1.38181041033408", "y": "1.20209996589035", "quarter": 3},
+        {"x": "0.2939368034458", "y": "0.4969250334944", "turn": "-0.0052778982112"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

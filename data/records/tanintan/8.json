@@ -14,17 +14,17 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "2.8284271275746",
+      "field": "Q(sqrt2)",
+      "side": "2*sqrt(2)",
       "placements": [
-        {"x": "0.0000000002357", "y": "2.121320345681", "turn": "0.4142135623731", "quarter": 1},
-        {"x": "2.121320345681", "y": "0.0000000002357", "turn": "0.4142135623731", "quarter": 2},
-        {"x": "0.0000000002357", "y": "0.7071067818937", "turn": "0.4142135623731", "quarter": 1},
-        {"x": "0.7071067818937", "y": "0.0000000002357", "turn": "0.4142135623731", "quarter": 2},
-        {"x": "0.7071067818937", "y": "1.414213564023", "turn": "0.4142135623731", "quarter": 2},
-        {"x": "0.7071067818937", "y": "1.4142135635516", "turn": "0.4142135623731"},
-        {"x": "1.4142135637873", "y": "0.7071067821294", "turn": "0.4142135623731", "quarter": 2},
-        {"x": "1.4142135637873", "y": "0.707106781658", "turn": "0.4142135623731"}
+        {"x": "0", "y": "3*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "3*sqrt(2)/2", "y": "0", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "0", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)/2", "y": "0", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)/2", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)/2", "y": "sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "sqrt(2)", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1}
       ],
       "credit": {"name": "Packing Arena"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."

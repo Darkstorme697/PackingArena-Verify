@@ -12,15 +12,15 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squinl/", "accessed": "2026-12-22"}
     ],
+    "note": "The page gives the long side of the L: 2.",
     "certificate": {
       "field": "Q",
-      "side": "1.00000000001",
+      "side": "1",
       "placements": [
-        {"x": "0.5000000001938", "y": "0.5000000001938", "turn": "0.0000000001888"}
+        {"x": "1/2", "y": "2501/5000"}
       ],
       "credit": {"name": "Yanis Gomes"}
-    },
-    "note": "The page gives the long side of the L: 2."
+    }
   },
   "credits": {
     "first_lean_proof": null,

@@ -109,7 +109,9 @@ rigorous rational intervals.
   (default `"1"`). All coordinates and `side` are in that frame; the value
   proved is `side / unit`. It lets a certificate written in another frame be
   kept verbatim: MinMax Arena uses a unit container and a `radius` (§ 7).
-* `side`: the size of the container (s in § 1), at most 10⁶ units.
+* `side`: the size of the container (s in § 1), at most 10⁶ units. It is in the field, except
+  for polygons in a circle, where it is enough that its square is: `"sqrt(65)/2"` goes with
+  rational coordinates. Only products and quotients of square roots are read in this way.
 * `placements`: exactly n placements (§ 1).
 * `credit`: who wrote these coordinates, when it is not who found the packing
   (optional).
@@ -134,8 +136,8 @@ An **entry**:
 
 | key           | meaning                                                                                           |
 |---------------|---------------------------------------------------------------------------------------------------|
-| `value`       | an exact expression (`"2 + 5*sqrt(2)/4"`, `"1/0.126145484"`), or a published decimal ending in `+` (`"5.301+"`): the true value v then satisfies 5.301 ≤ v < 5.302, as on Erich's Packing Center |
-| `published`   | for an exact value, the decimal shown by the source (`"3.76776+"`); checked against `value`        |
+| `value`       | an exact value, a decimal value, or published digits: see below                                   |
+| `published`   | the decimal shown by the source, when it shows one (`"3.76776+"`): the value v satisfies 3.76776 ≤ v < 3.76777; checked against `value` |
 | `found`       | who found the packing: `{name, date, sources}`; left out when the source names nobody             |
 | `proved`      | who proved it optimal: `{name, date, sources}`; left out when no proof is listed                  |
 | `trivial`     | `true` for an obvious construction, for which nobody is credited; it says nothing about a proof; left out otherwise |
@@ -144,15 +146,17 @@ An **entry**:
 | `certificate` | the coordinates, when known (§ 3). Without it the site says "coordinates missing".               |
 | `note`        | free text                                                                                          |
 
-How a certificate is tied to the value of its entry (the packing check itself
-has no tolerance):
+A `value` is of one of three kinds, told apart by the way it is written:
 
-* value exact, certificate side equal to it: the certificate realises the value
-  exactly;
-* value exact, certificate side larger by less than 10⁻⁶: coordinates rounded,
-  for instance to nine decimals (shown as such on the site);
-* value `"D+"`: the certificate side must lie in [D, D + one unit of the last digit);
-* a certificate smaller than its value is an error: the value must be updated.
+* **exact**: an expression without a decimal point (`"6"`, `"27/8"`, `"2+5*sqrt(2)/4"`). It
+  comes from the source, or from a certificate that reaches it exactly. The side of the
+  certificate, if there is one, is equal to it, or larger by less than 10⁻⁶ when the
+  coordinates are rounded. (The packing check itself has no tolerance.)
+* **decimal**: an expression with a decimal point (`"3.304764870963"`, `"1/0.126145484"`). It is the
+  side of the certificate, which must be there. The container does hold the pieces; the best
+  one of this arrangement may be smaller by the last digit.
+* **published digits**: a decimal ending in `+` (`"5.301+"`), when no coordinates are known. The
+  true value v satisfies 5.301 ≤ v < 5.302.
 
 `credits` are the other credits of the case, `null` when empty:
 
@@ -201,14 +205,16 @@ and no `xn--` name).
 ```
 
 The server runs this verifier on it. A valid packing is then compared with the
-record of its case. "Same value" follows the rule that ties a certificate to a value
-(§ 4); a side below an exact value by at most 10⁻⁶ is the same value too, as if that
-value had been rounded. If the two cannot be told apart, a person decides:
+record of its case. Two sides that differ by at most 10⁻⁶ are the same value: rounding
+explains the difference. When only the first digits of a value are known from its source
+(`published` beside a decimal value, or a value `"D+"`), every side with these digits is the
+same value: the person who found the packing may have had it, and keeps the credit. If the
+two cannot be told apart, a person decides:
 
 | outcome       | when                                                                               | effect                                       |
 |---------------|------------------------------------------------------------------------------------|----------------------------------------------|
 | `record`      | the side is smaller than the best value                                            | a new best entry, credited to the depositor  |
-| `coordinates` | same value, and the record has no certificate, or one whose side is larger by more than 10⁻⁹ | the certificate is added or replaced; who found the packing does not change |
+| `coordinates` | same value, and the record has no certificate, or one whose side is larger by more than 10⁻⁹ | the certificate is added or replaced, and a value that is not exact becomes its side; who found the packing does not change |
 | `known`       | same value, and a certificate on file that it does not improve                     | none: a case shows one arrangement           |
 | `worse`       | none of these                                                                      | none                                         |
 

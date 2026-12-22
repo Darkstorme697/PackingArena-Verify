@@ -6,17 +6,18 @@
     "n": 2
   },
   "best": {
-    "value": "1.59379+",
+    "value": "1.593793989477",
+    "published": "1.59379+",
     "trivial": true,
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/coc/coc.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
       "field": "Q(sqrt2)",
-      "side": "1.593793989648",
+      "side": "1.593793989477",
       "placements": [
-        {"x": "-0.9238795325113", "y": "-0.3826834323651"},
-        {"x": "0.9238795325113", "y": "0.3826834323651"}
+        {"x": "-0.92387953251131", "y": "-0.3826834323651"},
+        {"x": "0.92387953251131", "y": "0.3826834323651"}
       ],
       "credit": {
         "name": "MinMax Arena",
@@ -29,7 +30,8 @@
             "accessed": "2026-12-22"
           }
         ]
-      }
+      },
+      "note": "Coordinates of the source, tightened by Packing Arena."
     }
   },
   "credits": {

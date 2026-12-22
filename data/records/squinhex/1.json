@@ -14,9 +14,9 @@
     ],
     "certificate": {
       "field": "Q(sqrt3)",
-      "side": "0.788675134595",
+      "side": "1/2+sqrt(3)/6",
       "placements": [
-        {"x": "0", "y": "0", "turn": "0.2679491924311"}
+        {"x": "0", "y": "0", "turn": "2-sqrt(3)"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

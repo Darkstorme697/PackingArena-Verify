@@ -6,14 +6,27 @@
     "n": 5
   },
   "best": {
-    "value": "6.50265+",
+    "value": "2*sqrt(2)+3*sqrt(6)/2",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-05"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 6.50265+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "2*sqrt(2)+3*sqrt(6)/2",
+      "placements": [
+        {"x": "966343817/1000000000", "y": "2155206021/500000000", "turn": "654241897/5000000000"},
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "7*sqrt(2)/4-sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "-2897748739/1000000000+2*sqrt(2)+sqrt(6)", "y": "2897748739/1000000000", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "576906759/250000000-sqrt(2)-576906759*sqrt(3)/500000000+3*sqrt(6)/2", "y": "576906759/500000000", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "7*sqrt(2)/4+3*sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

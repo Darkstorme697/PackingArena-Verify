@@ -34,7 +34,7 @@ This writes a whole file: the definitions, then one theorem to prove.
 | `lower_bound` | no container smaller than this holds n pieces                              |
 | `optimal`     | both: this is the smallest size                                            |
 
-A value known by its first digits only, such as `5.301+`, gives an `arrangement` for
+A value without coordinates, known by its first digits only, such as `5.301+`, gives an `arrangement` for
 5.302, and no other statement.
 
 `tools/check_lean_statements.py` has Lean read the statements of every record and

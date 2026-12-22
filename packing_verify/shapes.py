@@ -37,12 +37,13 @@ PIECES = CONTAINERS = SHAPES
 
 
 class Disc:
-    """The closed disc of centre (x, y) and radius r > 0."""
+    """The closed disc of centre (x, y) and radius r > 0. r2 is the square of r, which may be None
+    when only its square is in the field."""
 
-    __slots__ = ("x", "y", "r")
+    __slots__ = ("x", "y", "r", "r2")
 
-    def __init__(self, x, y, r):
-        self.x, self.y, self.r = x, y, r
+    def __init__(self, x, y, r, r2=None):
+        self.x, self.y, self.r, self.r2 = x, y, r, r * r if r2 is None else r2
 
 
 def _polygon(field, coords):

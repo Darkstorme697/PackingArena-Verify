@@ -6,7 +6,8 @@
     "n": 2
   },
   "best": {
-    "value": "6.79962+",
+    "value": "2+2*sqrt(2)+2*sqrt(3)/3+sqrt(6)/3",
+    "published": "6.79962+",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-05"
@@ -16,10 +17,10 @@
     ],
     "certificate": {
       "field": "Q(sqrt2,sqrt3)",
-      "side": "6.799624250853",
+      "side": "2+2*sqrt(2)+2*sqrt(3)/3+sqrt(6)/3",
       "placements": [
-        {"x": "2.1417378111427", "y": "1.295385139339", "turn": "0.1316524975874"},
-        {"x": "3.3488445926454", "y": "3.3861554150625", "turn": "0.1316524975874"}
+        {"x": "1/4+sqrt(2)/4+5*sqrt(3)/12+sqrt(6)/3", "y": "1/4+sqrt(3)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "3/4+3*sqrt(2)/4+5*sqrt(3)/12+sqrt(6)/3", "y": "1/4+3*sqrt(3)/4+3*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

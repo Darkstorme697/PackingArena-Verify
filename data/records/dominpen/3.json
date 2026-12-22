@@ -6,7 +6,8 @@
     "n": 3
   },
   "best": {
-    "value": "2.31933+",
+    "value": "sqrt(5)/2+sqrt(50+10*sqrt(5))/5-1/2",
+    "published": "2.31933+",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-05"
@@ -18,17 +19,17 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominpen/", "accessed": "2026-12-22"}
     ],
+    "note": "Proved optimal to the accuracy shown.",
     "certificate": {
       "field": "Q(sin72)",
-      "side": "2.319335607774",
+      "side": "sqrt(5)/2+sqrt(50+10*sqrt(5))/5-1/2",
       "placements": [
-        {"x": "-0.5798339023591", "y": "0.1883994554201", "turn": "-0.1583844403245"},
-        {"x": "0.515124368504", "y": "0.9806509582408", "turn": "-0.3249196962329"},
-        {"x": "-0.1596678025636", "y": "-1.09614579767"}
+        {"x": "1/8-sqrt(5)/8-sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/10", "y": "1/4-sqrt(5)/20+3*sqrt(10+2*sqrt(5))/40-sqrt(10-2*sqrt(5))/10", "turn": "-1-sqrt(5)+sqrt(10+2*sqrt(5))/2+sqrt(10-2*sqrt(5))/2"},
+        {"x": "4121063/8000000", "y": "3/2-3*sqrt(5)/10-921063*sqrt(10+2*sqrt(5))/16000000+2521063*sqrt(10-2*sqrt(5))/16000000", "turn": "sqrt(10+2*sqrt(5))/10-3*sqrt(10-2*sqrt(5))/10"},
+        {"x": "-159467803/1000000000", "y": "-3*sqrt(5)/10-sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/10"}
       ],
       "credit": {"name": "Yanis Gomes"}
-    },
-    "note": "Proved optimal to the accuracy shown."
+    }
   },
   "credits": {
     "first_lean_proof": null,

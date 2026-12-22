@@ -6,17 +6,18 @@
     "n": 2
   },
   "best": {
-    "value": "3.52014+",
+    "value": "1/2+sqrt(5)/2+sqrt(10+2*sqrt(5))/2",
+    "published": "3.52014+",
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
       "field": "Q(sin72)",
-      "side": "3.520147024861",
+      "side": "1/2+sqrt(5)/2+sqrt(10+2*sqrt(5))/2",
       "placements": [
-        {"x": "0.688190961252", "y": "1.7600735118351"},
-        {"x": "1.7600735118351", "y": "0.688190961252", "quarter": 1}
+        {"x": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "y": "1/4+sqrt(5)/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "1/4+sqrt(5)/4+sqrt(10+2*sqrt(5))/4", "y": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/20", "quarter": 1}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

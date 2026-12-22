@@ -13,10 +13,10 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninsqu/", "accessed": "2026-12-21"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "1.598113305695",
+      "field": "Q(sqrt2,sin72)",
+      "side": "3*sqrt(2)/8+sqrt(10)/8+sqrt(2)*sqrt(10+2*sqrt(5))/8",
       "placements": [
-        {"x": "0.8401778854129", "y": "0.8401778854129", "turn": "0.0787017068246", "quarter": 2}
+        {"x": "sqrt(2)/4+3*sqrt(2)*sqrt(10+2*sqrt(5))/40+sqrt(2)*sqrt(10-2*sqrt(5))/40", "y": "sqrt(2)/4+3*sqrt(2)*sqrt(10+2*sqrt(5))/40+sqrt(2)*sqrt(10-2*sqrt(5))/40", "turn": "-1-sqrt(5)-sqrt(10+2*sqrt(5))/2-sqrt(10-2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

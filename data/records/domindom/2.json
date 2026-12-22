@@ -16,11 +16,11 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/domindom/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "1.971197119702",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "2*sqrt(3)/3+sqrt(6)/3",
       "placements": [
-        {"x": "2.8372225238206", "y": "0.9855985598506", "turn": "-0.3178372451347"},
-        {"x": "1.1051717155818", "y": "0.9855985598506", "turn": "-0.3178372451347"}
+        {"x": "7*sqrt(3)/6+sqrt(6)/3", "y": "sqrt(3)/3+sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)"},
+        {"x": "sqrt(3)/6+sqrt(6)/3", "y": "sqrt(3)/3+sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

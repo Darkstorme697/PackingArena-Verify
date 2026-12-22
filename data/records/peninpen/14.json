@@ -6,14 +6,36 @@
     "n": 14
   },
   "best": {
-    "value": "4.21111+",
+    "value": "6-4*sqrt(5)/5",
     "found": {
       "name": "Grant Mowry",
       "date": "2026-05"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninpen/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 4.21111+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "6-4*sqrt(5)/5",
+      "placements": [
+        {"x": "9/4+3*sqrt(5)/20", "y": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/10", "quarter": 1},
+        {"x": "0", "y": "sqrt(10+2*sqrt(5))/10+sqrt(10-2*sqrt(5))", "quarter": 1},
+        {"x": "-159548087/125000000", "y": "-15451913*sqrt(10+2*sqrt(5))/250000000+65451913*sqrt(10-2*sqrt(5))/250000000", "quarter": 3},
+        {"x": "0", "y": "-sqrt(10+2*sqrt(5))/5+9*sqrt(10-2*sqrt(5))/10", "quarter": 3},
+        {"x": "-3/2", "y": "-11*sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/20", "quarter": 1},
+        {"x": "-3/4-sqrt(5)/4", "y": "-3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))", "quarter": 1},
+        {"x": "-368796167/1000000000", "y": "-668916387/1000000000", "turn": "77386759/10000000000", "quarter": 1},
+        {"x": "-7/4-3*sqrt(5)/20", "y": "-sqrt(10+2*sqrt(5))/10-3*sqrt(10-2*sqrt(5))/20", "quarter": 1},
+        {"x": "3/2", "y": "-11*sqrt(10+2*sqrt(5))/20-sqrt(10-2*sqrt(5))/20", "quarter": 1},
+        {"x": "3/4+sqrt(5)/4", "y": "-3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))", "quarter": 1},
+        {"x": "-9/4-3*sqrt(5)/20", "y": "3*sqrt(10+2*sqrt(5))/20+sqrt(10-2*sqrt(5))/10", "quarter": 1},
+        {"x": "0", "y": "-3*sqrt(10+2*sqrt(5))/5+sqrt(10-2*sqrt(5))/10", "quarter": 3},
+        {"x": "181798843/200000000", "y": "-98201157*sqrt(10+2*sqrt(5))/400000000+178201157*sqrt(10-2*sqrt(5))/400000000", "quarter": 3},
+        {"x": "7/4+3*sqrt(5)/20", "y": "-sqrt(10+2*sqrt(5))/10-3*sqrt(10-2*sqrt(5))/20", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

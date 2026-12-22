@@ -6,9 +6,9 @@ from __future__ import annotations
 from fractions import Fraction
 
 from . import certificates
-from .numbers import UndecidedError, parse
+from .numbers import UndecidedError, parse, parse_published
 from .records import (ROUNDED_CERTIFICATE_GAP, Report, _tree, certificate_side, check_case, check_keys, check_link, check_lower_bound, check_submission,
-                      compare_values, is_name, is_truncated, side_against)
+                      compare_values, is_name, known_digits, side_against)
 
 CONTRIBUTION_FORMAT = "packing-arena-contribution-1"
 KINDS = ("optimality", "lower_bound")
@@ -65,7 +65,8 @@ def outcome(submission, record):
     "worse"        none of these.
     Sides that differ by less than ROUNDED_CERTIFICATE_GAP are the same value, and by less
     than FINER the same coordinates: whoever copies the packing of somebody else and
-    gains a last digit gets no credit."""
+    gains a last digit gets no credit. When a source gives the first digits only, every side
+    that has these digits is the same value: the person who found it may have had it."""
     rep, _side = check_submission(submission)
     if not rep.ok:
         raise ValueError("invalid submission: " + "; ".join(rep.errors))
@@ -78,7 +79,12 @@ def outcome(submission, record):
         raise UndecidedError("the side cannot be told from the value %s" % best["value"])
     if against == "above":
         return "worse"
-    smaller = "record" if against == "below" and (is_truncated(best["value"]) or _shorter(side, parse(best["value"]))) else "coordinates"
+    digits = known_digits(best)
+    if digits:
+        better = compare_values(side, ("num", parse_published(digits)[0])) == -1
+    else:
+        better = against == "below" and _shorter(side, parse(best["value"]))
+    smaller = "record" if better else "coordinates"
     if "certificate" not in best:
         return smaller
     first = certificate_side(best["certificate"])

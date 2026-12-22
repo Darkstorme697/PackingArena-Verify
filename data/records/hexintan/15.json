@@ -6,14 +6,37 @@
     "n": 15
   },
   "best": {
-    "value": "10.32919+",
+    "value": "25*sqrt(2)/2-3*sqrt(6)",
     "found": {
       "name": "Jonathan Viquerat",
       "date": "2026-05"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 10.32919+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "25*sqrt(2)/2-3*sqrt(6)",
+      "placements": [
+        {"x": "25*sqrt(2)/4-7*sqrt(6)/4", "y": "25*sqrt(2)/4-7*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "13*sqrt(2)/4-3*sqrt(6)/4", "y": "25*sqrt(2)/4-7*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "49*sqrt(2)/4-15*sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "37*sqrt(2)/4-11*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "37*sqrt(2)/4-11*sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "13*sqrt(2)/4-3*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "49*sqrt(2)/4-15*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "25*sqrt(2)/4-7*sqrt(6)/4", "y": "13*sqrt(2)/4-3*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "37*sqrt(2)/4-11*sqrt(6)/4", "y": "13*sqrt(2)/4-3*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "25*sqrt(2)/4-7*sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "13*sqrt(2)/4-3*sqrt(6)/4", "y": "13*sqrt(2)/4-3*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "13*sqrt(2)/4-3*sqrt(6)/4", "y": "37*sqrt(2)/4-11*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "13*sqrt(2)/4-3*sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"},
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "25*sqrt(2)/4-7*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,
