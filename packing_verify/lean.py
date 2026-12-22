@@ -34,17 +34,20 @@ DEFINITIONS = ROOT / "lean" / "Definitions.lean"
 KINDS = ("arrangement", "lower_bound", "optimal")
 
 # The size of a shape is the one of FORMAT.md: radius of a circle, leg of a tan,
-# short side of a domino, side of one of the three squares of an L, side otherwise.
+# short side of a domino, side of one of the squares of an L, a T or a cross, side otherwise.
 SHAPES = {
     "circle": "Circle (Real.toNNReal %s)",
     "triangle": "RegularPolygon 3 %s",
     "square": "Square %s",
     "pentagon": "RegularPolygon 5 %s",
     "hexagon": "RegularPolygon 6 %s",
+    "heptagon": "RegularPolygon 7 %s",
     "octagon": "RegularPolygon 8 %s",
     "tan": "Tan %s",
     "domino": "Domino %s",
     "l-tromino": "LTromino %s",
+    "t-tetromino": "TTetromino %s",
+    "cross": "Cross %s",
 }
 
 
@@ -68,6 +71,8 @@ def write(tree):
     kind = tree[0]
     if kind == "num":
         return decimal(tree[1]), 3
+    if kind == "const":
+        return "(Real.%s (Real.pi / 7))" % tree[1][:3], 3
     if kind == "sqrt":
         text = write(tree[1])[0]
         return "√" + (text if tree[1][0] == "num" else "(%s)" % text), 3

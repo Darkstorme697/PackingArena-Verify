@@ -34,10 +34,13 @@ UNDERSTOOD = {
     "square": lambda size: [SP + "Square", size],
     "pentagon": lambda size: [SP + "RegularPolygon", ["OfNat.ofNat", "Nat", "5"], size],
     "hexagon": lambda size: [SP + "RegularPolygon", ["OfNat.ofNat", "Nat", "6"], size],
+    "heptagon": lambda size: [SP + "RegularPolygon", ["OfNat.ofNat", "Nat", "7"], size],
     "octagon": lambda size: [SP + "RegularPolygon", ["OfNat.ofNat", "Nat", "8"], size],
     "tan": lambda size: [SP + "Tan", size],
     "domino": lambda size: [SP + "Domino", size],
     "l-tromino": lambda size: [SP + "LTromino", size],
+    "t-tetromino": lambda size: [SP + "TTetromino", size],
+    "cross": lambda size: [SP + "Cross", size],
 }
 
 
@@ -93,6 +96,8 @@ def number(term):
         return "num", Fraction(int(args[1]), 10 ** int(args[3][2] if isinstance(args[3], list) else args[3]))
     if head == "Real.sqrt":
         return "sqrt", number(args[0])
+    if head in ("Real.sin", "Real.cos") and args == [["HDiv.hDiv", "Real", "Real", "Real", "Real.pi", ["OfNat.ofNat", "Real", "7"]]]:
+        return "const", head[5:] + "(pi/7)"
     if head == "Neg.neg" and args[0] == "Real":
         return "neg", number(args[1])
     signs = {"HAdd.hAdd": "+", "HSub.hSub": "-", "HMul.hMul": "*", "HDiv.hDiv": "/"}

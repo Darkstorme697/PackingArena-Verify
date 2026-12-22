@@ -574,6 +574,447 @@
       "container": "l-tromino",
       "logo_n": 8,
       "links": {"friedman": "https://erich-friedman.github.io/packing/LinL/"}
+    },
+    {
+      "id": "hepincir",
+      "piece": "heptagon",
+      "container": "circle",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "tincir",
+      "piece": "t-tetromino",
+      "container": "circle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "crossincir",
+      "piece": "cross",
+      "container": "circle",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "hepintri",
+      "piece": "heptagon",
+      "container": "triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "tintri",
+      "piece": "t-tetromino",
+      "container": "triangle",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "crossintri",
+      "piece": "cross",
+      "container": "triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "hepinsqu",
+      "piece": "heptagon",
+      "container": "square",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "tinsqu",
+      "piece": "t-tetromino",
+      "container": "square",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "crossinsqu",
+      "piece": "cross",
+      "container": "square",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "hepinpen",
+      "piece": "heptagon",
+      "container": "pentagon",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "tinpen",
+      "piece": "t-tetromino",
+      "container": "pentagon",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "crossinpen",
+      "piece": "cross",
+      "container": "pentagon",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "hepinhex",
+      "piece": "heptagon",
+      "container": "hexagon",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "tinhex",
+      "piece": "t-tetromino",
+      "container": "hexagon",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "crossinhex",
+      "piece": "cross",
+      "container": "hexagon",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "cirinhep",
+      "piece": "circle",
+      "container": "heptagon",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "triinhep",
+      "piece": "triangle",
+      "container": "heptagon",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "squinhep",
+      "piece": "square",
+      "container": "heptagon",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "peninhep",
+      "piece": "pentagon",
+      "container": "heptagon",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "hexinhep",
+      "piece": "hexagon",
+      "container": "heptagon",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "hepinhep",
+      "piece": "heptagon",
+      "container": "heptagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "octinhep",
+      "piece": "octagon",
+      "container": "heptagon",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "taninhep",
+      "piece": "tan",
+      "container": "heptagon",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "dominhep",
+      "piece": "domino",
+      "container": "heptagon",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "linhep",
+      "piece": "l-tromino",
+      "container": "heptagon",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "tinhep",
+      "piece": "t-tetromino",
+      "container": "heptagon",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "crossinhep",
+      "piece": "cross",
+      "container": "heptagon",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "hepinoct",
+      "piece": "heptagon",
+      "container": "octagon",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "tinoct",
+      "piece": "t-tetromino",
+      "container": "octagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "crossinoct",
+      "piece": "cross",
+      "container": "octagon",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "hepintan",
+      "piece": "heptagon",
+      "container": "tan",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "tintan",
+      "piece": "t-tetromino",
+      "container": "tan",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "crossintan",
+      "piece": "cross",
+      "container": "tan",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "hepindom",
+      "piece": "heptagon",
+      "container": "domino",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "tindom",
+      "piece": "t-tetromino",
+      "container": "domino",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "crossindom",
+      "piece": "cross",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "hepinl",
+      "piece": "heptagon",
+      "container": "l-tromino",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "tinl",
+      "piece": "t-tetromino",
+      "container": "l-tromino",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "crossinl",
+      "piece": "cross",
+      "container": "l-tromino",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "cirint",
+      "piece": "circle",
+      "container": "t-tetromino",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "triint",
+      "piece": "triangle",
+      "container": "t-tetromino",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "squint",
+      "piece": "square",
+      "container": "t-tetromino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "penint",
+      "piece": "pentagon",
+      "container": "t-tetromino",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "hexint",
+      "piece": "hexagon",
+      "container": "t-tetromino",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "hepint",
+      "piece": "heptagon",
+      "container": "t-tetromino",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "octint",
+      "piece": "octagon",
+      "container": "t-tetromino",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "tanint",
+      "piece": "tan",
+      "container": "t-tetromino",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "domint",
+      "piece": "domino",
+      "container": "t-tetromino",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "lint",
+      "piece": "l-tromino",
+      "container": "t-tetromino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "tint",
+      "piece": "t-tetromino",
+      "container": "t-tetromino",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "crossint",
+      "piece": "cross",
+      "container": "t-tetromino",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "cirincross",
+      "piece": "circle",
+      "container": "cross",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "triincross",
+      "piece": "triangle",
+      "container": "cross",
+      "logo_n": 7,
+      "links": {}
+    },
+    {
+      "id": "squincross",
+      "piece": "square",
+      "container": "cross",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "penincross",
+      "piece": "pentagon",
+      "container": "cross",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "hexincross",
+      "piece": "hexagon",
+      "container": "cross",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "hepincross",
+      "piece": "heptagon",
+      "container": "cross",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "octincross",
+      "piece": "octagon",
+      "container": "cross",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "tanincross",
+      "piece": "tan",
+      "container": "cross",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "domincross",
+      "piece": "domino",
+      "container": "cross",
+      "logo_n": 4,
+      "links": {}
+    },
+    {
+      "id": "lincross",
+      "piece": "l-tromino",
+      "container": "cross",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "tincross",
+      "piece": "t-tetromino",
+      "container": "cross",
+      "logo_n": 5,
+      "links": {}
+    },
+    {
+      "id": "crossincross",
+      "piece": "cross",
+      "container": "cross",
+      "logo_n": 6,
+      "links": {}
     }
   ]
 }

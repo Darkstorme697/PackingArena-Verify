@@ -1,0 +1,36 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "heptagon",
+    "n": 7
+  },
+  "best": {
+    "value": "1",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-22"
+    },
+    "sources": [
+      {"name": "Packing Arena", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin(pi/7))",
+      "side": "1",
+      "placements": [
+        {"x": "0", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)", "quarter": 1},
+        {"x": "(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(2*sin(pi/7)*cos(pi/7))", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-1+2*cos(pi/7)*cos(pi/7))", "turn": "-(-1+2*cos(pi/7)*cos(pi/7))/(1+(2*sin(pi/7)*cos(pi/7)))", "quarter": 2},
+        {"x": "(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-sin(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7))", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(1/2+cos(pi/7)-2*cos(pi/7)*cos(pi/7))", "turn": "(-1/2-cos(pi/7)+2*cos(pi/7)*cos(pi/7))/(1+(-sin(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)))", "quarter": 2},
+        {"x": "(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(sin(pi/7))", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-cos(pi/7))", "turn": "-(sin(pi/7))/(1+(cos(pi/7)))", "quarter": 3},
+        {"x": "(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-sin(pi/7))", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-cos(pi/7))", "turn": "(sin(pi/7))/(1+(cos(pi/7)))", "quarter": 3},
+        {"x": "(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(sin(pi/7)-4*sin(pi/7)*cos(pi/7)*cos(pi/7))", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(1/2+cos(pi/7)-2*cos(pi/7)*cos(pi/7))", "turn": "-(-1/2-cos(pi/7)+2*cos(pi/7)*cos(pi/7))/(1+(-sin(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)))"},
+        {"x": "(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-2*sin(pi/7)*cos(pi/7))", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-1+2*cos(pi/7)*cos(pi/7))", "turn": "(-1+2*cos(pi/7)*cos(pi/7))/(1+(2*sin(pi/7)*cos(pi/7)))"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

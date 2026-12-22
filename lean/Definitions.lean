@@ -61,6 +61,16 @@ without its border: three squares of side `side`. -/
 def LTromino (side : ℝ) : Set ℝ² :=
   {p : ℝ² | 0 < p 0 ∧ p 0 < 2 * side ∧ 0 < p 1 ∧ p 1 < 2 * side ∧ (p 0 < side ∨ p 1 < side)}
 
+/-- A cross around the origin, the square of side `3 * side` minus a square of side `side`
+at each of its corners, without its border: five squares of side `side`. -/
+def Cross (side : ℝ) : Set ℝ² :=
+  {p : ℝ² | |p 0| < 3 * side / 2 ∧ |p 1| < 3 * side / 2 ∧ (|p 0| < side / 2 ∨ |p 1| < side / 2)}
+
+/-- A T-tetromino, the cross minus its upper square, without its border: four squares of
+side `side`. -/
+def TTetromino (side : ℝ) : Set ℝ² :=
+  {p : ℝ² | p ∈ Cross side ∧ p 1 < side / 2}
+
 /-- The regular polygon with `k` sides of length `side`, without its border: the points
 that are, in the direction of each side, closer to the centre than that side. -/
 def RegularPolygon (k : ℕ) (side : ℝ) : Set ℝ² :=

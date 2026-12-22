@@ -1,4 +1,4 @@
-"""The nine pieces in the nine containers: exact contacts, and random placements
+"""The twelve pieces in the twelve containers: exact contacts, and random placements
 compared with a second computation that shares nothing with the verifier (points
 sampled on the pieces, in floating point)."""
 
@@ -6,16 +6,17 @@ import random
 import unittest
 from fractions import Fraction
 from itertools import combinations
-from math import atan, cos, hypot, pi, radians, sin, sqrt, tan
+from math import atan, cos, gcd, hypot, pi, radians, sin, sqrt, tan
 
 from packing_verify.numbers import FIELDS, evaluate
 from packing_verify.shapes import SHAPES
 from packing_verify.verify import check_certificate, cross, turn
 
 TINY = "0." + "0" * 39 + "1"  # 1e-40
-ROOTS = {"triangle": {3}, "hexagon": {3}, "octagon": {2}, "pentagon": {5}}
+ROOTS = {"triangle": {3}, "hexagon": {3}, "octagon": {2}, "pentagon": {5}, "heptagon": {7}}
 FIELD = {(): "Q", (2,): "Q(sqrt2)", (3,): "Q(sqrt3)", (5,): "Q(sin72)",
-         (2, 3): "Q(sqrt2,sqrt3)", (2, 5): "Q(sqrt2,sin72)", (3, 5): "Q(sqrt3,sin72)"}
+         (2, 3): "Q(sqrt2,sqrt3)", (2, 5): "Q(sqrt2,sin72)", (3, 5): "Q(sqrt3,sin72)",
+         (7,): "Q(sin(pi/7))", (2, 7): "Q(sqrt2,sin(pi/7))", (3, 7): "Q(sqrt3,sin(pi/7))", (5, 7): "Q(sin72,sin(pi/7))"}
 
 
 def field_of(*shapes):
@@ -38,7 +39,7 @@ class Contacts(unittest.TestCase):
     def test_every_shape_fills_itself(self):
         r3, r5 = "sqrt(3)", "sqrt(5)"
         middle = {"triangle": {"x": "1/2", "y": r3 + "/6", "quarter": 1}, "square": {"x": "1/2", "y": "1/2"},
-                  "pentagon": {"x": "0", "y": "0", "quarter": 1}, "tan": {"x": "1/2", "y": "1/2"},
+                  "pentagon": {"x": "0", "y": "0", "quarter": 1}, "heptagon": {"x": "0", "y": "0", "quarter": 1}, "tan": {"x": "1/2", "y": "1/2"},
                   "domino": {"x": "1", "y": "1/2"}, "l-tromino": {"x": "1", "y": "1"}}
         for shape in SHAPES:
             self.tight(shape, shape, "1", [middle.get(shape, {"x": "0", "y": "0"})])
@@ -49,7 +50,10 @@ class Contacts(unittest.TestCase):
                 ("pentagon", "2*sqrt(10-2*sqrt(5))/(1+sqrt(5))", "0", "0", None),  # 2 tan 36
                 ("hexagon", "2/sqrt(3)", "0", "0", None), ("octagon", "2*sqrt(2)-2", "0", "0", None),
                 ("tan", "2+sqrt(2)", "1", "1", "Q(sqrt2)"), ("domino", "2", "3/2", "1", None),
-                ("l-tromino", "1+sqrt(2)/2", "1", "1", "Q(sqrt2)")):  # against the inner corner
+                ("heptagon", "2*sin(pi/7)/cos(pi/7)", "0", "0", None),
+                ("l-tromino", "1+sqrt(2)/2", "1", "1", "Q(sqrt2)"),  # against the inner corner
+                ("t-tetromino", "8/5", "0", "-1/5", None),  # its top and two inner corners (3, 4, 5)
+                ("cross", "sqrt(2)", "0", "0", "Q(sqrt2)")):  # against the four of them
             self.tight("circle", container, side, [{"x": x, "y": y}], field)
 
     def test_two_discs(self):
@@ -62,9 +66,12 @@ class Contacts(unittest.TestCase):
     def test_one_polygon_in_a_circle(self):
         zero = {"x": "0", "y": "0"}
         for piece, side, field in (("triangle", "1/sqrt(3)", None), ("square", "sqrt(2)/2", "Q(sqrt2)"),
-                                   ("pentagon", "2/sqrt(10-2*sqrt(5))", None), ("hexagon", "1", None)):
+                                   ("pentagon", "2/sqrt(10-2*sqrt(5))", None), ("hexagon", "1", None),
+                                   ("heptagon", "1/(2*sin(pi/7))", None)):
             self.tight(piece, "circle", side, [zero], field)
         self.tight("tan", "circle", "sqrt(2)/2", [zero], "Q(sqrt2)")
+        self.assertEqual(check("cross", "circle", "sqrt(10)/2", [zero]).errors, [])  # read by its square
+        self.assertFalse(check("cross", "circle", "1.58113883008418966599944677221635926685977756966260", [zero]).valid)
 
     def test_the_inner_corner_of_the_l(self):
         # Two dominoes, one in each arm; and a square turned by 45 degrees whose side leans on the inner corner.
@@ -82,6 +89,38 @@ class Contacts(unittest.TestCase):
                            ("7/5", "6/5", True), ("7/5", "6/5+" + TINY, False), ("3", "3", False)):
             self.assertEqual(check("circle", "l-tromino", "2", [{"x": x, "y": y}]).valid, good, (x, y))
 
+    def test_the_four_notches_of_the_cross(self):
+        # Five squares fill it; one that goes into a notch, even barely, is refused.
+        five = [{"x": x, "y": y} for x, y in (("0", "0"), ("1", "0"), ("-1", "0"), ("0", "1"), ("0", "-1"))]
+        self.tight("square", "cross", "1", five)
+        for a, b in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            x, y = "%d*" % a, "%d*" % b
+            self.assertFalse(check("square", "cross", "1", [{"x": x + "1", "y": y + "1"}]).valid)
+            self.assertEqual(check("square", "cross", "2", [{"x": x + "1/2", "y": y + "5/2"}]).errors, [])
+            for px, py in ((x + "(1/2+" + TINY + ")", y + "5/2"), (x + "5/2", y + "(1/2+" + TINY + ")")):
+                self.assertFalse(check("square", "cross", "2", [{"x": px, "y": py}]).valid)
+            # A disc at the inner corner (1, 1) of the cross of side 2, at the distance 1 (3, 4, 5).
+            self.assertTrue(check("circle", "cross", "2", [{"x": x + "2/5", "y": y + "1/5"}]).valid)
+            self.assertFalse(check("circle", "cross", "2", [{"x": x + "2/5", "y": y + "(1/5+" + TINY + ")"}]).valid)
+
+    def test_the_two_notches_of_the_t(self):
+        # Four squares fill it, and the place of the fifth square of the cross is outside.
+        self.tight("square", "t-tetromino", "1", [{"x": x, "y": y} for x, y in (("0", "0"), ("1", "0"), ("-1", "0"), ("0", "-1"))])
+        for x, y, good in (("0", "1", False), ("1", "-1", False), ("-1", "-1", False), ("0", TINY, False), ("0", "-" + TINY, True),
+                           ("1", "-" + TINY, False), (TINY, "-1", False), ("0", "-1-" + TINY, False)):
+            self.assertEqual(check("square", "t-tetromino", "1", [{"x": x, "y": y}]).valid, good, (x, y))
+        # Two T's, one upside down, the stem of each beside the bar of the other.
+        pair = [{"x": "3/2", "y": "3/2"}, {"x": "7/2", "y": "1/2", "quarter": 2}]
+        self.tight("t-tetromino", "square", "5", pair)
+        self.assertEqual(check("t-tetromino", "square", "5", [pair[0], dict(pair[1], x="7/2-" + TINY)]).errors, ["pieces 1 and 2 overlap"])
+
+    def test_two_crosses(self):
+        # Nested: the arm of one in the corner of the other.
+        pair = [{"x": "3/2", "y": "3/2"}, {"x": "5/2", "y": "7/2"}]
+        self.tight("cross", "square", "5", pair)
+        for moved in ({"x": "5/2-" + TINY, "y": "7/2"}, {"x": "5/2", "y": "7/2-" + TINY}):
+            self.assertEqual(check("cross", "square", "5", [pair[0], moved]).errors, ["pieces 1 and 2 overlap"])
+
     def test_shapes_side_by_side(self):
         # Hexagons share their upper side, octagons their right side.
         for piece, dx, dy in (("hexagon", "0", "sqrt(3)"), ("octagon", "1+sqrt(2)", "0"), ("circle", "8/5", "6/5")):
@@ -97,8 +136,11 @@ class Contacts(unittest.TestCase):
 
     def test_the_field_must_hold_the_roots_of_both_shapes(self):
         for piece, container, field, root in (("hexagon", "square", "Q", 3), ("square", "octagon", "Q(sqrt3)", 2),
-                                              ("pentagon", "octagon", "Q(sin72)", 2), ("triangle", "pentagon", "Q(sqrt3)", 5)):
+                                              ("pentagon", "octagon", "Q(sin72)", 2), ("triangle", "pentagon", "Q(sqrt3)", 5),
+                                              ("octagon", "heptagon", "Q(sin(pi/7))", 2)):
             self.assertIn("needs sqrt(%d)" % root, check(piece, container, "9", [{"x": "1", "y": "1"}], field).errors[0])
+        for piece, container in (("heptagon", "square"), ("square", "heptagon")):
+            self.assertIn("needs sin(pi/7)", check(piece, container, "9", [{"x": "1", "y": "1"}], "Q(sin72)").errors[0])
 
 
 # ----------------------------------------------------------------------------
@@ -111,9 +153,11 @@ def ring(k, first=0.0):
 
 
 CONVEX = {"triangle": [ring(3)], "square": [ring(4, pi / 4)], "pentagon": [ring(5)], "hexagon": [ring(6)], "octagon": [ring(8, pi / 8)],
+          "heptagon": [ring(7)], "cross": [[(-1.5, -.5), (1.5, -.5), (1.5, .5), (-1.5, .5)], [(-.5, -1.5), (.5, -1.5), (.5, 1.5), (-.5, 1.5)]],
+          "t-tetromino": [[(-1.5, -.5), (1.5, -.5), (1.5, .5), (-1.5, .5)], [(-.5, -1.5), (.5, -1.5), (.5, .5), (-.5, .5)]],
           "tan": [[(-.5, -.5), (.5, -.5), (-.5, .5)]], "domino": [[(-1, -.5), (1, -.5), (1, .5), (-1, .5)]],
           "l-tromino": [[(-1, -1), (1, -1), (1, 0), (-1, 0)], [(-1, -1), (0, -1), (0, 1), (-1, 1)]]}
-FRAME = {"triangle": [[(0, 0), (1, 0), (.5, sqrt(3) / 2)]], "square": [[(0, 0), (1, 0), (1, 1), (0, 1)]],
+FRAME = {"heptagon": [ring(7, pi / 2)], "cross": CONVEX["cross"], "t-tetromino": CONVEX["t-tetromino"], "triangle": [[(0, 0), (1, 0), (.5, sqrt(3) / 2)]], "square": [[(0, 0), (1, 0), (1, 1), (0, 1)]],
          "pentagon": [ring(5, pi / 2)], "hexagon": [ring(6)], "octagon": [ring(8, pi / 8)], "tan": [[(0, 0), (1, 0), (0, 1)]],
          "domino": [[(0, 0), (2, 0), (2, 1), (0, 1)]], "l-tromino": [[(0, 0), (2, 0), (2, 1), (0, 1)], [(0, 0), (1, 0), (1, 2), (0, 2)]]}
 
@@ -237,6 +281,22 @@ class Fields(unittest.TestCase):
                 for some in combinations(roots, size):
                     self.assertTrue(any(abs(c - round(c)) > 1e-6 for c in self.coefficients(some)), (name, some))
 
+    def test_the_fields_of_the_heptagon(self):
+        """2 cos(pi/m) is an algebraic integer whose conjugates are the 2 cos(k pi/m), k prime
+        to 2m (the cyclotomic polynomials are irreducible): its minimal polynomial has these roots."""
+        for name, m, degree in (("Q(sin(pi/7))", 14, 6), ("Q(sqrt2,sin(pi/7))", 28, 12), ("Q(sqrt3,sin(pi/7))", 42, 12), ("Q(sin72,sin(pi/7))", 70, 24)):
+            field = FIELDS[name]
+            roots = [2 * cos(k * pi / m) for k in range(1, m) if gcd(k, 2 * m) == 1]
+            self.assertEqual((field.degree, len(roots)), (degree, degree))
+            for exact, near in zip(field.minpoly, self.coefficients(roots)):
+                self.assertEqual(exact.denominator, 1)
+                self.assertAlmostEqual(int(exact), near, 6, name)
+            s, c = (evaluate(f + "(pi/7)", field) for f in ("sin", "cos"))
+            self.assertAlmostEqual(float(s), sin(pi / 7), 14)
+            self.assertAlmostEqual(float(c), cos(pi / 7), 14)
+            self.assertEqual(s * s + c * c, field(1))
+            self.assertEqual(8 * c * c * c - 4 * c * c - 4 * c + 1, field(0))  # of cos(pi/7), cos(3 pi/7) and cos(5 pi/7)
+
     @staticmethod
     def coefficients(roots):
         p = [1.0]
@@ -248,7 +308,12 @@ class Fields(unittest.TestCase):
         for name, values in (("Q(sqrt2,sin72)", {"sqrt(2)": sqrt(2), "sqrt(5)": sqrt(5), "sqrt(10)": sqrt(10), "sqrt(5+sqrt(5))": sqrt(5 + sqrt(5)),
                                                  "sqrt(20-4*sqrt(5))": sqrt(20 - 4 * sqrt(5))}),
                              ("Q(sqrt3,sin72)", {"sqrt(3)": sqrt(3), "sqrt(15)": sqrt(15), "sqrt(1-2*sqrt(5)/5)": tan(radians(18)),
-                                                 "sqrt(30+6*sqrt(5))": sqrt(30 + 6 * sqrt(5))})):
+                                                 "sqrt(30+6*sqrt(5))": sqrt(30 + 6 * sqrt(5))}),
+                             ("Q(sin(pi/7))", {"sqrt(7)": sqrt(7), "1/(2*sin(pi/7))": 1 / (2 * sin(pi / 7))}),
+                             ("Q(sqrt2,sin(pi/7))", {"sqrt(2)": sqrt(2), "sqrt(7)": sqrt(7), "sqrt(14)": sqrt(14)}),
+                             ("Q(sqrt3,sin(pi/7))", {"sqrt(3)": sqrt(3), "sqrt(7)": sqrt(7), "sqrt(21)": sqrt(21)}),
+                             ("Q(sin72,sin(pi/7))", {"sqrt(5)": sqrt(5), "sqrt(7)": sqrt(7), "sqrt(35)": sqrt(35), "sqrt(10+2*sqrt(5))": sqrt(10 + 2 * sqrt(5)),
+                                                     "sqrt(10-2*sqrt(5))": sqrt(10 - 2 * sqrt(5))})):
             for text, value in values.items():
                 x = evaluate(text, FIELDS[name])
                 self.assertAlmostEqual(float(x), value, 12, text)

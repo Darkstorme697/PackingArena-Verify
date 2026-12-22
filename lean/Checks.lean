@@ -12,7 +12,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 Nobody has to trust that `Definitions.lean` means what it should: this file proves it.
 
-* `isShape_*`: each of the nine shapes grows with its size, keeps its form, is empty for a
+* `isShape_*`: each of the twelve shapes grows with its size, keeps its form, is empty for a
   size that is not positive, is bounded, and is the interior of the closed shape.
 * `packing_iff_closed`: so packing the shapes without their borders is the same as packing the
   closed shapes with disjoint interiors, touching allowed.
@@ -20,6 +20,9 @@ Nobody has to trust that `Definitions.lean` means what it should: this file prov
 * `regularPolygon_vertices`: `RegularPolygon k side` has its `k` vertices on a circle, evenly
   spaced, with consecutive vertices at distance `side`.
 * `regularPolygon_four`: with four sides, it is the square.
+* `cross_iff_bars`: a cross is made of two bars of sides `3 * side` and `side`.
+* `tTetromino_iff_bars`: a T is made of a bar of sides `3 * side` and `side` on one of sides
+  `side` and `2 * side`.
 -/
 
 open scoped NNReal
@@ -38,7 +41,7 @@ structure IsShape (S : ℝ → Set ℝ²) : Prop where
   bounded : ∃ R, ∀ p ∈ S 1, ‖p‖ ≤ R
   regular : ∀ s, interior (closure (S s)) = S s
 
-/-! ## The nine shapes -/
+/-! ## The twelve shapes -/
 
 theorem continuous_coord (i : Fin 2) : Continuous fun p : ℝ² => p i := by fun_prop
 
@@ -180,6 +183,94 @@ theorem isShape_lTromino : IsShape LTromino where
     simp only [K, mem_ofPred_eq, PiLp.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at h1 h2
     refine ⟨by linarith [h2.1], by linarith [h1.2.1], by linarith [h2.2.2.1], by linarith [h1.2.2.2.1],
       h1.2.2.2.2.imp (fun h => by linarith) fun h => by linarith⟩
+
+theorem isShape_cross : IsShape Cross where
+  mono s t h p hp := ⟨hp.1.trans_le (by linarith), hp.2.1.trans_le (by linarith),
+    hp.2.2.imp (·.trans_le (by linarith)) (·.trans_le (by linarith))⟩
+  empty s hs := by
+    ext p; simp only [Cross, mem_ofPred_eq, mem_empty_iff_false, iff_false]
+    rintro ⟨_, _, _⟩; linarith [abs_nonneg (p 0)]
+  nonempty s hs := ⟨0, by simp [Cross, hs]⟩
+  similar s hs p := by
+    simp only [Cross, mem_ofPred_eq, PiLp.smul_apply, smul_eq_mul, abs_mul, abs_of_pos hs]
+    constructor <;> rintro ⟨_, _, h⟩ <;> refine ⟨?_, ?_, h.imp (fun h => ?_) fun h => ?_⟩ <;> nlinarith
+  bounded := ⟨2 * 2, fun p ⟨_, _, _⟩ => norm_le_of_coord (by linarith) (by linarith)⟩
+  regular s := by
+    have h0 := (continuous_coord 0).abs
+    have h1 := (continuous_coord 1).abs
+    have hopen : IsOpen (Cross s) := (isOpen_lt h0 continuous_const).inter ((isOpen_lt h1 continuous_const).inter
+      ((isOpen_lt h0 continuous_const).union (isOpen_lt h1 continuous_const)))
+    refine Subset.antisymm ?_ (interior_maximal subset_closure hopen)
+    -- As for the L: a point with a disc around it in the closed cross is in the cross.
+    let K : Set ℝ² := {p | |p 0| ≤ 3 * s / 2 ∧ |p 1| ≤ 3 * s / 2 ∧ (|p 0| ≤ s / 2 ∨ |p 1| ≤ s / 2)}
+    have hK : IsClosed K := (isClosed_le h0 continuous_const).inter ((isClosed_le h1 continuous_const).inter
+      ((isClosed_le h0 continuous_const).union (isClosed_le h1 continuous_const)))
+    have hsub : closure (Cross s) ⊆ K := closure_minimal
+      (fun p ⟨a, b, c⟩ => ⟨a.le, b.le, c.imp le_of_lt le_of_lt⟩) hK
+    intro p hp
+    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 isOpen_interior p (interior_mono hsub hp)
+    -- Each coordinate may move away from 0 by ε / 4.
+    have away : ∀ x : ℝ, ∃ a, |a| ≤ ε / 4 ∧ |x + a| = |x| + ε / 4 := by
+      intro x
+      rcases le_total 0 x with h | h
+      · exact ⟨ε / 4, by rw [abs_of_pos (by linarith)], by rw [abs_of_nonneg h, abs_of_nonneg (by linarith)]⟩
+      · exact ⟨-(ε / 4), by rw [abs_neg, abs_of_pos (by linarith)],
+          by rw [abs_of_nonpos h, abs_of_nonpos (by linarith)]; ring⟩
+    obtain ⟨a, ha, ha'⟩ := away (p 0)
+    obtain ⟨b, hb, hb'⟩ := away (p 1)
+    have h : p + !₂[a, b] ∈ K := by
+      refine interior_subset (hball ?_)
+      rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left]
+      calc ‖!₂[a, b]‖ ≤ 2 * (ε / 4) := norm_le_of_coord (by simpa using ha) (by simpa using hb)
+        _ < ε := by linarith
+    simp only [K, mem_ofPred_eq, PiLp.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one, ha', hb'] at h
+    exact ⟨by linarith [h.1], by linarith [h.2.1], h.2.2.imp (fun h => by linarith) fun h => by linarith⟩
+
+/-- A cross is made of a horizontal bar and of a vertical one. -/
+theorem cross_iff_bars {side : ℝ} (hs : 0 < side) (p : ℝ²) :
+    p ∈ Cross side ↔ (|p 0| < 3 * side / 2 ∧ |p 1| < side / 2) ∨ (|p 0| < side / 2 ∧ |p 1| < 3 * side / 2) := by
+  simp only [Cross, mem_ofPred_eq]
+  constructor
+  · rintro ⟨h0, h1, h | h⟩
+    · exact Or.inr ⟨h, h1⟩
+    · exact Or.inl ⟨h0, h⟩
+  · rintro (⟨h0, h1⟩ | ⟨h0, h1⟩)
+    · exact ⟨h0, by linarith, Or.inr h1⟩
+    · exact ⟨by linarith, h1, Or.inl h0⟩
+
+theorem isShape_tTetromino : IsShape TTetromino where
+  mono s t h p hp := ⟨isShape_cross.mono h hp.1, hp.2.trans_le (by linarith)⟩
+  empty s hs := by
+    ext p; simp only [TTetromino, mem_ofPred_eq, isShape_cross.empty s hs, mem_empty_iff_false, false_and]
+  nonempty s hs := ⟨0, by simp [Cross, hs], by simp [hs]⟩
+  similar s hs p := by
+    simp only [TTetromino, mem_ofPred_eq, isShape_cross.similar s hs p, PiLp.smul_apply, smul_eq_mul]
+    constructor <;> rintro ⟨h, h'⟩ <;> exact ⟨h, by nlinarith⟩
+  bounded := isShape_cross.bounded.imp fun _ h p hp => h p hp.1
+  regular s := by
+    -- The common part of two open shapes that are the interior of their closure is one too.
+    let H : Set ℝ² := {p | 0 * p 0 + 1 * p 1 < s / 2}
+    have hH : interior (closure H) = H := regular_of_convex (convex_halfPlane _ _ _) (isOpen_halfPlane _ _ _)
+    have hC := isShape_cross.regular s
+    have h : TTetromino s = Cross s ∩ H := by
+      ext p; simp only [TTetromino, H, mem_inter_iff, mem_ofPred_eq, zero_mul, one_mul, zero_add]
+    have hopen : IsOpen (Cross s ∩ H) := (hC ▸ isOpen_interior).inter (isOpen_halfPlane _ _ _)
+    rw [h]
+    refine Subset.antisymm (subset_inter ?_ ?_) (interior_maximal subset_closure hopen)
+    · exact (interior_mono (closure_mono inter_subset_left)).trans hC.subset
+    · exact (interior_mono (closure_mono inter_subset_right)).trans hH.subset
+
+/-- A T is made of a horizontal bar and of a vertical one below its middle. -/
+theorem tTetromino_iff_bars {side : ℝ} (hs : 0 < side) (p : ℝ²) : p ∈ TTetromino side ↔
+    (|p 0| < 3 * side / 2 ∧ |p 1| < side / 2) ∨ (|p 0| < side / 2 ∧ -(3 * side / 2) < p 1 ∧ p 1 < side / 2) := by
+  simp only [TTetromino, mem_ofPred_eq, cross_iff_bars hs, abs_lt]
+  constructor
+  · rintro ⟨h | ⟨h, h', _⟩, h2⟩
+    · exact Or.inl h
+    · exact Or.inr ⟨h, h', h2⟩
+  · rintro (h | ⟨h, h', h2⟩)
+    · exact ⟨Or.inl h, h.2.2⟩
+    · exact ⟨Or.inr ⟨h, h', by linarith⟩, h2⟩
 
 theorem isShape_circle : IsShape fun r => Circle (Real.toNNReal r) where
   mono s t h p hp := by
@@ -441,6 +532,10 @@ end SquarePacking
 #print axioms SquarePacking.isShape_domino
 #print axioms SquarePacking.isShape_tan
 #print axioms SquarePacking.isShape_lTromino
+#print axioms SquarePacking.isShape_cross
+#print axioms SquarePacking.cross_iff_bars
+#print axioms SquarePacking.isShape_tTetromino
+#print axioms SquarePacking.tTetromino_iff_bars
 #print axioms SquarePacking.isShape_regularPolygon
 #print axioms SquarePacking.regularPolygon_vertices
 #print axioms SquarePacking.regularPolygon_four

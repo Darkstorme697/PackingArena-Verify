@@ -58,9 +58,10 @@ site runs it by itself.
 
 ## Families
 
-Nine shapes, each as a piece and as a container, so 81 families: circle,
-equilateral triangle, square, regular pentagon, hexagon and octagon, tan (right
-isosceles triangle), domino (1 × 2 rectangle) and L-tromino. Values for n = 1 to
+Twelve shapes, each as a piece and as a container, so 144 families: circle,
+equilateral triangle, square, regular pentagon, hexagon, heptagon and octagon, tan (right
+isosceles triangle), domino (1 × 2 rectangle), L-tromino, T-tetromino (the letter T, four unit
+squares) and cross (five). Values for n = 1 to
 50 at most, as far as the sources go.
 
 ## Sources and credit

@@ -4,9 +4,9 @@ A certificate is valid when, with exact arithmetic,
   1. every piece lies in the closed container, and
   2. any two pieces have disjoint interiors (contact is allowed).
 Pieces are cut into convex parts: polygons, or a disc. The container is a
-convex polygon or a disc, without a notch for the L. FORMAT.md § 8 explains why
-the tests below are complete. No tolerance is used: a single overlap of 10**-30
-is an overlap.
+convex polygon or a disc, less its notches: one for an L, two for a T, four for
+a cross. FORMAT.md § 8 explains why the tests below are complete. No tolerance
+is used: a single overlap of 10**-30 is an overlap.
 """
 
 from __future__ import annotations
@@ -228,7 +228,7 @@ def _check(case, cert, res):
 
     try:
         unit_parts = piece_parts(piece, field)
-        hull, notch = (Disc(field(0), field(0), None, side), None) if squared else container_shape(container, side, field)
+        hull, notches = (Disc(field(0), field(0), None, side), []) if squared else container_shape(container, side, field)
     except NotInFieldError as e:
         raise CertificateError(str(e)) from None
 
@@ -254,7 +254,7 @@ def _check(case, cert, res):
         t = _read(pl.get("turn", "0"), field, name + " turn")
         c, s = rotation(q, t)
         parts = [place(part, x, y, c, s, unit) for part in unit_parts]
-        if not all(inside(part, hull) and (notch is None or separated(part, notch)) for part in parts):
+        if not all(inside(part, hull) and all(separated(part, notch) for notch in notches) for part in parts):
             res.fail("%s is not inside the container" % name)
         pieces.append([(part, _box(part)) for part in parts])
         if len(res.errors) >= 10:

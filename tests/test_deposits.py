@@ -5,10 +5,11 @@ import sys
 import tempfile
 import time
 import unittest
+from fractions import Fraction
 
 from packing_verify.__main__ import check_file
-from packing_verify.deposits import check_contribution, outcome
-from packing_verify.records import certificate_side, check_record, check_submission, link_host, side_against
+from packing_verify.deposits import check_contribution, outcome, useless_from
+from packing_verify.records import certificate_side, check_record, check_submission, link_host, side_against, value_interval
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = {"piece": "domino", "container": "square", "n": 1}
@@ -119,6 +120,22 @@ class Outcome(unittest.TestCase):
         # sqrt(2) minus its first 100 digits: 64 bits cannot tell it from zero.
         tiny = "(sqrt(2)-1.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276415727)"
         self.assertEqual(side_against(certificate_side(certificate("2.8228757*%s/%s" % (tiny, tiny))), "(3+sqrt(7))/2"), "rounded")
+
+    def test_from_which_side_a_packing_brings_nothing(self):
+        for value, cert, published in (("3", None, None), ("3.500+", None, None), ("2*sqrt(2)", None, None), ("3", ("3",), None),
+                                       ("3", ("3.0000005",), None), ("3", ("3.0000000001",), None), ("2*sqrt(2)", ("2*sqrt(2)", "1", "Q(sqrt2)"), None),
+                                       ("sqrt(8)", ("2*sqrt(2)", "1", "Q(sqrt2)"), None), ("sqrt(8)", ("2.828427124747",), None),
+                                       ("3.0005", ("3.0005",), "3.000+"), ("6.001/2", ("6.001", "2"), None)):
+            rec = record(value, cert and certificate(*cert), published)
+            self.assertTrue(check_record(rec).ok, check_record(rec).errors)
+            limit = useless_from(rec)
+            for step in ("0", "1/10000000000000", "1/10000000000", "1/2000000000", "1/100000000", "1/1000000", "1/1000", "1/2"):
+                side = "%d/%d" % limit.as_integer_ratio()
+                self.assertIn(outcome(submission("%s+%s" % (side, step)), rec), ("known", "worse"), (value, cert, step))
+                if step not in ("0", "1/10000000000000", "1/10000000000", "1/2000000000"):  # the exact limit may be 1e-9 lower
+                    self.assertIn(outcome(submission("%s-%s" % (side, step)), rec), ("record", "coordinates"), (value, cert, step))
+            if "sqrt" not in value:  # the exact value itself may be new
+                self.assertEqual(outcome(submission(value.rstrip("+")), rec) in ("known", "worse"), Fraction(value_interval(value)[0]) >= limit, (value, cert))
 
     def test_refused(self):
         for bad in (submission("1.9"), {}, None, dict(submission("3"), case=dict(CASE, n=2))):

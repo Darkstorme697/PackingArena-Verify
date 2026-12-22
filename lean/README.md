@@ -14,7 +14,7 @@ and `Packing` are copied word for word from
 in the units of [FORMAT.md](../FORMAT.md) § 1. The shapes are open (without their
 border), so pieces may touch.
 
-`Checks.lean` proves facts that a wrong definition would break: each of the nine
+`Checks.lean` proves facts that a wrong definition would break: each of the twelve
 shapes grows with its size, keeps its form, is bounded, and is empty for a size of 0;
 the vertices of a regular polygon are at the distance of its side; packing open shapes
 is the same as packing closed ones whose interiors do not meet.

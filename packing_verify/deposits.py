@@ -8,7 +8,7 @@ from fractions import Fraction
 from . import certificates
 from .numbers import UndecidedError, parse, parse_published
 from .records import (ROUNDED_CERTIFICATE_GAP, Report, _tree, certificate_side, check_case, check_keys, check_link, check_lower_bound, check_submission,
-                      compare_values, is_name, known_digits, side_against)
+                      compare_values, is_exact, is_name, is_truncated, known_digits, proved_value, side_against, value_interval)
 
 CONTRIBUTION_FORMAT = "packing-arena-contribution-1"
 KINDS = ("optimality", "lower_bound")
@@ -94,6 +94,21 @@ def outcome(submission, record):
         return "worse"
     exact = against == "exact" and side_against(first, best["value"]) != "exact"
     return "coordinates" if exact or _shorter(side, first, FINER) else "known"
+
+
+def useless_from(record):
+    """A Fraction: from this side on, a packing is "known" or "worse" (see outcome). It is no
+    more than 1e-9 above the smallest such side, so that few of them have to be verified."""
+    best = record["best"]
+    if "certificate" not in best:
+        if is_truncated(best["value"]):
+            return parse_published(best["value"])[1]
+        return value_interval(best["value"])[1] + ROUNDED_CERTIFICATE_GAP
+    first = certificate_side(best["certificate"])
+    upper = value_interval(first)[1]
+    # Below coordinates that are rounded, an exact form may still be the first one.
+    rounded = is_exact(best["value"]) and proved_value(best["certificate"]) != best["value"] and side_against(first, best["value"]) != "exact"
+    return upper if rounded else upper - FINER
 
 
 def _shorter(a, b, gap=ROUNDED_CERTIFICATE_GAP):

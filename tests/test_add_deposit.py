@@ -68,7 +68,7 @@ class AddDeposit(unittest.TestCase):
 
     def test_a_side_that_cannot_be_told_from_the_value(self):
         with self.assertRaisesRegex(add_deposit.Refused, "cannot be told"):
-            add_deposit.merge(record("1+sqrt(28)/sqrt(7)/2"), deposit())
+            add_deposit.merge(record("1+sqrt(44)/sqrt(11)/2"), deposit())
 
     def test_same_value_adds_missing_coordinates_only(self):
         for value, side, after, digits in (("2", "2", "2", None), ("2", "2.0000004", "2", None), ("2.00+", "2", "2", "2.00+"), ("2.00+", "2.0004", "2.0004", "2.00+")):

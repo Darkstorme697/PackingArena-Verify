@@ -1,0 +1,35 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "t-tetromino",
+    "n": 6
+  },
+  "best": {
+    "value": "2.936930467097",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-22"
+    },
+    "sources": [
+      {"name": "Packing Arena", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "2.936930467097",
+      "placements": [
+        {"x": "0.09023034029152", "y": "-1.27076874956551", "quarter": 2},
+        {"x": "1.39463295542359", "y": "0.34497543168947", "turn": "0.112672939900111", "quarter": 1},
+        {"x": "-0.43020453526204", "y": "-3.28190589878592", "turn": "0.22824347439015", "quarter": 2},
+        {"x": "-3.3361550610598", "y": "-0.36453660174312", "turn": "-0.14654278834976", "quarter": 3},
+        {"x": "-1.39121715594683", "y": "0.36453660174312", "turn": "-0.263567600110518"},
+        {"x": "3.36713500235849", "y": "-0.34497543168947", "turn": "0.112672939900111", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

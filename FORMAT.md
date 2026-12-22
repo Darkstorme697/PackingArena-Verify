@@ -10,11 +10,11 @@ case, who found it, where it was published, and the coordinates (the
 
 ## 1. Conventions
 
-The same nine shapes serve as pieces and as containers. Pieces have unit size,
+The same twelve shapes serve as pieces and as containers. Pieces have unit size,
 as on Erich's Packing Center. The container is the unit shape enlarged s times,
 and s is the **value** of the packing: the radius of a circle, the side of a
 regular polygon, the leg of a tan, the short side of a domino, the side of the
-cells of an L. Smaller is better.
+squares of an L, a T or a cross. Smaller is better.
 
 | shape        | unit size                          | reference point            | rest orientation (rotation 0)                     |
 |--------------|------------------------------------|----------------------------|---------------------------------------------------|
@@ -23,10 +23,13 @@ cells of an L. Smaller is better.
 | `square`     | side 1                             | centre                     | sides horizontal and vertical                     |
 | `pentagon`   | regular, side 1                    | centre                     | one vertex pointing right (+x), one side vertical |
 | `hexagon`    | regular, side 1                    | centre                     | one vertex pointing right (+x), two sides horizontal |
+| `heptagon`   | regular, side 1                    | centre                     | one vertex pointing right (+x), one side vertical |
 | `octagon`    | regular, side 1                    | centre                     | two sides horizontal, two vertical                |
 | `tan`        | right isosceles triangle, legs 1   | centre of its 1 × 1 box    | right angle at bottom-left                        |
 | `domino`     | 1 × 2 rectangle                    | centre                     | long side horizontal                              |
 | `l-tromino`  | three unit squares in an L         | centre of its 2 × 2 box    | cells at bottom-left, bottom-right and top-left   |
+| `t-tetromino` | four unit squares in a T          | middle of its bar of three | bar on top, like the letter                       |
+| `cross`      | five unit squares in a +           | centre                     | sides horizontal and vertical                     |
 
 | container   | for the value s                                                              |
 |-------------|------------------------------------------------------------------------------|
@@ -35,10 +38,13 @@ cells of an L. Smaller is better.
 | `square`    | (0, 0), (s, 0), (s, s), (0, s)                                               |
 | `pentagon`  | centre (0, 0), side s, bottom side horizontal                                |
 | `hexagon`   | centre (0, 0), side s, bottom side horizontal                                |
+| `heptagon`  | centre (0, 0), side s, bottom side horizontal                                |
 | `octagon`   | centre (0, 0), side s, bottom side horizontal                                |
 | `tan`       | (0, 0), (s, 0), (0, s)                                                       |
 | `domino`    | (0, 0), (2s, 0), (2s, s), (0, s)                                             |
 | `l-tromino` | (0, 0), (2s, 0), (2s, s), (s, s), (s, 2s), (0, 2s)                           |
+| `t-tetromino` | the cross without its upper square: y at most s/2                          |
+| `cross`     | centre (0, 0), sides horizontal and vertical: |x| and |y| at most 3s/2, one of them at most s/2 |
 
 A placement `{x, y, turn, quarter}` moves the reference point of the piece to
 (x, y) and turns the piece about it, counterclockwise, by
@@ -50,7 +56,7 @@ remaining angle (default `"0"`). With a rational `turn`, cos and sin are
 rational: cos = (1 − t²)/(1 + t²), sin = 2t/(1 + t²). This is the format of
 MinMax Arena, and the rest orientations of the six pieces that they have are
 theirs, so their certificates are read as they are (§ 7). Pieces are never
-mirrored: all nine are symmetric.
+mirrored: all twelve are symmetric.
 
 Pieces may touch each other and the container. Their interiors must be
 disjoint and they must lie in the closed container.
@@ -60,10 +66,11 @@ disjoint and they must lie in the closed container.
 Every number is a JSON **string**, never a JSON number, so that nothing is
 rounded on the way:
 
-    "0.128452388"   "3/7"   "-1/2"   "2 + 5*sqrt(2)/4"   "1/0.126145484"   "(3+3*sqrt(2))/2"
+    "0.128452388"   "3/7"   "-1/2"   "2 + 5*sqrt(2)/4"   "1/0.126145484"   "(3+3*sqrt(2))/2"   "1/(2*sin(pi/7))"
 
-Grammar: integers and decimals (`12`, `0.5`, `.5`), `+ - * /`, parentheses and
-`sqrt(...)`, in ASCII characters. No exponent notation, no implicit
+Grammar: integers and decimals (`12`, `0.5`, `.5`), `+ - * /`, parentheses,
+`sqrt(...)`, and the two constants `sin(pi/7)` and `cos(pi/7)`, written exactly so, for the
+heptagon, in ASCII characters. No exponent notation, no implicit
 multiplication. Decimals are read exactly: `"0.1"` is 1/10.
 
 In a certificate, all numbers live in one **field**, declared by the
@@ -74,13 +81,17 @@ with roots is refused.
 
 | field              | contains                                    | needed for                                    |
 |--------------------|---------------------------------------------|-----------------------------------------------|
-| `Q`                | rationals                                   | circles, squares, tans, dominoes, L's         |
+| `Q`                | rationals                                   | circles, squares, tans, dominoes, L's, T's, crosses |
 | `Q(sqrt2)`         | a + b√2                                     | octagons; 45° rotations (turn = √2 − 1)       |
 | `Q(sqrt3)`         | a + b√3                                     | triangles, hexagons                           |
 | `Q(sqrt2,sqrt3)`   | rationals, √2, √3, √6 combined              | octagons with triangles or hexagons           |
 | `Q(sin72)`         | rationals, √5, √(10 ± 2√5)                  | pentagons                                     |
 | `Q(sqrt2,sin72)`   | the roots of `Q(sin72)`, √2, their products | pentagons with octagons                       |
 | `Q(sqrt3,sin72)`   | the roots of `Q(sin72)`, √3, their products | pentagons with triangles or hexagons          |
+| `Q(sin(pi/7))`     | rationals, sin(π/7), cos(π/7), √7           | heptagons                                     |
+| `Q(sqrt2,sin(pi/7))` | the same, √2, their products              | heptagons with octagons                       |
+| `Q(sqrt3,sin(pi/7))` | the same, √3, their products              | heptagons with triangles or hexagons          |
+| `Q(sin72,sin(pi/7))` | the same, the roots of `Q(sin72)`, their products | heptagons with pentagons              |
 
 A field that contains more than the shapes need is allowed.
 
@@ -266,9 +277,9 @@ and are emptied.
 ## 6. Families file
 
 `data/families.json` says which cases the site covers: n from 1 to `n_max`, for
-each family of `families`. A family has an `id` (its short name on Erich's
+each family of `families`. A family has an `id` (its short name, as on Erich's
 Packing Center, such as `taninsqu`), a `piece`, a `container`, `logo_n` (the n
-whose arrangement is the family logo) and links to the source pages. The record
+whose arrangement is the family logo) and links to the source pages, if there are any. The record
 of a case is `data/records/<id>/<n>.json`; a covered case may have none.
 
 ## 7. MinMax Arena certificates
@@ -310,7 +321,7 @@ Most signs of cross products are read from integer bounds of the coordinates
 meet, the sign of their difference is known. The others are computed as above.
 
 **Why the overlap test is complete.** Each piece is cut into convex parts (the
-L into two rectangles, the others are convex). Two pieces have disjoint
+L and the T into two rectangles, the cross into three, the others are convex). Two pieces have disjoint
 interiors if and only if all their parts do: if the interiors met, some part of
 one and some part of the other would meet on a set of positive area. For two
 parts:
@@ -334,10 +345,11 @@ separated boxes are a proof of disjointness by themselves.
 a circle, if and only if its vertices do. A circle lies in a convex polygon if
 and only if its centre is inside, at least the radius away from the line of each
 edge; it lies in a circle of radius R if and only if the centres are at most
-R − r apart, with r ≤ R. The L is the only container that is not convex: it is a
-square without a smaller one, its notch. A part that lies in the square lies in
-the closed L if and only if its interior does not meet the interior of the
-notch, which is the overlap test above.
+R − r apart, with r ≤ R. Three containers are not convex: the L is a
+square without a smaller one, its notch, the cross a square without one at each
+corner, and the T a rectangle without two. A part that lies in the whole square or
+rectangle lies in the closed container if and only if its
+interior does not meet the interior of a notch, which is the overlap test above.
 
 **No tolerance.** Moving a piece by 10⁻⁴⁰ into another one makes the
 certificate invalid (see `tests/test_verify.py` and `tests/test_shapes.py`).

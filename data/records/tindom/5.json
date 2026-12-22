@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "domino",
+    "n": 5
+  },
+  "best": {
+    "value": "5/3+3*sqrt(2)/2",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-22"
+    },
+    "sources": [
+      {"name": "Packing Arena", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "5/3+3*sqrt(2)/2",
+      "placements": [
+        {"x": "1792888219/500000000+3*sqrt(2)/2", "y": "707111781/500000000", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "5/2", "y": "1/2", "quarter": 2},
+        {"x": "1/2", "y": "2287489557/1000000000", "quarter": 1},
+        {"x": "328290819/125000000+sqrt(2)/2", "y": "296709181/125000000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "10/3+2*sqrt(2)", "y": "5/3+sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

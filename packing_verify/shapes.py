@@ -1,6 +1,6 @@
 """Pieces and containers, exactly.
 
-The same nine shapes serve as pieces and as containers. A piece has the unit
+The same twelve shapes serve as pieces and as containers. A piece has the unit
 size; a container is the unit shape enlarged by the value of the packing.
 
 Each piece is given in its own frame, around a reference point, in its rest
@@ -13,10 +13,13 @@ triangle, side 1               centre                     one vertex pointing ri
 square, side 1                 centre                     sides horizontal and vertical
 pentagon, side 1               centre                     one vertex pointing right (+x), one side vertical
 hexagon, side 1                centre                     one vertex pointing right (+x), two sides horizontal
+heptagon, side 1               centre                     one vertex pointing right (+x), one side vertical
 octagon, side 1                centre                     two sides horizontal, two vertical
 tan, legs 1                    centre of its 1 x 1 box    right angle at bottom-left
 domino, 1 x 2                  centre                     long side horizontal
 l-tromino, three unit squares  centre of its 2 x 2 box    cells at bottom-left, bottom-right, top-left
+t-tetromino, four squares      middle of its bar          bar on top, like the letter
+cross, five unit squares       centre                     sides horizontal and vertical
 
 The orientations of the triangle, the square, the pentagon, the tan, the domino
 and the L are those of MinMax Arena's certificates, so theirs can be read as
@@ -32,7 +35,7 @@ from .numbers import NotInFieldError
 
 H = Fraction(1, 2)
 
-SHAPES = ("circle", "triangle", "square", "pentagon", "hexagon", "octagon", "tan", "domino", "l-tromino")
+SHAPES = ("circle", "triangle", "square", "pentagon", "hexagon", "heptagon", "octagon", "tan", "domino", "l-tromino", "t-tetromino", "cross")
 PIECES = CONTAINERS = SHAPES
 
 
@@ -72,6 +75,9 @@ def piece_parts(piece, field):
         ]]
     if piece == "hexagon":
         return [_hexagon(field, piece)]
+    if piece == "heptagon":
+        # The vertex k is at k times 360/7 degrees, which is 2 k times 180/7.
+        return [[(r * c, r * s) for r, s, c in _heptagon(field, piece, range(0, 14, 2))]]
     if piece == "octagon":
         return [_octagon(field, piece)]
     if piece == "tan":
@@ -80,40 +86,57 @@ def piece_parts(piece, field):
         return [_polygon(field, [(-1, -H), (1, -H), (1, H), (-1, H)])]
     if piece == "l-tromino":
         return [_polygon(field, [(-1, -1), (1, -1), (1, 0), (-1, 0)]), _polygon(field, [(-1, 0), (0, 0), (0, 1), (-1, 1)])]
+    if piece in ("t-tetromino", "cross"):
+        bar = _polygon(field, [(-3 * H, -H), (3 * H, -H), (3 * H, H), (-3 * H, H)])
+        below, above = (_polygon(field, [(-H, y), (H, y), (H, y + 1), (-H, y + 1)]) for y in (-3 * H, H))
+        return [bar, below] if piece == "t-tetromino" else [bar, below, above]
     raise ValueError("unknown piece %r" % (piece,))
 
 
 def container_shape(container, size, field):
     """The container of the given size (the unit shape enlarged size times), as
-    (hull, notch): a convex polygon or a disc, and the convex polygon that is cut
-    out of it, or None. Its points are those of the hull that are not in the
-    interior of the notch, nor on the sides that the notch shares with the hull."""
+    (hull, notches): a convex polygon or a disc, and the convex polygons that are cut
+    out of it. Its points are those of the hull that are not in the interior of a
+    notch, nor on the sides that the notch shares with the hull."""
     s = field(size)
     z = field(0)
     if container == "circle":
-        return Disc(z, z, s), None
+        return Disc(z, z, s), []
     if container == "triangle":
         r3 = _need_sqrt(field, 3, "triangle container")
-        return [(z, z), (s, z), (s / 2, s * r3 / 2)], None
+        return [(z, z), (s, z), (s / 2, s * r3 / 2)], []
     if container == "square":
-        return [(z, z), (s, z), (s, s), (z, s)], None
+        return [(z, z), (s, z), (s, s), (z, s)], []
     if container == "pentagon":
         # On its bottom side, one vertex up.
         radius, sin72, cos72, sin36, cos36 = _pentagon(field, "pentagon container")
         r = s * radius
-        return [(-r * sin36, -r * cos36), (r * sin36, -r * cos36), (r * sin72, r * cos72), (z, r), (-r * sin72, r * cos72)], None
+        return [(-r * sin36, -r * cos36), (r * sin36, -r * cos36), (r * sin72, r * cos72), (z, r), (-r * sin72, r * cos72)], []
     if container == "hexagon":
-        return [(s * x, s * y) for x, y in _hexagon(field, "hexagon container")], None
+        return [(s * x, s * y) for x, y in _hexagon(field, "hexagon container")], []
+    if container == "heptagon":
+        # On its bottom side, one vertex up: angles counted from the lowest point.
+        return [(s * r * sin, -s * r * cos) for r, sin, cos in _heptagon(field, "heptagon container", range(1, 15, 2))], []
     if container == "octagon":
-        return [(s * x, s * y) for x, y in _octagon(field, "octagon container")], None
+        return [(s * x, s * y) for x, y in _octagon(field, "octagon container")], []
     if container == "tan":
-        return [(z, z), (s, z), (z, s)], None
+        return [(z, z), (s, z), (z, s)], []
     if container == "domino":
-        return [(z, z), (2 * s, z), (2 * s, s), (z, s)], None
+        return [(z, z), (2 * s, z), (2 * s, s), (z, s)], []
     if container == "l-tromino":
         d = 2 * s
-        return [(z, z), (d, z), (d, d), (z, d)], [(s, s), (d, s), (d, d), (s, d)]
+        return _square(z, z, d), [_square(s, s, s)]
+    if container == "t-tetromino":
+        h = s / 2
+        return [(-3 * h, -3 * h), (3 * h, -3 * h), (3 * h, h), (-3 * h, h)], [_square(x, -3 * h, s) for x in (-3 * h, h)]
+    if container == "cross":
+        h = s / 2
+        return _square(-3 * h, -3 * h, 3 * s), [_square(x, y, s) for x in (-3 * h, h) for y in (-3 * h, h)]
     raise ValueError("unknown container %r" % (container,))
+
+
+def _square(x, y, side):
+    return [(x, y), (x + side, y), (x + side, y + side), (x, y + side)]
 
 
 def _pentagon(field, what):
@@ -128,6 +151,20 @@ def _hexagon(field, what):
     h = _need_sqrt(field, 3, what) / 2
     one, half = field(1), field(H)
     return [(one, field(0)), (half, h), (-half, h), (-one, field(0)), (-half, -h), (half, -h)]
+
+
+def _heptagon(field, what, turns):
+    """(circumradius of the unit heptagon, sine, cosine) of k * 180/7 degrees, for each k of turns."""
+    if not field.constants:
+        raise NotInFieldError("the %s needs sin(pi/7), which the field %s does not contain" % (what, field.name))
+    sin, cos = field.constants["sin(pi/7)"], field.constants["cos(pi/7)"]
+    radius = 1 / (2 * sin)
+    s, c, out = field(0), field(1), []
+    for k in range(max(turns) + 1):
+        if k in turns:
+            out.append((radius, s, c))
+        s, c = s * cos + c * sin, c * cos - s * sin
+    return out
 
 
 def _octagon(field, what):

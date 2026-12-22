@@ -158,8 +158,8 @@ def compare_values(a, b):
 
 
 # Areas of the unit shapes. Two shapes can only fill each other when their areas have a rational ratio.
-AREAS = {"square": (2, "tan"), "tan": (1, "tan"), "domino": (4, "tan"), "l-tromino": (6, "tan"), "triangle": (1, "triangle"),
-         "hexagon": (6, "triangle"), "circle": (1, "circle"), "pentagon": (1, "pentagon"), "octagon": (1, "octagon")}
+AREAS = {"square": (2, "tan"), "tan": (1, "tan"), "domino": (4, "tan"), "l-tromino": (6, "tan"), "t-tetromino": (8, "tan"), "cross": (10, "tan"), "triangle": (1, "triangle"),
+         "hexagon": (6, "triangle"), "circle": (1, "circle"), "pentagon": (1, "pentagon"), "heptagon": (1, "heptagon"), "octagon": (1, "octagon")}
 
 
 def fills(case, value):

@@ -59,6 +59,16 @@ class FieldArithmetic(unittest.TestCase):
             with self.assertRaises(NotInFieldError):
                 evaluate(text, FIELDS[name])
 
+    def test_heptagon_constants(self):
+        for name in ("Q(sin(pi/7))", "Q(sqrt2,sin(pi/7))", "Q(sqrt3,sin(pi/7))", "Q(sin72,sin(pi/7))"):
+            f = FIELDS[name]
+            self.assertEqual(evaluate("(2*cos(pi/7))*(2*cos(pi/7))+4*sin(pi/7)*sin(pi/7)", f), f(4))
+        for name in ("Q", "Q(sqrt3)", "Q(sin72)"):
+            with self.assertRaises(NotInFieldError):
+                evaluate("sin(pi/7)", FIELDS[name])
+        lo, hi = enclose_expression("sin(pi/7)")
+        self.assertTrue(lo <= Fraction("0.43388373911755812047576833285") < hi + Fraction(1, 10 ** 28) and hi - lo < Fraction(1, 10 ** 15))
+
     def test_sqrt_outside_field_is_refused(self):
         with self.assertRaises(NotInFieldError):
             evaluate("sqrt(2)", FIELDS["Q(sqrt3)"])
@@ -103,7 +113,7 @@ class Parsing(unittest.TestCase):
         self.assertEqual(evaluate("2*(3-1)/4", FIELDS["Q"]), FIELDS["Q"](1))
 
     def test_rejects(self):
-        for bad in ("", "1e-3", "1,5", "sqrt 2", "2**3", "abc", "1/", "(1", "0x10", "1 2"):
+        for bad in ("", "1e-3", "1,5", "sqrt 2", "2**3", "abc", "1/", "(1", "0x10", "1 2", "pi", "sin", "sin(1)", "sin(pi/5)", "sin (pi/7)", "tan(pi/7)", "2sin(pi/7)", "sin(pi/7"):
             with self.assertRaises(ParseError, msg=bad):
                 parse(bad)
         with self.assertRaises(ParseError):

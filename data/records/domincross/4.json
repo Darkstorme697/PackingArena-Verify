@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "cross",
+    "n": 4
+  },
+  "best": {
+    "value": "1.496782561674",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-22"
+    },
+    "sources": [
+      {"name": "Packing Arena", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.496782561674",
+      "placements": [
+        {"x": "-1.13335566545184", "y": "0.07042529071619", "turn": "0.181014660256714"},
+        {"x": "1.13335566545184", "y": "-0.07042529071619", "turn": "0.181014660256714", "quarter": 2},
+        {"x": "-0.07042529071619", "y": "-1.13335566545184", "turn": "0.181014660256714", "quarter": 3},
+        {"x": "0.07042529071619", "y": "1.13335566545184", "turn": "0.181014660256714", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

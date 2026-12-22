@@ -15,7 +15,7 @@ contains it and no other root.
 No floating-point number is used to decide anything in this module.
 
 The module also has a small expression language for numbers written in JSON
-files ("0.25", "3/7", "2 + 5*sqrt(2)/4") and a rigorous interval evaluator for
+files ("0.25", "3/7", "2 + 5*sqrt(2)/4", "1/(2*sin(pi/7))") and a rigorous interval evaluator for
 expressions that do not belong to any field of this module (published values
 such as sqrt(5 + sqrt(5))).
 """
@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
-from math import isfinite, isqrt, sqrt as float_sqrt
+from math import isfinite, isqrt, lcm, sqrt as float_sqrt
 
 __all__ = [
     "FIELDS",
@@ -123,6 +123,8 @@ class Field:
         self.description = description
         self.minpoly = [Fraction(c) for c in minpoly]
         self.degree = len(self.minpoly) - 1
+        # Precision of a first look. In a high degree the terms are huge and cancel each other.
+        self.bits = max(64, 16 * self.degree)
         if self.minpoly[-1] != 1 or self.degree < 1:
             raise ValueError("minimal polynomial must be monic of degree >= 1")
         lo, hi = Fraction(lo), Fraction(hi)
@@ -140,6 +142,7 @@ class Field:
         self._intervals = {0: (lo, hi)}
         self._powers = {}
         self._sqrt_table = [(self(1), self(1))]  # (square, root): elements with root > 0, root*root == square
+        self.constants = {}  # "sin(pi/7)" and "cos(pi/7)", in the fields that hold them
 
     # -- elements
     def __call__(self, value):
@@ -181,13 +184,16 @@ class Field:
         return self._intervals[bits]
 
     def _power_bounds(self, bits):
+        """Integers (lows, highs, scale) with lows[k] <= alpha**k * scale <= highs[k]."""
         if bits not in self._powers:
             lo, hi = self.alpha_interval(bits)
-            pl, ph = [Fraction(1)], [Fraction(1)]
-            for _ in range(1, self.degree):
-                pl.append(pl[-1] * lo)
-                ph.append(ph[-1] * hi)
-            self._powers[bits] = (pl, ph)
+            scale = 1 << (bits + 8)
+            pl, ph, a, b = [], [], Fraction(scale), Fraction(scale)
+            for _ in range(self.degree):
+                pl.append(a.numerator // a.denominator)
+                ph.append(-(-b.numerator // b.denominator))
+                a, b = a * lo, b * hi
+            self._powers[bits] = (pl, ph, scale)
         return self._powers[bits]
 
     # -- square roots
@@ -345,34 +351,41 @@ class Num:
             return None
         return self.c[0]
 
-    def enclose(self, bits=64):
-        """Rationals (lo, hi) with lo <= self <= hi."""
+    def _enclose(self, bits):
+        """Integers (lo, hi, scale), scale > 0, with lo <= self * scale <= hi."""
         q = self.rational()
         if q is not None:
-            return q, q
-        pl, ph = self.field._power_bounds(bits)
-        a = b = Fraction(0)
-        for k, c in enumerate(self.c):
-            if c > 0:
-                a, b = a + c * pl[k], b + c * ph[k]
-            elif c < 0:
-                a, b = a + c * ph[k], b + c * pl[k]
-        return a, b
+            return q.numerator, q.numerator, q.denominator
+        pl, ph, scale = self.field._power_bounds(bits)
+        d = lcm(*(c.denominator for c in self.c))
+        a = b = 0
+        for c, lo, hi in zip(self.c, pl, ph):
+            m = c.numerator * (d // c.denominator)
+            if m > 0:
+                a, b = a + m * lo, b + m * hi
+            elif m < 0:
+                a, b = a + m * hi, b + m * lo
+        return a, b, d * scale
+
+    def enclose(self, bits=64):
+        """Rationals (lo, hi) with lo <= self <= hi."""
+        lo, hi, scale = self._enclose(bits)
+        return Fraction(lo, scale), Fraction(hi, scale)
 
     def bounds(self):
         """Integers (lo, hi) with lo <= self * 2**64 <= hi, computed once."""
         if self._bounds is None:
-            lo, hi = self.enclose(64)
-            self._bounds = (lo.numerator << 64) // lo.denominator, -((-hi.numerator << 64) // hi.denominator)
+            lo, hi, scale = self._enclose(self.field.bits)
+            self._bounds = (lo << 64) // scale, -((-hi << 64) // scale)
         return self._bounds
 
     def sign(self):
         """-1, 0 or 1, decided exactly."""
         if self.is_zero():
             return 0
-        bits = 64
+        bits = self.field.bits
         while bits <= MAX_BITS:
-            lo, hi = self.enclose(bits)
+            lo, hi, _scale = self._enclose(bits)
             if lo > 0:
                 return 1
             if hi < 0:
@@ -403,7 +416,7 @@ class Num:
 
     def __float__(self):
         """For display only, right to about 14 digits. Never used in a decision."""
-        bits = 64
+        bits = self.field.bits
         lo, hi = self.enclose(bits)
         while (hi - lo) * (1 << 48) > max(abs(lo), abs(hi)) and bits < MAX_BITS:
             bits *= 4
@@ -475,6 +488,38 @@ def _make_fields():
     c = _cosines(p53)
     _add_pentagon_roots(p53, 3, c(5), 2 * c(6) - 1, 2 * c(3))
     fields[p53.name] = p53
+
+    # alpha = 2 cos(pi/m), and c(k) = 2 cos(k pi/m): the regular heptagon, whose sines and cosines
+    # are not written with square roots, alone (m = 14), then with sqrt(2), sqrt(3) and the pentagon.
+    h7 = Field("Q(sin(pi/7))", [-7, 0, 14, 0, -7, 0, 1], Fraction(97, 50), Fraction(39, 20), "alpha = 2*cos(pi/14)")
+    c = _cosines(h7)
+    _add_heptagon(h7, c(5), c(2))
+    fields[h7.name] = h7
+
+    h72 = Field("Q(sqrt2,sin(pi/7))", [1, 0, -24, 0, 86, 0, -104, 0, 53, 0, -12, 0, 1],
+                Fraction(198742, 10 ** 5), Fraction(198743, 10 ** 5), "alpha = 2*cos(pi/28)")
+    c = _cosines(h72)
+    h72.add_sqrt(2, c(7))
+    _add_heptagon(h72, c(10), c(4))
+    fields[h72.name] = h72
+
+    h73 = Field("Q(sqrt3,sin(pi/7))", [1, 0, -16, 0, 60, 0, -78, 0, 44, 0, -11, 0, 1],
+                Fraction(199440, 10 ** 5), Fraction(199441, 10 ** 5), "alpha = 2*cos(pi/42)")
+    c = _cosines(h73)
+    h73.add_sqrt(3, c(7))
+    _add_heptagon(h73, c(15), c(6))
+    fields[h73.name] = h73
+
+    h75 = Field("Q(sin72,sin(pi/7))",
+                [1, 0, -48, 0, 628, 0, -3498, 0, 10032, 0, -16511, 0, 16757, 0, -10949, 0, 4692, 0, -1311, 0, 230, 0, -23, 0, 1],
+                Fraction(199798613308262, 10 ** 14), Fraction(199798613308263, 10 ** 14), "alpha = 2*cos(pi/70)")
+    c = _cosines(h75)
+    r5, b = 2 * c(14) - 1, 2 * c(7)
+    h75.add_sqrt(5, r5)
+    h75.add_sqrt(10 + 2 * r5, b)
+    h75.add_sqrt(10 - 2 * r5, 4 * r5 / b)
+    _add_heptagon(h75, c(25), c(10))
+    fields[h75.name] = h75
     return fields
 
 
@@ -501,15 +546,25 @@ def _add_pentagon_roots(field, d, root, r5, b):
         field.add_sqrt(d * square, root * r)
 
 
+def _add_heptagon(field, twice_sin, twice_cos):
+    """The sine and the cosine of pi/7 in a field that holds them, and with them sqrt(7),
+    which is 8 sin(pi/7) sin(2 pi/7) sin(3 pi/7)."""
+    s, c = twice_sin / 2, twice_cos / 2
+    field.constants = {"sin(pi/7)": s, "cos(pi/7)": c}
+    root = 8 * s * (2 * s * c) * (3 * s - 4 * s * s * s)
+    for square, r in field._sqrt_table[:]:
+        field.add_sqrt(7 * square, root * r)
+
+
 FIELDS = _make_fields()
 
 
 # ----------------------------------------------------------------------------
 # Expressions:  expr := term (('+'|'-') term)* ; term := factor (('*'|'/') factor)* ;
-# factor := ('+'|'-') factor | number | 'sqrt' '(' expr ')' | '(' expr ')' ;
+# factor := ('+'|'-') factor | number | 'sqrt' '(' expr ')' | '(' expr ')' | 'sin(pi/7)' | 'cos(pi/7)' ;
 # number := digits ['.' digits] | '.' digits
 
-_TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?|\.\d+)|(sqrt)|([-+*/()]))", re.ASCII)
+_TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?|\.\d+)|(sqrt)|([-+*/()])|((?:sin|cos)\(pi/7\)))", re.ASCII)
 
 
 def _tokenize(text):
@@ -525,8 +580,8 @@ def _tokenize(text):
         m = _TOKEN.match(text, pos)
         if not m:
             raise ParseError("unexpected character in %r at position %d" % (text, pos))
-        num, fn, op = m.groups()
-        tokens.append(("num", num) if num else ("fn", fn) if fn else ("op", op))
+        num, fn, op, constant = m.groups()
+        tokens.append(("num", num) if num else ("fn", fn) if fn else ("op", op) if op else ("const", constant))
         pos = m.end()
     if not tokens:
         raise ParseError("empty number")
@@ -535,7 +590,7 @@ def _tokenize(text):
 
 def parse(text):
     """Syntax tree of a number string: ('num', Fraction) | ('neg', t) |
-    ('+'|'-'|'*'|'/', a, b) | ('sqrt', t)."""
+    ('+'|'-'|'*'|'/', a, b) | ('sqrt', t) | ('const', 'sin(pi/7)' or 'cos(pi/7)')."""
     tokens = _tokenize(text)
     pos = 0
 
@@ -575,6 +630,9 @@ def parse(text):
         if tok[0] == "num":
             take()
             return ("num", Fraction(tok[1]))
+        if tok[0] == "const":
+            take()
+            return tok
         if tok[0] == "fn":
             take()
             take("op", "(")
@@ -594,7 +652,7 @@ def parse(text):
     return tree
 
 
-def _walk(tree, num, neg, sqrt, operate):
+def _walk(tree, num, neg, sqrt, operate, constant):
     """The value of a syntax tree. A sum or a product of many terms leans to the
     left: its terms are taken in a loop, so that only nesting recurses."""
 
@@ -603,7 +661,7 @@ def _walk(tree, num, neg, sqrt, operate):
         while t[0] in ("+", "-", "*", "/"):
             chain.append(t)
             t = t[1]
-        v = num(t[1]) if t[0] == "num" else neg(ev(t[1])) if t[0] == "neg" else sqrt(ev(t[1]))
+        v = num(t[1]) if t[0] == "num" else neg(ev(t[1])) if t[0] == "neg" else constant(t[1]) if t[0] == "const" else sqrt(ev(t[1]))
         for op, _left, right in reversed(chain):
             v = operate(op, v, ev(right))
         return v
@@ -625,7 +683,12 @@ def evaluate(text, field):
             raise ZeroDivisionError("division by zero in %r" % text)
         return a / b
 
-    return _walk(parse(text) if isinstance(text, str) else text, field, lambda a: -a, field.sqrt, operate)
+    def constant(name):
+        if name not in field.constants:
+            raise NotInFieldError("%s is not in the field %s" % (name, field.name))
+        return field.constants[name]
+
+    return _walk(parse(text) if isinstance(text, str) else text, field, lambda a: -a, field.sqrt, operate, constant)
 
 
 def evaluate_square(text, field):
@@ -663,7 +726,7 @@ def keeps_its_value(text, exact):
         return float_sqrt(a) if root is None else root
 
     try:
-        v = float(_walk(parse(text), Fraction, lambda a: -a, sqrt, operate))
+        v = float(_walk(parse(text), Fraction, lambda a: -a, sqrt, operate, lambda name: float(FIELDS["Q(sin(pi/7))"].constants[name])))
     except (OverflowError, ValueError, ZeroDivisionError):
         return False
     return isfinite(v) and abs(v - exact) <= 1e-9 * max(1, abs(exact))
@@ -712,7 +775,8 @@ def enclose_expression(text, bits=64):
         p = (al / bl, al / bh, ah / bl, ah / bh)
         return min(p), max(p)
 
-    return _walk(parse(text) if isinstance(text, str) else text, lambda q: (q, q), lambda a: (-a[1], -a[0]), sqrt, operate)
+    return _walk(parse(text) if isinstance(text, str) else text, lambda q: (q, q), lambda a: (-a[1], -a[0]), sqrt, operate,
+                 lambda name: FIELDS["Q(sin(pi/7))"].constants[name].enclose(bits))
 
 
 _PUBLISHED = re.compile(r"(\d+)(?:\.(\d+))?(\+?)", re.ASCII)

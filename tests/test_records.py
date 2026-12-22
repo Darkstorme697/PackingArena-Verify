@@ -183,10 +183,10 @@ class Mutations(unittest.TestCase):
         self.assertEqual(compare_values("sqrt(8)", "2*sqrt(2)"), 0)
         self.assertEqual(compare_values("sqrt(8)+0." + "0" * 80 + "1", "2*sqrt(2)"), 1)
         self.assertEqual(compare_values("sqrt(6)/sqrt(3)", "sqrt(2)"), 0)
-        self.assertEqual(compare_values("sqrt(7)+sqrt(2)", "4.06"), -1)  # sqrt(7) is in no field
-        self.assertEqual(compare_values("sqrt(7)", "sqrt(28)/2"), 0)  # but its square is
-        self.assertEqual(compare_values("1+sqrt(7)", "1+sqrt(28)/2"), None)
-        self.assertEqual(compare_values("-sqrt(7)", "sqrt(7)"), -1)
+        self.assertEqual(compare_values("sqrt(11)+sqrt(2)", "4.74"), -1)  # sqrt(11) is in no field
+        self.assertEqual(compare_values("sqrt(11)", "sqrt(44)/2"), 0)  # but its square is
+        self.assertEqual(compare_values("1+sqrt(11)", "1+sqrt(44)/2"), None)
+        self.assertEqual(compare_values("-sqrt(11)", "sqrt(11)"), -1)
 
 
 class Submissions(unittest.TestCase):
