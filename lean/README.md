@@ -54,4 +54,6 @@ The verdict is the one of `lake comparator`, which comes with Lean for this use.
 proof is compiled in a sandbox, then accepted only if it proves this statement, uses
 no axiom but `propext`, `Quot.sound` and `Classical.choice` (so no `sorry` and no
 `native_decide`), and is accepted by the kernel of Lean and by the other checkers that
-come with it. Linux and `bubblewrap` are needed.
+come with it. Linux and `bubblewrap` are needed. With `--mathlib PROJECT`, Mathlib is
+taken from a built copy of this folder, kept outside your home folder, which the
+sandbox hides.

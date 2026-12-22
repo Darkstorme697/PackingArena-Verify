@@ -37,7 +37,7 @@ jobs:
         run: |
           folder=$(mktemp -d)
           python ../tools/check_lean_statements.py write "$folder"
-          lake env lean -o "$folder/All.olean" "$folder/All.lean" > "$folder/all.txt"
+          lake env lean --root="$folder" -o "$folder/All.olean" "$folder/All.lean" > "$folder/all.txt"
           LEAN_PATH="$(lake env printenv LEAN_PATH):$folder" lean Readback.lean > "$folder/read.txt"
           python ../tools/check_lean_statements.py compare "$folder/read.txt"
 
@@ -58,5 +58,10 @@ jobs:
         run: |
           sudo apt-get install -y bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # The sandbox hides the home folders: Mathlib goes elsewhere.
+      - name: Mathlib where the sandbox sees it
+        run: |
+          sudo install -d -o "$USER" /opt/mathlib
+          mv lean/.lake /opt/mathlib/.lake
       - name: A real proof is accepted, the fakes are refused
-        run: python tests/lean/check_judge.py --mathlib lean
+        run: python tests/lean/check_judge.py --mathlib /opt/mathlib

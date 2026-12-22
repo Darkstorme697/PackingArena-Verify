@@ -126,6 +126,12 @@ class Judge(unittest.TestCase):
                 path.write_bytes(data)
                 self.assertIs(judge_lean.judge(FAMILIES["squinsqu"], 5, "optimal", "2", path)[0], False)
 
+    def test_mathlib_must_be_where_the_sandbox_sees_it(self):
+        with self.assertRaisesRegex(judge_lean.CannotJudge, "hides the home folder"):
+            judge_lean.packages_of(Path.home() / "lean", sandbox=True)
+        with self.assertRaisesRegex(judge_lean.CannotJudge, "not a built project"):
+            judge_lean.packages_of(Path.home() / "no such project")
+
 
 if __name__ == "__main__":
     unittest.main()

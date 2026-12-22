@@ -79,11 +79,13 @@ def prepare(folder, family, n, kind, value, proof):
     (folder / "comparator.json").write_text(json.dumps(config, indent=1), encoding="utf-8")
 
 
-def packages_of(project):
+def packages_of(project, sandbox=False):
     """For Lake: take Mathlib and the rest from a project where they are already built,
     in the versions of our manifest, instead of downloading them for every proof."""
     manifest = json.loads((ROOT / "lean" / "lake-manifest.json").read_text(encoding="utf-8"))
     folder = Path(project).resolve() / ".lake" / "packages"
+    if sandbox and folder.is_relative_to(Path.home().resolve()):
+        raise CannotJudge("the sandbox hides the home folder: put %s elsewhere" % project)
     packages = [{"type": "path", "dir": str(folder / p["name"]), **{k: p[k] for k in ("name", "scope", "inherited", "configFile")}}
                 for p in manifest["packages"]]
     missing = [p["dir"] for p in packages if not os.path.isdir(p["dir"])]
@@ -151,7 +153,7 @@ def judge(family, n, kind, value, path, seconds=3600, sandbox=True, project=None
         prepare(folder, family, n, kind, value, proof)
         if project:
             (folder / ".lake").mkdir()
-            (folder / ".lake" / "package-overrides.json").write_text(json.dumps(packages_of(project)), encoding="utf-8")
+            (folder / ".lake" / "package-overrides.json").write_text(json.dumps(packages_of(project, sandbox)), encoding="utf-8")
         report = run(folder, seconds, sandbox)
     if report is None:
         return False, "the check took more than %d minutes" % (seconds // 60), ""
@@ -166,7 +168,7 @@ def main(argv=None):
     parser.add_argument("proof")
     parser.add_argument("--value", help="by default, the value of the record")
     parser.add_argument("--seconds", type=int, default=3600)
-    parser.add_argument("--mathlib", metavar="PROJECT", help="a built copy of lean/, whose Mathlib is used instead of a new download")
+    parser.add_argument("--mathlib", metavar="PROJECT", help="a built copy of lean/, outside your home folder, whose Mathlib is used instead of a new download")
     parser.add_argument("--no-sandbox", action="store_true", help="only for a proof you wrote yourself")
     args = parser.parse_args(argv)
     known = lean.families()
