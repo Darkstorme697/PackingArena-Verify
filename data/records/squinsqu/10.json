@@ -18,7 +18,29 @@
     },
     "sources": [
       {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "side": "3+sqrt(2)/2",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "1/2", "y": "1/2"},
+        {"x": "3/2+sqrt(2)/2", "y": "1/2"},
+        {"x": "1/2", "y": "3/2+sqrt(2)/2"},
+        {"x": "3/2+sqrt(2)/2", "y": "3/2+sqrt(2)/2"},
+        {"x": "1+sqrt(2)/4", "y": "1+sqrt(2)/4", "turn": "sqrt(2)-1"},
+        {"x": "5/2+sqrt(2)/2", "y": "1/2"},
+        {"x": "5/2+sqrt(2)/2", "y": "3/2"},
+        {"x": "1/2", "y": "5/2+sqrt(2)/2"},
+        {"x": "3/2", "y": "5/2+sqrt(2)/2"},
+        {"x": "5/2+sqrt(2)/2", "y": "5/2+sqrt(2)/2"}
+      ],
+      "credit": {
+        "name": "Yanis Gomes",
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-3", "license": "CC BY 4.0"}
+        ]
+      }
+    }
   },
   "history": [],
   "credits": {
