@@ -1,0 +1,62 @@
+name: lean
+
+# The Lean side: the definitions and their checks, the statement of every record
+# read back by Lean, and the judge tried on a real proof and on fakes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - "tests/lean/**"
+      - "packing_verify/lean.py"
+      - "packing_verify/numbers.py"
+      - "tools/judge_lean.py"
+      - "tools/check_lean_statements.py"
+      - ".github/workflows/lean.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  statements:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Installs Lean, downloads the compiled Mathlib, builds Definitions and Checks.
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build-args: "Definitions Checks"
+      - name: Lean reads every statement as the data says
+        working-directory: lean
+        run: |
+          folder=$(mktemp -d)
+          python ../tools/check_lean_statements.py write "$folder"
+          lake env lean -o "$folder/All.olean" "$folder/All.lean" > "$folder/all.txt"
+          LEAN_PATH="$(lake env printenv LEAN_PATH):$folder" lean Readback.lean > "$folder/read.txt"
+          python ../tools/check_lean_statements.py compare "$folder/read.txt"
+
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build-args: "Definitions"
+      # The sandbox needs user namespaces, which Ubuntu 24.04 keeps from ordinary programs.
+      - name: Sandbox
+        run: |
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: A real proof is accepted, the fakes are refused
+        run: python tests/lean/check_judge.py --mathlib lean
