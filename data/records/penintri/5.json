@@ -9,10 +9,14 @@
     "value": "5.558094013584",
     "published": "5.55809+",
     "found": {
-      "name": "Jonathan Viquerat",
-      "date": "2026-05"
+      "name": "Timo Berthold et al.",
+      "date": "2026-04-16",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m5/n5"}
+      ]
     },
     "sources": [
+      {"name": "Berthold et al.", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m5/n5", "accessed": "2026-12-23"},
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintri/", "accessed": "2026-12-22"}
     ],
     "certificate": {

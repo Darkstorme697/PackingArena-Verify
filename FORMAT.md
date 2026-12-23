@@ -227,7 +227,7 @@ two cannot be told apart, a person decides:
 
 | outcome       | when                                                                               | effect                                       |
 |---------------|------------------------------------------------------------------------------------|----------------------------------------------|
-| `record`      | the side is smaller than the best value                                            | a new best entry, credited to the depositor  |
+| `record`      | the side is smaller than the best value, by however little (10⁻⁹ covers the last decimals of the coordinates); when only digits D+ are known, it is below D | a new best entry, credited to the depositor  |
 | `coordinates` | same value, and the record has no certificate, or one whose side is larger by more than 10⁻⁹ | the certificate is added or replaced, and a value that is not exact becomes its side; who found the packing does not change |
 | `known`       | same value, and a certificate on file that it does not improve                     | none: a case shows one arrangement, and the site refuses this one |
 | `worse`       | none of these                                                                      | none: the site refuses it                    |

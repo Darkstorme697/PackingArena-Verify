@@ -8,7 +8,7 @@ from fractions import Fraction
 from . import certificates
 from .numbers import UndecidedError, parse, parse_published
 from .records import (ROUNDED_CERTIFICATE_GAP, Report, _tree, certificate_side, check_case, check_keys, check_link, check_lower_bound, check_submission,
-                      compare_values, is_exact, is_truncated, known_digits, proved_value, side_against, value_interval)
+                      compare_values, is_exact, is_truncated, proved_value, side_against, value_interval)
 
 CONTRIBUTION_FORMAT = "packing-arena-contribution-1"
 KINDS = ("optimality", "lower_bound")
@@ -57,10 +57,10 @@ def outcome(submission, record):
     "coordinates"  same value, and the record has no coordinates, or less precise ones;
     "known"        same value, and nothing new;
     "worse"        none of these.
-    Sides that differ by less than ROUNDED_CERTIFICATE_GAP are the same value, and by less
-    than FINER the same coordinates: whoever copies the packing of somebody else and
-    gains a last digit gets no credit. When a source gives the first digits only, every side
-    that has these digits is the same value: the person who found it may have had it."""
+    Smaller is smaller, by however little: FINER only covers the last decimals of coordinates
+    that are written with twelve of them, so that copying a packing never earns its record.
+    Without coordinates, only the digits D+ of the source are known: a side below D is smaller
+    than all that they can mean, and one that has these digits is the same value."""
     rep, _side = check_submission(submission)
     if not rep.ok:
         raise ValueError("invalid submission: " + "; ".join(rep.errors))
@@ -73,21 +73,17 @@ def outcome(submission, record):
         raise UndecidedError("the side cannot be told from the value %s" % best["value"])
     if against == "above":
         return "worse"
-    digits = known_digits(best)
-    if digits:
-        better = compare_values(side, ("num", parse_published(digits)[0])) == -1
-    else:
-        better = against == "below" and _shorter(side, parse(best["value"]))
+    better = against == "below" and (is_truncated(best["value"]) or _shorter(side, parse(best["value"]), FINER))
     smaller = "record" if better else "coordinates"
     if "certificate" not in best:
         return smaller
     first = certificate_side(best["certificate"])
-    if _shorter(side, first):
+    if _shorter(side, first, FINER):
         return smaller
     if _shorter(first, side):
         return "worse"
     exact = against == "exact" and side_against(first, best["value"]) != "exact"
-    return "coordinates" if exact or _shorter(side, first, FINER) else "known"
+    return "coordinates" if exact else "known"
 
 
 def useless_from(record):

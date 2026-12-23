@@ -40,7 +40,7 @@
       "container": "square",
       "logo_n": 5,
       "logo_reason": "Smallest n from 5 to 15; no optimality proof is known in that range.",
-      "links": {"friedman": "https://erich-friedman.github.io/packing/peninsqu/", "minmax": "https://minmaxarena.com/en/problems/pentagons-in-square"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/peninsqu/", "minmax": "https://minmaxarena.com/en/problems/pentagons-in-square", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l4/m5"}
     },
     {
       "id": "taninsqu",
@@ -132,14 +132,14 @@
       "piece": "pentagon",
       "container": "triangle",
       "logo_n": 6,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/penintri/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/penintri/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m5"}
     },
     {
       "id": "hexintri",
       "piece": "hexagon",
       "container": "triangle",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/hexintri/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexintri/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m6"}
     },
     {
       "id": "octintri",
@@ -188,7 +188,7 @@
       "piece": "hexagon",
       "container": "square",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/hexinsqu/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexinsqu/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l4/m6"}
     },
     {
       "id": "octinsqu",
@@ -209,28 +209,28 @@
       "piece": "triangle",
       "container": "pentagon",
       "logo_n": 6,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/triinpen/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triinpen/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l5/m3"}
     },
     {
       "id": "squinpen",
       "piece": "square",
       "container": "pentagon",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/squinpen/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squinpen/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l5/m4"}
     },
     {
       "id": "peninpen",
       "piece": "pentagon",
       "container": "pentagon",
       "logo_n": 6,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/peninpen/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/peninpen/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l5/m5"}
     },
     {
       "id": "hexinpen",
       "piece": "hexagon",
       "container": "pentagon",
       "logo_n": 7,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/hexinpen/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/hexinpen/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l5/m6"}
     },
     {
       "id": "octinpen",
@@ -272,21 +272,21 @@
       "piece": "triangle",
       "container": "hexagon",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/triinhex/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/triinhex/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l6/m3"}
     },
     {
       "id": "squinhex",
       "piece": "square",
       "container": "hexagon",
       "logo_n": 7,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/squinhex/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/squinhex/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l6/m4"}
     },
     {
       "id": "peninhex",
       "piece": "pentagon",
       "container": "hexagon",
       "logo_n": 7,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/peninhex/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/peninhex/", "berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l6/m5"}
     },
     {
       "id": "hexinhex",
@@ -328,7 +328,7 @@
       "piece": "circle",
       "container": "octagon",
       "logo_n": 8,
-      "links": {"packomania": "https://www.packomania.com/coc/coc.html"}
+      "links": {"packomania": "https://www.packomania.com/coc/coc.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-regular-polygons"}
     },
     {
       "id": "triinoct",
@@ -454,7 +454,7 @@
       "piece": "circle",
       "container": "domino",
       "logo_n": 8,
-      "links": {"packomania": "https://www.packomania.com/crc_500/crc.html"}
+      "links": {"packomania": "https://www.packomania.com/crc_500/crc.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-rectangle"}
     },
     {
       "id": "triindom",
@@ -601,7 +601,7 @@
       "piece": "heptagon",
       "container": "triangle",
       "logo_n": 6,
-      "links": {}
+      "links": {"berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m7"}
     },
     {
       "id": "tintri",
@@ -622,7 +622,7 @@
       "piece": "heptagon",
       "container": "square",
       "logo_n": 8,
-      "links": {}
+      "links": {"berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l4/m7"}
     },
     {
       "id": "tinsqu",
@@ -643,7 +643,7 @@
       "piece": "heptagon",
       "container": "pentagon",
       "logo_n": 5,
-      "links": {}
+      "links": {"berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l5/m7"}
     },
     {
       "id": "tinpen",
@@ -664,7 +664,7 @@
       "piece": "heptagon",
       "container": "hexagon",
       "logo_n": 7,
-      "links": {}
+      "links": {"berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l6/m7"}
     },
     {
       "id": "tinhex",
@@ -685,42 +685,42 @@
       "piece": "circle",
       "container": "heptagon",
       "logo_n": 7,
-      "links": {}
+      "links": {"packomania": "https://www.packomania.com/chp/chp.html"}
     },
     {
       "id": "triinhep",
       "piece": "triangle",
       "container": "heptagon",
       "logo_n": 7,
-      "links": {}
+      "links": {"berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l7/m3"}
     },
     {
       "id": "squinhep",
       "piece": "square",
       "container": "heptagon",
       "logo_n": 5,
-      "links": {}
+      "links": {"berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l7/m4"}
     },
     {
       "id": "peninhep",
       "piece": "pentagon",
       "container": "heptagon",
       "logo_n": 7,
-      "links": {}
+      "links": {"berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l7/m5"}
     },
     {
       "id": "hexinhep",
       "piece": "hexagon",
       "container": "heptagon",
       "logo_n": 7,
-      "links": {}
+      "links": {"berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l7/m6"}
     },
     {
       "id": "hepinhep",
       "piece": "heptagon",
       "container": "heptagon",
       "logo_n": 8,
-      "links": {}
+      "links": {"berthold": "https://github.com/DominikKamp/Packing/tree/main/polygon/l7/m7"}
     },
     {
       "id": "octinhep",
@@ -867,7 +867,7 @@
       "piece": "square",
       "container": "t-tetromino",
       "logo_n": 8,
-      "links": {}
+      "links": {"mathmagic": "https://erich-friedman.github.io/mathmagic/0915.html"}
     },
     {
       "id": "penint",

@@ -47,9 +47,9 @@ sys.path.insert(0, str(ROOT))
 from packing_verify import certificates  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
-from packing_verify.numbers import parse, parse_published  # noqa: E402
+from packing_verify.numbers import parse  # noqa: E402
 from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, ROUNDED_CERTIFICATE_GAP, _tree, certificate_side,  # noqa: E402
-                                    check_record, check_submission, compare_values, dumps, fills, is_exact, is_name, is_truncated, known_digits, link_host,
+                                    check_record, check_submission, compare_values, dumps, fills, is_exact, is_name, known_digits, link_host,
                                     proved_value, record_path, side_against)
 
 
@@ -131,10 +131,6 @@ def merge_packing(record, deposit):
     credit = {"name": name, "sources": [deposit_source(deposit)]}
 
     if result == "record":
-        if is_truncated(best["value"]):
-            lower, upper = parse_published(best["value"])
-            if compare_values(_tree("+", certificate_side(deposit["payload"]["certificate"]), ("num", upper - lower)), ("num", lower)) == 1:
-                raise Unclear("below %s by less than its last digit, which the source may have rounded" % best["value"])
         if "proved" in best:
             raise Unclear("better than %s, proved optimal by %s: one of the two is wrong" % (best["value"], best["proved"]["name"]))
         entry = best_entry(deposit, name)

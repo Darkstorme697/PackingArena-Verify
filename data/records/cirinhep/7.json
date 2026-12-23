@@ -8,11 +8,11 @@
   "best": {
     "value": "2.81353627295",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12-22"
+      "name": "Eckard Specht",
+      "date": "2020-12-01"
     },
     "sources": [
-      {"name": "Packing Arena", "license": "CC BY 4.0"}
+      {"name": "Packomania", "url": "https://www.packomania.com/chp/chp.html", "accessed": "2026-12-23"}
     ],
     "certificate": {
       "field": "Q(sin(pi/7))",
@@ -25,7 +25,8 @@
         {"x": "-0.80594218441404", "y": "1.73881981072764"},
         {"x": "2.02831746043757", "y": "-0.25291630112824"},
         {"x": "-1.06689732486341", "y": "-1.74349318148698"}
-      ]
+      ],
+      "credit": {"name": "Yanis Gomes"}
     }
   },
   "credits": {

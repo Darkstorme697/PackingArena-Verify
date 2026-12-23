@@ -9,10 +9,14 @@
     "value": "5*sqrt(3)",
     "published": "8.660+",
     "found": {
-      "name": "Jonathan Viquerat",
-      "date": "2026-04"
+      "name": "Timo Berthold et al.",
+      "date": "2026-04-16",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l4/m6/n23"}
+      ]
     },
     "sources": [
+      {"name": "Berthold et al.", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l4/m6/n23", "accessed": "2026-12-23"},
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinsqu/", "accessed": "2026-12-22"}
     ],
     "certificate": {

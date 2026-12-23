@@ -8,11 +8,14 @@
   "best": {
     "value": "1",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12-22"
+      "name": "Timo Berthold et al.",
+      "date": "2026-04-16",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l7/m3/n7"}
+      ]
     },
     "sources": [
-      {"name": "Packing Arena", "license": "CC BY 4.0"}
+      {"name": "Berthold et al.", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l7/m3/n7", "accessed": "2026-12-23"}
     ],
     "certificate": {
       "field": "Q(sqrt3,sin(pi/7))",
@@ -25,7 +28,8 @@
         {"x": "(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-sin(pi/7))", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-cos(pi/7))", "turn": "(sin(pi/7))/(1+(cos(pi/7)))", "quarter": 3},
         {"x": "(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(sin(pi/7)-4*sin(pi/7)*cos(pi/7)*cos(pi/7))", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(1/2+cos(pi/7)-2*cos(pi/7)*cos(pi/7))", "turn": "-(-1/2-cos(pi/7)+2*cos(pi/7)*cos(pi/7))/(1+(-sin(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)))"},
         {"x": "(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-2*sin(pi/7)*cos(pi/7))", "y": "-(cos(pi/7)/(2*sin(pi/7))-sqrt(3)/6)*(-1+2*cos(pi/7)*cos(pi/7))", "turn": "(-1+2*cos(pi/7)*cos(pi/7))/(1+(2*sin(pi/7)*cos(pi/7)))"}
-      ]
+      ],
+      "credit": {"name": "Yanis Gomes"}
     }
   },
   "credits": {

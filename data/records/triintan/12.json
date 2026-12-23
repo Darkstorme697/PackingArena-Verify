@@ -8,13 +8,12 @@
   "best": {
     "value": "3.624819764351",
     "found": {
-      "name": "Joshua Wolk",
-      "date": "2026-09"
+      "name": "Yanis Gomes",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triintan/", "accessed": "2026-12-22"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triintan/", "accessed": "2026-12-23"}
     ],
-    "note": "Published as 3.62482+; no packing checked here has these digits.",
     "certificate": {
       "field": "Q(sqrt3)",
       "side": "3.624819764351",
@@ -31,9 +30,9 @@
         {"x": "1.16617970698154", "y": "0.91408026800175", "turn": "0.043332094947737"},
         {"x": "2.25064564759731", "y": "0.55767753582522", "turn": "-0.131652497587396", "quarter": 2},
         {"x": "1.60121640223595", "y": "0.28867513459482", "quarter": 1}
-      ],
-      "credit": {"name": "Yanis Gomes"}
-    }
+      ]
+    },
+    "published": "3.62481+"
   },
   "credits": {
     "first_lean_proof": null,

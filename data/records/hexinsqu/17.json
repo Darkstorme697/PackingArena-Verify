@@ -9,10 +9,14 @@
     "value": "7.603836709943",
     "published": "7.60383+",
     "found": {
-      "name": "Maksymilian Jankowski",
-      "date": "2026-04"
+      "name": "Timo Berthold et al.",
+      "date": "2026-04-16",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l4/m6/n17"}
+      ]
     },
     "sources": [
+      {"name": "Berthold et al.", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l4/m6/n17", "accessed": "2026-12-23"},
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinsqu/", "accessed": "2026-12-22"}
     ],
     "certificate": {

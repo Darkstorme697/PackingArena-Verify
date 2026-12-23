@@ -8,11 +8,11 @@
   "best": {
     "value": "1.845177968645",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12-22"
+      "name": "Maurizio Morandi",
+      "date": "2015-09"
     },
     "sources": [
-      {"name": "Packing Arena", "license": "CC BY 4.0"}
+      {"name": "Math Magic", "url": "https://erich-friedman.github.io/mathmagic/0915.html", "accessed": "2026-12-23"}
     ],
     "certificate": {
       "field": "Q",
@@ -26,7 +26,8 @@
         {"x": "0.23025264813843", "y": "0.41649811431005", "turn": "-0.00457761722259", "quarter": 2},
         {"x": "-1.19873135455455", "y": "0.21548220313557", "turn": "-0.41421355600777"},
         {"x": "2.22830725597521", "y": "-0.37435310677101", "turn": "-0.039412057463732", "quarter": 1}
-      ]
+      ],
+      "credit": {"name": "Yanis Gomes"}
     }
   },
   "credits": {

@@ -9,8 +9,11 @@
     "value": "5.623900480721",
     "published": "5.62390+",
     "found": {
-      "name": "Alex Kravatsky et al.",
-      "date": "2026-02"
+      "name": "Alexey Kravatskiy et al.",
+      "date": "2026-02",
+      "sources": [
+        {"name": "arXiv", "url": "https://arxiv.org/abs/2602.10233"}
+      ]
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinhex/", "accessed": "2026-12-22"}

@@ -9,10 +9,14 @@
     "value": "10.288572724938",
     "published": "10.28857+",
     "found": {
-      "name": "Bhavithran Ananthan",
-      "date": "2026-07"
+      "name": "Timo Berthold et al.",
+      "date": "2026-04-16",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m6/n13"}
+      ]
     },
     "sources": [
+      {"name": "Berthold et al.", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m6/n13", "accessed": "2026-12-23"},
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexintri/", "accessed": "2026-12-22"}
     ],
     "certificate": {

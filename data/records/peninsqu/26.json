@@ -9,10 +9,17 @@
     "value": "7.573449379068",
     "published": "7.57344+",
     "found": {
-      "name": "Beppe Björkland",
-      "date": "2026-10"
+      "name": "zzzcy",
+      "date": "2026-10-04"
     },
     "sources": [
+      {
+        "name": "MinMax Arena",
+        "url": "https://minmaxarena.com/en/problems/pentagons-in-square/p86-n26-v1",
+        "id": "p86-n26-v1",
+        "license": "CC BY 4.0",
+        "accessed": "2026-12-23"
+      },
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninsqu/", "accessed": "2026-12-21"}
     ],
     "certificate": {

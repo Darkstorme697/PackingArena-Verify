@@ -45,19 +45,21 @@ MAX_PAGE = 5 * 10**6  # bytes
 MAX_LINES, MAX_LINE = 300, 200  # an issue holds 65,536 characters
 FENCE = "```"
 
-# Looked at and left as they are: but for the first one, only the last digit differs, by one unit,
-# which is rounding. Another value or another name on the page comes out again.
+# Looked at: the same value was published before, there or elsewhere, by the person credited here.
+# Another value or another name on the page comes out again.
 SETTLED = {
-    ("linsqu", 28): ("8+5*sqrt(2)/4", "Yanis Gomes"),  # published by Joost de Winter one day before (MinMax Arena)
-    ("octindom", 37): ("10.60460+", "Yanis Gomes"),
-    ("octindom", 39): ("10.81843+", "Yanis Gomes"),
-    ("octindom", 44): ("11.40857+", "Yanis Gomes"),
-    ("squindom", 37): ("4.71566+", "Yanis Gomes"),
+    ("cirinhex", 22): ("5.95174+", "Beppe Björkland"),  # Packomania, 2020
+    ("cirintan", 16): ("11.89198+", "Joshua Wolk"),  # the same page, 2006, and Packomania
+    ("linoct", 3): ("10*(3-2*sqrt(2))", "Aapo Lipponen"),
+    ("linoct", 4): ("3*(2-sqrt(2))", "Aapo Lipponen"),
+    ("linsqu", 28): ("8+5*sqrt(2)/4", "Yanis Gomes"),  # MinMax Arena, one day before
+    ("octinsqu", 21): ("11.47891+", "Yanis Gomes"),  # the name was lost when the page was put right
+    ("octinsqu", 22): ("11.63403+", "Joshua Wolk"),  # the same
+    ("octintri", 14): ("14.23921+", "Aristotle Papowitz"),  # the same
+    ("octintri", 17): ("16.06191+", "Bhavithran Ananthan"),  # the same
+    ("peninsqu", 26): ("7.57344+", "Beppe Björkland"),  # MinMax Arena
     ("squinl", 19): ("2.89552+", "Yanis Gomes"),
-    ("triindom", 35): ("61/12-5*sqrt(3)/4", "Yanis Gomes"),
-    ("triindom", 40): ("3.13894+", "Yanis Gomes"),
-    ("triintan", 12): ("3.62481+", "Yanis Gomes"),
-    ("triintan", 48): ("6.78173+", "Yanis Gomes"),
+    ("triinpen", 13): ("2.017+", "Timo Berthold et al."),  # 2.01780 in their data
 }
 
 
@@ -126,7 +128,8 @@ def compare(family, n, columns, record):
     if v < low - max(SAME, high - low):
         return [where + "proved optimal at %s by %s, but ours is %s" % (text, who(proved), ours)] if prover else []
     out = []
-    if v >= low - SAME and finder and not same_person(finder, owner.get("name", "")):
+    # A finder with a link to their own work was looked at as well.
+    if v >= low - SAME and finder and not same_person(finder, owner.get("name", "")) and not owner.get("sources"):
         out.append(where + "same value %s, found by %s there and by %s here" % (text, who(found), who(owner)))
     if prover and "proved" not in best and not best.get("fills"):
         out.append(where + "proof by %s for %s" % (who(proved), text))

@@ -74,6 +74,11 @@ records go as far as the sources do.
   [Packomania](https://www.packomania.com/) (Eckard Specht), which also gives the
   same values for circles in a circle, a square, a pentagon, a hexagon and a tan.
   Only facts are taken (values, names, dates); no picture.
+* For regular polygons of 3 to 7 sides in one another, the
+  [public data](https://github.com/DominikKamp/Packing) of T. Berthold, D. Kamp, G. Mexi, S. Pokutta
+  and I. Pólik, online since 2026-04-16; for one value, [Math Magic](https://erich-friedman.github.io/mathmagic/).
+* The credit goes to the person who first published the value, on whatever site; then to
+  whoever publishes a smaller one, by however little.
 * For squares in a square, recent proofs and the best lower bounds from
   [The Squares Project](https://squaremath.org) (Joshua Levy,
   [repository](https://github.com/jlevy/squares)), whose records are under CC BY 4.0.
@@ -82,7 +87,7 @@ records go as far as the sources do.
 * Certificates from [MinMax Arena](https://minmaxarena.com), published under
   CC BY 4.0, and the proofs it lists for dominoes, L-trominoes and tans in a square;
   each record cites its page.
-* Most coordinates were tightened here by computation on 2026-12-22, to about 10⁻¹², and
+* Most coordinates were tightened here by computation in December 2026, to about 10⁻¹⁰ or better, and
   replaced by exact ones where the contacts allow it. The `note` of a certificate says so when its
   coordinates come from somebody else.
 

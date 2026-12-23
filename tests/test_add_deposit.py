@@ -99,13 +99,15 @@ class AddDeposit(unittest.TestCase):
             self.assertEqual(new["best"]["certificate"]["credit"]["name"], "Ada")
             self.assertEqual(check_record(new).errors, [])
 
-    def test_the_finder_keeps_a_value_with_the_published_digits(self):
+    def test_a_side_below_the_coordinates_is_a_record_whatever_the_published_digits(self):
         rec = record("2.0004", scaled("2.0004")["payload"]["certificate"], "2.00+")
+        new, what = add_deposit.merge(rec, scaled("2.0003999"))
+        self.assertEqual((new["best"]["value"], new["best"].get("published"), new["best"]["found"]["name"]), ("2.0003999", None, "Ada"))
+        self.assertNotIn("credit", new["best"]["certificate"])
+        self.assertIn("was 2.0004", what)
         rec["best"]["proved"] = {"name": "Eve"}
-        new, what = add_deposit.merge(rec, scaled("2.0001"))
-        self.assertEqual((new["best"]["value"], new["best"]["published"], new["best"]["found"]["name"], new["best"]["certificate"]["credit"]["name"]),
-                         ("2.0001", "2.00+", "Bob", "Ada"))
-        self.assertIn("now 2.0001", what)
+        with self.assertRaisesRegex(add_deposit.Unclear, "proved optimal by Eve"):
+            add_deposit.merge(rec, scaled("2.0003999"))
 
     def test_refused(self):
         overlap = deposit()
@@ -138,15 +140,17 @@ class AddDeposit(unittest.TestCase):
             with self.assertRaisesRegex(add_deposit.Refused, why):
                 add_deposit.merge(rec, scaled(side))
 
-    def test_a_last_digit_gained_is_not_a_record(self):
-        # The same eight tans, in a square that was written a little too large.
-        rec = record("2.0000005", scaled("2.0000005")["payload"]["certificate"])
-        new, what = add_deposit.merge(rec, deposit())
-        self.assertEqual((new["best"]["value"], new["best"]["found"]["name"], new["best"]["certificate"]["credit"]["name"]), ("2", "Bob", "Ada"))
-        self.assertIn("now 2", what)
-        # Not even an exact value may be: here 2.00000049999994.
+    def test_smaller_is_smaller(self):
+        # The same eight tans, in a square that was written a little too large: that was for its finder to see.
+        for value, side in (("2.0000005", "2"), ("2.0000005", "2.0000004989"), ("2.000000002", "2")):
+            new, _ = add_deposit.merge(record(value, scaled(value)["payload"]["certificate"]), scaled(side))
+            self.assertEqual((new["best"]["value"], new["best"]["found"]["name"]), (side, "Ada"))
+        # Not the last decimals of the same coordinates.
+        with self.assertRaisesRegex(add_deposit.Refused, "on file"):
+            add_deposit.merge(record("2.000000001", scaled("2.000000001")["payload"]["certificate"]), deposit())
+        # An exact value as well: here 2.00000049999994.
         rec = record("sqrt(4000002)/1000")
-        self.assertEqual(add_deposit.merge(rec, deposit())[0]["best"]["value"], "2")
+        self.assertEqual(add_deposit.merge(rec, deposit())[0]["best"]["found"]["name"], "Ada")
         rec["best"]["proved"] = {"name": "Eve"}
         with self.assertRaisesRegex(add_deposit.Unclear, "proved optimal by Eve"):
             add_deposit.merge(rec, deposit())
@@ -161,17 +165,13 @@ class AddDeposit(unittest.TestCase):
             add_deposit.merge(rec, cut)
 
     def test_what_a_person_must_look_at(self):
-        # Just below a value that its source may have rounded up; below a value that is proved.
+        # Below a value that is proved; not just below the digits of a source, even by less than the last one.
         proved = record("2.1+")
         proved["best"]["proved"] = {"name": "Eve"}
-        for rec, why in ((record("2.05+"), None), (record("2.005+"), None), (record("2.01+", None), None), (proved, "proved optimal")):
-            if why:
-                with self.assertRaisesRegex(add_deposit.Unclear, why):
-                    add_deposit.merge(rec, deposit())
-            else:
-                self.assertEqual(add_deposit.merge(rec, deposit())[0]["best"]["found"]["name"], "Ada")
-        with self.assertRaisesRegex(add_deposit.Unclear, "may have rounded"):
-            add_deposit.merge(record("2.1+"), scaled("2.05"))
+        with self.assertRaisesRegex(add_deposit.Unclear, "proved optimal"):
+            add_deposit.merge(proved, deposit())
+        for value, side in (("2.05+", "2"), ("2.005+", "2"), ("2.1+", "2.05"), ("2.00001+", "2.000009999")):
+            self.assertEqual(add_deposit.merge(record(value), scaled(side))[0]["best"]["found"]["name"], "Ada")
 
     def test_a_deposit_that_is_there_already(self):
         for rec in (None, record("2.1+"), record("2")):

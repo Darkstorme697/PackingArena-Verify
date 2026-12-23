@@ -75,11 +75,18 @@ class Compare(unittest.TestCase):
 
     def test_settled(self):
         cell = "s = %s<br>Found by %s in December 2026."
-        rec = record("10.60461+", "Joshua Wolk")
-        self.assertEqual(lines(cell % ("10.60460+", "Yanis Gomes"), rec, 37, "octindom"), [])
-        self.assertEqual(len(lines(cell % ("10.60459+", "Yanis Gomes"), rec, 37, "octindom")), 1)
-        self.assertEqual(len(lines(cell % ("10.60460+", "Eve Hill"), rec, 37, "octindom")), 1)
-        self.assertEqual(len(lines(cell % ("10.60460+", "Yanis Gomes"), rec, 38, "octindom")), 1)
+        rec = record("5.95174+", "Eckard Specht")
+        self.assertEqual(lines(cell % ("5.95174+", "Beppe Björkland"), rec, 22, "cirinhex"), [])
+        self.assertEqual(len(lines(cell % ("5.95173+", "Beppe Björkland"), rec, 22, "cirinhex")), 1)
+        self.assertEqual(len(lines(cell % ("5.95174+", "Eve Hill"), rec, 22, "cirinhex")), 1)
+        self.assertEqual(len(lines(cell % ("5.95174+", "Beppe Björkland"), rec, 23, "cirinhex")), 1)
+
+    def test_a_finder_with_a_link_to_their_own_work(self):
+        rec = record("3.767766952967")
+        rec["best"]["found"]["sources"] = [{"name": "GitHub", "url": "https://github.com/ada/packings"}]
+        cell = "s = %s<br>Found by Eve Hill in December 2026."
+        self.assertEqual(lines(cell % "3.76776+", rec), [])
+        self.assertEqual(len(lines(cell % "3.76775+", rec)), 1)
 
     def test_what_cannot_be_read(self):
         good = "s = 3.5+<br>Found by Ada Low in May 2026."

@@ -9,14 +9,18 @@
     "value": "sqrt((40+8*sqrt(5))/3)-(3-sqrt(5))/2",
     "published": "4.01077+",
     "found": {
-      "name": "Ethan Riddle",
-      "date": "2026-05"
+      "name": "Timo Berthold et al.",
+      "date": "2026-04-16",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m5/n2"}
+      ]
     },
     "proved": {
       "name": "Nicolas Campailla",
       "date": "2026-05"
     },
     "sources": [
+      {"name": "Berthold et al.", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m5/n2", "accessed": "2026-12-23"},
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintri/", "accessed": "2026-12-22"}
     ],
     "certificate": {

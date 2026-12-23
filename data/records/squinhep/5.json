@@ -8,11 +8,14 @@
   "best": {
     "value": "1.491838869037",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12-22"
+      "name": "Timo Berthold et al.",
+      "date": "2026-04-16",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l7/m4/n5"}
+      ]
     },
     "sources": [
-      {"name": "Packing Arena", "license": "CC BY 4.0"}
+      {"name": "Berthold et al.", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l7/m4/n5", "accessed": "2026-12-23"}
     ],
     "certificate": {
       "field": "Q(sin(pi/7))",
@@ -23,7 +26,8 @@
         {"x": "0.50469788366083", "y": "-0.85308558665156", "turn": "0.312946523958044"},
         {"x": "-0.69298995866484", "y": "0.75017737590726", "turn": "0.312946523958044", "quarter": 1},
         {"x": "-0.02273368514961", "y": "-0.00190499197343", "turn": "0.312946523958044", "quarter": 2}
-      ]
+      ],
+      "credit": {"name": "Yanis Gomes"}
     }
   },
   "credits": {
