@@ -20,8 +20,10 @@ _LATIN = {ord(a): b for pairs in (
     "аaвbеeѕsіiјjкkмmнhоoрpсcтtуyхxԛqԝwһhӏlԁdгrпn",
     "ΑAΒBΕEΖZΗHΙIΚKΜMΝNΟOΡPΤTΥYΧX",  # Greek
     "αaβbγyεeηnιiκkνvοoρpτtυuχxωwϲc",
-    "ıiłlŁLøoØOđdĐDɑaɡgɩiᴏo",
+    "օoոnսuɑaɩi",
 ) for a, b in zip(pairs[::2], pairs[1::2], strict=True)}
+# "ł", "ø" or a small capital: the name of the character has the letter.
+_LETTER = re.compile(r"LATIN (?:(?:SMALL|CAPITAL) LETTER|LETTER SMALL CAPITAL) (?:DOTLESS |SCRIPT )?([A-Z])(?: WITH .+)?")
 # After it: "0" for "o", and "i", "1" or "|" for "l".
 _ALIKE = str.maketrans("0i1|", "olll")
 _AND = re.compile(r",| and | & | with | et al\b\.?")
@@ -30,8 +32,9 @@ _NAME = re.compile(r'"name": ("(?:[^"\\]|\\.)*")')
 
 def words(name):
     """The words of a name as they look, or the whole of it when it has no letter and no digit."""
-    text = unicodedata.normalize("NFKC", name).translate(_LATIN).casefold()
-    text = "".join(c for c in unicodedata.normalize("NFKD", text) if unicodedata.category(c)[0] not in "MC").translate(_ALIKE)
+    text = "".join(c for c in unicodedata.normalize("NFKD", name.translate(_LATIN)) if unicodedata.category(c)[0] not in "MC")
+    letters = (_LETTER.fullmatch(unicodedata.name(c, "")) for c in text)
+    text = "".join(m[1] if m else c for c, m in zip(text, letters, strict=True)).casefold().translate(_ALIKE)
     return re.findall(r"[^\W_]+", text.replace("rn", "m").replace("vv", "w")) or ["".join(text.split())]
 
 

@@ -312,7 +312,8 @@ class Names(unittest.TestCase):
 
     def test_the_name_of_somebody_else(self):
         for name in ("David Ellsworth", "  david ELLSWORTH", "Ellsworth David", "DavidEllsworth", "David-Ellsworth", "D\u00e1vid Ellsworth", "D\u0430vid \u0395llsw\u043erth",
-                     "David\u00a0Ellsworth", "David E11sworth", "David Ellsvvorth", "David Ellsworth (the real one)", "Li Wei", "Somewhere", "David Ellsworth, Li Wei"):
+                     "David\u00a0Ellsworth", "David E11sworth", "David Ellsvvorth", "Dav\u0131d E\u0142lsw\u00f8rth", "D\u1d00vid Ell\u017fworth",
+                     "\U0001d403avid Ellsworth", "David\u200d Ellsworth", "David Ellsworth (the real one)", "Li Wei", "Somewhere", "David Ellsworth, Li Wei"):
             status, said = self.publish(name)
             self.assertEqual(status, 3, name)
             self.assertTrue(said.startswith("nothing changed: name already credited: %s. If it is yours, " % name.strip()), said)
