@@ -6,6 +6,7 @@ from packing_verify.numbers import (
     FIELDS,
     NotInFieldError,
     ParseError,
+    compare,
     enclose_expression,
     evaluate,
     parse,
@@ -141,6 +142,18 @@ class Parsing(unittest.TestCase):
         lo, hi = enclose_expression("(3*sqrt(2)+sqrt(10)+2*sqrt(5+sqrt(5)))/8", 80)
         self.assertTrue(lo <= hi and hi - lo < Fraction(1, 10 ** 20))
         self.assertTrue(Fraction("1.59811") < lo < Fraction("1.59812"))
+
+    def test_enclosure_of_a_quotient_by_almost_nothing(self):
+        tiny = "1/1" + 25 * "0"
+        lo, hi = enclose_expression("6*(%s)/(sqrt(1/9)-1/3+%s)" % (tiny, tiny))
+        self.assertTrue(lo <= 6 <= hi and hi - lo < Fraction(1, 10 ** 9))
+        for zero in ("1/0", "1/(sqrt(2)-sqrt(2))"):
+            self.assertRaises(ZeroDivisionError, enclose_expression, zero)
+            self.assertIsNone(compare(zero, "1"))
+
+    def test_a_long_number_can_be_refused(self):
+        with self.assertRaises(NotInFieldError):
+            evaluate("sqrt(1/(%s*sqrt(2)+sin(pi/7)))" % ("7" * 1000), FIELDS["Q(sin72,sin(pi/7))"])
 
     def test_published(self):
         self.assertEqual(parse_published("7.78498+"), (Fraction("7.78498"), Fraction("7.78499")))

@@ -110,9 +110,10 @@ class Mutations(unittest.TestCase):
         self.assertEqual(check_record(rec).errors, ["best found: a credit is an object with a name, on one line and without hidden characters"])
 
     def test_exact_or_decimal(self):
-        for value in ("6", "27/8", "9929/2500", "2+5*sqrt(2)/4", "1/123456"):
+        for value in ("6", "27/8", "9929/2500", "2+5*sqrt(2)/4", "1/123456", "3000000/1000000", "2*sin(pi/7)/1000000", "1/0", "?"):
             self.assertTrue(is_exact(value), value)
-        for value in ("3.5", "1/0.126145484", "3.5+", "8444249301319681/281474976710656", "1 / 1234567"):
+        for value in ("3.5", "1/0.126145484", "3.5+", "8444249301319681/281474976710656", "1 / 1234567", "+3000001/1000000",
+                      "(3000001)/(1000000)", "3+1/1000000", "3000001/1000/1000", "3/(1000000/1000001)", "sqrt(1/4)/1000001"):
             self.assertFalse(is_exact(value), value)
 
     def test_a_value_is_positive(self):

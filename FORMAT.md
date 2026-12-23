@@ -161,7 +161,7 @@ An **entry**:
 A `value` is of one of three kinds, told apart by the way it is written:
 
 * **exact**: an expression without a decimal point (`"6"`, `"27/8"`, `"2+5*sqrt(2)/4"`), other
-  than a fraction whose denominator has more than six digits, which counts as a decimal. It
+  than one worth a fraction whose denominator has more than six digits, which counts as a decimal. It
   comes from the source, or from a certificate that reaches it exactly. The side of the
   certificate, if there is one, is equal to it, or larger by less than 10⁻⁶ when the
   coordinates are rounded. (The packing check itself has no tolerance.)

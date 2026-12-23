@@ -9,7 +9,7 @@ import unicodedata
 from fractions import Fraction
 
 from .numbers import (FIELDS, MAX_BITS, NotInFieldError, ParseError, enclose_expression, evaluate, evaluate_square, keeps_its_value, parse,
-                      parse_published)
+                      parse_published, rational)
 from .shapes import CONTAINERS, PIECES
 from .verify import MAX_PIECES, check_certificate
 
@@ -39,8 +39,6 @@ LINK = re.compile(r"https://((?:(?!xn--)[a-z0-9-]+\.)+(?!xn--)[a-z][a-z0-9-]+)(?
 # Joiners that some scripts and emoji need, and letters that show nothing.
 JOINERS = "\u200c\u200d"
 BLANKS = "\u115f\u1160\u2800\u3164\uffa0"
-
-LONG_FRACTION = re.compile(r"\d+ ?/ ?\d{7,}", re.ASCII)
 
 # Real bounds are far shorter. A long chain of roots that no field holds would
 # be enclosed at full precision for minutes.
@@ -75,7 +73,13 @@ def is_truncated(value):
 def is_exact(value):
     """Is it an exact form ("27/8", "3+sqrt(2)/2")? A decimal ("3.304764870963", "1/0.126145484") is the
     side of coordinates, close to the best one. So is a decimal written as a fraction of large integers."""
-    return isinstance(value, str) and "." not in value and not is_truncated(value) and not LONG_FRACTION.fullmatch(value)
+    if not isinstance(value, str) or "." in value or is_truncated(value):
+        return False
+    try:
+        fraction = rational(value)
+    except (ValueError, ArithmeticError):  # not a number: check_record says it
+        return True
+    return fraction is None or fraction.denominator < 10 ** 6
 
 
 def known_digits(entry):

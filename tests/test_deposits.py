@@ -125,7 +125,8 @@ class Outcome(unittest.TestCase):
         for value, cert, published in (("3", None, None), ("3.500+", None, None), ("2*sqrt(2)", None, None), ("3", ("3",), None),
                                        ("3", ("3.0000005",), None), ("3", ("3.0000000001",), None), ("2*sqrt(2)", ("2*sqrt(2)", "1", "Q(sqrt2)"), None),
                                        ("sqrt(8)", ("2*sqrt(2)", "1", "Q(sqrt2)"), None), ("sqrt(8)", ("2.828427124747",), None),
-                                       ("3.0005", ("3.0005",), "3.000+"), ("6.001/2", ("6.001", "2"), None)):
+                                       ("3.0005", ("3.0005",), "3.000+"), ("6.001/2", ("6.001", "2"), None),
+                                       ("3", ("3*({0})/(sqrt(1/9)-1/3+{0})".format("1/1" + 25 * "0"),), None)):
             rec = record(value, cert and certificate(*cert), published)
             self.assertTrue(check_record(rec).ok, check_record(rec).errors)
             limit = useless_from(rec)

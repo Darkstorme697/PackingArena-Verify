@@ -216,7 +216,7 @@ class Field:
             r = self._sqrt_in_subfield(x / square)
             if r is not None:
                 return root * r
-        raise NotInFieldError("sqrt(%s) is not in the field %s" % (x, self.name))
+        raise NotInFieldError("a square root is not in the field %s" % self.name)  # Python may refuse to print x
 
     def _sqrt_in_subfield(self, y):
         """The root of y > 0 when it is rational, or p + q*sqrt(d) with sqrt(d) in the table."""
@@ -711,6 +711,17 @@ def evaluate_square(text, field):
     return square(parse(text) if isinstance(text, str) else text)
 
 
+def rational(text):
+    """The value of a number string as a Fraction, or None when a root or a constant is not rational."""
+
+    def operate(kind, a, b):
+        if a is None or b is None:
+            return None
+        return a + b if kind == "+" else a - b if kind == "-" else a * b if kind == "*" else a / b
+
+    return _walk(parse(text), Fraction, lambda a: None if a is None else -a, lambda a: None if a is None else _rational_sqrt(a), operate, lambda name: None)
+
+
 def keeps_its_value(text, exact, scale=1.0):
     """Is a number string still worth its exact value (a float) as a browser computes
     it to show and draw it: exactly while it is rational, in double precision after an
@@ -755,12 +766,22 @@ def _sqrt_up(x, bits):
 
 
 def enclose_expression(text, bits=64):
-    """Rationals (lo, hi) with lo <= value <= hi, for any number string."""
+    """Rationals (lo, hi) with lo <= value <= hi, for any number string or syntax tree."""
+    tree = parse(text) if isinstance(text, str) else text
+    while True:
+        try:
+            return _enclose(tree, bits)
+        except ZeroDivisionError:  # the divisor may only be close to zero
+            if bits >= MAX_BITS:
+                raise
+            bits *= 4
 
+
+def _enclose(tree, bits):
     def sqrt(a):
         lo, hi = a
         if hi < 0:
-            raise ValueError("square root of a negative number in %r" % text)
+            raise ValueError("square root of a negative number")
         return _sqrt_down(lo, bits), _sqrt_up(hi, bits)
 
     def operate(kind, a, b):
@@ -773,11 +794,11 @@ def enclose_expression(text, bits=64):
             p = (al * bl, al * bh, ah * bl, ah * bh)
             return min(p), max(p)
         if bl <= 0 <= bh:
-            raise ZeroDivisionError("division by a number that may be zero in %r" % text)
+            raise ZeroDivisionError("division by a number that may be zero")
         p = (al / bl, al / bh, ah / bl, ah / bh)
         return min(p), max(p)
 
-    return _walk(parse(text) if isinstance(text, str) else text, lambda q: (q, q), lambda a: (-a[1], -a[0]), sqrt, operate,
+    return _walk(tree, lambda q: (q, q), lambda a: (-a[1], -a[0]), sqrt, operate,
                  lambda name: FIELDS["Q(sin(pi/7))"].constants[name].enclose(bits))
 
 
@@ -803,8 +824,8 @@ def compare(a, b, bits=64):
         try:
             al, ah = enclose_expression(a, bits)
             bl, bh = enclose_expression(b, bits)
-        except ZeroDivisionError:  # the divisor may only be close to zero
-            al = ah = bl = bh = 0
+        except ZeroDivisionError:
+            return None
         if ah < bl:
             return -1
         if al > bh:
