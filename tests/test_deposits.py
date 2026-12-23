@@ -103,11 +103,11 @@ class Outcome(unittest.TestCase):
             self.check(expected, "3.05", side, on_file=certificate("3.05"), published="3.0+")
         self.check("record", "61/20", "3.049", on_file=certificate("3.05"), published="3.05+")  # an exact value says it all
 
-    def test_side_and_unit_of_any_length(self):
-        side, unit = "3." + "0" * 1000 + "1", "1." + "0" * 900
+    def test_long_side_and_unit(self):
+        side, unit = "3." + "0" * 197 + "1", "1." + "0" * 198
         self.check("coordinates", "3", side, unit)
-        rep, _side = check_submission(submission(side, "1/1" + unit[1:] + "0" * 100))  # its value could not be written
-        self.assertEqual(rep.errors, ["certificate: side / unit: number string too long"])
+        rep, _side = check_submission(submission(side, unit + "0"))  # nobody could read its value
+        self.assertEqual(rep.errors, ["certificate: unit must have at most 200 characters"])
 
     def test_nested_roots_of_the_records(self):
         # The value published for two pentagons, and the same side as a packing of them would write it.

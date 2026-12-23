@@ -11,13 +11,16 @@ is used: a single overlap of 10**-30 is an overlap.
 
 from __future__ import annotations
 
+from fractions import Fraction
 from math import sqrt
 
-from .numbers import FIELDS, NotInFieldError, ParseError, UndecidedError, enclose_expression, evaluate, evaluate_square, keeps_its_value
+from .numbers import FIELDS, NotInFieldError, ParseError, UndecidedError, compare, evaluate, evaluate_square, keeps_its_value
 from .shapes import CONTAINERS, PIECES, Disc, container_shape, piece_parts
 
 MAX_PIECES = 2000
 MAX_SIDE = 10 ** 6  # in units: far above any case, and small enough to be displayed
+MIN_UNIT = Fraction(1, 10 ** 6)  # the site draws in double precision
+MAX_VALUE = 200  # characters of side and of unit; those of real packings have 80 at most
 
 
 class CertificateError(ValueError):
@@ -165,13 +168,13 @@ def _boxes_apart(a, b):
     return a[1] < b[0] or b[1] < a[0] or a[3] < b[2] or b[3] < a[2]
 
 
-def _read(text, field, what, squared=False):
-    """The value of a number string, or its square."""
+def _read(text, field, what, scale=1.0, squared=False):
+    """The value of a number string, or its square. scale: see keeps_its_value."""
     if not isinstance(text, str):
         raise CertificateError("%s must be a string such as \"0.25\", got %r" % (what, text))
     try:
         value = evaluate_square(text, field) if squared else evaluate(text, field)
-        shown = keeps_its_value(text, sqrt(value) if squared else float(value))
+        shown = keeps_its_value(text, sqrt(value) if squared else float(value), scale)
     except (ParseError, NotInFieldError, ZeroDivisionError) as e:
         raise CertificateError("%s: %s" % (what, e)) from None
     except OverflowError:
@@ -213,18 +216,22 @@ def _check(case, cert, res):
         raise CertificateError("unknown field %r (known: %s)" % (name, ", ".join(FIELDS)))
     field = FIELDS[name]
     res.field = field
-    unit = _read(cert.get("unit", "1"), field, "unit")
-    if unit.sign() <= 0:
-        raise CertificateError("unit must be positive")
+    for key in ("side", "unit"):  # together they are the value that the site shows
+        if isinstance(cert.get(key), str) and len(cert[key]) > MAX_VALUE:
+            raise CertificateError("%s must have at most %d characters" % (key, MAX_VALUE))
+    unit = _read(cert.get("unit", "1"), field, "unit", 0.0)
+    if unit < MIN_UNIT:
+        raise CertificateError("unit must be at least 0.000001")
+    scale = float(unit)
     # A polygon is in a circle when its corners are: that takes the square of the radius
     # only, and sqrt(65)/2 is a side for rational coordinates.
     squared = container == "circle" and piece != "circle"
-    side = _read(cert.get("side"), field, "side", squared)
-    if side.sign() <= 0 or squared and enclose_expression(cert["side"])[1] <= 0:
+    side = _read(cert.get("side"), field, "side", scale, squared)
+    if side.sign() <= 0 or squared and compare(cert["side"], "0") != 1:
         raise CertificateError("side must be positive")
     if side > (MAX_SIDE * unit) * (MAX_SIDE * unit if squared else 1):
         raise CertificateError("side must be at most %d units" % MAX_SIDE)
-    res.side = (sqrt(side) if squared else float(side)) / float(unit)
+    res.side = (sqrt(side) if squared else float(side)) / scale
 
     try:
         unit_parts = piece_parts(piece, field)
@@ -249,8 +256,8 @@ def _check(case, cert, res):
         q = pl.get("quarter", 0)
         if not isinstance(q, int) or isinstance(q, bool) or not 0 <= q <= 3:
             raise CertificateError("%s: quarter must be 0, 1, 2 or 3" % name)
-        x = _read(pl.get("x"), field, name + " x")
-        y = _read(pl.get("y"), field, name + " y")
+        x = _read(pl.get("x"), field, name + " x", scale)
+        y = _read(pl.get("y"), field, name + " y", scale)
         t = _read(pl.get("turn", "0"), field, name + " turn")
         c, s = rotation(q, t)
         parts = [place(part, x, y, c, s, unit) for part in unit_parts]

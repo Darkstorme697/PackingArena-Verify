@@ -40,6 +40,8 @@ LINK = re.compile(r"https://((?:(?!xn--)[a-z0-9-]+\.)+(?!xn--)[a-z][a-z0-9-]+)(?
 JOINERS = "\u200c\u200d"
 BLANKS = "\u115f\u1160\u2800\u3164\uffa0"
 
+LONG_FRACTION = re.compile(r"\d+ ?/ ?\d{7,}", re.ASCII)
+
 # Real bounds are far shorter. A long chain of roots that no field holds would
 # be enclosed at full precision for minutes.
 MAX_BOUND = 200
@@ -72,8 +74,8 @@ def is_truncated(value):
 
 def is_exact(value):
     """Is it an exact form ("27/8", "3+sqrt(2)/2")? A decimal ("3.304764870963", "1/0.126145484") is the
-    side of coordinates, close to the best one."""
-    return isinstance(value, str) and "." not in value and not is_truncated(value)
+    side of coordinates, close to the best one. So is a decimal written as a fraction of large integers."""
+    return isinstance(value, str) and "." not in value and not is_truncated(value) and not LONG_FRACTION.fullmatch(value)
 
 
 def known_digits(entry):
@@ -234,12 +236,13 @@ def check_link(rep, where, url):
 
 def is_name(text):
     """A name that may be published: on one line, with something to see, and no
-    character that hides or reorders text (controls, direction marks...)."""
+    character that hides or reorders text (controls, direction marks...), nor a pile
+    of accents that would cover what is around it."""
     if not isinstance(text, str):
         return False
     kinds = [unicodedata.category(c) for c in text if c not in JOINERS]
     return (any(k[0] in "LNPS" for k in kinds) and not any(k in ("Cc", "Cf", "Co", "Cs", "Zl", "Zp") for k in kinds)
-            and not any(c in text for c in BLANKS))
+            and not any(c in text for c in BLANKS) and "MMMMM" not in "".join(unicodedata.category(c)[0] for c in text))
 
 
 def _check_source(rep, where, src):
@@ -303,7 +306,8 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
             parse_published(value)
         else:
             parse(value)
-            value_interval(value)
+        if value_interval(value)[0] <= 0:
+            raise ValueError("it must be positive")
     except (ParseError, ValueError, ZeroDivisionError) as e:
         rep.error(where, "value: %s" % e)
         return

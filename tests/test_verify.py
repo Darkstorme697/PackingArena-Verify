@@ -232,6 +232,44 @@ class Malformed(unittest.TestCase):
         for good in (dict(p[0], x="1+(%s-%s)" % (big, big)), dict(p[0], y="%s1/(2*%s1)" % (big, big)), dict(p[0], y="1/2+0." + "0" * 400 + "1")):
             self.assertEqual(check_certificate(case("domino", "square", 1), cert([good], "5/2")).errors, [])
 
+    def test_the_error_of_a_browser_is_measured_in_units(self):
+        # 0 exactly, and 5e-11 in a browser: nothing next to a unit of 1, everything next to a tiny one.
+        lost = "117994*(sqrt(2)*sqrt(2)-2)"
+        p = [{"x": "1/2", "y": "1/2"}]
+        self.assertTrue(check_certificate(case("square", "square", 1), cert(p, "1+" + lost, "Q(sqrt2)")).valid)
+        small = [{"x": "0.000001/2", "y": "0.000001/2"}]
+        r = check_certificate(case("square", "square", 1), cert(small, "0.000001+" + lost, "Q(sqrt2)", "0.000001"))
+        self.assertIn("side: too large, or lost to rounding", r.errors[0])
+        r = check_certificate(case("square", "square", 1), cert([dict(small[0], x="0.000001/2+" + lost)], "0.000001", "Q(sqrt2)", "0.000001"))
+        self.assertIn("piece 1 x: too large, or lost to rounding", r.errors[0])
+        r = check_certificate(case("square", "square", 1), cert(small, "0.000001", "Q(sqrt2)", "0.000001+" + lost))
+        self.assertIn("unit: too large, or lost to rounding", r.errors[0])
+        self.assertTrue(check_certificate(case("square", "square", 1), cert(small, "0.000001", "Q", "0.000001")).valid)
+
+    def test_a_tiny_unit_is_refused(self):
+        for unit in ("0.0000009", "0." + "0" * 30 + "1", "0." + "0" * 190 + "1", "0", "-1"):
+            r = check_certificate(case("square", "square", 1), cert([{"x": "0", "y": "0"}], "1", "Q", unit))
+            self.assertEqual(r.errors, ["unit must be at least 0.000001"], unit)
+
+    def test_a_negative_radius_close_to_zero_is_refused(self):
+        # Its square is large next to the unit, and its sign shows after 30 digits only.
+        for unit in ("0." + "0" * 29 + "1", "0.000001", "1"):
+            for side in ("sqrt(2)-sqrt(2)-0." + "0" * 28 + "13", "0-sqrt(2)*13", "sqrt(2)-1.5", "1/(sqrt(2)-1.41421356237309504881)"):
+                r = check_certificate(case("square", "circle", 1), cert([{"x": "0", "y": "0"}], side, "Q(sqrt2)", unit))
+                self.assertFalse(r.valid, (unit, side))
+        self.assertTrue(check_certificate(case("square", "circle", 1), cert([{"x": "0", "y": "0"}], "sqrt(2)/2", "Q(sqrt2)")).valid)
+
+    def test_spaces_that_only_python_knows(self):
+        p = [{"x": "1/2", "y": "1/2"}]
+        for c in "\x1c\x1d\x1e\x1f\x85\xa0\x00":
+            self.assertFalse(check_certificate(case("square", "square", 1), cert(p, "1" + c)).valid, repr(c))
+        self.assertTrue(check_certificate(case("square", "square", 1), cert(p, " 1 \t\r\n")).valid)
+
+    def test_long_side(self):
+        p = [{"x": "1/2", "y": "1/2"}]
+        self.assertTrue(check_certificate(case("square", "square", 1), cert(p, "1." + "0" * 198)).valid)
+        self.assertIn("side must have at most 200 characters", check_certificate(case("square", "square", 1), cert(p, "1." + "0" * 199)).errors)
+
     def test_exactness_of_rotation(self):
         from packing_verify.numbers import FIELDS
         from packing_verify.verify import rotation

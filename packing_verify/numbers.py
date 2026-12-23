@@ -575,7 +575,7 @@ def _tokenize(text):
     if not text.isascii():  # the digits of other scripts would pass for digits
         raise ParseError("only ASCII characters are allowed in a number, got %s" % ascii(text)[:60])
     tokens, pos = [], 0
-    text = text.rstrip()
+    text = text.rstrip(" \t\n\r\f\v")  # not \x1c to \x1f, which only Python takes for spaces
     while pos < len(text):
         m = _TOKEN.match(text, pos)
         if not m:
@@ -711,10 +711,12 @@ def evaluate_square(text, field):
     return square(parse(text) if isinstance(text, str) else text)
 
 
-def keeps_its_value(text, exact):
+def keeps_its_value(text, exact, scale=1.0):
     """Is a number string still worth its exact value (a float) as a browser computes
     it to show and draw it: exactly while it is rational, in double precision after an
-    irrational root? There, a difference of two huge numbers may show anything."""
+    irrational root? There, a difference of two huge numbers may show anything.
+    The error may be 1e-9 of the value, or of the scale (the length of a piece unit for
+    coordinates) when the value is smaller: never an amount that ignores the unit."""
 
     def operate(kind, a, b):
         if not (isinstance(a, Fraction) and isinstance(b, Fraction)):
@@ -729,7 +731,7 @@ def keeps_its_value(text, exact):
         v = float(_walk(parse(text), Fraction, lambda a: -a, sqrt, operate, lambda name: float(FIELDS["Q(sin(pi/7))"].constants[name])))
     except (OverflowError, ValueError, ZeroDivisionError):
         return False
-    return isfinite(v) and abs(v - exact) <= 1e-9 * max(1, abs(exact))
+    return isfinite(v) and abs(v - exact) <= 1e-9 * max(scale, abs(exact))
 
 
 # ----------------------------------------------------------------------------
@@ -798,8 +800,11 @@ def compare(a, b, bits=64):
     """Sign of a - b for two number strings when it can be decided by enclosures,
     refining up to MAX_BITS; None if they still overlap (possibly equal)."""
     while bits <= MAX_BITS:
-        al, ah = enclose_expression(a, bits)
-        bl, bh = enclose_expression(b, bits)
+        try:
+            al, ah = enclose_expression(a, bits)
+            bl, bh = enclose_expression(b, bits)
+        except ZeroDivisionError:  # the divisor may only be close to zero
+            al = ah = bl = bh = 0
         if ah < bl:
             return -1
         if al > bh:

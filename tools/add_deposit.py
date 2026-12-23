@@ -46,8 +46,8 @@ from packing_verify import certificates  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.numbers import parse_published  # noqa: E402
 from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, _tree, certificate_side, check_record,  # noqa: E402
-                                    check_submission, compare_values, dumps, fills, is_exact, is_truncated, known_digits, link_host, proved_value,
-                                    record_path, side_against)
+                                    check_submission, compare_values, dumps, fills, is_exact, is_name, is_truncated, known_digits, link_host,
+                                    proved_value, record_path, side_against)
 
 
 class Refused(Exception):
@@ -62,6 +62,8 @@ def public_name(deposit):
     name = (deposit.get("display_name") or "").strip()
     if not name:
         raise Refused("the depositor has no public name")
+    if not is_name(name):
+        raise Refused("the name of the account cannot be published (hidden characters): change it on the Account page, then send again")
     return name
 
 
@@ -258,7 +260,8 @@ def main(argv=None):
         claim = certificates.read(signed)
         folder.mkdir(exist_ok=True)
         kept = folder / certificates.file_name(claim["case"], claim["kind"], claim["proof"]["sha256"])
-        kept.write_text(dumps(signed), encoding="utf-8", newline="\n")
+        if new is not record or not kept.exists():  # sent again, it may name another run than the record
+            kept.write_text(dumps(signed), encoding="utf-8", newline="\n")
     before, after = ({certificates.file_name(new["case"], kind, credit["lean"]["sha256"]) for _where, credit, kind, _value in certificates.lean_credits(r)}
                      if r else set() for r in (record, new))
     for name in before - after:

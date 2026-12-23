@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from packing_verify.__main__ import check_file, files_under
-from packing_verify.records import check_families, check_record, check_submission, compare_values, fills, is_name, record_path
+from packing_verify.records import check_families, check_record, check_submission, compare_values, fills, is_exact, is_name, record_path
 from packing_verify.shapes import SHAPES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -102,11 +102,24 @@ class Mutations(unittest.TestCase):
         for name in ("Ada", "A", "Paul Erd\u0151s", "\u0639\u0644\u06cc\u200c\u0631\u0636\u0627", "\u738b", "\U0001f469\u200d\U0001f52c", "42", "O'Neil & co."):
             self.assertTrue(is_name(name), ascii(name))
         for name in (None, 1, [], {}, "", " ", "\u00a0", "\u200b\u2060", "\u200d", "\u3164", "\u2800", "\u0301", "\u202eeve", "Ada\u202c", "\u2066Ada\u2069", "a\u2028b",
-                     "Ada\nEve", "Ada\x1b[2J", "Ada\x85", "Ada\ufeff", "A\u00adda", "\ud800", "\ue000"):
+                     "Ada\nEve", "Ada\x1b[2J", "Ada\x85", "Ada\ufeff", "A\u00adda", "\ud800", "\ue000", "A" + 5 * "\u0301"):
             self.assertFalse(is_name(name), ascii(name))
+        self.assertTrue(is_name("A" + 4 * "\u0301" + "b" + 4 * "\u0301"))
         rec = load("dominsqu", 27)
         rec["best"]["found"]["name"] = "Ada\u202e"
         self.assertEqual(check_record(rec).errors, ["best found: a credit is an object with a name, on one line and without hidden characters"])
+
+    def test_exact_or_decimal(self):
+        for value in ("6", "27/8", "9929/2500", "2+5*sqrt(2)/4", "1/123456"):
+            self.assertTrue(is_exact(value), value)
+        for value in ("3.5", "1/0.126145484", "3.5+", "8444249301319681/281474976710656", "1 / 1234567"):
+            self.assertFalse(is_exact(value), value)
+
+    def test_a_value_is_positive(self):
+        rec = load("squincir", 13)
+        for value in ("0", "-13", "sqrt(2)-sqrt(2)-13", "sqrt(2)-sqrt(2)"):
+            errors = check_record(dict(rec, best=dict(rec["best"], value=value))).errors
+            self.assertIn("best: value: it must be positive", errors, value)
 
     def test_a_best_proof_needs_a_first_one(self):
         rec = load("squinsqu", 17)
@@ -207,7 +220,7 @@ class Submissions(unittest.TestCase):
         good = {"name": "Ada", "sources": [{"name": "arXiv", "url": "https://arxiv.org/abs/2601.00001"}]}
         self.assertTrue(check_submission(dict(base, comment="c", certificate=dict(one, note="n", credit=good)))[0].ok)
         for side, unit, error in (("(" * 40 + "1" + ")" * 40, "1", None), ("(" * 50 + "1" + ")" * 50, "1.0", None), ("(" * 50 + "1" + ")" * 50, "2/2", "nested"),
-                                  ("1." + "0" * 1500, "1/1." + "0" * 600, "too long")):
+                                  ("1." + "0" * 1500, "1", "at most 200 characters")):
             errors = check_submission(dict(base, certificate=dict(one, side=side, unit=unit)))[0].errors
             self.assertEqual([error in e for e in errors] if error else errors, [True] if error else [], (side[:60], errors))
         for bad in (None, 5, [], {}, [[[]]]):

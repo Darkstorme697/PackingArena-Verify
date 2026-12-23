@@ -76,8 +76,8 @@ multiplication. Decimals are read exactly: `"0.1"` is 1/10.
 In a certificate, all numbers live in one **field**, declared by the
 certificate. Square roots are allowed when the result is found in that field.
 Browsers compute with double-precision numbers after an irrational root, so a
-number must keep its value (to 10⁻⁹) that way: a difference of two huge numbers
-with roots is refused.
+number must keep its value that way, with an error of at most 10⁻⁹ units (or 10⁻⁹ of the
+number, if it is larger): a difference of two huge numbers with roots is refused.
 
 | field              | contains                                    | needed for                                    |
 |--------------------|---------------------------------------------|-----------------------------------------------|
@@ -117,12 +117,13 @@ rigorous rational intervals.
 
 * `field`: one of § 2 (default `Q`).
 * `unit`: the length of one piece unit in the coordinates of this certificate
-  (default `"1"`). All coordinates and `side` are in that frame; the value
+  (default `"1"`), at least 0.000001. All coordinates and `side` are in that frame; the value
   proved is `side / unit`. It lets a certificate written in another frame be
   kept verbatim: MinMax Arena uses a unit container and a `radius` (§ 7).
 * `side`: the size of the container (s in § 1), at most 10⁶ units. It is in the field, except
   for polygons in a circle, where it is enough that its square is: `"sqrt(65)/2"` goes with
   rational coordinates. Only products and quotients of square roots are read in this way.
+  `side` and `unit` have at most 200 characters each.
 * `placements`: exactly n placements (§ 1).
 * `credit`: who wrote these coordinates, when it is not who found the packing
   (optional).
@@ -159,7 +160,8 @@ An **entry**:
 
 A `value` is of one of three kinds, told apart by the way it is written:
 
-* **exact**: an expression without a decimal point (`"6"`, `"27/8"`, `"2+5*sqrt(2)/4"`). It
+* **exact**: an expression without a decimal point (`"6"`, `"27/8"`, `"2+5*sqrt(2)/4"`), other
+  than a fraction whose denominator has more than six digits, which counts as a decimal. It
   comes from the source, or from a certificate that reaches it exactly. The side of the
   certificate, if there is one, is equal to it, or larger by less than 10⁻⁶ when the
   coordinates are rounded. (The packing check itself has no tolerance.)
@@ -195,8 +197,8 @@ The people of `found` and `proved` have a name; `date` (`YYYY`, `YYYY-MM` or
 that person's work is, when the sources of the entry do not say it. An entry has at
 least one of `found`, `proved` and `trivial`, and never `found` with `trivial`.
 
-Names (`name` of a person or of a credit) are on one line, without hidden characters
-or direction marks.
+Names (`name` of a person or of a credit) are on one line, without hidden characters,
+direction marks or more than four accents on one letter.
 
 The `url` of a source is an `https://` link of at most 500 characters, without
 spaces or `user:password@`, to a host name such as `arxiv.org` (not an address,
@@ -238,8 +240,7 @@ packing (outcome `first`). A deposit for a case that is not covered is refused.
 For each case, one packing of each depositor waits at most: a new one takes the place of
 the last, unless that one is already checked.
 
-The `credit` and `note` of a deposited certificate and the `comment` are texts
-for the site owner; they are not published.
+The `credit` and `note` of a deposited certificate and the `comment` are not published.
 
 ### A proof (contribution file)
 

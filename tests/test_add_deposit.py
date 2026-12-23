@@ -66,6 +66,14 @@ class AddDeposit(unittest.TestCase):
             self.assertEqual(add_deposit.merge(rec, dep)[0]["best"]["certificate"], kept)
         self.assertEqual(add_deposit.merge(record("2"), dep)[0]["best"]["certificate"], dict(kept, credit={"name": "Ada", "sources": [SOURCE]}))
 
+    def test_a_name_that_cannot_be_published(self):
+        # A name of Google or GitHub may hold it: the depositor corrects it, and the owner has nothing to do.
+        for rec in (None, record("2.1+"), record("2")):
+            for name, why in (("Ada\u200f", "change it on the Account page"), (" ", "no public name"), (None, "no public name")):
+                with self.assertRaisesRegex(add_deposit.Refused, why) as refusal:
+                    add_deposit.merge(rec, deposit(display_name=name))
+                self.assertNotIsInstance(refusal.exception, add_deposit.Unclear)
+
     def test_a_side_that_cannot_be_told_from_the_value(self):
         with self.assertRaisesRegex(add_deposit.Refused, "cannot be told"):
             add_deposit.merge(record("1+sqrt(44)/sqrt(11)/2"), deposit())
