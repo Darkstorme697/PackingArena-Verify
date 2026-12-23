@@ -38,18 +38,27 @@ def words(name):
     return re.findall(r"[^\W_]+", text.replace("rn", "m").replace("vv", "w")) or ["".join(text.split())]
 
 
+def names_in(text):
+    """The names in a record file: of people, of teams and each of their members, of sources."""
+    for name in {json.loads(quoted) for quoted in _NAME.findall(text)}:
+        yield from (one.strip() for one in {name, *_AND.split(name)} if one.strip())
+
+
+def credited_names(data):
+    """All of them, for the site: it refuses at once a name that is taken."""
+    return sorted({name for path in Path(data, "records").glob("*/*.json") for name in names_in(path.read_text(encoding="utf-8"))})
+
+
 class Credited:
-    """The names in the records of a data folder: of people, of teams and each of their members, of sources."""
+    """The names in the records of a data folder."""
 
     def __init__(self, data, instead=None):
         """instead: the texts to read in place of some of the files, by path."""
         self.whole, self.words, self.accounts = set(), set(), set()
         for path in Path(data, "records").glob("*/*.json"):
             text = (instead or {}).get(path) or path.read_text(encoding="utf-8")
-            for name in {json.loads(quoted) for quoted in _NAME.findall(text)}:
-                for one in {name, *_AND.split(name)}:
-                    if one.strip():
-                        self._add(words(one))
+            for name in names_in(text):
+                self._add(words(name))
             if '"lean"' in text:
                 record = json.loads(text)
                 credits = [record["best"].get("proved"), *(record.get("credits") or {}).values()]
