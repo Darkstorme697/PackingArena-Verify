@@ -1,0 +1,59 @@
+# Once a day, compares Erich's Packing Center with the records and keeps one issue up
+# to date. It changes no record. The text of the pages stays in files: none of it
+# enters a line of shell.
+name: watch
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watch
+
+jobs:
+  friedman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TITLE: "Erich's Packing Center: differences with the records"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: The issue as it is
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method GET "repos/$GITHUB_REPOSITORY/issues" -f state=all -f creator='github-actions[bot]' -f per_page=100 \
+            --jq 'map(select(.title == env.TITLE and .pull_request == null)) | .[0] // empty' > "$RUNNER_TEMP/issue.json"
+          jq -r '.body // ""' "$RUNNER_TEMP/issue.json" > "$RUNNER_TEMP/previous.md"
+      - name: Read the pages and compare
+        run: python tools/watch_friedman.py --issue "$RUNNER_TEMP/new" --previous "$RUNNER_TEMP/previous.md"
+      # A closed issue opens again only for a new line: closing it by hand means "seen".
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/new"
+          number=$(jq -r '.number // empty' ../issue.json)
+          issues="repos/$GITHUB_REPOSITORY/issues"
+          if [ -z "$number" ]; then
+            if [ -s lines.txt ]; then
+              gh api --silent --method POST "$issues" -f title="$TITLE" -F body=@body.md
+            fi
+          elif [ ! -s lines.txt ]; then
+            gh api --silent --method PATCH "$issues/$number" -F body=@body.md -f state=closed
+          elif [ -f comment.md ]; then
+            gh api --silent --method PATCH "$issues/$number" -F body=@body.md -f state=open
+            gh api --silent --method POST "$issues/$number/comments" -F body=@comment.md
+          else
+            gh api --silent --method PATCH "$issues/$number" -F body=@body.md
+          fi
