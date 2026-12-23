@@ -15,6 +15,7 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/domincir/", "accessed": "2026-12-22"}
     ],
+    "note": "4 dominoes are 8 unit squares.",
     "certificate": {
       "field": "Q",
       "side": "1.979495586704",
@@ -30,6 +31,14 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "The-Anh Vu-Le",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"},
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/problems/tilted-squares-in-circle", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "value": "1/0.505364222566666835"
+    }
   }
 }

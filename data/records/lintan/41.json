@@ -6,63 +6,14 @@
     "n": 41
   },
   "best": {
-    "value": "3+19/sqrt(2)",
-    "published": "16.43502+",
+    "value": "16.36396+",
     "found": {
-      "name": "Maurizio Morandi",
-      "date": "2026-10"
+      "name": "Jaeseok Park",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintan/", "accessed": "2026-12-22"}
-    ],
-    "certificate": {
-      "field": "Q(sqrt2)",
-      "side": "3+19*sqrt(2)/2",
-      "placements": [
-        {"x": "1", "y": "900009/100000"},
-        {"x": "1", "y": "700007/100000"},
-        {"x": "2", "y": "100001/20000", "quarter": 1},
-        {"x": "2", "y": "300003/100000", "quarter": 1},
-        {"x": "2", "y": "100001/100000", "quarter": 1},
-        {"x": "2", "y": "360220893/40000000", "quarter": 2},
-        {"x": "2", "y": "87501/12500", "quarter": 2},
-        {"x": "1", "y": "250003/50000", "quarter": 3},
-        {"x": "1", "y": "75001/25000", "quarter": 3},
-        {"x": "1", "y": "50001/50000", "quarter": 3},
-        {"x": "-3096247613/500000000+17*sqrt(2)/2", "y": "4596247613/500000000", "turn": "-1+sqrt(2)"},
-        {"x": "3+2*sqrt(2)", "y": "11*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
-        {"x": "3+13*sqrt(2)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
-        {"x": "3+4*sqrt(2)", "y": "5*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
-        {"x": "3+3*sqrt(2)/2", "y": "3*sqrt(2)", "turn": "-1+sqrt(2)"},
-        {"x": "3+3*sqrt(2)", "y": "11*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "707116781/1000000000", "y": "5707156781/500000000", "turn": "-517766953/1250000000", "quarter": 2},
-        {"x": "3+sqrt(2)/2", "y": "6*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "3+5*sqrt(2)/2", "y": "2*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "3+sqrt(2)/2", "y": "2*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "213000383/100000000", "y": "2573344341/200000000", "turn": "1011378007/2500000000", "quarter": 2},
-        {"x": "3+4*sqrt(2)", "y": "9*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
-        {"x": "3+7*sqrt(2)", "y": "3*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
-        {"x": "3+8*sqrt(2)", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
-        {"x": "3+sqrt(2)", "y": "9*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
-        {"x": "3+5*sqrt(2)", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
-        {"x": "3+sqrt(2)", "y": "7*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
-        {"x": "3+3*sqrt(2)", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
-        {"x": "3+sqrt(2)", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
-        {"x": "3+2*sqrt(2)", "y": "3*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 3},
-        {"x": "3+3*sqrt(2)", "y": "7*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
-        {"x": "3+4*sqrt(2)", "y": "3*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
-        {"x": "176819373/250000000", "y": "14296141551/1000000000", "turn": "16175641/39062500", "quarter": 1},
-        {"x": "892698751/250000000", "y": "1144962029/100000000", "turn": "-2070901957/5000000000", "quarter": 2},
-        {"x": "3+5*sqrt(2)", "y": "7*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "3+6*sqrt(2)", "y": "5*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "2127224053/1000000000", "y": "2283981493/200000000", "turn": "-4095493497/10000000000", "quarter": 2},
-        {"x": "3+4*sqrt(2)", "y": "7*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "-3515005789/500000000+17*sqrt(2)/2", "y": "5015005789/500000000", "turn": "-1+sqrt(2)", "quarter": 2},
-        {"x": "3+5*sqrt(2)/2", "y": "4*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
-        {"x": "3+11*sqrt(2)/2", "y": "2*sqrt(2)", "turn": "1-sqrt(2)"}
-      ],
-      "credit": {"name": "Yanis Gomes"}
-    }
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintan/", "accessed": "2026-12-23"}
+    ]
   },
   "credits": {
     "first_lean_proof": null,

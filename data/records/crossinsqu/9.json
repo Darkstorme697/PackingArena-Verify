@@ -14,6 +14,7 @@
     "sources": [
       {"name": "Packing Arena", "id": "deposit-9", "license": "CC BY 4.0"}
     ],
+    "note": "9 crosses are 45 unit squares.",
     "certificate": {
       "side": "17/sqrt(5)",
       "field": "Q(sin72)",
@@ -33,6 +34,14 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Evan Daniel",
+      "date": "2026-09-28",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/45.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/6aa82ba457e9eaeaaa3af0833600f27f91a2fce3/s12/certificates/s45"}
+      ],
+      "value": "7"
+    }
   }
 }

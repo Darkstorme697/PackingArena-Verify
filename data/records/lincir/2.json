@@ -15,6 +15,7 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/lincir/", "accessed": "2026-12-22"}
     ],
+    "note": "2 L-trominoes are 6 unit squares.",
     "certificate": {
       "field": "Q",
       "side": "sqrt(13)/2",
@@ -28,6 +29,14 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "The-Anh Vu-Le",
+      "date": "2026-09",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"},
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/problems/tilted-squares-in-circle", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "value": "sqrt(19706163+13275064*sqrt(2)-40*sqrt(443374242065+313512226176*sqrt(2)))/534"
+    }
   }
 }

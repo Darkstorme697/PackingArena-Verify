@@ -14,6 +14,7 @@
     "sources": [
       {"name": "Packing Arena", "license": "CC BY 4.0"}
     ],
+    "note": "4 T-tetrominoes are 16 unit squares.",
     "certificate": {
       "field": "Q(sqrt2,sqrt3)",
       "side": "1-9*sqrt(2)/4+7*sqrt(3)/3+9*sqrt(6)/4",
@@ -28,6 +29,13 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+      ],
+      "value": "6+2/sqrt(3)"
+    }
   }
 }

@@ -30,7 +30,8 @@ MONTHS = "January February March April May June July August September October No
 HALVED = ("cirinl", "squinl")
 
 # Slips of the pages.
-NAMES = {"Aapo Lippoen": "Aapo Lipponen", "JBeppe Björkland": "Beppe Björkland", "Jonathan Viqueratl": "Jonathan Viquerat"}
+NAMES = {"Aapo Lippoen": "Aapo Lipponen", "JBeppe Björkland": "Beppe Björkland", "Jonathan Viqueratl": "Jonathan Viquerat",
+         "Melissen": "Hans Melissen"}
 
 
 def cells(page):
