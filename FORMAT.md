@@ -243,6 +243,9 @@ the last, unless that one is already checked.
 
 The `credit` and `note` of a deposited certificate and the `comment` are not published.
 
+When the depositor takes another name on the site, it replaces the old one on the packings
+and the coordinates that they have published (`tools/change_name.py`).
+
 The container may have at most 10 times the area of the pieces.
 
 ### A proof (contribution file)

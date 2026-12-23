@@ -41,10 +41,11 @@ def words(name):
 class Credited:
     """The names in the records of a data folder: of people, of teams and each of their members, of sources."""
 
-    def __init__(self, data):
+    def __init__(self, data, instead=None):
+        """instead: the texts to read in place of some of the files, by path."""
         self.whole, self.words, self.accounts = set(), set(), set()
         for path in Path(data, "records").glob("*/*.json"):
-            text = path.read_text(encoding="utf-8")
+            text = (instead or {}).get(path) or path.read_text(encoding="utf-8")
             for name in {json.loads(quoted) for quoted in _NAME.findall(text)}:
                 for one in {name, *_AND.split(name)}:
                     if one.strip():

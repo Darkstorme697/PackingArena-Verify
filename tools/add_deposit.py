@@ -70,6 +70,12 @@ def public_name(deposit):
     return name
 
 
+def taken(name, otherwise):
+    # The site knows these first words, up to the comma (its database, review_deposit.py, src/lib/held.ts).
+    return Unclear("name already credited: %s. If it is yours, write to the contact address of the site to confirm it, "
+                   "with the number of this submission. If not, %s" % (name, otherwise))
+
+
 def is_proof(deposit):
     return deposit["payload"].get("format") == CONTRIBUTION_FORMAT
 
@@ -82,10 +88,7 @@ def check_name(deposit, data):
         return
     credited = Credited(data)
     if credited.has(name) and not (proof and credited.has_account(name)):
-        # The site knows these first words, up to the comma (review_deposit.py, src/lib/submissions.ts).
-        raise Unclear("name already credited: %s. If it is yours, write to the contact address of the site to confirm it, "
-                      "with the number of this submission. If not, %s" % (name, "withdraw it." if proof else
-                      "change the name of your account: this submission is then published under the new one."))
+        raise taken(name, "withdraw it." if proof else "change the name of your account: this submission is then published under the new one.")
 
 
 def deposit_source(deposit):
