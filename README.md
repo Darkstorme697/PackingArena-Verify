@@ -61,8 +61,8 @@ site runs it by itself.
 Twelve shapes, each as a piece and as a container, so 144 families: circle,
 equilateral triangle, square, regular pentagon, hexagon, heptagon and octagon, tan (right
 isosceles triangle), domino (1 × 2 rectangle), L-tromino, T-tetromino (the letter T, four unit
-squares) and cross (five). Values for n = 1 to
-50 at most, as far as the sources go.
+squares) and cross (five). The site covers n = 1 to 1000; the first
+records go as far as the sources do.
 
 ## Sources and credit
 

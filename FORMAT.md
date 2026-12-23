@@ -63,8 +63,8 @@ disjoint and they must lie in the closed container.
 
 ## 2. Numbers
 
-Every number is a JSON **string**, never a JSON number, so that nothing is
-rounded on the way:
+Every number but `n` and `quarter`, which are integers, is a JSON **string**, never a
+JSON number, so that nothing is rounded on the way:
 
     "0.128452388"   "3/7"   "-1/2"   "2 + 5*sqrt(2)/4"   "1/0.126145484"   "(3+3*sqrt(2))/2"   "1/(2*sin(pi/7))"
 
@@ -226,14 +226,17 @@ two cannot be told apart, a person decides:
 |---------------|------------------------------------------------------------------------------------|----------------------------------------------|
 | `record`      | the side is smaller than the best value                                            | a new best entry, credited to the depositor  |
 | `coordinates` | same value, and the record has no certificate, or one whose side is larger by more than 10⁻⁹ | the certificate is added or replaced, and a value that is not exact becomes its side; who found the packing does not change |
-| `known`       | same value, and a certificate on file that it does not improve                     | none: a case shows one arrangement           |
-| `worse`       | none of these                                                                      | none                                         |
+| `known`       | same value, and a certificate on file that it does not improve                     | none: a case shows one arrangement, and the site refuses this one |
+| `worse`       | none of these                                                                      | none: the site refuses it                    |
 
 The site publishes these changes by itself (`tools/add_deposit.py`), except what a program
 cannot settle, such as a side below a value that is proved optimal.
 
 A covered case (§ 6) that has no record yet gets one from its first valid
 packing (outcome `first`). A deposit for a case that is not covered is refused.
+
+For each case, one packing of each depositor waits at most: a new one takes the place of
+the last, unless that one is already checked.
 
 The `credit` and `note` of a deposited certificate and the `comment` are texts
 for the site owner; they are not published.
@@ -266,11 +269,9 @@ it is.
 * `author`: who gets the credit when it is not the depositor, 80 characters at most.
 * `comment`: 1000 characters at most.
 
-With a certificate, the proof is checked: its signature is. Without one, only the form of
-the contribution is, not the proof.
-
-In both cases the site owner checks the credit, and a proof that has no certificate, by
-hand before the record file is changed (`tools/add_deposit.py`). A new record replaces the old
+With a certificate, the proof is checked, since its signature is, and the site publishes it
+by itself. Without one, only the form of the contribution is checked: the site owner reads
+the proof before the record file is changed (`tools/add_deposit.py`). A new record replaces the old
 one and keeps the lower bound on file; the other credits were about the old value
 and are emptied.
 
