@@ -1,0 +1,38 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 9,
+    "piece": "cross",
+    "container": "square"
+  },
+  "best": {
+    "value": "17/sqrt(5)",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-23"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-9", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "17/sqrt(5)",
+      "field": "Q(sin72)",
+      "placements": [
+        {"x": "7*sqrt(5)/10", "y": "7*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "17*sqrt(5)/10", "y": "7*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "27*sqrt(5)/10", "y": "7*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "7*sqrt(5)/10", "y": "17*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "17*sqrt(5)/10", "y": "17*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "27*sqrt(5)/10", "y": "17*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "7*sqrt(5)/10", "y": "27*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "17*sqrt(5)/10", "y": "27*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "27*sqrt(5)/10", "y": "27*sqrt(5)/10", "turn": "sqrt(5)-2"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
