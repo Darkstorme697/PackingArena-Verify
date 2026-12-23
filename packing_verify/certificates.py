@@ -15,8 +15,12 @@ from __future__ import annotations
 import base64
 import functools
 import hashlib
+import http.client
 import json
+import os
 import re
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from . import lean
@@ -31,6 +35,7 @@ CLAIM_TYPE = "https://github.com/Darkstorme697/PackingArena-Verify/lean-proof/v1
 # of it prove wrong, refuse its commits in check_signature: GitHub lets anyone run it again.
 WORKFLOW = "https://github.com/Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@refs/heads/main"
 ISSUER = "https://token.actions.githubusercontent.com"
+OWNER_NUMBER = "1.3.6.1.4.1.57264.1.17"  # in a signature: the owner of the repository that ran the workflow
 MAX_CERTIFICATE_BYTES = 150_000
 
 LEAN_KIND = {"optimality": "optimal", "lower_bound": "lower_bound"}  # words of a deposit -> of a statement
@@ -114,8 +119,39 @@ def _verifier():
     return Verifier.production()
 
 
-def check_signature(bundle, workflow=WORKFLOW):
-    """Was this signed in a run of our workflow, on a machine of GitHub, for a public repository?"""
+@functools.lru_cache(maxsize=None)
+def _owner_type(number):
+    """What GitHub says of an account: "User" or "Organization". None when there is no such account.
+    60 questions an hour, or more with a token in GH_TOKEN."""
+    request = urllib.request.Request("https://api.github.com/user/" + number)
+    if os.environ.get("GH_TOKEN"):
+        request.add_unredirected_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
+    try:
+        with urllib.request.urlopen(request, timeout=20) as answer:
+            return json.loads(answer.read())["type"]
+    except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as e:
+        if isinstance(e, urllib.error.HTTPError) and e.code == 404:
+            return None
+        raise Unavailable("GitHub did not say who owns the repository of the proof: %s: %s" % (type(e).__name__, e)) from e
+
+
+def _owner_number(certificate):
+    """certificate: that of the signature, once it is checked."""
+    for extension in certificate.extensions:
+        if extension.oid.dotted_string == OWNER_NUMBER:
+            text = extension.value.value  # in DER: 12 for a text, its length, the text
+            if re.fullmatch(rb"\x0c[\x01-\x14][0-9]+", text) and text[1] == len(text) - 2:
+                return text[2:].decode()
+    raise Invalid("the signature does not say who owns the repository of the proof")
+
+
+def check_signature(bundle, workflow=WORKFLOW, owner=True):
+    """Was this signed in a run of our workflow, on a machine of GitHub, for a public repository of a person?
+
+    An organization can replace the machines of GitHub by its own. certify.yml skips them, but what it
+    reads is as old as the event, which a run started again keeps: so GitHub is asked again here.
+    owner=False leaves that question out, for certificates that were accepted before.
+    """
     try:
         from sigstore.errors import Error
         from sigstore.models import Bundle, InvalidBundle
@@ -124,13 +160,19 @@ def check_signature(bundle, workflow=WORKFLOW):
     except Exception as e:  # the library is missing, or the keys of Sigstore could not be downloaded
         raise Unavailable("the signature could not be checked: %s: %s" % (type(e).__name__, e)) from e
     try:
-        verifier.verify_dsse(Bundle.from_json(json.dumps(bundle)), policy.AllOf([
+        signed = Bundle.from_json(json.dumps(bundle))
+        verifier.verify_dsse(signed, policy.AllOf([
             policy.Identity(identity=workflow, issuer=ISSUER),
             policy.OIDCRunnerEnvironment("github-hosted"),
             policy.OIDCSourceRepositoryVisibility("public"),
         ]))
     except (Error, InvalidBundle, ValueError) as e:
         raise Invalid("not signed by the check of Packing Arena: %s" % " ".join(str(e).split())[:200]) from None
+    if owner:
+        kind = _owner_type(_owner_number(signed.signing_certificate))
+        if kind != "User":
+            raise Invalid("the repository of the proof must belong to a personal account of GitHub, not to %s"
+                          % ("an account that is gone" if kind is None else "an organization" if kind == "Organization" else kind))
 
 
 def check_deposit(rep, doc):

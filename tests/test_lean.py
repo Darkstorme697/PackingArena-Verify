@@ -78,6 +78,56 @@ class Statements(unittest.TestCase):
             self.assertEqual((text.count("sorry"), text.count("theorem ")), (1, 1))
 
 
+class Definitions(unittest.TestCase):
+    """A statement has the definitions that it needs, and no other."""
+
+    ALL = lean.DEFINITIONS.read_text(encoding="utf-8")
+    NEW = "\n/-- A shape for other cases. -/\ndef Rhombus (side : ℝ) : Set ℝ² :=\n  {p : ℝ² | |p 0| + |p 1| < side}\n"
+
+    def names(self, theorem, text=None):
+        return re.findall(r"^(?:def|structure) (\w+)", lean.definitions(theorem, text), re.M)
+
+    def test_only_those_of_the_case(self):
+        needs = {"circle": ["Circle"], "tan": ["Tan"], "domino": ["Domino"], "l-tromino": ["LTromino"], "square": ["Square"],
+                 "cross": ["Cross"], "t-tetromino": ["Cross", "TTetromino"]}
+        order = self.names(" ".join(re.findall(r"\w+", self.ALL)))
+        for family in FAMILIES.values():
+            expected = {name for key in ("piece", "container") for name in needs.get(family[key], ["RegularPolygon"])} | {"Packing"}
+            names = self.names(lean.statement(family, 3, "optimal", "2"))
+            self.assertEqual(names, [name for name in order if name in expected], family["id"])
+
+    def test_they_are_copied_word_for_word(self):
+        self.assertEqual(lean.definitions(self.ALL), self.ALL)
+        head = self.ALL[:self.ALL.index("/--")]
+        for family in FAMILIES.values():
+            text = lean.definitions(lean.statement(family, 3, "optimal", "2"))
+            self.assertTrue(text.startswith(head) and text.endswith("⊆ S\n"))
+            self.assertTrue(all(block in self.ALL for block in text[len(head):].split("\n\n")))
+
+    def test_what_changes_a_statement(self):
+        def changed(text):
+            theorems = {f["id"]: lean.statement(f, 3, "optimal", "2") for f in FAMILIES.values()}
+            return {name for name, theorem in theorems.items() if lean.definitions(theorem, text) != lean.definitions(theorem)}
+
+        def about(*shapes):
+            return {f["id"] for f in FAMILIES.values() if {f["piece"], f["container"]} & set(shapes)}
+
+        self.assertEqual(changed(self.ALL + self.NEW), set())
+        self.assertEqual(changed(self.ALL.replace("\n/-- A tan,", self.NEW + "\n/-- A tan,")), set())
+        self.assertEqual(changed(self.ALL.replace("p 0 + p 1 < leg", "p 0 + p 1 ≤ leg")), about("tan"))
+        self.assertEqual(changed(self.ALL.replace("|p 0| < side / 2", "|p 0| < side / 3")), about("cross", "t-tetromino"))
+        self.assertEqual(changed(self.ALL.replace("Pairwise fun", "Pairwise  fun")), set(FAMILIES))
+        # What Lean reads before the definitions may change them all, and so may a new one that takes a name they use.
+        self.assertEqual(changed(self.ALL.replace("open scoped NNReal", "open scoped NNReal Real")), set(FAMILIES))
+        self.assertEqual(changed(self.ALL.replace("\n/--\nA square", self.NEW.replace("Rhombus", "Set") + "\n/--\nA square")), set(FAMILIES))
+
+    def test_nothing_else_among_them(self):
+        for other in ('\nlocal notation "x" => 1\n', "\ninstance : Inhabited ℝ := ⟨0⟩\n", "\ndef Bare : ℕ := 1\n", "\n/-- Two. -/\ndef A : ℕ := 1\ndef B : ℕ := 2\n",
+                      "\n/-- Cut. -/\ndef A : ℕ :=\n\n  1\n", "\n/-- Simp. -/\n@[simp] def A : ℕ := 1\n"):
+            with self.assertRaisesRegex(ValueError, "not a definition", msg=other):
+                lean.definitions("theorem", self.ALL + other)
+
+
 def report(judgement, **steps):
     names = ["resolve_dependencies", "build_challenge", "export_challenge", "build_solution", "export_solution", "compare_statements", "check_axioms"]
     all_steps = {name: {"judgement": "success"} for name in names} | {"kernel_reports": {"lean": {"judgement": "success"}}}
@@ -118,7 +168,7 @@ class Judge(unittest.TestCase):
             self.assertEqual((config["theorem_names"], sorted(config["permitted_axioms"])),
                              (["SquarePacking.squinsqu_5_optimal"], ["Classical.choice", "Quot.sound", "propext"]))
             self.assertEqual((folder / "Solution.lean").read_bytes(), b"the proof")
-            self.assertTrue((folder / "Challenge.lean").read_text(encoding="utf-8").startswith(lean.DEFINITIONS.read_text(encoding="utf-8")))
+            self.assertEqual((folder / "Challenge.lean").read_text(encoding="utf-8"), lean.challenge(FAMILIES["squinsqu"], 5, "optimal", "2+sqrt(2)/2"))
 
     def test_files_that_are_not_read(self):
         with tempfile.TemporaryDirectory() as folder:

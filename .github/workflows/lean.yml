@@ -14,6 +14,7 @@ on:
       - "packing_verify/numbers.py"
       - "tools/judge_lean.py"
       - "tools/check_lean_statements.py"
+      - "tools/check_certificates.py"
       - "tools/certify.py"
       - "tools/setup_judge.sh"
       - "packing_verify/certificates.py"
@@ -29,12 +30,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       # Installs Lean, downloads the compiled Mathlib, builds Definitions and Checks.
-      - uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
           lake-package-directory: lean
           build-args: "Definitions Checks"
@@ -46,12 +47,13 @@ jobs:
           lake env lean --root="$folder" -o "$folder/All.olean" "$folder/All.lean" > "$folder/all.txt"
           LEAN_PATH="$(lake env printenv LEAN_PATH):$folder" lean Readback.lean > "$folder/read.txt"
           python ../tools/check_lean_statements.py compare "$folder/read.txt"
+          for file in "$folder"/Only_*.lean; do lake env lean --root="$folder" "$file"; done
 
   judge:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: A judge without any right
         run: sudo bash tools/setup_judge.sh
       - name: A real proof is accepted, the fakes are refused
@@ -77,8 +79,8 @@ jobs:
     needs: certificate
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -86,4 +88,6 @@ jobs:
           path: certificate
           merge-multiple: true
       - run: python -m pip install --quiet --require-hashes -r requirements-certificates.txt
-      - run: python tools/check_certificates.py certificate | tee result.txt && grep -q "^1 certificate(s), 0 invalid" result.txt
+      - env:
+          GH_TOKEN: ${{ github.token }} # the machines of GitHub share the 60 questions of those who have none
+        run: python tools/check_certificates.py --owners certificate | tee result.txt && grep -q "^1 certificate(s), 0 invalid" result.txt

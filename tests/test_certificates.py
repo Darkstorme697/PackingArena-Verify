@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
@@ -17,6 +18,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import add_deposit  # noqa: E402
 import certify  # noqa: E402
+import check_certificates  # noqa: E402
 from packing_verify import certificates, lean  # noqa: E402
 from packing_verify.__main__ import check_file  # noqa: E402
 from packing_verify.deposits import check_contribution  # noqa: E402
@@ -110,6 +112,14 @@ class Deposits(unittest.TestCase):
         claim = dict(claim_of(), statement="0" * 64)
         self.assertIn("must be certified again", check_contribution(contribution(claim)).errors[0])
 
+    def test_a_shape_added_for_other_cases_changes_nothing(self):
+        doc, text = contribution(claim_of()), lean.DEFINITIONS.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(lean, "DEFINITIONS", Path(folder, "Definitions.lean")):
+            lean.DEFINITIONS.write_text(text + "\n/-- Another shape. -/\ndef Rhombus (side : ℝ) : Set ℝ² :=\n  {p : ℝ² | |p 0| + |p 1| < side}\n", encoding="utf-8")
+            self.assertEqual(check_contribution(doc).errors, [])
+            lean.DEFINITIONS.write_text(text.replace("p 1 < side}", "p 1 ≤ side}"), encoding="utf-8")
+            self.assertIn("must be certified again", check_contribution(doc).errors[0])
+
 
 class Merging(unittest.TestCase):
     """From the deposit to the record, as the owner does it, on a copy of the data."""
@@ -193,6 +203,15 @@ class Merging(unittest.TestCase):
         self.assertEqual(len(list(self.data.glob("certificates/*.json"))), 3)
         for n in (5, 10, 11):
             self.assertEqual(check_file(str(self.data / "records/squinsqu" / ("%d.json" % n)))[0].errors, [])
+
+    def test_a_proof_sent_again_from_elsewhere_changes_nothing(self):
+        claim = claim_of()
+        self.add(claim)
+        before = {p: p.read_bytes() for p in self.data.rglob("*.json")}
+        for elsewhere in ({"commit": "f" * 40}, {"repository": "eve/proofs"}):
+            code, said, _new = self.add(dict(claim, proof=dict(claim["proof"], **elsewhere)))
+            self.assertEqual((code, said), (0, "records/squinsqu/5.json: already there\n"))
+            self.assertEqual({p: p.read_bytes() for p in self.data.rglob("*.json")}, before)
 
     def test_nothing_without_a_signature(self):
         for status, error in ((1, certificates.Invalid("forged")), (4, certificates.Unavailable("no network"))):
@@ -284,6 +303,49 @@ class Certify(unittest.TestCase):
         self.assertEqual(self.judged[-1][-1], b"/etc/passwd")
 
 
+class Owners(unittest.TestCase):
+    """What GitHub says of an account. Nothing is asked for real."""
+
+    def setUp(self):
+        certificates._owner_type.cache_clear()
+        self.addCleanup(certificates._owner_type.cache_clear)
+
+    def ask(self, answer, env={}):
+        with mock.patch("urllib.request.urlopen", side_effect=[answer]) as asked, mock.patch.dict("os.environ", env, clear=True):
+            return certificates._owner_type("7"), asked.call_args[0][0]
+
+    def test_the_answers(self):
+        said, request = self.ask(io.BytesIO(b'{"type": "Organization"}'))
+        self.assertEqual((said, request.full_url, request.unredirected_hdrs), ("Organization", "https://api.github.com/user/7", {}))
+        self.assertEqual(certificates._owner_type("7"), "Organization")  # not asked twice
+
+    def test_a_token_is_for_github_only(self):
+        _said, request = self.ask(io.BytesIO(b'{"type": "User"}'), {"GH_TOKEN": "secret"})
+        self.assertEqual((request.headers, request.unredirected_hdrs), ({}, {"Authorization": "Bearer secret"}))
+
+    def test_no_such_account(self):
+        self.assertIsNone(self.ask(urllib.error.HTTPError("u", 404, "Not Found", {}, None))[0])
+
+    def test_no_answer_says_nothing_of_the_certificate(self):
+        for answer in (urllib.error.HTTPError("u", 403, "rate limit exceeded", {}, None), urllib.error.HTTPError("u", 429, "", {}, None),
+                       urllib.error.HTTPError("u", 502, "", {}, None), urllib.error.URLError("no network"), TimeoutError(),
+                       io.BytesIO(b"<html>"), io.BytesIO(b"[]"), io.BytesIO(b"{}")):
+            with self.assertRaises(certificates.Unavailable, msg=answer):
+                self.ask(answer)
+
+    def test_the_number_in_a_signature(self):
+        def certificate(raw, oid=certificates.OWNER_NUMBER):
+            extension = mock.Mock()
+            extension.oid.dotted_string, extension.value.value = oid, raw
+            return mock.Mock(extensions=[extension])
+
+        self.assertEqual(certificates._owner_number(certificate(b"\x0c\x03123")), "123")
+        for bad in (certificate(b"123"), certificate(b"\x0c\x04123"), certificate(b"\x0c\x03../"), certificate(b"\x0c\x00"),
+                    certificate(b"\x0c\x03123", "1.3.6.1.4.1.57264.1.15"), mock.Mock(extensions=[])):
+            with self.assertRaises(certificates.Invalid):
+                certificates._owner_number(bad)
+
+
 @unittest.skipUnless(sigstore, "needs the library of Sigstore, see requirements-certificates.txt")
 class Signatures(unittest.TestCase):
     """With real signatures of GitHub. uv (astral-sh/uv, dist-manifest.json) was signed by its own workflow, at its
@@ -292,6 +354,12 @@ class Signatures(unittest.TestCase):
 
     UV = "https://github.com/astral-sh/uv/.github/workflows/release.yml@refs/heads/main"
     AQUA = "https://github.com/suzuki-shunsuke/go-release-workflow/.github/workflows/release.yaml@"
+
+    def setUp(self):
+        # These two belong to organizations: here, GitHub says otherwise.
+        owner = mock.patch.object(certificates, "_owner_type", return_value="User")
+        self.owner = owner.start()
+        self.addCleanup(owner.stop)
 
     def load(self, name):
         return json.loads((ROOT / "tests/attestations" / (name + ".json")).read_text(encoding="utf-8"))
@@ -307,6 +375,28 @@ class Signatures(unittest.TestCase):
             self.refused(self.load("uv"), other)
         for other in (self.AQUA + "refs/heads/main", self.AQUA, self.AQUA[:-1]):
             self.refused(self.load("aqua"), other)
+
+    def test_the_repository_of_a_person(self):
+        certificates.check_signature(self.load("uv"), self.UV)
+        self.owner.assert_called_once_with("115962839")  # astral-sh
+        for kind, words in (("Organization", "not to an organization"), (None, "an account that is gone"), ("Bot", "personal account")):
+            self.owner.return_value = kind
+            with self.assertRaisesRegex(certificates.Invalid, words):
+                certificates.check_signature(self.load("uv"), self.UV)
+        self.owner.side_effect = certificates.Unavailable("no network")
+        with self.assertRaises(certificates.Unavailable):
+            certificates.check_signature(self.load("uv"), self.UV)
+
+    def test_nobody_is_asked_about_a_forgery_or_at_each_push(self):
+        self.refused(self.load("uv"))
+        certificates.check_signature(self.load("uv"), self.UV, owner=False)
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(certificates, "check_signature") as check, redirect_stdout(io.StringIO()):
+            path = Path(folder, "c.json")
+            path.write_text(json.dumps(bundle_of(claim_of())), encoding="utf-8")
+            for options, owner in (([], False), (["--owners"], True)):
+                self.assertEqual(check_certificates.main([folder, *options]), 0)
+                self.assertEqual(check.call_args[1], {"owner": owner})
+        self.owner.assert_not_called()
 
     def test_nothing_can_be_changed(self):
         envelope = self.load("uv")["dsseEnvelope"]

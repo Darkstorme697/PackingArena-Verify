@@ -6,9 +6,12 @@ reads the statements of every record, lean/Readback.lean prints what it
 understood, and this program compares that with the data. It shares no code with
 the generator, except the parser of the values.
 
-    python tools/check_lean_statements.py write DIR     # All.lean, every statement
+    python tools/check_lean_statements.py write DIR     # All.lean, every statement; Only_*.lean, a shape in itself
     (lean -o All.olean All.lean; lean Readback.lean > read.txt)
     python tools/check_lean_statements.py compare read.txt
+
+A statement file has only the definitions that its case needs (lean.definitions). All.lean has
+them all, so each shape also has a file of its own, Only_*.lean, which Lean must accept.
 """
 
 import json
@@ -69,7 +72,12 @@ def write(folder):
     statements = [lean.statement(*claim) for claim in claims()]
     text = "%s\n%s\nend SquarePacking\n" % (lean.DEFINITIONS.read_text(encoding="utf-8"), "\n".join(statements))
     (folder / "All.lean").write_text(text, encoding="utf-8", newline="\n")
-    print("%d statements" % len(statements))
+    alone = [family for family in lean.families().values() if family["piece"] == family["container"]]
+    if {family["piece"] for family in alone} != set(lean.SHAPES):
+        raise SystemExit("a shape has no family of its own")
+    for family in alone:
+        (folder / ("Only_%s.lean" % family["id"])).write_text(lean.challenge(family, 2, "optimal", "3"), encoding="utf-8", newline="\n")
+    print("%d statements, %d shapes alone" % (len(statements), len(alone)))
 
 
 def read(text):

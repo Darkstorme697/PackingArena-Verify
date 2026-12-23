@@ -26,7 +26,12 @@ python -m packing_verify.lean squinsqu 5 optimal
 python -m packing_verify.lean squinsqu 11 lower_bound --value 3.8
 ```
 
-This writes a whole file: the definitions, then one theorem to prove.
+This writes a whole file: the definitions that the case needs, word for word, then one
+theorem to prove. A certificate holds for this file only, so a shape added to
+`Definitions.lean` for other cases changes nothing for it. In that file, each definition has
+its comment, no blank line inside, and one before the next. Anything else, such as a notation,
+an instance or an import, goes before the namespace: it is a part of every statement, and
+changing it there means that every proof must be certified again.
 
 | kind          | what the theorem says                                                      |
 |---------------|----------------------------------------------------------------------------|
@@ -88,8 +93,8 @@ Sigstore signs for this identity. A certificate is accepted only if
 * it was signed by a run of `certify.yml` of this repository, at its branch `main`:
   this file decides what is judged, and the repository that calls it cannot change it;
 * the run was on a machine of GitHub, for a public repository. The repositories of
-  organizations are refused (the run is skipped): an organization can replace these
-  machines by its own;
+  organizations are refused (the run is skipped, and GitHub is asked again who the owner
+  is when the certificate is received): an organization can replace these machines by its own;
 * it names the case, the value, the statement and the proof: file, commit and hash.
 
 The judge runs in a sandbox, as a user of its own without any right
@@ -100,6 +105,8 @@ and Sigstore. The proof is public: anyone can judge it again.
 pip install --require-hashes -r requirements-certificates.txt
 python tools/check_certificates.py data/certificates
 ```
+
+With `--owners`, GitHub is also asked again who owns each repository.
 
 ## On your machine
 

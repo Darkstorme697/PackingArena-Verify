@@ -31,7 +31,8 @@ permissions: {}
 jobs:
   certify:
     # An organization can replace the machines of GitHub by its own images, under the same name,
-    # and sign anything there. A personal account cannot.
+    # and sign anything there. A personal account cannot. A run started again keeps this answer, even
+    # if the repository has moved: check_signature asks GitHub again when it receives a certificate.
     if: github.event.repository.owner.type == 'User'
     runs-on: ubuntu-24.04
     timeout-minutes: 180

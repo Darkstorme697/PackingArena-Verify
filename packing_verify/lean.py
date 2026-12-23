@@ -1,9 +1,9 @@
 """The Lean statement of a case.
 
-A statement file is lean/Definitions.lean, always the same, followed by one
-theorem whose proof is left out (sorry). Only that theorem is written here, from
-the case, the kind of claim and the value; the value goes through our own parser,
-so no text given by a depositor is ever copied into a Lean file.
+A statement file is the part of lean/Definitions.lean that the case needs, word for
+word, followed by one theorem whose proof is left out (sorry). Only that theorem is
+written here, from the case, the kind of claim and the value; the value goes through
+our own parser, so no text given by a depositor is ever copied into a Lean file.
 
 Three kinds of claim, for a case (piece, container, n):
 
@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -31,6 +32,9 @@ from .records import is_exact, is_truncated
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFINITIONS = ROOT / "lean" / "Definitions.lean"
+NAMESPACE = "\nnamespace SquarePacking\n\n"
+# A definition: its comment, then lines that are all indented but the first. Blank lines go between two of them.
+DEFINITION = re.compile(r"/--(?:(?!-/).)*-/\n(?:def|structure) (\w+) [^\n]*(?:\n [^\n]*)*", re.S)
 KINDS = ("arrangement", "lower_bound", "optimal")
 
 # The size of a shape is the one of FORMAT.md: radius of a circle, leg of a tan,
@@ -122,9 +126,33 @@ def theorem_name(family, n, kind):
     return "SquarePacking.%s_%d_%s" % (family["id"], n, kind)
 
 
+def definitions(theorem, text=None):
+    """The definitions that a theorem needs, as they are in Definitions.lean, after all that comes before the first one.
+
+    A certificate has the hash of the statement, so a shape added for other cases must not be in it.
+    A definition is needed when its name is a word of the theorem, or of a needed one, even in a
+    comment: rather one too many. Would one be missing, Lean could not read the statement, and nothing
+    would be certified. What is not a definition (a notation, an instance) could change the others
+    without a word: it goes before the namespace, where it is in every statement.
+    """
+    head, namespace, body = (DEFINITIONS.read_text(encoding="utf-8") if text is None else text).partition(NAMESPACE)
+    blocks = [(DEFINITION.fullmatch(block), block) for block in body.rstrip("\n").split("\n\n")]
+    strange = [block for match, block in blocks if not match]
+    if strange:
+        raise ValueError("Definitions.lean: not a definition with its comment: %r" % strange[0][:80])
+    needed, seen = set(re.findall(r"\w+", theorem)), None
+    while needed != seen:
+        seen = set(needed)
+        for match, block in blocks:
+            if match[1] in seen:
+                needed.update(re.findall(r"\w+", block))
+    return head + namespace + "\n\n".join(block for match, block in blocks if match[1] in needed) + "\n"
+
+
 def challenge(family, n, kind, value):
     """The whole statement file."""
-    return "%s\n%s\nend SquarePacking\n" % (DEFINITIONS.read_text(encoding="utf-8"), statement(family, n, kind, value))
+    theorem = statement(family, n, kind, value)
+    return "%s\n%s\nend SquarePacking\n" % (definitions(theorem), theorem)
 
 
 def families():
