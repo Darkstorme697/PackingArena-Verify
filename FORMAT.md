@@ -4,7 +4,7 @@ Version 1 (`packing-arena-record-1`, `packing-arena-submission-1`,
 `packing-arena-contribution-1`, `packing-arena-families-1`).
 
 A **case** is a piece, a container and a number n: pack n identical pieces in
-the smallest container. A **record file** holds the best known value of one
+a container as small as possible. A **record file** holds the best known value of one
 case, who found it, where it was published, and the coordinates (the
 **certificate**) when they are known.
 

@@ -1,12 +1,12 @@
 # Packing Arena — verifier and data
 
-This repository holds the public part of Packing Arena,
-a site of records for packing identical pieces in the smallest container:
+This repository holds the public part of Packing Arena, a site that lists the
+smallest container known for n identical pieces:
 
 * `packing_verify/` — an **exact** verifier, in plain Python (standard library
   only, Python 3.10+). It decides whether a list of placements is a valid
-  packing with exact arithmetic, without any tolerance: a valid answer is a
-  proof.
+  packing with exact arithmetic, without any tolerance: a valid answer proves
+  that the pieces fit in the container.
 * `data/` — the records: one JSON file per case (piece, container, n), with its
   value, who found it, who proved it optimal, sources and, when known, coordinates.
   Licence [CC BY 4.0](data/LICENSE.md).
@@ -20,7 +20,7 @@ a site of records for packing identical pieces in the smallest container:
   (values shown on Erich's Packing Center, David Ellsworth's page and Packomania,
   proofs and lower bounds listed by The Squares Project, certificates
   published on MinMax Arena, a few exact constructions, and coordinates computed
-  by our solver for published values), and the script that built `data/`.
+  by us for published values), and the script that built `data/`.
 
 ## Use
 
@@ -89,8 +89,8 @@ records go as far as the sources do.
 ## Français
 
 Ce dépôt contient le vérificateur exact de Packing Arena (Python, bibliothèque
-standard seulement, aucune tolérance : « valide » veut dire « prouvé ») et les
-données des records (licence CC BY 4.0). Le format est décrit dans `FORMAT.md`.
+standard seulement, aucune tolérance : « valide » prouve que les pièces tiennent
+dans le conteneur) et les données des records (licence CC BY 4.0). Le format est décrit dans `FORMAT.md`.
 
 ## Licences
 
