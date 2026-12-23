@@ -1,3 +1,4 @@
+import base64
 import copy
 import hashlib
 import io
