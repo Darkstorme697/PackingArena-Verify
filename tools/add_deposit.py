@@ -1,9 +1,10 @@
 """Turn a valid deposit into a change of its record file.
 
-    python tools/add_deposit.py deposit.json [--better] [--data data]
+    python tools/add_deposit.py deposit.json [--data data]
 
 deposit.json is written by the site, which publishes the deposits by itself, or by its review job:
-{"id": 12, "created_at": "2026-12-21T...", "display_name": "...", "payload": <submission or contribution file>}
+{"id": 12, "created_at": "2026-12-21T...", "display_name": "...", "confirmed_names": ["..."],
+ "payload": <submission or contribution file>}
 
 A packing for a case without a record opens it, credited to display_name. The
 others, by their outcome (packing_verify.deposits.outcome):
@@ -15,13 +16,14 @@ others, by their outcome (packing_verify.deposits.outcome):
   * coordinates: they are added to the best entry, or replace less precise ones,
     with their own credit. Who found the packing does not change;
   * known, worse: refused.
-A contribution (a link to a proof), credited to its author or to display_name:
+A contribution (a Lean proof), credited to the account of GitHub that has it, as its certificate says:
   * optimality: says who proved the best entry optimal, if the record still has the
     value that the proof is about. When somebody did already, it fills best_proof if it
-    is better. A certified Lean proof is better than one that is not, and than a longer
-    one. Without a certificate, --better says that this proof is judged better, and
-    nothing is better than a certified one;
-  * lower_bound: fills lower_bound, if it is greater than the bound on file.
+    is shorter, or the first one with a certificate;
+  * lower_bound: fills lower_bound, if it is greater than the bound on file by more than
+    ROUNDED_CERTIFICATE_GAP: one more digit of the same bound is not another one.
+A name that the records already have is not published on the word of the depositor: the site
+owner asks who it is, and adds the name to confirmed_names.
 The certificate goes to data/certificates; one that the record no longer uses is deleted.
 Its signature is checked first, as it was with the deposit and will be after each push:
     pip install --require-hashes -r requirements-certificates.txt
@@ -44,9 +46,10 @@ sys.path.insert(0, str(ROOT))
 
 from packing_verify import certificates  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
-from packing_verify.numbers import parse_published  # noqa: E402
-from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, _tree, certificate_side, check_record,  # noqa: E402
-                                    check_submission, compare_values, dumps, fills, is_exact, is_name, is_truncated, known_digits, link_host,
+from packing_verify.names import Credited  # noqa: E402
+from packing_verify.numbers import parse, parse_published  # noqa: E402
+from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, ROUNDED_CERTIFICATE_GAP, _tree, certificate_side,  # noqa: E402
+                                    check_record, check_submission, compare_values, dumps, fills, is_exact, is_name, is_truncated, known_digits, link_host,
                                     proved_value, record_path, side_against)
 
 
@@ -67,9 +70,22 @@ def public_name(deposit):
     return name
 
 
-def author_of(deposit):
-    """Who is credited for a proof."""
-    return deposit["payload"]["author"].strip() if "author" in deposit["payload"] else public_name(deposit)
+def is_proof(deposit):
+    return deposit["payload"].get("format") == CONTRIBUTION_FORMAT
+
+
+def check_name(deposit, data):
+    """Would this deposit be credited to the name of somebody else?"""
+    proof = is_proof(deposit)
+    name = certificates.author(certificates.read(deposit["payload"]["certificate"])) if proof else public_name(deposit)
+    if name in deposit.get("confirmed_names", []):
+        return
+    credited = Credited(data)
+    if credited.has(name) and not (proof and credited.has_account(name)):
+        # The site knows these first words, up to the comma (review_deposit.py, src/lib/submissions.ts).
+        raise Unclear("name already credited: %s. If it is yours, write to the contact address of the site to confirm it, "
+                      "with the number of this submission. If not, %s" % (name, "withdraw it." if proof else
+                      "change the name of your account: this submission is then published under the new one."))
 
 
 def deposit_source(deposit):
@@ -150,42 +166,38 @@ def merge_packing(record, deposit):
     return dict(record, best=new), what
 
 
-def merge_contribution(record, deposit, better):
+def merge_contribution(record, deposit):
     payload, best, credits = deposit["payload"], record["best"], record["credits"]
     rep = check_contribution(payload, record)
     if not rep.ok:
         raise Refused("invalid contribution: " + "; ".join(rep.errors))
-    name = author_of(deposit)
-    credit = {"name": name, "sources": [{"name": link_host(payload["url"]), "url": payload["url"]}]}
-    if "certificate" in payload:
-        claim = certificates.read(payload["certificate"])
-        credit.update(date=claim["date"], sources=[{"name": "GitHub", "url": payload["url"]}], lean=certificates.credit_of(claim))
+    claim = certificates.read(payload["certificate"])
+    name, sources = certificates.author(claim), [{"name": "GitHub", "url": certificates.proof_url(claim)}]
+    if "paper" in payload:
+        sources.append({"name": link_host(payload["paper"]), "url": payload["paper"], "note": "paper proof"})
+    credit = {"name": name, "date": claim["date"], "sources": sources, "lean": certificates.credit_of(claim)}
     if payload["kind"] == "optimality":
         if "fills" in best:
             raise Refused("no proof is needed: the pieces fill the container")
         if "proved" in best:
-            return merge_better_proof(record, credit, better)
+            return merge_better_proof(record, credit)
         return dict(record, best=dict(best, proved=credit)), "proof that %s is optimal by %s" % (payload["value"], name)
     bound, on_file = payload["bound"], credits["lower_bound"]
     what = "lower bound %s by %s" % (bound, name)
     if on_file:
-        if compare_values(bound, on_file["value"]) != 1:
-            raise Refused("the bound %s is not greater than %s, on file" % (bound, on_file["value"]))
+        if compare_values(_tree("+", parse(on_file["value"]), ("num", ROUNDED_CERTIFICATE_GAP)), bound) != -1:
+            raise Refused("the bound %s is not greater than %s, on file, by more than 0.000001" % (bound, on_file["value"]))
         what += ", was %s by %s" % (on_file["value"], on_file["name"])
     return dict(record, credits=dict(credits, lower_bound=dict(credit, value=bound))), what
 
 
-def merge_better_proof(record, credit, better):
-    """The best proof is the shortest Lean proof that passes; until there is one, a person judges."""
+def merge_better_proof(record, credit):
+    """The best proof is the shortest Lean proof that passes."""
     best, credits = record["best"], record["credits"]
     old = credits["best_proof"] or best["proved"]
-    if "lean" in old and "lean" not in credit:
-        raise Refused("the proof by %s is checked by Lean: only a shorter one, certified, is better" % old["name"])
     if "lean" in old and credit["lean"]["bytes"] >= old["lean"]["bytes"]:
-        raise Refused("this proof has %d bytes, and the one by %s has %d: it is not shorter"
+        raise Refused("without comments, this proof has %d bytes, and the one by %s has %d: it is not shorter"
                       % (credit["lean"]["bytes"], old["name"], old["lean"]["bytes"]))
-    if "lean" not in credit and not better:
-        raise Refused("a proof by %s is already on file; if this one is better, use --better" % old["name"])
     new = dict(credits, best_proof=credit)
     what = "best proof that %s is optimal by %s, was by %s" % (best["value"], credit["name"], old["name"])
     if credits["best_proof"]:
@@ -201,28 +213,28 @@ def already_there(record, deposit):
     if record is None:
         return False
     best, payload = record["best"], deposit["payload"]
-    if payload.get("format") != CONTRIBUTION_FORMAT:
+    if not is_proof(deposit):
         holders = [best, best.get("certificate", {}).get("credit") or {}]
         return any(s.get("id") == deposit_source(deposit)["id"] for h in holders for s in h.get("sources", []))
-    if "certificate" not in payload:
-        return False
-    # One file may prove several statements, and somebody else may send it again.
-    claim, name = certificates.read(payload["certificate"]), author_of(deposit)
-    return any((c["lean"]["sha256"], kind, value, c["name"]) == (claim["proof"]["sha256"], claim["kind"], claim["value"], name)
+    # One file may prove several statements, and another account may have a copy of it.
+    claim = certificates.read(payload["certificate"])
+    return any((c["lean"]["sha256"], kind, value, c["name"]) == (claim["proof"]["sha256"], claim["kind"], claim["value"], certificates.author(claim))
                for _where, c, kind, value in certificates.lean_credits(record))
 
 
-def merge(record, deposit, better=False):
+def merge(record, deposit):
     """The new record and one line saying what changed. record: None when the case has none yet."""
+    proof = is_proof(deposit)
+    if proof and "certificate" not in deposit["payload"]:
+        raise Refused("a proof is written in Lean, and sent with its certificate")
     if already_there(record, deposit):
         return record, "already there"
-    proof = deposit["payload"].get("format") == CONTRIBUTION_FORMAT
     if record is None:
         if proof:
             raise Refused("there is no record for this case")
         new, what = first_record(deposit)
     elif proof:
-        new, what = merge_contribution(record, deposit, better)
+        new, what = merge_contribution(record, deposit)
     else:
         new, what = merge_packing(record, deposit)
     rep = check_record(new)
@@ -234,7 +246,6 @@ def merge(record, deposit, better=False):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Turn a valid deposit into a change of its record file.")
     ap.add_argument("deposit", type=Path)
-    ap.add_argument("--better", action="store_true", help="the proof is judged better than the one on file")
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     args = ap.parse_args(argv)
     deposit = json.loads(args.deposit.read_text(encoding="utf-8"))
@@ -243,13 +254,15 @@ def main(argv=None):
         if path is None:
             raise Refused("the site does not cover this case")
         record = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
-        new, what = merge(record, deposit, args.better)
-        signed = deposit["payload"]["certificate"] if deposit["payload"]["format"] == CONTRIBUTION_FORMAT and "certificate" in deposit["payload"] else None
+        new, what = merge(record, deposit)
+        signed = deposit["payload"]["certificate"] if is_proof(deposit) else None
         if signed:
             certificates.check_signature(signed)
         content = dumps(new).encode("utf-8")
         if len(content) > MAX_FILE_BYTES:
             raise Refused("the record file would have %d bytes, more than %d" % (len(content), MAX_FILE_BYTES))
+        if new is not record:
+            check_name(deposit, args.data)
     except (Refused, certificates.Invalid, certificates.Unavailable) as e:
         print("nothing changed: %s" % e)
         return 3 if isinstance(e, Unclear) else 4 if isinstance(e, certificates.Unavailable) else 1

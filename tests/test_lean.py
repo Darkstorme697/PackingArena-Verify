@@ -170,6 +170,27 @@ class Judge(unittest.TestCase):
             self.assertEqual((folder / "Solution.lean").read_bytes(), b"the proof")
             self.assertEqual((folder / "Challenge.lean").read_text(encoding="utf-8"), lean.challenge(FAMILIES["squinsqu"], 5, "optimal", "2+sqrt(2)/2"))
 
+    def test_a_proof_is_judged_without_its_comments(self):
+        for text, bare in (
+            ("a -- b\nc", "a     \nc"), ("/-- d -/ theorem", "         theorem"), ("/- a /- b -/ c -/ d", " " * 18 + "d"), ("a /- b\n é -/ c", "a     \n      c"),
+            ("/-/ a -/ b", " " * 9 + "b"), ("a /- never closed", "a" + " " * 16),
+            ('"-- a" -- b', '"-- a"     '), ('"\\"-- a"', '"\\"-- a"'), ("'\"' -- \"", "'\"'     "), ("'\\'' -- a", "'\\''     "), ("h' '\\x41' -- '", "h' '\\x41'     "),
+            ('r"\\" -- "', 'r"\\"     '), ('r#"a"--"# -- b', 'r#"a"--"#     '), ("«a--b» -- c", "«a--b»     "), ("let x <--1", "let x <--1"), ("a-1 / -b - /b", "a-1 / -b - /b"),
+        ):
+            self.assertEqual(lean.without_comments(text), bare, text)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "Solution.lean")
+            path.write_bytes("exact h -- é\n".encode())
+            self.assertEqual(judge_lean.read_proof(path), (b"exact h     \n", None))
+
+    def test_the_size_of_a_proof(self):
+        bare = "theorem a : b := by\n  simp\n"
+        self.assertEqual(lean.size(bare), len(bare) - 1)
+        for text in ("-- c\n" + bare, "/-- c -/\n" + bare, bare.replace("\n", "\r\n"), bare + "\n\n   \n", bare.replace("simp", "simp   -- c")):
+            self.assertEqual(lean.size(text), lean.size(bare), text)
+        self.assertEqual(lean.size("é"), 2)
+        self.assertEqual(lean.size("-- nothing"), 0)
+
     def test_files_that_are_not_read(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder, "Solution.lean")

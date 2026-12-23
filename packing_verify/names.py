@@ -1,0 +1,66 @@
+"""Is a name already credited in the records? Two names may look the same, on purpose or not:
+a deposit under a name that the site already has waits until the site owner knows that it
+is the same person (tools/add_deposit.py).
+
+A name is compared by what it looks like: without case, accents and invisible characters,
+with the letters of other alphabets that pass for Latin ones, and with its words in any order.
+Too many names look the same this way rather than too few: the only cost is a question.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+# Before the case is dropped: a Greek "Ν" passes for N, and its small letter "ν" for v.
+_LATIN = {ord(a): b for pairs in (
+    "АAВBЕEЅSІIЈJКKМMНHОOРPСCТTУYХXԚQԜWҺHӀl",  # Cyrillic
+    "аaвbеeѕsіiјjкkмmнhоoрpсcтtуyхxԛqԝwһhӏlԁdгrпn",
+    "ΑAΒBΕEΖZΗHΙIΚKΜMΝNΟOΡPΤTΥYΧX",  # Greek
+    "αaβbγyεeηnιiκkνvοoρpτtυuχxωwϲc",
+    "ıiłlŁLøoØOđdĐDɑaɡgɩiᴏo",
+) for a, b in zip(pairs[::2], pairs[1::2], strict=True)}
+# After it: "0" for "o", and "i", "1" or "|" for "l".
+_ALIKE = str.maketrans("0i1|", "olll")
+_AND = re.compile(r",| and | & | with | et al\b\.?")
+_NAME = re.compile(r'"name": ("(?:[^"\\]|\\.)*")')
+
+
+def words(name):
+    """The words of a name as they look, or the whole of it when it has no letter and no digit."""
+    text = unicodedata.normalize("NFKC", name).translate(_LATIN).casefold()
+    text = "".join(c for c in unicodedata.normalize("NFKD", text) if unicodedata.category(c)[0] not in "MC").translate(_ALIKE)
+    return re.findall(r"[^\W_]+", text.replace("rn", "m").replace("vv", "w")) or ["".join(text.split())]
+
+
+class Credited:
+    """The names in the records of a data folder: of people, of teams and each of their members, of sources."""
+
+    def __init__(self, data):
+        self.whole, self.words, self.accounts = set(), set(), set()
+        for path in Path(data, "records").glob("*/*.json"):
+            text = path.read_text(encoding="utf-8")
+            for name in {json.loads(quoted) for quoted in _NAME.findall(text)}:
+                for one in {name, *_AND.split(name)}:
+                    if one.strip():
+                        self._add(words(one))
+            if '"lean"' in text:
+                record = json.loads(text)
+                credits = [record["best"].get("proved"), *(record.get("credits") or {}).values()]
+                self.accounts.update(c["name"].casefold() for c in credits if c and "lean" in c)
+
+    def _add(self, parts):
+        self.whole.update(("".join(parts), "".join(sorted(parts))))
+        if len(parts) > 1:
+            self.words.add(frozenset(parts))
+
+    def has(self, name):
+        """Also "Ada Lovelace (official)", when Ada Lovelace is credited."""
+        parts = words(name)
+        return bool(self.whole & {"".join(parts), "".join(sorted(parts))}) or any(known <= set(parts) for known in self.words)
+
+    def has_account(self, name):
+        """Is this account of GitHub credited for a certified proof? The signature of another one says that it is the same account."""
+        return name.casefold() in self.accounts

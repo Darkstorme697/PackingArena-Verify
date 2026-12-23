@@ -7,6 +7,7 @@ import time
 import unittest
 from fractions import Fraction
 
+from certified import bundle_of, claim_of
 from packing_verify.__main__ import check_file
 from packing_verify.deposits import check_contribution, outcome, useless_from
 from packing_verify.records import certificate_side, check_record, check_submission, link_host, side_against, value_interval
@@ -36,10 +37,18 @@ def submission(*args, **kwargs):
 
 
 def contribution(**changes):
-    doc = {"format": "packing-arena-contribution-1", "case": dict(CASE), "kind": "optimality", "url": "https://arxiv.org/abs/2601.00001"}
+    """With a certificate that says the same, or another one if nobody can state this."""
+    doc = {"format": "packing-arena-contribution-1", "case": dict(CASE), "kind": "optimality"}
     if changes.get("kind", "optimality") == "optimality":
         doc["value"] = "3"
     doc.update(changes)
+    if "certificate" not in doc:
+        try:
+            optimal = doc["kind"] == "optimality"
+            claim = claim_of("dominsqu", 1, "optimal" if optimal else "lower_bound", doc["value" if optimal else "bound"])
+        except Exception:
+            claim = claim_of()
+        doc["certificate"] = bundle_of(claim)
     return doc
 
 
@@ -159,9 +168,9 @@ class Contribution(unittest.TestCase):
         return check_contribution(contribution(**changes), rec).errors
 
     def test_valid(self):
-        self.assertEqual(self.errors(author="Ada", comment="See section 3.\nThe rest is known."), [])
+        self.assertEqual(self.errors(), [])
         rep = check_contribution(contribution(kind="lower_bound", bound="15/2"), record("7.927+"))
-        self.assertEqual((rep.errors, rep.notes), ([], ["lower bound 15/2, record 7.927+"]))
+        self.assertEqual((rep.errors, rep.notes[1:]), ([], ["lower bound 15/2, record 7.927+"]))
 
     def test_value_of_a_proof_of_optimality(self):
         self.assertEqual(self.errors(record("3")), [])
@@ -178,7 +187,7 @@ class Contribution(unittest.TestCase):
             self.assertEqual(not self.errors(rec, kind="lower_bound", bound=bound), ok, bound)
 
     def test_optimality_is_noted(self):
-        self.assertEqual(check_contribution(contribution(), record("3")).notes, ["optimality, record 3"])
+        self.assertEqual(check_contribution(contribution(), record("3")).notes[1:], ["optimality, record 3"])
 
     def test_bound_against_the_record(self):
         for value, bound, ok in (("3", "3", True), ("3", "sqrt(9)", True), ("3", "2.9999999999", True), ("3", "3.0000000001", False),
@@ -209,7 +218,7 @@ class Contribution(unittest.TestCase):
                           ("https://fr.wikipedia.org/wiki/Th\u00e9or\u00e8me", "fr.wikipedia.org"), ("https://a.org:65535", "a.org"),
                           ("https://a.org/" + "x" * 486, "a.org")):
             self.assertEqual(link_host(url), host, url)
-            self.assertEqual(self.errors(url=url), [])
+            self.assertEqual(self.errors(paper=url), [])
 
     def test_bad_links(self):
         for url in (None, 1, True, float("nan"), [], ["https://arxiv.org"], {"url": "https://arxiv.org"}, "", "arxiv.org/abs/1", "//arxiv.org",
@@ -223,20 +232,7 @@ class Contribution(unittest.TestCase):
                     "https://arxiv.org/\u00a0", "https://arxiv.org/\u2028", "https://arxiv.org/\u202egpj", "https://arxiv.org/\u200b", "https://arxiv.org/\ud800",
                     "https://a.org:65536/", "https://a.org:99999/", "https://xn--bcher-kva.example/", "https://XN--a.com/", "https://www.xn--rxiv-53d.org/", "https://a.xn--p1ai/",
                     "https://a.org/" + "x" * 487, "https://" + "a" * 200_000, "https://" + "a." * 240 + "1"):
-            self.assertTrue(self.errors(url=url), ascii(url)[:80])
-        doc = contribution()
-        del doc["url"]
-        self.assertTrue(check_contribution(doc).errors)
-
-    def test_author_and_comment(self):
-        for author in ("A", "A" * 80, "Paul Erd\u0151s", "\u0639\u0644\u06cc\u200c\u0631\u0636\u0627"):
-            self.assertEqual(self.errors(author=author), [])
-        for author in (None, 1, True, [], {}, "", "  ", "\u200b\u2060", "\u202eeve", "a\u2028b", "A" * 81, "A" * 200_000, "Ada\nEve", "Ada\x1b[2J", "\ud800"):
-            self.assertTrue(self.errors(author=author), ascii(author)[:80])
-        self.assertEqual(self.errors(comment="x" * 1000), [])
-        self.assertEqual(self.errors(comment=""), [])
-        for comment in (None, 1, [], {}, "x" * 1001, "x" * 200_000):
-            self.assertTrue(self.errors(comment=comment), ascii(comment)[:80])
+            self.assertTrue(self.errors(paper=url), ascii(url)[:80])
 
     def test_case(self):
         for case in (None, [], "domino", {}, dict(CASE, n=True), dict(CASE, n=1.0), dict(CASE, n="1"), dict(CASE, n=0), dict(CASE, n=-1), dict(CASE, n=float("nan")),
@@ -249,7 +245,7 @@ class Contribution(unittest.TestCase):
     def test_kind_and_keys(self):
         for kind in (None, 1, True, [], {}, ["optimality"], "Optimality", "optimality ", "record", "x" * 200_000):
             self.assertTrue(self.errors(kind=kind), ascii(kind)[:80])
-        for key in ("value", "", "\ud800", "x" * 200_000, "certificate"):
+        for key in ("value", "", "\ud800", "x" * 200_000, "certificate", "url", "author", "comment"):
             errors = self.errors(**{key: 1})
             self.assertEqual(len(errors), 1)
             self.assertLess(len(errors[0]), 300)
@@ -258,16 +254,15 @@ class Contribution(unittest.TestCase):
     def test_any_json(self):
         nested = json.loads("[" * 500 + "]" * 500)
         junk = [None, True, False, 0, 1.5, float("nan"), float("inf"), 10 ** 4000, "", "x" * 200_000, "\ud800\x00", [], {}, nested, [[1], {"a": nested}],
-                {"format": "packing-arena-contribution-1"}, {"name": nested, "url": nested}]
+                {"format": "packing-arena-contribution-1"}, {"name": nested, "paper": nested}]
         for value in junk:
             if value != {"format": "packing-arena-contribution-1"}:
                 self.assertFalse(check_contribution(value).ok)
-            for key in ("format", "case", "kind", "bound", "url", "author", "comment", "other"):
+            for key in ("format", "case", "kind", "bound", "certificate", "paper", "other"):
                 for kind in ("optimality", "lower_bound"):
                     for rec in (None, record("3.5+"), record("2*sqrt(2)")):
                         rep = check_contribution(contribution(**dict({"kind": kind}, **{key: value})), rec)
-                        if key != "comment" or not isinstance(value, str) or len(value) > 1000:
-                            self.assertFalse(rep.ok, (key, ascii(value)[:80]))
+                        self.assertFalse(rep.ok, (key, ascii(value)[:80]))
                         json.dumps(rep.to_json())
                         self.assertLess(sum(map(len, rep.errors)), 2000)
 
@@ -276,7 +271,7 @@ class CommandLine(unittest.TestCase):
     def test_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "deposit.json")
-            for text, ok in ((json.dumps(contribution()), True), (json.dumps(contribution(url="http://arxiv.org")), False),
+            for text, ok in ((json.dumps(contribution()), True), (json.dumps(contribution(paper="http://arxiv.org")), False),
                              ('{"format": "packing-arena-contribution-1", "case": NaN}', False), ("[" * 200_000, False),
                              ('{"format": ' + "[" * 500 + "]" * 500 + "}", False), ('{"format": "\\ud800"}', False)):
                 with open(path, "w", encoding="utf-8") as f:

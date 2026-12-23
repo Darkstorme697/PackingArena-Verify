@@ -63,10 +63,9 @@ def read_proof(path):
     if len(data) > MAX_BYTES:
         return None, "the file is larger than %d bytes" % MAX_BYTES
     try:
-        data.decode("utf-8")
+        return lean.without_comments(data.decode("utf-8")).encode("utf-8"), None
     except UnicodeDecodeError:
         return None, "the file is not UTF-8 text"
-    return data, None
 
 
 def prepare(folder, family, n, kind, value, proof):

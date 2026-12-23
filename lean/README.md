@@ -82,7 +82,10 @@ jobs:
 ```
 
 Then: Actions → packing arena → Run workflow. When the proof is accepted, the page of
-the run has a file `squinsqu-4-optimal.certificate.json`: submit it on the site.
+the run has a file `squinsqu-4-optimal.certificate.json`: submit it on the site. The credit
+goes to the GitHub account that owns the repository.
+
+Comments are taken out before the check, and do not count in the size of the proof.
 
 Signatures are written in the public log of [Sigstore](https://www.sigstore.dev), with
 the name of your repository. Nothing can be erased from it.

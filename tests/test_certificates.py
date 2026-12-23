@@ -1,4 +1,3 @@
-import base64
 import copy
 import hashlib
 import io
@@ -14,11 +13,12 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")]
 
 import add_deposit  # noqa: E402
 import certify  # noqa: E402
 import check_certificates  # noqa: E402
+from certified import PROOF, SOURCE, bundle_of, claim_of, contribution  # noqa: E402
 from packing_verify import certificates, lean  # noqa: E402
 from packing_verify.__main__ import check_file  # noqa: E402
 from packing_verify.deposits import check_contribution  # noqa: E402
@@ -29,31 +29,6 @@ try:
 except ImportError:
     sigstore = None
 
-FAMILIES = lean.families()
-PROOF = b"theorem x : True := trivial\n"
-SOURCE = {"repository": "ada/proofs", "commit": "0123456789abcdef0123456789abcdef01234567", "path": "Squares/Five.lean"}
-
-
-def claim_of(family="squinsqu", n=5, kind="optimal", value=None, proof=PROOF):
-    return certificates.make_claim(FAMILIES[family], n, kind, value or lean.record_value(family, n), proof, SOURCE,
-                                   "leanprover/lean4:v4.37.1", "checked by Lean", "2026-12-22")
-
-
-def bundle_of(claim, **changes):
-    """A certificate as GitHub writes it, but for its signature."""
-    statement = {"_type": "https://in-toto.io/Statement/v1", "predicateType": certificates.CLAIM_TYPE, "predicate": claim,
-                 "subject": [{"name": claim["proof"]["path"], "digest": {"sha256": claim["proof"]["sha256"]}}], **changes}
-    payload = base64.b64encode(json.dumps(statement).encode()).decode()
-    return {"mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json", "verificationMaterial": {},
-            "dsseEnvelope": {"payload": payload, "payloadType": "application/vnd.in-toto+json", "signatures": [{"sig": "AAAA"}]}}
-
-
-def contribution(claim, **changes):
-    optimal = claim["kind"] == "optimal"
-    return {"format": "packing-arena-contribution-1", "case": claim["case"], "kind": "optimality" if optimal else "lower_bound",
-            "value" if optimal else "bound": claim["value"], "url": certificates.proof_url(claim), "certificate": bundle_of(claim), **changes}
-
-
 def record_of(family, n):
     return json.loads((ROOT / "data/records" / family / ("%d.json" % n)).read_text(encoding="utf-8"))
 
@@ -63,7 +38,7 @@ class Reading(unittest.TestCase):
         claim = claim_of()
         self.assertEqual(certificates.read(bundle_of(claim)), claim)
         self.assertEqual(claim["value"], record_of("squinsqu", 5)["best"]["value"])
-        self.assertEqual(claim["proof"]["bytes"], len(PROOF))
+        self.assertEqual(claim["proof"]["bytes"], len(PROOF) - 1)  # without the end of the line
         self.assertEqual(certificates.proof_url(claim), "https://github.com/ada/proofs/blob/%s/Squares/Five.lean" % SOURCE["commit"])
 
     def test_what_is_not_one(self):
@@ -94,7 +69,7 @@ class Deposits(unittest.TestCase):
     def test_a_certified_proof(self):
         rep = check_contribution(contribution(claim_of()), record_of("squinsqu", 5))
         self.assertEqual(rep.errors, [])
-        self.assertEqual(rep.notes[0], "Lean proof of %d bytes, certified on 2026-12-22" % len(PROOF))
+        self.assertEqual(rep.notes[0], "Lean proof of %d bytes, certified on 2026-12-22" % (len(PROOF) - 1))
         rep = check_contribution(contribution(claim_of(n=26, kind="lower_bound", value="5.6")), record_of("squinsqu", 26))
         self.assertEqual(rep.errors, [])
 
@@ -102,11 +77,13 @@ class Deposits(unittest.TestCase):
         doc = contribution(claim_of())
         ten = claim_of(n=10)
         for changes, word in (({"case": dict(doc["case"], n=10), "value": ten["value"]}, "case"), ({"value": "2.7"}, "value"),
-                              ({"url": doc["url"] + "x"}, "proof"), ({"certificate": bundle_of(ten)}, "case"),
+                              ({"certificate": bundle_of(ten)}, "case"),
                               ({"certificate": bundle_of(claim_of(kind="lower_bound", value="2"))}, "kind")):
             self.assertEqual(check_contribution(dict(doc, **changes)).errors, ["certificate: the certificate is about another %s" % word])
         for bad in (None, {}, "x"):
             self.assertEqual(check_contribution(dict(doc, certificate=bad)).errors, ["certificate: this is not a certificate"])
+        del doc["certificate"]
+        self.assertEqual(check_contribution(doc).errors, ["certificate: a proof is written in Lean, and sent with its certificate (lean/README.md)"])
 
     def test_the_statement_is_the_one_of_today(self):
         claim = dict(claim_of(), statement="0" * 64)
@@ -134,19 +111,17 @@ class Merging(unittest.TestCase):
         self.signature = signature.start()
         self.addCleanup(signature.stop)
 
-    def add(self, claim, author="Ada", record=None, certified=True, options=()):
+    def add(self, claim, record=None, confirmed=(), **changes):
         path = self.data / "records/squinsqu" / ("%d.json" % claim["case"]["n"])
         if record or not path.is_file():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(dumps(record or record_of("squinsqu", claim["case"]["n"])), encoding="utf-8")
-        payload = contribution(claim, author=author)
-        if not certified:
-            del payload["certificate"]
         deposit = self.data / "deposit"
-        deposit.write_text(json.dumps({"id": 9, "created_at": "2026-12-22T10:00:00+00:00", "display_name": "x", "payload": payload}), encoding="utf-8")
+        deposit.write_text(json.dumps({"id": 9, "created_at": "2026-12-22T10:00:00+00:00", "display_name": "x", "confirmed_names": list(confirmed),
+                                       "payload": contribution(claim, **changes)}), encoding="utf-8")
         said = io.StringIO()
         with redirect_stdout(said):
-            code = add_deposit.main([str(deposit), "--data", str(self.data), *options])
+            code = add_deposit.main([str(deposit), "--data", str(self.data)])
         self.assertEqual(check_file(str(path))[0].errors, [])
         new = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual({p.name for p in self.data.glob("certificates/*-%d-*.json" % claim["case"]["n"])},
@@ -157,35 +132,57 @@ class Merging(unittest.TestCase):
     def test_the_shortest_proof_that_passes_is_the_best(self):
         five = record_of("squinsqu", 5)
         first = five["best"]["proved"]["name"]
-        code, _said, new = self.add(claim_of(proof=b"x" * 900), "Ada")
-        self.assertEqual((code, new["best"]["proved"]["name"], new["credits"]["best_proof"]["name"]), (0, first, "Ada"))
+        code, _said, new = self.add(claim_of(proof=b"x" * 900))
+        self.assertEqual((code, new["best"]["proved"]["name"], new["credits"]["best_proof"]["name"]), (0, first, "ada"))
         self.assertEqual(new["credits"]["best_proof"], {
-            "name": "Ada", "date": "2026-12-22", "sources": [{"name": "GitHub", "url": certificates.proof_url(claim_of())}],
+            "name": "ada", "date": "2026-12-22", "sources": [{"name": "GitHub", "url": certificates.proof_url(claim_of())}],
             "lean": {"sha256": hashlib.sha256(b"x" * 900).hexdigest(), "bytes": 900}})
         for size in (900, 901):
-            code, said, _new = self.add(claim_of(proof=b"y" * size), "Bob")
+            code, said, _new = self.add(claim_of(proof=b"y" * size, owner="bob"))
             self.assertEqual(code, 1)
             self.assertIn("it is not shorter", said)
-        code, said, _new = self.add(claim_of(proof=b"y"), "Bob", certified=False, options=["--better"])
-        self.assertEqual((code, "only a shorter one, certified, is better" in said), (1, True))
-        code, _said, new = self.add(claim_of(proof=b"y" * 899), "Bob")
-        self.assertEqual((code, new["credits"]["best_proof"]["name"], new["credits"]["first_lean_proof"]["name"]), (0, "Bob", "Ada"))
-        code, said, new = self.add(claim_of(proof=b"z" * 5), "Eve")
-        self.assertEqual((code, new["credits"]["best_proof"]["name"], new["credits"]["first_lean_proof"]["name"]), (0, "Eve", "Ada"))
-        self.assertIn("credit dropped: best_proof (Bob)", said)
+        # Comments do not count: neither those that are added nor those that are taken out.
+        self.assertEqual(self.add(claim_of(proof=b"x" * 900 + b" -- and this is why /- it holds", owner="bob"))[0], 1)
+        code, _said, new = self.add(claim_of(proof=b"/-- Bob's -/ " + b"y" * 886, owner="bob"))
+        self.assertEqual(new["credits"]["best_proof"]["lean"]["bytes"], 899)
+        self.assertEqual((code, new["credits"]["best_proof"]["name"], new["credits"]["first_lean_proof"]["name"]), (0, "bob", "ada"))
+        code, said, new = self.add(claim_of(proof=b"z" * 5, owner="eve"))
+        self.assertEqual((code, new["credits"]["best_proof"]["name"], new["credits"]["first_lean_proof"]["name"]), (0, "eve", "ada"))
+        self.assertIn("credit dropped: best_proof (bob)", said)
 
     def test_the_first_proof_of_a_case(self):
         five = record_of("squinsqu", 5)
         del five["best"]["proved"]
         code, said, new = self.add(claim_of(), record=five)
-        self.assertEqual((code, new["best"]["proved"]["name"], new["credits"]["best_proof"]), (0, "Ada", None))
+        self.assertEqual((code, new["best"]["proved"]["name"], new["credits"]["best_proof"]), (0, "ada", None))
         self.assertIn("proof that", said)
+
+    def test_a_paper_goes_with_a_proof(self):
+        paper = "https://arxiv.org/abs/2601.00001"
+        sources = self.add(claim_of(), paper=paper)[2]["credits"]["best_proof"]["sources"]
+        self.assertEqual(sources, [{"name": "GitHub", "url": certificates.proof_url(claim_of())}, {"name": "arxiv.org", "url": paper, "note": "paper proof"}])
+
+    def test_the_name_of_somebody_else(self):
+        # An account of GitHub that takes the name of a person who is credited. Ada, the first one, is nobody yet.
+        self.assertEqual(self.add(claim_of(n=10))[0], 0)
+        fake = claim_of(owner="Frits-Gobel")
+        five = record_of("squinsqu", 5)
+        five["best"]["proved"] = {"name": "Frits G\u00f6bel"}
+        code, said, new = self.add(fake, record=five)
+        self.assertEqual((code, new), (3, five))
+        self.assertTrue(said.startswith("nothing changed: name already credited: Frits-Gobel. If it is yours, "), said)
+        self.assertTrue(said.endswith("If not, withdraw it.\n"), said)
+        self.assertEqual(self.add(fake, confirmed=["Frits Gobel"])[0], 3)
+        self.assertEqual(self.add(fake, confirmed=["Frits-Gobel"])[0], 0)
+        # Its name is a credited one now, and its next proof is signed too.
+        self.assertEqual(self.add(claim_of(n=10, proof=b"z", owner="Frits-Gobel"))[0], 0)
 
     def test_a_lower_bound(self):
         claim = claim_of(n=26, kind="lower_bound", value="5.6")
         code, _said, new = self.add(claim)
-        self.assertEqual((code, new["credits"]["lower_bound"]["value"], new["credits"]["lower_bound"]["lean"]["bytes"]), (0, "5.6", len(PROOF)))
-        self.assertEqual(self.add(claim_of(n=26, kind="lower_bound", value="5.5", proof=b"z"))[0], 1)
+        self.assertEqual((code, new["credits"]["lower_bound"]["value"], new["credits"]["lower_bound"]["lean"]["bytes"]), (0, "5.6", len(PROOF) - 1))
+        for bound, status in (("5.5", 1), ("5.6", 1), ("5.600001", 1), ("5.6000011", 0)):  # one more digit is not another bound
+            self.assertEqual(self.add(claim_of(n=26, kind="lower_bound", value=bound, proof=b"z", owner="bob"))[0], status, bound)
 
     def test_one_file_may_prove_several_statements(self):
         eleven = record_of("squinsqu", 11)
@@ -196,10 +193,10 @@ class Merging(unittest.TestCase):
             code, _said, new = self.add(claim_of(n=11, kind="lower_bound", value=bound), record=eleven)
             self.assertEqual((code, new["credits"]["lower_bound"]["value"]), (0, bound))
             eleven = None
-        # Sent again, by the same person or by another one.
+        # Sent again, or copied by another person.
         same = claim_of(n=11, kind="lower_bound", value="3.6")
         self.assertEqual(self.add(same)[:2], (0, "records/squinsqu/11.json: already there\n"))
-        self.assertEqual(self.add(same, "Eve")[0], 1)
+        self.assertEqual(self.add(claim_of(n=11, kind="lower_bound", value="3.6", owner="eve"))[0], 1)
         self.assertEqual(len(list(self.data.glob("certificates/*.json"))), 3)
         for n in (5, 10, 11):
             self.assertEqual(check_file(str(self.data / "records/squinsqu" / ("%d.json" % n)))[0].errors, [])
@@ -208,9 +205,9 @@ class Merging(unittest.TestCase):
         claim = claim_of()
         self.add(claim)
         before = {p: p.read_bytes() for p in self.data.rglob("*.json")}
-        for elsewhere in ({"commit": "f" * 40}, {"repository": "eve/proofs"}):
+        for elsewhere, status in (({"commit": "f" * 40}, 0), ({"repository": "ada/copies"}, 0), ({"repository": "eve/proofs"}, 1)):
             code, said, _new = self.add(dict(claim, proof=dict(claim["proof"], **elsewhere)))
-            self.assertEqual((code, said), (0, "records/squinsqu/5.json: already there\n"))
+            self.assertEqual((code, "already there" in said, "not shorter" in said), (status, not status, bool(status)))
             self.assertEqual({p: p.read_bytes() for p in self.data.rglob("*.json")}, before)
 
     def test_nothing_without_a_signature(self):
@@ -227,7 +224,7 @@ class Merging(unittest.TestCase):
         self.add(claim_of())
         path, (kept,) = self.data / "records/squinsqu/5.json", self.data.glob("certificates/*.json")
         text = path.read_text(encoding="utf-8")
-        path.write_text(text.replace('"bytes": %d' % len(PROOF), '"bytes": 1'), encoding="utf-8")
+        path.write_text(text.replace('"bytes": %d' % (len(PROOF) - 1), '"bytes": 1'), encoding="utf-8")
         self.assertIn("is about something else", check_file(str(path))[0].errors[0])
         path.write_text(text, encoding="utf-8")
         moved = kept.rename(kept.with_name("0" * 64 + ".json"))

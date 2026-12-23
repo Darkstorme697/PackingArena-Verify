@@ -50,8 +50,8 @@ A submission file looks like this (8 tans fill a 2 × 2 square):
 }
 ```
 
-A link to a proof (of optimality, or of a lower bound) is a contribution file:
-see `FORMAT.md` § 5.
+A Lean proof (of optimality, or of a lower bound) is sent as a contribution file, with
+the certificate that GitHub made for it: see `FORMAT.md` § 5 and `lean/README.md`.
 
 `tools/add_deposit.py` turns a valid deposit into a change of its record file; the
 site runs it by itself.

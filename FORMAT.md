@@ -181,10 +181,11 @@ A `value` is of one of three kinds, told apart by the way it is written:
 
 The best proof is the shortest Lean proof, in bytes, that has a certificate
 ([lean/README.md](lean/README.md)); until there is one, the proof that others have checked.
+Comments, blank lines and the spaces that end a line do not count.
 `first_lean_proof` is filled when a shorter proof replaces the first certified one.
 
 For a proof with a certificate, the credit has `"lean": {"sha256": …, "bytes": …}`, the
-hash and the size of the file, and the certificate is
+hash of the file and its size without comments, and the certificate is
 `data/certificates/<family>-<n>-<optimal or lower_bound>-<sha256>.json`.
 
 A filled slot is `{"name": …, "date": …, "sources": […]}`, with the date and the
@@ -242,10 +243,12 @@ the last, unless that one is already checked.
 
 The `credit` and `note` of a deposited certificate and the `comment` are not published.
 
+The container may have at most 10 times the area of the pieces.
+
 ### A proof (contribution file)
 
-A link to a proof about the best value of one case; the text itself stays where
-it is.
+A Lean proof about the best value of one case, with the certificate made by `certify.yml`
+([lean/README.md](lean/README.md)). The proof itself stays in its own GitHub repository.
 
 ```json
 {
@@ -253,28 +256,32 @@ it is.
   "case": {"piece": "domino", "container": "square", "n": 27},
   "kind": "lower_bound",
   "bound": "15/2",
-  "url": "https://arxiv.org/abs/...",
-  "author": "optional",
-  "comment": "optional"
+  "certificate": {},
+  "paper": "https://arxiv.org/abs/..."
 }
 ```
 
 * `kind`: `optimality` (the best value cannot be improved) or `lower_bound`.
 * `value`: for `optimality` only, the record value that the proof is about,
   written as in the record. The proof is refused if the record has changed since.
-* `bound`: for `lower_bound` only, the value proved, with the rules of § 4.
-* `url`: the proof, a link as in § 4.
-* `certificate`: for a Lean proof, the certificate made by `certify.yml`
-  ([lean/README.md](lean/README.md)), as it is; the case, the kind, the value or the bound
-  and the link must be those that it names. Left out for any other proof.
-* `author`: who gets the credit when it is not the depositor, 80 characters at most.
-* `comment`: 1000 characters at most.
+* `bound`: for `lower_bound` only, the value proved, with the rules of § 4. It must be greater
+  than the bound on file by more than 10⁻⁶.
+* `certificate`: the content of the certificate, as it is; the case, the kind and the value or
+  the bound must be those that it names.
+* `paper`: optional, the same proof on paper, a link as in § 4. It is shown beside the Lean
+  proof and is not checked.
 
-With a certificate, the proof is checked, since its signature is, and the site publishes it
-by itself. Without one, only the form of the contribution is checked: the site owner reads
-the proof before the record file is changed (`tools/add_deposit.py`). A new record replaces the old
-one and keeps the lower bound on file; the other credits were about the old value
-and are emptied.
+The credit goes to the GitHub account whose repository has the proof, whoever sends it: it is
+the only name that the certificate proves.
+
+A new record replaces the old one and keeps the lower bound on file; the other credits were
+about the old value and are emptied.
+
+### Names
+
+A packing is credited to the name of the account that sends it. A name that the records already
+have, or one that looks the same (`packing_verify/names.py`), is not published before the site owner has
+confirmed that it is the same person.
 
 ## 6. Families file
 

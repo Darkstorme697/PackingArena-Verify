@@ -155,6 +155,37 @@ def challenge(family, n, kind, value):
     return "%s\n%s\nend SquarePacking\n" % (definitions(theorem), theorem)
 
 
+# What a file of Lean is made of, as far as its comments are concerned.
+_PIECE = re.compile(r"""r(\#*)".*?"\1 | "(?:[^"\\]|\\.)*" | '(?:\\.[^']*|[^\\'])' | «[^»]*» | [^\W\d][\w'!?]* | <- | (?P<line>--[^\n]*) | (?P<block>/-) | .""",
+                    re.S | re.X)
+_BLOCK = re.compile("/-|-/")
+
+
+def without_comments(text):
+    """The file with spaces in place of its comments, so that all the rest stays at the same line and column.
+    This is what Lean reads: if code were taken for a comment here, the proof would be refused."""
+    out, at = [], 0
+    while at < len(text):
+        piece = _PIECE.match(text, at)
+        end = piece.end()
+        if piece["block"]:
+            depth = 1
+            while depth and (mark := _BLOCK.search(text, end)):
+                depth += 1 if mark[0] == "/-" else -1
+                end = mark.end()
+            end = len(text) if depth else end
+        comment = piece["line"] or piece["block"]
+        out.append(re.sub(r"[^\n]", " ", text[at:end]) if comment else text[at:end])
+        at = end
+    return "".join(out)
+
+
+def size(text):
+    """The length of a proof, in bytes: without its comments, its blank lines and the spaces that end a line."""
+    lines = (line.rstrip() for line in without_comments(text).split("\n"))
+    return len("\n".join(line for line in lines if line).encode("utf-8"))
+
+
 def families():
     doc = json.loads((ROOT / "data" / "families.json").read_text(encoding="utf-8"))
     return {f["id"]: f for f in doc["families"]}

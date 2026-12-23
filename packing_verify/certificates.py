@@ -59,13 +59,14 @@ def statement_hash(family, n, kind, value):
 
 
 def make_claim(family, n, kind, value, proof, source, toolchain, verdict, date):
-    """What certify.yml has signed. source: the repository, the commit and the path of the proof."""
+    """What certify.yml has signed. source: the repository, the commit and the path of the proof.
+    The size leaves the comments out (lean.size)."""
     return {
         "case": {"piece": family["piece"], "container": family["container"], "n": n},
         "kind": kind,
         "value": value,
         "statement": statement_hash(family, n, kind, value),
-        "proof": dict(source, sha256=hashlib.sha256(proof).hexdigest(), bytes=len(proof)),
+        "proof": dict(source, sha256=hashlib.sha256(proof).hexdigest(), bytes=lean.size(proof.decode("utf-8"))),
         "lean": toolchain,
         "verdict": verdict,
         "date": date,
@@ -184,7 +185,7 @@ def check_deposit(rep, doc):
         return
     value = doc.get("value" if doc["kind"] == "optimality" else "bound")
     for what, said, sent in (("case", claim["case"], doc["case"]), ("kind", claim["kind"], LEAN_KIND[doc["kind"]]),
-                             ("value", claim["value"], value), ("proof", proof_url(claim), doc["url"])):
+                             ("value", claim["value"], value)):
         if said != sent:
             rep.error("certificate", "the certificate is about another %s" % what)
             return
@@ -205,6 +206,11 @@ def _check_statement(rep, where, claim):
         same = False
     if not same:
         rep.error(where, "the statement of this case has changed since: the proof must be certified again")
+
+
+def author(claim):
+    """Who is credited for a proof: the account of GitHub that has it, the only name that the signature proves."""
+    return claim["proof"]["repository"].split("/")[0]
 
 
 def credit_of(claim):

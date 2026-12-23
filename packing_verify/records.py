@@ -4,6 +4,7 @@ coordinates when they are known. See FORMAT.md."""
 from __future__ import annotations
 
 import json
+import math
 import re
 import unicodedata
 from fractions import Fraction
@@ -173,6 +174,15 @@ def fills(case, value):
     (piece, unit), (container, other) = AREAS[case["piece"]], AREAS[case["container"]]
     return (unit == other and not is_truncated(value)
             and compare_values(value, "sqrt(%d/%d)" % (case["n"] * piece, container)) == 0)
+
+
+MAX_SPACE = 10  # times the area of the pieces: the loosest record that a source has takes 3.5
+
+
+def _area(shape):
+    count, unit = AREAS[shape]
+    k = {"triangle": 3, "pentagon": 5, "heptagon": 7, "octagon": 8}.get(unit)
+    return count * (0.5 if unit == "tan" else math.pi if unit == "circle" else k / (4 * math.tan(math.pi / k)))
 
 
 def _tree(op, a, b):
@@ -453,6 +463,10 @@ def check_submission(sub, name="submission"):
                 rep.error(where, "%s must be a text" % key)
         if "credit" in cert:
             _check_credit(rep, "certificate credit", cert["credit"])
+        # For a case without a record: anything would be the first one.
+        case = sub["case"]
+        if res.side > math.sqrt(MAX_SPACE * case["n"] * _area(case["piece"]) / _area(case["container"])):
+            rep.error("certificate", "the container has more than %d times the area of the pieces: send a tighter packing" % MAX_SPACE)
     if rep.ok:
         rep.notes.append("valid: container side %.12g" % res.side)
     return rep, (res.side if rep.ok else None)

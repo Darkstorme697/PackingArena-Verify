@@ -1,5 +1,5 @@
 """What a user deposits on the site: a packing (check_submission in records.py)
-or a contribution, a link to a proof about one case. See FORMAT.md § 5."""
+or a contribution, a Lean proof about one case. See FORMAT.md § 5."""
 
 from __future__ import annotations
 
@@ -8,24 +8,21 @@ from fractions import Fraction
 from . import certificates
 from .numbers import UndecidedError, parse, parse_published
 from .records import (ROUNDED_CERTIFICATE_GAP, Report, _tree, certificate_side, check_case, check_keys, check_link, check_lower_bound, check_submission,
-                      compare_values, is_exact, is_name, is_truncated, known_digits, proved_value, side_against, value_interval)
+                      compare_values, is_exact, is_truncated, known_digits, proved_value, side_against, value_interval)
 
 CONTRIBUTION_FORMAT = "packing-arena-contribution-1"
 KINDS = ("optimality", "lower_bound")
 FINER = Fraction(1, 10 ** 9)
-MAX_AUTHOR = 80
-MAX_COMMENT = 1000
 
 
 def check_contribution(doc, record=None, name="contribution"):
-    """Is the contribution well-formed, and possible against the record of its
-    case? With a certificate: is it about this contribution? Its signature is checked
-    apart (certificates.check_signature). Without one, nothing is said about the proof."""
+    """Is the contribution well-formed, possible against the record of its case, and is its
+    certificate about it? The signature is checked apart (certificates.check_signature)."""
     rep = Report(name)
     if not isinstance(doc, dict) or doc.get("format") != CONTRIBUTION_FORMAT:
         rep.error("", "format must be %r" % CONTRIBUTION_FORMAT)
         return rep
-    check_keys(rep, "", doc, ("format", "case", "kind", "value", "bound", "url", "certificate", "author", "comment"))
+    check_keys(rep, "", doc, ("format", "case", "kind", "value", "bound", "certificate", "paper"))
     if check_case(rep, doc.get("case")) and record is not None and doc["case"] != record["case"]:
         rep.error("case", "the record is about another case")
     best = None if record is None else record["best"]
@@ -42,14 +39,11 @@ def check_contribution(doc, record=None, name="contribution"):
             rep.error(own, "value must be the record value that the proof is about, as a string")
         elif best is not None and doc[own] != best["value"]:
             rep.error(own, "the proof is about the value %s, and the record is now %s" % (ascii(doc[own])[1:-1][:80], best["value"]))
-    check_link(rep, "url", doc.get("url"))
-    if "author" in doc:
-        author = doc["author"]
-        if not is_name(author) or len(author) > MAX_AUTHOR:
-            rep.error("author", "author must be a name of 1 to %d characters, on one line and without hidden characters" % MAX_AUTHOR)
-    if "comment" in doc and not (isinstance(doc["comment"], str) and len(doc["comment"]) <= MAX_COMMENT):
-        rep.error("comment", "comment must be a text of at most %d characters" % MAX_COMMENT)
-    if rep.ok and "certificate" in doc:
+    if "paper" in doc:
+        check_link(rep, "paper", doc["paper"])
+    if "certificate" not in doc:
+        rep.error("certificate", "a proof is written in Lean, and sent with its certificate (lean/README.md)")
+    elif rep.ok:
         certificates.check_deposit(rep, doc)
     if rep.ok and record is not None:
         what = "optimality" if kind == "optimality" else "lower bound %s" % doc["bound"]
