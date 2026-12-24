@@ -197,10 +197,12 @@ has the area of the pieces: that bound is obvious.
 A proof about some pieces is also one about the pieces made of them: where n dominoes fit, 2n
 squares fit. A domino is 2 squares, an L 3, a T 4, a cross 5, a square 2 tans and a hexagon 6 triangles.
 So a lower bound for 2n squares is one for n dominoes in the same container, and proves their
-record when it reaches it. `proved` or `lower_bound` is then a copy of the credit of that proof, without `lean`, with
-`"from": {"piece": "square", "container": "square", "n": 14}`, the case that it is about. A credit with
+record when it reaches it. `proved` (and the slots of the other proofs) or `lower_bound` is then a copy of
+the credit of that proof, without `lean`, with `"from": {"piece": "square", "container": "square", "n": 14}`,
+the case that it is about. A credit with
 `from` is computed (`tools/carry_proofs.py`), and the verifier refuses one that does not follow
-from the other records. It never takes the place of the credit of somebody else for as good a proof.
+from the other records. Of two proofs of the same thing, the first one published has the credit, even
+if its author said nothing of these pieces.
 
 The people of `found` and `proved` have a name; `date` (`YYYY`, `YYYY-MM` or
 `YYYY-MM-DD`, as precise as the source) and `sources` are optional: they are where

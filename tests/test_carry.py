@@ -25,13 +25,13 @@ def case(piece, n, container="square"):
     return {"piece": piece, "container": container, "n": n}
 
 
-def record(shapes, value, proved=None, bound=None, **best):
-    """bound: (value, name)."""
+def record(shapes, value, proved=None, bound=None, dates=("1999", "2003"), **best):
+    """bound: (value, name); dates: of the proof and of the bound."""
     best = {"value": value, "found": {"name": "Bob"}, "sources": [{"name": "Somewhere"}], **best}
     if proved:
-        best["proved"] = {"name": proved, "date": "1999"}
+        best["proved"] = {"name": proved, "date": dates[0]}
     return {"format": "packing-arena-record-1", "case": shapes, "best": best,
-            "credits": {"first_lean_proof": None, "best_proof": None, "lower_bound": bound and {"name": bound[1], "date": "2003", "value": bound[0]}}}
+            "credits": {"first_lean_proof": None, "best_proof": None, "lower_bound": bound and {"name": bound[1], "date": dates[1], "value": bound[0]}}}
 
 
 def carried(target, *others):
@@ -82,6 +82,12 @@ class Carry(unittest.TestCase):
         self.assertEqual(new["best"]["proved"], {"name": "Ada", "date": "1999", "sources": [{"name": "Somewhere"}], "from": case("square", 14)})
         self.assertIsNone(new["credits"]["lower_bound"])
         self.assertTrue(check_record(new).ok)
+        # The best proof is the best one of both.
+        fourteen["credits"]["best_proof"] = {"name": "Eve", "sources": [{"name": "Elsewhere"}], "lean": {"sha256": "0" * 64, "bytes": 1}}
+        new = carried(new, fourteen)
+        self.assertEqual(new["credits"]["best_proof"], {"name": "Eve", "sources": [{"name": "Elsewhere"}], "from": case("square", 14)})
+        self.assertTrue(check_record(new).ok)
+        self.assertEqual(carried(new), seven)
         # Larger than what is proved of the squares: a bound only.
         five = carried(record(case("domino", 5), "2+5*sqrt(2)/4"), record(case("square", 10), "3+sqrt(2)/2", proved="Ada"))
         self.assertEqual((five["credits"]["lower_bound"]["value"], "proved" in five["best"]), ("3+sqrt(2)/2", False))
@@ -103,6 +109,12 @@ class Carry(unittest.TestCase):
         for own, stays in (("Eve", True), ("Ada", False)):
             seven = record(case("domino", 7), "4", proved=own)
             self.assertEqual(carried(seven, fourteen) is seven, stays, own)
+        # The first one published has the credit, whatever its author said of these pieces.
+        for date, theirs, stays in (("1999-01", "1999", True), ("2026-12-04", "1999", False), ("1999-02-03", "1999-02", True), ("1999-02-03", "1999-01", False), (None, "1999", True), ("2026", None, True)):
+            seven = record(case("domino", 7), "4", proved="Eve", dates=(date, None))
+            self.assertEqual(carried(seven, record(case("square", 14), "4", proved="Ada", dates=(theirs, None))) is seven, stays, date)
+            six = record(case("domino", 6), "4", bound=("3.9", "Eve"), dates=(None, date))
+            self.assertEqual(carried(six, record(case("square", 12), "4", bound=("3.9", "Ada"), dates=(None, theirs))) is six, stays, date)
         # A bound says nothing more of a record that somebody has proved.
         self.assertIsNone(carried(record(case("domino", 6), "4", proved="Eve"), twelve)["credits"]["lower_bound"])
         # Its own certificate is worth more than the one of another case.

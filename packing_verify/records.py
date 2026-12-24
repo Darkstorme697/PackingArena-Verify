@@ -21,7 +21,7 @@ FAMILIES_FORMAT = "packing-arena-families-1"
 MAX_FILE_BYTES = 2_000_000
 
 CREDIT_SLOTS = ("first_lean_proof", "best_proof", "lower_bound")
-SLOT_KEYS = {"first_lean_proof": ("lean",), "best_proof": ("lean",), "lower_bound": ("value", "lean", "from")}  # besides those of any credit
+SLOT_KEYS = {"first_lean_proof": ("lean", "from"), "best_proof": ("lean", "from"), "lower_bound": ("value", "lean", "from")}  # besides those of any credit
 SHA256 = re.compile(r"[0-9a-f]{64}")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 

@@ -48,39 +48,51 @@ def _strongest(case, read):
         record = read(smaller)
         proof = record and _proof(record)
         if proof and (found is None or compare_values(proof[0], found[0]) == 1):
-            found = (*proof, record["best"]["sources"], smaller)
+            found = (*proof, record, smaller)
     return found
 
 
-def _same_proof(credit, other):
-    return credit["name"] == other["name"] and "lean" not in credit
+def _takes(proof, own):
+    """Does the credit go to this proof, rather than to the one that the record has? It goes to the first
+    one published, whatever its author said of these pieces. "2026-10" is not before "2026-10-03"."""
+    date, other = proof.get("date") or "", own.get("date") or ""
+    size = min(len(date), len(other))
+    return "lean" not in own and (own["name"] == proof["name"] or date[:size] < other[:size])
 
 
 def carry(record, read):
     """The record with what the proofs about the parts of its pieces say; read(case) gives the record
-    of a case, or None. The credit of somebody else for as good a proof stays."""
+    of a case, or None. For the same thing, the credit goes to the first one published."""
     new = copy.deepcopy(record)
     best, credits = new["best"], new["credits"]
     if "from" in best.get("proved", {}):
         del best["proved"]
-    if "from" in (credits["lower_bound"] or {}):
-        credits["lower_bound"] = None
+    for slot, credit in credits.items():
+        if "from" in (credit or {}):
+            credits[slot] = None
     found = None if "fills" in best else _strongest(new["case"], read)
     if found:
-        value, proof, sources, case = found
-        credit = {k: copy.deepcopy(proof[k]) for k in ("name", "date", "sources") if k in proof}
-        credit.setdefault("sources", copy.deepcopy(sources))
+        value, proof, source, case = found
+
+        def carried(credit):
+            new = {k: copy.deepcopy(credit[k]) for k in ("name", "date", "sources") if k in credit}
+            new.setdefault("sources", copy.deepcopy(source["best"]["sources"]))
+            return dict(new, **{"from": case})
+
         side, bound = compare_values(value, best["value"]), credits["lower_bound"]
         if side == 1:
             raise Contradiction("%s needs %s, and %s has a packing on file with %s" % (name_of(case), value, name_of(new["case"]), best["value"]))
         if side == 0:
-            if "proved" not in best or _same_proof(best["proved"], proof):
-                best["proved"] = dict(credit, **{"from": case})
+            if "proved" not in best or _takes(proof, best["proved"]):
+                best["proved"] = carried(proof)
+                for slot in ("first_lean_proof", "best_proof"):
+                    if source["credits"].get(slot) and not credits[slot]:
+                        credits[slot] = carried(source["credits"][slot])
         elif "proved" not in best and beats_area(new["case"], value):
             more = bound and compare_values(value, "%s+%s" % (bound["value"], GAP)) == 1
             as_good = bound and compare_values(value, bound["value"]) in (0, 1)
-            if not bound or more or (as_good and _same_proof(bound, proof)):
-                credits["lower_bound"] = dict(credit, value=value, **{"from": case})
+            if not bound or more or (as_good and _takes(proof, bound)):
+                credits["lower_bound"] = dict(carried(proof), value=value)
     return record if new == record else new
 
 

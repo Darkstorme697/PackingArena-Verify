@@ -10,11 +10,12 @@
     "published": "3",
     "trivial": true,
     "proved": {
-      "name": "59.27%",
-      "date": "2026-12-04",
+      "name": "Erich Friedman",
+      "date": "1999",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/dominoes-in-square-unit-square-bounds", "license": "CC BY 4.0", "accessed": "2026-12-22"}
-      ]
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 8}
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
@@ -46,7 +47,15 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "Hakan Karakuş",
+      "date": "2026-09-29",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/8.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "arXiv", "url": "https://arxiv.org/abs/2609.37410"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 8}
+    },
     "lower_bound": null
   }
 }
