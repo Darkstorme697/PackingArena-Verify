@@ -185,6 +185,16 @@ def _area(shape):
     return count * (0.5 if unit == "tan" else math.pi if unit == "circle" else k / (4 * math.tan(math.pi / k)))
 
 
+def area_side(case, times=1):
+    """The side, in double precision, of the container that has so many times the area of the pieces."""
+    return math.sqrt(times * case["n"] * _area(case["piece"]) / _area(case["container"]))
+
+
+def beats_area(case, bound):
+    """No container is smaller than its pieces: a lower bound must say more than that."""
+    return compare_values(bound, ("num", Fraction(area_side(case)) + ROUNDED_CERTIFICATE_GAP)) == 1
+
+
 def _tree(op, a, b):
     # A list and not a tuple, which numbers.py would unpack in its messages.
     return [op, a, b]
@@ -435,6 +445,8 @@ def check_record(record, name="record"):
             _check_credit(rep, where, credit, *SLOT_KEYS.get(slot, ()))
             if slot == "lower_bound" and rep.ok:
                 check_lower_bound(rep, where, credit.get("value"), best)
+                if rep.ok and not beats_area(case, credit["value"]):
+                    rep.error(where, "the areas alone give this bound")
             if slot == "best_proof" and isinstance(best, dict) and "proved" not in best:
                 rep.error(where, "the best entry does not say who proved it optimal")
     return rep
@@ -465,7 +477,7 @@ def check_submission(sub, name="submission"):
             _check_credit(rep, "certificate credit", cert["credit"])
         # For a case without a record: anything would be the first one.
         case = sub["case"]
-        if res.side > math.sqrt(MAX_SPACE * case["n"] * _area(case["piece"]) / _area(case["container"])):
+        if res.side > area_side(case, MAX_SPACE):
             rep.error("certificate", "the container has more than %d times the area of the pieces: send a tighter packing" % MAX_SPACE)
     if rep.ok:
         rep.notes.append("valid: container side %.12g" % res.side)

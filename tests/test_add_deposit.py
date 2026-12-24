@@ -121,10 +121,10 @@ class AddDeposit(unittest.TestCase):
                 add_deposit.merge(rec, dep)
 
     def test_credits_of_an_improved_record(self):
-        bound = {"name": "Eve", "value": "2"}
+        bound = {"name": "Eve", "value": "2.01"}
         rec = record("2.1+", lower_bound=bound, best_proof={"name": "Max"})
         before = copy.deepcopy(rec)
-        new, what = add_deposit.merge(rec, deposit())
+        new, what = add_deposit.merge(rec, scaled("2.05"))
         self.assertEqual({k: v for k, v in new["credits"].items() if v}, {"lower_bound": bound})
         self.assertEqual(list(new["credits"]), list(rec["credits"]))
         self.assertIn("credits dropped: best_proof (Max)", what)
@@ -209,22 +209,35 @@ class AddDeposit(unittest.TestCase):
         self.assertIs(add_deposit.merge(record("2.1+"), deposit())[0]["best"]["fills"], True)
 
     def test_lower_bound(self):
-        first = proof("lower_bound", bound="3/2")
-        new, _ = add_deposit.merge(record("2.1+"), first)
-        self.assertEqual(new["credits"]["lower_bound"], credit(first, value="3/2"))
-        new, what = add_deposit.merge(new, proof("lower_bound", bound="1.500002", owner="eve-l"))
+        first = proof("lower_bound", bound="5/2")
+        new, _ = add_deposit.merge(record("3.1+"), first)
+        self.assertEqual(new["credits"]["lower_bound"], credit(first, value="5/2"))
+        new, what = add_deposit.merge(new, proof("lower_bound", bound="2.500002", owner="eve-l"))
         self.assertEqual(new["credits"]["lower_bound"]["name"], "eve-l")
-        self.assertIn("was 3/2 by ada-l", what)
-        for bound in ("1.500002", "1500002/1000000", "1.500002000000001", "1.500003", "3/2", "1", "2.2", "3"):
+        self.assertIn("was 5/2 by ada-l", what)
+        for bound in ("2.500002", "2500002/1000000", "2.500002000000001", "2.500003", "5/2", "1", "3.2", "4"):
             with self.assertRaises(add_deposit.Refused):
                 add_deposit.merge(new, proof("lower_bound", bound=bound))
-        add_deposit.merge(new, proof("lower_bound", bound="1.5000030000001"))
-        for value, bound, ok in (("2", "2", True), ("2", "2.0000000001", False), ("2.1+", "2.1", True), ("2.1+", "2.2", False)):
+        add_deposit.merge(new, proof("lower_bound", bound="2.5000030000001"))
+        for value, bound, ok in (("5/2", "5/2", True), ("5/2", "2.5000000001", False), ("2.1+", "2.1", True), ("2.1+", "2.2", False)):
             if ok:
                 add_deposit.merge(record(value), proof("lower_bound", bound=bound))
             else:
                 with self.assertRaises(add_deposit.Refused):
                     add_deposit.merge(record(value), proof("lower_bound", bound=bound))
+
+    def test_the_bound_that_the_areas_give(self):
+        for bound in ("1", "2", "sqrt(4)", "2.000001"):  # 8 tans have the area of a square of side 2
+            with self.assertRaisesRegex(add_deposit.Refused, "no proof is needed: the areas alone give the bound 2.00000000"):
+                add_deposit.merge(record("2.1+"), proof("lower_bound", bound=bound))
+        add_deposit.merge(record("2.1+"), proof("lower_bound", bound="2.0000011"))
+
+    def test_no_bound_when_the_record_is_proved(self):
+        proved = record("5/2")
+        proved["best"]["proved"] = {"name": "Max"}
+        for rec, value in ((proved, "5/2"), (TANS, "2")):
+            with self.assertRaisesRegex(add_deposit.Refused, "no bound is needed: %s is already proved optimal" % value):
+                add_deposit.merge(rec, proof("lower_bound", bound=value))
 
     def test_first_record_of_a_case(self):
         new, what = add_deposit.merge(None, deposit())
@@ -261,9 +274,10 @@ class AddDeposit(unittest.TestCase):
             signature = mock.patch.object(certificates, "check_signature")
             signature.start()
             self.addCleanup(signature.stop)
-            dep.write_text(json.dumps(proof("lower_bound", bound="2")), encoding="utf-8")
+            path.write_text(json.dumps(record("2.1+")), encoding="utf-8")
+            dep.write_text(json.dumps(proof("lower_bound", bound="2.05")), encoding="utf-8")
             self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 0)
-            self.assertEqual(json.loads(path.read_bytes())["credits"]["lower_bound"]["value"], "2")
+            self.assertEqual(json.loads(path.read_bytes())["credits"]["lower_bound"]["value"], "2.05")
             accepted = path.read_bytes()
             dep.write_text(json.dumps(proof(paper="\ud800")), encoding="utf-8")
             self.assertEqual(add_deposit.main([str(dep), "--data", tmp]), 1)

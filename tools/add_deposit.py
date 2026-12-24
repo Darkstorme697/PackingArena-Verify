@@ -20,7 +20,8 @@ A contribution (a Lean proof), credited to the account of GitHub that has it, as
   * optimality: says who proved the best entry optimal, if the record still has the
     value that the proof is about. When somebody did already, it fills best_proof if it
     is shorter, or the first one with a certificate;
-  * lower_bound: fills lower_bound, if it is greater than the bound on file by more than
+  * lower_bound: fills lower_bound, if the best entry is not proved optimal and the bound is
+    greater than the one on file, and than the one that the areas give, by more than
     ROUNDED_CERTIFICATE_GAP: one more digit of the same bound is not another one.
 A name that the records already have is not published on the word of the depositor: the site
 owner asks who it is, and adds the name to confirmed_names.
@@ -48,7 +49,7 @@ from packing_verify import certificates  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
 from packing_verify.numbers import parse  # noqa: E402
-from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, ROUNDED_CERTIFICATE_GAP, _tree, certificate_side,  # noqa: E402
+from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, ROUNDED_CERTIFICATE_GAP, _tree, area_side, beats_area, certificate_side,  # noqa: E402
                                     check_record, check_submission, compare_values, dumps, fills, is_exact, is_name, known_digits, link_host,
                                     proved_value, record_path, side_against)
 
@@ -183,6 +184,10 @@ def merge_contribution(record, deposit):
         return dict(record, best=dict(best, proved=credit)), "proof that %s is optimal by %s" % (payload["value"], name)
     bound, on_file = payload["bound"], credits["lower_bound"]
     what = "lower bound %s by %s" % (bound, name)
+    if "proved" in best or "fills" in best:
+        raise Refused("no bound is needed: %s is already proved optimal" % best["value"])
+    if not beats_area(record["case"], bound):
+        raise Refused("no proof is needed: the areas alone give the bound %.8f, and %s is not greater by more than 0.000001" % (area_side(record["case"]), bound))
     if on_file:
         if compare_values(_tree("+", parse(on_file["value"]), ("num", ROUNDED_CERTIFICATE_GAP)), bound) != -1:
             raise Refused("the bound %s is not greater than %s, on file, by more than 0.000001" % (bound, on_file["value"]))

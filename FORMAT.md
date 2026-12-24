@@ -191,7 +191,8 @@ hash of the file and its size without comments, and the certificate is
 A filled slot is `{"name": …, "date": …, "sources": […]}`, with the date and the
 sources optional and written as in an entry. `lower_bound` also has a `value`: a positive exact
 expression (§ 2) of at most 200 characters, never above the best value nor above
-the side of its certificate.
+the side of its certificate. It exceeds by more than 10⁻⁶ the side at which the container
+has the area of the pieces: that bound is obvious.
 
 The people of `found` and `proved` have a name; `date` (`YYYY`, `YYYY-MM` or
 `YYYY-MM-DD`, as precise as the source) and `sources` are optional: they are where
@@ -270,7 +271,8 @@ A Lean proof about the best value of one case, with the certificate made by `cer
 * `value`: for `optimality` only, the record value that the proof is about,
   written as in the record. The proof is refused if the record has changed since.
 * `bound`: for `lower_bound` only, the value proved, with the rules of § 4. It must be greater
-  than the bound on file by more than 10⁻⁶.
+  by more than 10⁻⁶ than the bound on file and than the one that the areas give. It is refused
+  when the best value is already proved optimal.
 * `certificate`: the content of the certificate, as it is; the case, the kind and the value or
   the bound must be those that it names.
 * `paper`: optional, the same proof on paper, a link as in § 4. It is shown beside the Lean

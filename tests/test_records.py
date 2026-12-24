@@ -181,6 +181,12 @@ class Mutations(unittest.TestCase):
             rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
             self.assertEqual(check_record(rec).ok, ok, (bound, check_record(rec).errors))
 
+    def test_a_lower_bound_says_more_than_the_areas(self):
+        rec = load("squintri", 7)  # 28 / sqrt(3) = 4.0206725...²
+        for bound, ok in (("sqrt(28/sqrt(3))", False), ("4", False), ("4.020673", False), ("4.020674", True), ("5", True)):
+            rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
+            self.assertEqual(check_record(rec).errors, [] if ok else ["credits lower_bound: the areas alone give this bound"], bound)
+
     def test_certificate_credit_is_checked_like_the_others(self):
         rec = load("taninsqu", 8)
         for credit, ok in (({"name": "Ada"}, True), ({"name": ""}, False), ({"name": "Ada", "sources": 5}, False), ({"name": "Ada", "value": "2"}, False)):

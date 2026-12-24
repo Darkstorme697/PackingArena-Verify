@@ -186,20 +186,20 @@ class Merging(unittest.TestCase):
             self.assertEqual(self.add(claim_of(n=26, kind="lower_bound", value=bound, proof=b"z", owner="bob"))[0], status, bound)
 
     def test_one_file_may_prove_several_statements(self):
-        eleven = record_of("squinsqu", 11)
-        eleven["credits"]["lower_bound"] = None
+        last = record_of("squinsqu", 26)
+        last["credits"]["lower_bound"] = None
         self.assertEqual(self.add(claim_of(n=5))[0], 0)
         self.assertEqual(self.add(claim_of(n=10))[0], 0)
-        for bound in ("3.5", "3.6"):  # the same file, for a better bound
-            code, _said, new = self.add(claim_of(n=11, kind="lower_bound", value=bound), record=eleven)
+        for bound in ("5.5", "5.6"):  # the same file, for a better bound
+            code, _said, new = self.add(claim_of(n=26, kind="lower_bound", value=bound), record=last)
             self.assertEqual((code, new["credits"]["lower_bound"]["value"]), (0, bound))
-            eleven = None
+            last = None
         # Sent again, or copied by another person.
-        same = claim_of(n=11, kind="lower_bound", value="3.6")
-        self.assertEqual(self.add(same)[:2], (0, "records/squinsqu/11.json: already there\n"))
-        self.assertEqual(self.add(claim_of(n=11, kind="lower_bound", value="3.6", owner="eve"))[0], 1)
+        same = claim_of(n=26, kind="lower_bound", value="5.6")
+        self.assertEqual(self.add(same)[:2], (0, "records/squinsqu/26.json: already there\n"))
+        self.assertEqual(self.add(claim_of(n=26, kind="lower_bound", value="5.6", owner="eve"))[0], 1)
         self.assertEqual(len(list(self.data.glob("certificates/*.json"))), 3)
-        for n in (5, 10, 11):
+        for n in (5, 10, 26):
             self.assertEqual(check_file(str(self.data / "records/squinsqu" / ("%d.json" % n)))[0].errors, [])
 
     def test_a_proof_sent_again_from_elsewhere_changes_nothing(self):
