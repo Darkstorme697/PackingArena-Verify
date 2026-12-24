@@ -300,6 +300,7 @@ A Lean proof about the best value of one case, with the certificate made by `cer
   when the best value is already proved optimal.
 * Neither is accepted for what already follows from a proof about another case (`from`, § 4): a
   shorter proof is sent for that case.
+* Neither is accepted when the pieces fill the container (`fills`, § 4): no proof is needed.
 * `certificate`: the content of the certificate, as it is; the case, the kind and the value or
   the bound must be those that it names.
 * `paper`: optional, the same proof on paper, a link as in § 4. It is shown beside the Lean
@@ -326,6 +327,9 @@ each family of `families`. A family has an `id` (its short name, as on Erich's
 Packing Center, such as `taninsqu`), a `piece`, a `container`, `logo_n` (the n
 whose arrangement is the family logo) and links to the source pages, if there are any. The record
 of a case is `data/records/<id>/<n>.json`; a covered case may have none.
+
+After a new family or a larger `n_max`, `python tools/fill_containers.py` writes the records of the
+cases whose pieces fill the container, with their coordinates. The check of the data fails if one is missing.
 
 ## 7. MinMax Arena certificates
 

@@ -181,8 +181,6 @@ def merge_contribution(record, deposit):
         sources.append({"name": link_host(payload["paper"]), "url": payload["paper"], "note": "paper proof"})
     credit = {"name": name, "date": claim["date"], "sources": sources, "lean": certificates.credit_of(claim)}
     if payload["kind"] == "optimality":
-        if "fills" in best:
-            raise Refused("no proof is needed: the pieces fill the container")
         if "from" in best.get("proved", {}):
             raise Refused("no proof is needed: it follows from the one about %s; a shorter one goes there" % name_of(best["proved"]["from"]))
         if "proved" in best:
@@ -190,7 +188,7 @@ def merge_contribution(record, deposit):
         return dict(record, best=dict(best, proved=credit)), "proof that %s is optimal by %s" % (payload["value"], name)
     bound, on_file = payload["bound"], credits["lower_bound"]
     what = "lower bound %s by %s" % (bound, name)
-    if "proved" in best or "fills" in best:
+    if "proved" in best:
         raise Refused("no bound is needed: %s is already proved optimal" % best["value"])
     if not beats_area(record["case"], bound):
         raise Refused("no proof is needed: the areas alone give the bound %.8f, and %s is not greater by more than 0.000001" % (area_side(record["case"]), bound))

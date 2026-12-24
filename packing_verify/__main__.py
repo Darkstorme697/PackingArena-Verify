@@ -13,8 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__
-from .carry import problems
+from . import __version__, carry, fillings
 from .files import check_files, files_under
 from .records import Report
 
@@ -31,7 +30,7 @@ def main(argv=None):
     for data in map(Path, args.paths):  # the records together, once each one is right
         if (data / "families.json").is_file() and all(r.ok for r in reports):
             together = Report(str(data))
-            for problem in problems(data):
+            for problem in fillings.problems(data) + carry.problems(data):
                 together.error("", problem)
             reports += [] if together.ok else [together]
     bad = [r for r in reports if not r.ok]

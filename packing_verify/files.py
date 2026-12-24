@@ -8,11 +8,22 @@ from __future__ import annotations
 import json
 import multiprocessing
 import os
+from pathlib import Path
 
 from . import certificates
 from .deposits import CONTRIBUTION_FORMAT, check_contribution
-from .records import (FAMILIES_FORMAT, MAX_FILE_BYTES, RECORD_FORMAT, SUBMISSION_FORMAT, Report, check_families, check_record,
-                      check_submission)
+from .records import (FAMILIES_FORMAT, MAX_FILE_BYTES, RECORD_FORMAT, SUBMISSION_FORMAT, Report, check_case, check_families, check_record,
+                      check_submission, record_path)
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+
+
+def record_on_file(case):
+    """The record of a case in the data that come with this program, or None."""
+    if not check_case(Report(""), case) or not (DATA / "families.json").is_file():
+        return None
+    path = record_path(DATA, case)
+    return json.loads(path.read_text(encoding="utf-8")) if path and path.is_file() else None
 
 
 def check_file(path):
@@ -41,7 +52,7 @@ def check_file(path):
         rep, _side = check_submission(doc, path)
         return rep
     if fmt == CONTRIBUTION_FORMAT:
-        return check_contribution(doc, name=path)
+        return check_contribution(doc, record_on_file(doc.get("case")), path)
     if fmt == FAMILIES_FORMAT:
         return check_families(doc, path)
     if isinstance(doc, dict) and "mediaType" in doc:

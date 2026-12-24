@@ -191,11 +191,15 @@ def families():
     return {f["id"]: f for f in doc["families"]}
 
 
+def best_on_file(family_id, n):
+    """The packing of a record of data/, or {}."""
+    path = ROOT / "data" / "records" / family_id / ("%d.json" % n)
+    return json.loads(path.read_text(encoding="utf-8")).get("best", {}) if path.is_file() else {}
+
+
 def record_value(family_id, n):
     """The value of a record of data/, or None."""
-    path = ROOT / "data" / "records" / family_id / ("%d.json" % n)
-    record = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    return record["best"]["value"] if "best" in record else None
+    return best_on_file(family_id, n).get("value")
 
 
 def main(argv=None):
@@ -209,7 +213,10 @@ def main(argv=None):
     known = families()
     if args.family not in known:
         parser.error("unknown family %s" % args.family)
-    value = args.value or record_value(args.family, args.n)
+    best = best_on_file(args.family, args.n)
+    if "fills" in best and args.kind != "arrangement":
+        parser.error("no proof is needed: the pieces fill the container")
+    value = args.value or best.get("value")
     if value is None:
         parser.error("no record for this case: give --value")
     try:

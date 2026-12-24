@@ -26,6 +26,9 @@ def check_contribution(doc, record=None, name="contribution"):
     if check_case(rep, doc.get("case")) and record is not None and doc["case"] != record["case"]:
         rep.error("case", "the record is about another case")
     best = None if record is None else record.get("best")
+    if best is not None and "fills" in best:
+        rep.error("", "no proof is needed: the pieces fill the container")
+        return rep
     kind = doc.get("kind")
     if kind not in KINDS:
         rep.error("kind", "kind must be one of %s" % ", ".join(KINDS))

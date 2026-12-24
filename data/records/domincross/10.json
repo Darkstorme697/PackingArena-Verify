@@ -1,0 +1,38 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "cross",
+    "n": 10
+  },
+  "best": {
+    "value": "2",
+    "trivial": true,
+    "fills": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2",
+      "placements": [
+        {"x": "-5/2", "y": "0", "quarter": 1},
+        {"x": "-3/2", "y": "0", "quarter": 1},
+        {"x": "-1/2", "y": "-2", "quarter": 1},
+        {"x": "1/2", "y": "-2", "quarter": 1},
+        {"x": "-1/2", "y": "0", "quarter": 1},
+        {"x": "1/2", "y": "0", "quarter": 1},
+        {"x": "-1/2", "y": "2", "quarter": 1},
+        {"x": "1/2", "y": "2", "quarter": 1},
+        {"x": "3/2", "y": "0", "quarter": 1},
+        {"x": "5/2", "y": "0", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

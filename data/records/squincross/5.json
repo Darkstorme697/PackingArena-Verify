@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "cross",
+    "n": 5
+  },
+  "best": {
+    "value": "1",
+    "trivial": true,
+    "fills": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1",
+      "placements": [
+        {"x": "-1", "y": "0"},
+        {"x": "0", "y": "-1"},
+        {"x": "0", "y": "0"},
+        {"x": "0", "y": "1"},
+        {"x": "1", "y": "0"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

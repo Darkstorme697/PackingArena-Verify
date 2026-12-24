@@ -26,6 +26,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import judge_lean  # noqa: E402
 from packing_verify import certificates, lean  # noqa: E402
 
+OWN = "Darkstorme697/PackingArena-Verify"
+
 
 class Refused(Exception):
     pass
@@ -41,9 +43,12 @@ def the_claim(env):
     n, kind, bound = int(env["N"]), env["KIND"], env.get("BOUND", "").strip()
     if kind not in certificates.LEAN_KIND.values():
         raise Refused("kind must be optimal or lower_bound, got %r" % kind)
-    record = lean.record_value(family["id"], n)
+    best = lean.best_on_file(family["id"], n)
+    record = best.get("value")
     if record is None:
         raise Refused("the site has no record for %s, n = %d" % (family["id"], n))
+    if "fills" in best and env["REPOSITORY"] != OWN:  # lean.yml certifies our example, which is one of these cases
+        raise Refused("no proof is needed: the pieces fill the container")
     if kind == "optimal" and bound:
         raise Refused("a proof of optimality is about the record, %s: leave the bound out" % record)
     if kind == "lower_bound" and not bound:

@@ -235,8 +235,8 @@ class AddDeposit(unittest.TestCase):
     def test_no_bound_when_the_record_is_proved(self):
         proved = record("5/2")
         proved["best"]["proved"] = {"name": "Max"}
-        for rec, value in ((proved, "5/2"), (TANS, "2")):
-            with self.assertRaisesRegex(add_deposit.Refused, "no bound is needed: %s is already proved optimal" % value):
+        for rec, value, why in ((proved, "5/2", "no bound is needed: 5/2 is already proved optimal"), (TANS, "2", "the pieces fill the container")):
+            with self.assertRaisesRegex(add_deposit.Refused, why):
                 add_deposit.merge(rec, proof("lower_bound", bound=value))
 
     def test_first_record_of_a_case(self):

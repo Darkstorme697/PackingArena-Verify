@@ -39,6 +39,9 @@ changing it there means that every proof must be certified again.
 | `lower_bound` | no container smaller than this holds n pieces                              |
 | `optimal`     | both: this is the smallest size                                            |
 
+A case whose pieces fill the container (`fills` in its record) needs no proof: `lower_bound` and
+`optimal` are refused for it.
+
 A value without coordinates, known by its first digits only, such as `5.301+`, gives an `arrangement` for
 5.302, and no other statement.
 

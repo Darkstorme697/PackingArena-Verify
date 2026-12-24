@@ -271,7 +271,8 @@ class CommandLine(unittest.TestCase):
     def test_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "deposit.json")
-            for text, ok in ((json.dumps(contribution()), True), (json.dumps(contribution(paper="http://arxiv.org")), False),
+            # Against the record that comes with the program: 2.
+            for text, ok in ((json.dumps(contribution(value="2")), True), (json.dumps(contribution()), False), (json.dumps(contribution(value="2", paper="http://arxiv.org")), False),
                              ('{"format": "packing-arena-contribution-1", "case": NaN}', False), ("[" * 200_000, False),
                              ('{"format": ' + "[" * 500 + "]" * 500 + "}", False), ('{"format": "\\ud800"}', False)):
                 with open(path, "w", encoding="utf-8") as f:
@@ -284,7 +285,7 @@ class CommandLine(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for i in range(150):
                 with open(os.path.join(tmp, "%d.json" % i), "w", encoding="utf-8") as f:
-                    json.dump(contribution(**({} if i != 120 else {"paper": "http://arxiv.org"})), f)
+                    json.dump(contribution(value="2", **({} if i != 120 else {"paper": "http://arxiv.org"})), f)
             r = subprocess.run([sys.executable, "-m", "packing_verify", "--quiet", tmp], cwd=ROOT, capture_output=True, text=True, timeout=120)
         self.assertEqual((r.returncode, r.stderr), (1, ""))
         self.assertIn("120.json", r.stdout)
