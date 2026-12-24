@@ -10,15 +10,30 @@
     "best_proof": null,
     "lower_bound": {
       "name": "59.27%",
-      "date": "2026-12-20",
+      "date": "2026-12-18",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/l-five-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/three-disks-pentagon-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
       ],
-      "from": {"piece": "circle", "container": "l-tromino", "n": 5},
+      "from": {"piece": "circle", "container": "octagon", "n": 3},
       "through": [
-        {"piece": "heptagon", "container": "l-tromino", "n": 5}
+        {"piece": "heptagon", "container": "octagon", "n": 3}
       ],
-      "value": "0.936991640862"
+      "value": "0.939654550456"
+    }
+  },
+  "best": {
+    "value": "8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "placements": [
+        {"x": "0", "y": "0"}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

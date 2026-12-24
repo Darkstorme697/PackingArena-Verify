@@ -1,0 +1,47 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "octagon",
+    "n": 4
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "59.27%",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/four-circles-in-a-regular-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "octagon", "n": 4},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1}
+      ],
+      "value": "1.983918924892"
+    }
+  },
+  "best": {
+    "value": "2.049604877876",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin(pi/7))",
+      "side": "2.049604877876",
+      "placements": [
+        {"x": "-1.43583124854964", "y": "0.52480243893745", "turn": "-0.22824347439015", "quarter": 2},
+        {"x": "0.52480243893745", "y": "1.43583124854964", "quarter": 3},
+        {"x": "-0.52480243893745", "y": "-1.43583124854964", "turn": "0.34991513394697"},
+        {"x": "1.43583124854964", "y": "-0.52480243893745", "turn": "-0.11267293990011", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

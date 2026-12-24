@@ -1,0 +1,47 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "heptagon",
+    "n": 3
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Omer Zalman",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinsqu/", "accessed": "2026-12-21"}
+      ],
+      "from": {"piece": "triangle", "container": "square", "n": 3},
+      "through": [
+        {"piece": "heptagon", "container": "square", "n": 1}
+      ],
+      "value": "0.662112158278"
+    }
+  },
+  "best": {
+    "value": "0.843020012221",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin(pi/7))",
+      "side": "0.843020012221",
+      "placements": [
+        {"x": "0.48562059808269", "y": "0.13075850316341", "turn": "-0.33440450004627"},
+        {"x": "-0.20054837610355", "y": "0.46120006534469", "turn": "-0.40858357989093", "quarter": 1},
+        {"x": "-0.17100711259078", "y": "-0.35509992811474", "turn": "-0.2282434743324", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

@@ -17,5 +17,42 @@
       "from": {"piece": "circle", "container": "triangle", "n": 15},
       "value": "8+2*sqrt(3)"
     }
+  },
+  "best": {
+    "value": "6+4*sqrt(3)",
+    "found": {
+      "name": "Hans Melissen and P. C. Schuur",
+      "date": "1995",
+      "sources": [
+        {"name": "Discrete Mathematics", "url": "https://doi.org/10.1016/0012-365X(95)90139-C", "accessed": "2026-12-24"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "6+4*sqrt(3)",
+      "placements": [
+        {"x": "6+3*sqrt(3)", "y": "1"},
+        {"x": "4+3*sqrt(3)", "y": "1"},
+        {"x": "4+2*sqrt(3)", "y": "2"},
+        {"x": "4+2*sqrt(3)", "y": "4+2*sqrt(3)"},
+        {"x": "2+sqrt(3)", "y": "1"},
+        {"x": "5+2*sqrt(3)", "y": "2+sqrt(3)"},
+        {"x": "21/5", "y": "469/100"},
+        {"x": "3+2*sqrt(3)", "y": "2+sqrt(3)"},
+        {"x": "sqrt(3)", "y": "1"},
+        {"x": "3+2*sqrt(3)", "y": "4+3*sqrt(3)"},
+        {"x": "5+3*sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "3+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "3+2*sqrt(3)", "y": "4+sqrt(3)"},
+        {"x": "1+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "2+2*sqrt(3)", "y": "4+2*sqrt(3)"},
+        {"x": "5+2*sqrt(3)", "y": "4+sqrt(3)"},
+        {"x": "4+sqrt(3)", "y": "1"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

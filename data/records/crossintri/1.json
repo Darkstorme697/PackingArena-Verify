@@ -20,5 +20,20 @@
       ],
       "value": "2+4/sqrt(3)"
     }
+  },
+  "best": {
+    "value": "2*sqrt(2)+sqrt(6)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "2*sqrt(2)+sqrt(6)",
+      "placements": [
+        {"x": "3*sqrt(2)/2+sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/2", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

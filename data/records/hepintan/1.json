@@ -15,11 +15,27 @@
         {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintan/", "accessed": "2026-12-22"},
         {"name": "Packomania", "url": "https://www.packomania.com/crt/crt.html", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "circle", "container": "tan", "n": 7},
+      "from": {"piece": "circle", "container": "tan", "n": 2},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 7}
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "tan", "container": "tan", "n": 2}
       ],
-      "value": "2.907728639809"
+      "value": "3.544843757367"
+    }
+  },
+  "best": {
+    "value": "3.758595354005",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "3.758595354005",
+      "placements": [
+        {"x": "1.14513649660426", "y": "1.14513649660426", "turn": "0.28809503700534", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

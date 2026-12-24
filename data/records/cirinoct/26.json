@@ -63,6 +63,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Wengerodt",
+      "date": "1987",
+      "sources": [
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 25},
+      "through": [
+        {"piece": "octagon", "container": "square", "n": 1}
+      ],
+      "value": "4.14213562373"
+    }
   }
 }

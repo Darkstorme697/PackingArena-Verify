@@ -22,5 +22,43 @@
       ],
       "value": "3.5"
     }
+  },
+  "best": {
+    "value": "4",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4",
+      "placements": [
+        {"x": "1", "y": "3/2", "quarter": 2},
+        {"x": "-1", "y": "3/2", "quarter": 2},
+        {"x": "1", "y": "1/2", "quarter": 2},
+        {"x": "-1", "y": "1/2", "quarter": 2},
+        {"x": "3", "y": "3/2", "quarter": 2},
+        {"x": "3", "y": "1/2", "quarter": 2},
+        {"x": "-3", "y": "3/2", "quarter": 2},
+        {"x": "-3", "y": "1/2", "quarter": 2},
+        {"x": "3", "y": "-1/2", "quarter": 2},
+        {"x": "1", "y": "-1/2", "quarter": 2},
+        {"x": "-1", "y": "-1/2", "quarter": 2},
+        {"x": "-3", "y": "-1/2", "quarter": 2},
+        {"x": "5", "y": "3/2", "quarter": 2},
+        {"x": "5", "y": "1/2", "quarter": 2},
+        {"x": "5", "y": "-1/2", "quarter": 2},
+        {"x": "5", "y": "-3/2", "quarter": 2},
+        {"x": "3", "y": "-3/2", "quarter": 2},
+        {"x": "1", "y": "-3/2", "quarter": 2},
+        {"x": "1", "y": "-5/2", "quarter": 2},
+        {"x": "1", "y": "-7/2", "quarter": 2},
+        {"x": "1", "y": "-9/2", "quarter": 2},
+        {"x": "1", "y": "-11/2", "quarter": 2},
+        {"x": "-1", "y": "-3/2", "quarter": 2},
+        {"x": "-1", "y": "-5/2", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

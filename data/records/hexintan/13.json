@@ -40,18 +40,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Nurmela and Östergård",
-      "date": "1999",
+      "name": "Wengerodt",
+      "date": "1987",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 24},
+      "from": {"piece": "circle", "container": "square", "n": 25},
       "through": [
         {"piece": "circle", "container": "hexagon", "n": 1},
         {"piece": "tan", "container": "square", "n": 2}
       ],
-      "value": "8.542217637657"
+      "value": "8.660254037844"
     }
   }
 }

@@ -1,0 +1,50 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "heptagon",
+    "n": 5
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Roy Sadaka",
+      "date": "2026-12",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "square", "container": "circle", "n": 9},
+      "through": [
+        {"piece": "heptagon", "container": "circle", "n": 1},
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "1.802870473686"
+    }
+  },
+  "best": {
+    "value": "1.944531440438",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "1.944531440438",
+      "placements": [
+        {"x": "0.6352650779256", "y": "1.34248678251702", "turn": "-0.21039545707409"},
+        {"x": "-0.88829484528716", "y": "0.68715841494468", "turn": "-0.11267293990011"},
+        {"x": "-1.15409683829825", "y": "-0.92829288942081", "turn": "0.36263667711889", "quarter": 3},
+        {"x": "0.47096018058313", "y": "-1.00322403763461", "turn": "-0.35147376785652"},
+        {"x": "1.07949303191221", "y": "-0.20939177258712", "turn": "-0.35147376785652"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

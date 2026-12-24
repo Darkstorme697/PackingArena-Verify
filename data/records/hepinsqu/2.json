@@ -9,17 +9,39 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Wengerodt",
-      "date": "1987",
+      "name": "Kunda Shi",
+      "date": "2026-12",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinl/", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 14},
+      "from": {"piece": "circle", "container": "l-tromino", "n": 6},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 7}
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "square", "container": "l-tromino", "n": 3}
       ],
-      "value": "2.748161053371"
+      "value": "3.330740320102"
+    }
+  },
+  "best": {
+    "value": "-2*cos(pi/7)-2*cos(pi/7)*cos(pi/7)-2*sin(pi/7)+6*sin(pi/7)*cos(pi/7)+16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "-2*cos(pi/7)-2*cos(pi/7)*cos(pi/7)-2*sin(pi/7)+6*sin(pi/7)*cos(pi/7)+16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "placements": [
+        {"x": "-1/2+2*cos(pi/7)*cos(pi/7)", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "1/2-2*cos(pi/7)-4*cos(pi/7)*cos(pi/7)-2*sin(pi/7)+6*sin(pi/7)*cos(pi/7)+16*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "-2*cos(pi/7)-2*cos(pi/7)*cos(pi/7)-12*sin(pi/7)/7+32*sin(pi/7)*cos(pi/7)/7+100*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-8*cos(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

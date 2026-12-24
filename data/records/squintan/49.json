@@ -6,14 +6,67 @@
     "n": 49
   },
   "best": {
-    "value": "10.60660+",
-    "found": {
-      "name": "Joshua Wolk",
-      "date": "2026-09"
-    },
+    "value": "15*sqrt(2)/2",
+    "trivial": true,
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintan/", "accessed": "2026-12-22"}
-    ]
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "15*sqrt(2)/2",
+      "placements": [
+        {"x": "sqrt(2)/2", "y": "sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)/2", "y": "3*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)", "y": "sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)/2", "y": "sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)", "y": "2*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)/2", "y": "3*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "2*sqrt(2)", "y": "sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "5*sqrt(2)/2", "y": "sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)/2", "y": "7*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)", "y": "3*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "2*sqrt(2)", "y": "2*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "5*sqrt(2)/2", "y": "3*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)", "y": "sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "7*sqrt(2)/2", "y": "sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)/2", "y": "9*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)", "y": "4*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)/2", "y": "7*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "2*sqrt(2)", "y": "3*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "5*sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)", "y": "2*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "7*sqrt(2)/2", "y": "3*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "4*sqrt(2)", "y": "sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "9*sqrt(2)/2", "y": "sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)/2", "y": "11*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)", "y": "5*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)/2", "y": "9*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "2*sqrt(2)", "y": "4*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "5*sqrt(2)/2", "y": "7*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)", "y": "3*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "7*sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "4*sqrt(2)", "y": "2*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "9*sqrt(2)/2", "y": "3*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "5*sqrt(2)", "y": "sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "11*sqrt(2)/2", "y": "sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)/2", "y": "13*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "sqrt(2)", "y": "6*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)/2", "y": "11*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "2*sqrt(2)", "y": "5*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "5*sqrt(2)/2", "y": "9*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "3*sqrt(2)", "y": "4*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "7*sqrt(2)/2", "y": "7*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "4*sqrt(2)", "y": "3*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "9*sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "5*sqrt(2)", "y": "2*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "11*sqrt(2)/2", "y": "3*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "6*sqrt(2)", "y": "sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "13*sqrt(2)/2", "y": "sqrt(2)/2", "turn": "sqrt(2)-1"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

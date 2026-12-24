@@ -20,5 +20,28 @@
       ],
       "value": "5+2/sqrt(3)"
     }
+  },
+  "best": {
+    "value": "3+2*sqrt(3)",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3+2*sqrt(3)",
+      "placements": [
+        {"x": "3/2+sqrt(3)/3", "y": "1/2", "quarter": 2},
+        {"x": "9/4+19*sqrt(3)/12", "y": "1/4+3*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "3/4+13*sqrt(3)/12", "y": "9/4+3*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

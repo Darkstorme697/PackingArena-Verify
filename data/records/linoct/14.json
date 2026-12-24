@@ -6,14 +6,36 @@
     "n": 14
   },
   "best": {
-    "value": "3.26541+",
+    "value": "37/7-10*sqrt(2)/7",
     "found": {
       "name": "Joshua Wolk",
       "date": "2026-09"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Linoct/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 3.26541+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "37/7-10*sqrt(2)/7",
+      "placements": [
+        {"x": "17/14+10*sqrt(2)/7", "y": "15719/7000-8*sqrt(2)/7", "turn": "1-sqrt(2)"},
+        {"x": "-3/14-27*sqrt(2)/14", "y": "1511/1000", "quarter": 1},
+        {"x": "-3/14-27*sqrt(2)/14", "y": "-2719/7000-sqrt(2)/7"},
+        {"x": "25/14-13*sqrt(2)/14", "y": "11719/7000-25*sqrt(2)/14", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "17/14+3*sqrt(2)/7", "y": "15719/7000-8*sqrt(2)/7", "turn": "1-sqrt(2)"},
+        {"x": "11/14-27*sqrt(2)/14", "y": "-2719/7000-sqrt(2)/7", "quarter": 2},
+        {"x": "1823/1000", "y": "247/500-2*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "243/125", "y": "20827/7000-4*sqrt(2)/7", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "17/14+13*sqrt(2)/14", "y": "7719/7000-27*sqrt(2)/14", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "11/14-10*sqrt(2)/7", "y": "4281/7000+6*sqrt(2)/7", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "10719/7000-15*sqrt(2)/14", "y": "-3/14-27*sqrt(2)/14"},
+        {"x": "183/1000", "y": "17/14+10*sqrt(2)/7", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "17/14-4*sqrt(2)/7", "y": "15719/7000-8*sqrt(2)/7", "turn": "1-sqrt(2)"},
+        {"x": "-3281/7000-15*sqrt(2)/14", "y": "-16719/7000-sqrt(2)/7", "quarter": 2}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

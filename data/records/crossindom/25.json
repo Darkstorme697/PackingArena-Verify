@@ -22,5 +22,44 @@
       ],
       "value": "8"
     }
+  },
+  "best": {
+    "value": "3*sqrt(10)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin72)",
+      "side": "3*sqrt(10)",
+      "placements": [
+        {"x": "4*sqrt(10)/5", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "9*sqrt(10)/5", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "13*sqrt(10)/10", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "23*sqrt(10)/10", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "14*sqrt(10)/5", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "33*sqrt(10)/10", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "4*sqrt(10)/5", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "9*sqrt(10)/5", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "14*sqrt(10)/5", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "19*sqrt(10)/5", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "19*sqrt(10)/5", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "43*sqrt(10)/10", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "13*sqrt(10)/10", "y": "2*sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "23*sqrt(10)/10", "y": "2*sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "33*sqrt(10)/10", "y": "2*sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "43*sqrt(10)/10", "y": "2*sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "24*sqrt(10)/5", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "24*sqrt(10)/5", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "53*sqrt(10)/10", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "53*sqrt(10)/10", "y": "2*sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "4*sqrt(10)/5", "y": "5*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "9*sqrt(10)/5", "y": "5*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "14*sqrt(10)/5", "y": "5*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "19*sqrt(10)/5", "y": "5*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "24*sqrt(10)/5", "y": "5*sqrt(10)/2", "turn": "sqrt(10)-3"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

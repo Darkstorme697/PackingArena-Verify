@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "circle",
+    "n": 1
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Braaksma",
+      "date": "1963",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 8},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "heptagon", "container": "heptagon", "n": 8}
+      ],
+      "value": "1.078229838914"
+    }
+  },
+  "best": {
+    "value": "2*sin(pi/7)/7+4*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "2*sin(pi/7)/7+4*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+      "placements": [
+        {"x": "0", "y": "0"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

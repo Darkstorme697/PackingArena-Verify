@@ -1,0 +1,47 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "octagon",
+    "n": 3
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/three-disks-pentagon-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "octagon", "n": 3},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1}
+      ],
+      "value": "1.82514809891"
+    }
+  },
+  "best": {
+    "value": "1.870783256619",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin(pi/7))",
+      "side": "1.870783256619",
+      "placements": [
+        {"x": "1.21997445690781", "y": "-0.43539162830906", "turn": "0.34991513394697", "quarter": 1},
+        {"x": "-0.32811352326577", "y": "1.17052058420307", "turn": "0.16990683381331"},
+        {"x": "-0.89378538668536", "y": "-0.83151903602241", "turn": "0.16990683381331", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

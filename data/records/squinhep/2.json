@@ -9,16 +9,38 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Hiroaki Hosono",
-      "date": "2026-10",
+      "name": "Frits Göbel",
+      "date": "1979",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "square", "container": "triangle", "n": 11},
+      "from": {"piece": "square", "container": "square", "n": 2},
       "through": [
-        {"piece": "heptagon", "container": "triangle", "n": 6}
+        {"piece": "heptagon", "container": "square", "n": 1}
       ],
-      "value": "0.761012040368"
+      "value": "0.895715808826"
+    }
+  },
+  "best": {
+    "value": "3+4*cos(pi/7)-8*cos(pi/7)*cos(pi/7)+32*sin(pi/7)/7-48*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "3+4*cos(pi/7)-8*cos(pi/7)*cos(pi/7)+32*sin(pi/7)/7-48*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+      "placements": [
+        {"x": "-5/7-10*cos(pi/7)/7+16*cos(pi/7)*cos(pi/7)/7-38*sin(pi/7)/35+19*sin(pi/7)*cos(pi/7)/5-26*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-7/20", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 3},
+        {"x": "-cos(pi/7)+cos(pi/7)*cos(pi/7)-4*sin(pi/7)/7+41*sin(pi/7)*cos(pi/7)/7-32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-17/14+4*cos(pi/7)/7+9*cos(pi/7)*cos(pi/7)/7+3*sin(pi/7)/7-sin(pi/7)*cos(pi/7)/7-4*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

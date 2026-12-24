@@ -1,0 +1,50 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "tan",
+    "n": 5
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hans Melissen",
+      "date": "1997",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintan/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/crt/crt.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 5},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1}
+      ],
+      "value": "7.419685434873"
+    }
+  },
+  "best": {
+    "value": "7.638259258230",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "7.638259258230",
+      "placements": [
+        {"x": "1.03826069828623", "y": "2.21996192483017", "turn": "-0.11267293990011", "quarter": 3},
+        {"x": "1.14243998711794", "y": "4.97354634747401", "turn": "0.017618189637", "quarter": 3},
+        {"x": "2.88509704466823", "y": "3.2848398527654", "turn": "-0.4142135623731", "quarter": 3},
+        {"x": "2.86854541976772", "y": "1.03826069828623", "turn": "0.22824347439015", "quarter": 3},
+        {"x": "5.02480040082935", "y": "1.14513649660428", "turn": "-0.05615879541075", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

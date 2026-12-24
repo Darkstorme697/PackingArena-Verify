@@ -9,18 +9,32 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Mira Cult",
-      "date": "2026-11-20",
+      "name": "Frits Göbel",
+      "date": "1979",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/18.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18"}
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 18},
+      "from": {"piece": "square", "container": "square", "n": 2},
       "through": [
-        {"piece": "cross", "container": "square", "n": 9},
+        {"piece": "cross", "container": "square", "n": 1},
         {"piece": "square", "container": "domino", "n": 2}
       ],
-      "value": "0.634369283105"
+      "value": "0.707106781186"
+    }
+  },
+  "best": {
+    "value": "1",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1",
+      "placements": [
+        {"x": "0", "y": "2/25", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

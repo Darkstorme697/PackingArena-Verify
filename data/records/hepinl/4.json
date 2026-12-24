@@ -1,0 +1,48 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "l-tromino",
+    "n": 4
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "MinMax Arena",
+      "date": "2026-08-31",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-an-l-n4", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "l-tromino", "n": 4},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1}
+      ],
+      "value": "2.753889369234"
+    }
+  },
+  "best": {
+    "value": "-1297/562+803*cos(pi/7)/281+4108*cos(pi/7)*cos(pi/7)/281+801*sin(pi/7)/281-1530*sin(pi/7)*cos(pi/7)/281-6692*sin(pi/7)*cos(pi/7)*cos(pi/7)/281",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "-1297/562+803*cos(pi/7)/281+4108*cos(pi/7)*cos(pi/7)/281+801*sin(pi/7)/281-1530*sin(pi/7)*cos(pi/7)/281-6692*sin(pi/7)*cos(pi/7)*cos(pi/7)/281",
+      "placements": [
+        {"x": "-2313/562+1606*cos(pi/7)/281+7654*cos(pi/7)*cos(pi/7)/281+1602*sin(pi/7)/281-3060*sin(pi/7)*cos(pi/7)/281-13384*sin(pi/7)*cos(pi/7)*cos(pi/7)/281", "y": "-1297/562+803*cos(pi/7)/281+4108*cos(pi/7)*cos(pi/7)/281+6169*sin(pi/7)/1967-13520*sin(pi/7)*cos(pi/7)/1967-50216*sin(pi/7)*cos(pi/7)*cos(pi/7)/1967", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "-1/2+2*cos(pi/7)*cos(pi/7)", "y": "-919/562+663*cos(pi/7)/281+6684*cos(pi/7)*cos(pi/7)/281+5983*sin(pi/7)/1967-15880*sin(pi/7)*cos(pi/7)/1967-85472*sin(pi/7)*cos(pi/7)*cos(pi/7)/1967", "quarter": 1},
+        {"x": "-508/281+803*cos(pi/7)/281+3546*cos(pi/7)*cos(pi/7)/281+801*sin(pi/7)/281-1530*sin(pi/7)*cos(pi/7)/281-6692*sin(pi/7)*cos(pi/7)*cos(pi/7)/281", "y": "-1297/281+1606*cos(pi/7)/281+8216*cos(pi/7)*cos(pi/7)/281+11776*sin(pi/7)/1967-24230*sin(pi/7)*cos(pi/7)/1967-97060*sin(pi/7)*cos(pi/7)*cos(pi/7)/1967", "turn": "2-8*cos(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "-911/281+1497*cos(pi/7)/281+5838*cos(pi/7)*cos(pi/7)/281+1333*sin(pi/7)/281-3506*sin(pi/7)*cos(pi/7)/281-10348*sin(pi/7)*cos(pi/7)*cos(pi/7)/281", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

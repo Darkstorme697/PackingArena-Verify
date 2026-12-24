@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "heptagon",
+    "n": 2
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Ethan Brewer",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninpen/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "pentagon", "container": "pentagon", "n": 2},
+      "through": [
+        {"piece": "heptagon", "container": "pentagon", "n": 1}
+      ],
+      "value": "1.209955771604"
+    }
+  },
+  "best": {
+    "value": "1.380198731231",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72,sin(pi/7))",
+      "side": "1.380198731231",
+      "placements": [
+        {"x": "0.48683173340513", "y": "0.54556553833898", "turn": "0.37530627741012", "quarter": 3},
+        {"x": "-0.76844215605272", "y": "-0.01959621744362", "turn": "0.20475089617042", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

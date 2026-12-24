@@ -1,0 +1,25 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "heptagon",
+    "n": 1
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "The-Anh Vu-Le",
+      "date": "2026-09",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "circle", "n": 3},
+      "through": [
+        {"piece": "heptagon", "container": "circle", "n": 1},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "1.118092803512"
+    }
+  }
+}

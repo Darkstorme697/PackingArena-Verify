@@ -21,5 +21,20 @@
       ],
       "value": "sqrt(2)"
     }
+  },
+  "best": {
+    "value": "sqrt(3)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "sqrt(3)",
+      "placements": [
+        {"x": "2/25", "y": "0", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

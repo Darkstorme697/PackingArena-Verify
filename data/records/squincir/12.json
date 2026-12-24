@@ -51,17 +51,13 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "unnir",
-      "date": "2026-11-08",
+      "name": "Roy Sadaka",
+      "date": "2026-12",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/12.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/unnir/s12-lower-bound-3.9716/tree/064c2955670765321aaf1c0a2d5c778949daab6b"}
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-24"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 12},
-      "through": [
-        {"piece": "circle", "container": "square", "n": 1}
-      ],
-      "value": "1.9858"
+      "from": {"piece": "square", "container": "circle", "n": 9},
+      "value": "sqrt(1105)/16"
     }
   }
 }

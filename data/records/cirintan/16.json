@@ -43,6 +43,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Markót and Csendes",
+      "date": "2005",
+      "sources": [
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 30},
+      "through": [
+        {"piece": "tan", "container": "square", "n": 2}
+      ],
+      "value": "126/13+5*sqrt(10)/13"
+    }
   }
 }

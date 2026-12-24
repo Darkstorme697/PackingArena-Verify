@@ -8,7 +8,23 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
+    "lower_bound": null
+  },
+  "best": {
+    "value": "3+2*sqrt(3)/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3+2*sqrt(3)/3",
+      "placements": [
+        {"x": "9/4+sqrt(3)/4", "y": "1/4+3*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "proved": {
       "name": "Hiroaki Hosono",
       "date": "2026-10",
       "sources": [
@@ -17,8 +33,7 @@
       "from": {"piece": "square", "container": "triangle", "n": 4},
       "through": [
         {"piece": "square", "container": "t-tetromino", "n": 4}
-      ],
-      "value": "3+2/sqrt(3)"
+      ]
     }
   }
 }

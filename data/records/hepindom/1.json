@@ -9,18 +9,32 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Wengerodt",
-      "date": "1987",
+      "name": "Kunda Shi",
+      "date": "2026-12",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinl/", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 14},
+      "from": {"piece": "circle", "container": "l-tromino", "n": 6},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 7},
-        {"piece": "domino", "container": "square", "n": 2}
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "domino", "container": "l-tromino", "n": 6}
       ],
-      "value": "1.374080526685"
+      "value": "1.665370160051"
+    }
+  },
+  "best": {
+    "value": "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "placements": [
+        {"x": "9/5", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)"}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

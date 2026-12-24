@@ -1,0 +1,49 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "triangle",
+    "n": 5
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Milano",
+      "date": "1987",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintri/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "triangle", "n": 5},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1}
+      ],
+      "value": "7.749683355011"
+    }
+  },
+  "best": {
+    "value": "8.049441915621",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin(pi/7))",
+      "side": "8.049441915621",
+      "placements": [
+        {"x": "3.97084892474489", "y": "1.03826069828623", "turn": "-0.11267293990011"},
+        {"x": "6.1486764918387", "y": "1.11063880205087", "turn": "-0.0227942057576"},
+        {"x": "2.89461298785725", "y": "2.83879347261469", "turn": "-0.32861909690148"},
+        {"x": "3.96626390962454", "y": "4.79324921112401", "turn": "-0.3924710788101", "quarter": 3},
+        {"x": "5.03919112306151", "y": "3.01153668181341", "turn": "0.07493964001909", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

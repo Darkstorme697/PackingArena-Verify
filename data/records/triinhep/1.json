@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "heptagon",
+    "n": 1
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Omer Zalman",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinsqu/", "accessed": "2026-12-21"}
+      ],
+      "from": {"piece": "triangle", "container": "square", "n": 3},
+      "through": [
+        {"piece": "heptagon", "container": "square", "n": 3}
+      ],
+      "value": "0.351111537907"
+    }
+  },
+  "best": {
+    "value": "-1/2-cos(pi/7)+2*cos(pi/7)*cos(pi/7)+9*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-12*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin(pi/7))",
+      "side": "-1/2-cos(pi/7)+2*cos(pi/7)*cos(pi/7)+9*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-12*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+      "placements": [
+        {"x": "1/4-5*sqrt(3)*sin(pi/7)/21-sqrt(3)*sin(pi/7)*cos(pi/7)/7+2*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/21", "y": "-2*sin(pi/7)/7+3*sin(pi/7)*cos(pi/7)/7-2*sin(pi/7)*cos(pi/7)*cos(pi/7)/7+19*sqrt(3)/84-sqrt(3)*cos(pi/7)/21-4*sqrt(3)*cos(pi/7)*cos(pi/7)/21", "turn": "2*sin(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)+2*sqrt(3)*cos(pi/7)", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

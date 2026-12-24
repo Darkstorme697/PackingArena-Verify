@@ -9,16 +9,32 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "The-Anh Vu-Le",
-      "date": "2026-09",
+      "name": "International Math Summer Camp",
+      "date": "2026",
       "sources": [
         {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "square", "container": "circle", "n": 7},
+      "from": {"piece": "square", "container": "circle", "n": 4},
       "through": [
-        {"piece": "heptagon", "container": "circle", "n": 7}
+        {"piece": "heptagon", "container": "circle", "n": 1},
+        {"piece": "square", "container": "square", "n": 4}
       ],
-      "value": "0.546420969219"
+      "value": "0.613604268353"
+    }
+  },
+  "best": {
+    "value": "5+2*cos(pi/7)-8*cos(pi/7)*cos(pi/7)+18*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "5+2*cos(pi/7)-8*cos(pi/7)*cos(pi/7)+18*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+      "placements": [
+        {"x": "cos(pi/7)-cos(pi/7)*cos(pi/7)+3*sin(pi/7)/7-sin(pi/7)*cos(pi/7)/7-4*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-5/7-3*cos(pi/7)/7+9*cos(pi/7)*cos(pi/7)/7-3*sin(pi/7)/7+sin(pi/7)*cos(pi/7)/7+4*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)"}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

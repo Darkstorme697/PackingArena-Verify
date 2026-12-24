@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "cross",
+    "n": 2
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Ethan Brewer",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninpen/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "pentagon", "container": "pentagon", "n": 2},
+      "through": [
+        {"piece": "cross", "container": "pentagon", "n": 1}
+      ],
+      "value": "0.881883449299"
+    }
+  },
+  "best": {
+    "value": "sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4",
+      "placements": [
+        {"x": "-1/10", "y": "-39/100", "turn": "-29/100"},
+        {"x": "149/100", "y": "3*sqrt(10-2*sqrt(5))/40-sqrt(10+2*sqrt(5))/40", "turn": "3*sqrt(10-2*sqrt(5))/10-sqrt(10+2*sqrt(5))/10", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

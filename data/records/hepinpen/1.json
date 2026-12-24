@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "pentagon",
+    "n": 1
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "59.27%",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/six-circles-in-a-regular-pentagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "pentagon", "n": 6},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "pentagon", "container": "pentagon", "n": 6}
+      ],
+      "value": "1.508681104922"
+    }
+  },
+  "best": {
+    "value": "1.652952981371",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72,sin(pi/7))",
+      "side": "1.652952981371",
+      "placements": [
+        {"x": "0.03138000938686", "y": "0.01019598311776", "turn": "0.15838444032454"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

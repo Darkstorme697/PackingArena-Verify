@@ -1,0 +1,48 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "triangle",
+    "n": 3
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hans Melissen",
+      "date": "1994",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintri/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "triangle", "n": 12},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "triangle", "container": "triangle", "n": 4}
+      ],
+      "value": "5.673161958439"
+    }
+  },
+  "best": {
+    "value": "5.909869139771",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin(pi/7))",
+      "side": "5.909869139771",
+      "placements": [
+        {"x": "3.99463476246478", "y": "1.03826069828622", "turn": "0.11267293990011", "quarter": 2},
+        {"x": "3.01339161807055", "y": "2.9403248339918", "turn": "0.03741736005704"},
+        {"x": "1.85677732911933", "y": "1.13951127580429", "turn": "0.30845914892734", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

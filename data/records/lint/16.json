@@ -22,5 +22,35 @@
       ],
       "value": "3.5"
     }
+  },
+  "best": {
+    "value": "4.0",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4.0",
+      "placements": [
+        {"x": "1", "y": "1", "quarter": 2},
+        {"x": "0", "y": "0", "quarter": 2},
+        {"x": "-2", "y": "1", "quarter": 2},
+        {"x": "3", "y": "0", "quarter": 2},
+        {"x": "0", "y": "-3", "quarter": 2},
+        {"x": "-1", "y": "-1", "quarter": 2},
+        {"x": "-3", "y": "0", "quarter": 2},
+        {"x": "4", "y": "1", "quarter": 2},
+        {"x": "5", "y": "-1", "quarter": 2},
+        {"x": "2", "y": "-1", "quarter": 2},
+        {"x": "1", "y": "-2", "quarter": 2},
+        {"x": "1", "y": "-5", "quarter": 2},
+        {"x": "-1", "y": "-4", "quarter": 2},
+        {"x": "-2", "y": "-2", "quarter": 2},
+        {"x": "-4", "y": "-1", "quarter": 2},
+        {"x": "-5", "y": "1", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

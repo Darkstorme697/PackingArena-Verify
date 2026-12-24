@@ -22,5 +22,69 @@
       ],
       "value": "10.5"
     }
+  },
+  "best": {
+    "value": "5*sqrt(3)/3+11*sqrt(6)/3",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "5*sqrt(3)/3+11*sqrt(6)/3",
+      "placements": [
+        {"x": "11*sqrt(3)/6+7*sqrt(6)/2", "y": "5*sqrt(3)/6+11*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "11*sqrt(3)/6+9*sqrt(6)/2", "y": "5*sqrt(3)/6+11*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "11*sqrt(3)/6+5*sqrt(6)/2", "y": "5*sqrt(3)/6+11*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "11*sqrt(3)/6+11*sqrt(6)/2", "y": "5*sqrt(3)/6+11*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "11*sqrt(3)/6+3*sqrt(6)/2", "y": "5*sqrt(3)/6+11*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "7*sqrt(3)/6+11*sqrt(6)/6", "y": "sqrt(3)/2+7*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/2+31*sqrt(6)/6", "y": "7*sqrt(3)/6+5*sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "7*sqrt(3)/6+23*sqrt(6)/6", "y": "sqrt(3)/2+7*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/2+25*sqrt(6)/6", "y": "7*sqrt(3)/6+5*sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/2+13*sqrt(6)/6", "y": "7*sqrt(3)/6+5*sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "7*sqrt(3)/6+17*sqrt(6)/6", "y": "sqrt(3)/2+7*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/2+19*sqrt(6)/6", "y": "7*sqrt(3)/6+5*sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "7*sqrt(3)/6+29*sqrt(6)/6", "y": "sqrt(3)/2+7*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "7*sqrt(3)/6+35*sqrt(6)/6", "y": "sqrt(3)/2+7*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/2+7*sqrt(6)/6", "y": "7*sqrt(3)/6+5*sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "7*sqrt(3)/6+41*sqrt(6)/6", "y": "sqrt(3)/2+7*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/2+sqrt(6)/6", "y": "7*sqrt(3)/6+5*sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "11*sqrt(3)/6+sqrt(6)/2", "y": "5*sqrt(3)/6+11*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "7*sqrt(3)/6+5*sqrt(6)/6", "y": "sqrt(3)/2+7*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "11*sqrt(3)/6+13*sqrt(6)/2", "y": "5*sqrt(3)/6+11*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/2+37*sqrt(6)/6", "y": "7*sqrt(3)/6+5*sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "7*sqrt(3)/6+47*sqrt(6)/6", "y": "sqrt(3)/2+7*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "11*sqrt(3)/6+15*sqrt(6)/2", "y": "5*sqrt(3)/6+11*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/2+43*sqrt(6)/6", "y": "7*sqrt(3)/6+5*sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "117/50", "y": "-117*sqrt(2)/100+4*sqrt(3)/3+13*sqrt(6)/4", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "52/25", "y": "-26*sqrt(2)/25+4*sqrt(3)/3+9*sqrt(6)/4", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "89/50", "y": "-89*sqrt(2)/100+4*sqrt(3)/3+5*sqrt(6)/4", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "19*sqrt(3)/6+35*sqrt(6)/6", "y": "3*sqrt(3)/2+19*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "sqrt(3)/6+sqrt(6)/2", "y": "5*sqrt(3)/6+sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "19*sqrt(3)/6+41*sqrt(6)/6", "y": "3*sqrt(3)/2+19*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "sqrt(3)/2+7*sqrt(6)/6", "y": "sqrt(3)/6+sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "sqrt(3)/2+43*sqrt(6)/6", "y": "sqrt(3)/6+sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "sqrt(3)/2+25*sqrt(6)/6", "y": "sqrt(3)/6+sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "sqrt(3)/2+19*sqrt(6)/6", "y": "sqrt(3)/6+sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "19*sqrt(3)/6+29*sqrt(6)/6", "y": "3*sqrt(3)/2+19*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "19*sqrt(3)/6+17*sqrt(6)/6", "y": "3*sqrt(3)/2+19*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "19*sqrt(3)/6+23*sqrt(6)/6", "y": "3*sqrt(3)/2+19*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "sqrt(3)/2+13*sqrt(6)/6", "y": "sqrt(3)/6+sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "19*sqrt(3)/6+5*sqrt(6)/6", "y": "3*sqrt(3)/2+19*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "19*sqrt(3)/6+11*sqrt(6)/6", "y": "3*sqrt(3)/2+19*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "sqrt(3)/2+31*sqrt(6)/6", "y": "sqrt(3)/6+sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "sqrt(3)/2+49*sqrt(6)/6", "y": "sqrt(3)/6+sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "19*sqrt(3)/6-sqrt(6)/6", "y": "3*sqrt(3)/2+19*sqrt(6)/6", "turn": "sqrt(2)-sqrt(3)", "quarter": 1},
+        {"x": "sqrt(3)/2+37*sqrt(6)/6", "y": "sqrt(3)/6+sqrt(6)/2", "turn": "sqrt(2)-sqrt(3)", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

@@ -1,0 +1,24 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "heptagon",
+    "n": 9
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Roy Sadaka",
+      "date": "2026-12",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "square", "container": "circle", "n": 9},
+      "through": [
+        {"piece": "heptagon", "container": "circle", "n": 1}
+      ],
+      "value": "1.802870473686"
+    }
+  }
+}

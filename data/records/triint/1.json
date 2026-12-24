@@ -16,9 +16,24 @@
       ],
       "from": {"piece": "triangle", "container": "square", "n": 3},
       "through": [
-        {"piece": "t-tetromino", "container": "square", "n": 4}
+        {"piece": "t-tetromino", "container": "square", "n": 3}
       ],
       "value": "0.36959945987"
+    }
+  },
+  "best": {
+    "value": "-3+2*sqrt(3)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "-3+2*sqrt(3)",
+      "placements": [
+        {"x": "0", "y": "-3/2+5*sqrt(3)/6", "turn": "2-sqrt(3)"}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "heptagon",
+    "n": 3
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/three-disks-pentagon-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "octagon", "n": 3},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "heptagon", "container": "circle", "n": 1}
+      ],
+      "value": "1.911820745466"
+    }
+  }
+}

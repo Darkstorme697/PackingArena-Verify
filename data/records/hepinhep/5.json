@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "heptagon",
+    "n": 5
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1968",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 5},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "heptagon", "container": "circle", "n": 1}
+      ],
+      "value": "2.433788659464"
+    }
+  }
+}

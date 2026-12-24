@@ -1,0 +1,48 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "pentagon",
+    "n": 4
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-20",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/pentagon-four-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "pentagon", "n": 4},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1}
+      ],
+      "value": "3.44079595412"
+    }
+  },
+  "best": {
+    "value": "3.531621150957",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72,sin(pi/7))",
+      "side": "3.531621150957",
+      "placements": [
+        {"x": "1.57095936533121", "y": "0.46127563588322", "turn": "-0.22824347439015", "quarter": 1},
+        {"x": "-1.32064282462372", "y": "-0.44063301112882", "turn": "0.15838444032454"},
+        {"x": "0.63378335007811", "y": "-1.39216905277824", "turn": "-0.22824347439015", "quarter": 3},
+        {"x": "-0.31488937859203", "y": "1.49203506024111", "turn": "-0.37530627741012", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

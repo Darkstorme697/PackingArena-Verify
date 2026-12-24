@@ -1,0 +1,49 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "tan",
+    "n": 4
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Yinfeng Xu",
+      "date": "1996",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintan/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/crt/crt.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 4},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1}
+      ],
+      "value": "6.481488478958"
+    }
+  },
+  "best": {
+    "value": "6.822014416543",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "6.822014416543",
+      "placements": [
+        {"x": "2.59588803719625", "y": "2.62814209212086", "turn": "-0.06958464423726", "quarter": 3},
+        {"x": "1.03826069828622", "y": "4.16428615398989", "turn": "0.11267293990011", "quarter": 1},
+        {"x": "1.14817740913485", "y": "1.09750392172244", "turn": "-0.30263463482198", "quarter": 3},
+        {"x": "4.20855555914268", "y": "1.14513649660428", "turn": "-0.16990683381331", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

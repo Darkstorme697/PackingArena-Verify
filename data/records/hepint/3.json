@@ -1,0 +1,49 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "t-tetromino",
+    "n": 3
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Peikert",
+      "date": "1991",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 12},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "1.854582154881"
+    }
+  },
+  "best": {
+    "value": "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "placements": [
+        {"x": "-1/50", "y": "-81/100", "turn": "19/100", "quarter": 3},
+        {"x": "21/10", "y": "-2*sin(pi/7)/7+3*sin(pi/7)*cos(pi/7)/7-2*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "-54/25", "y": "2*sin(pi/7)/7-3*sin(pi/7)*cos(pi/7)/7+2*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "tan",
+    "container": "heptagon",
+    "n": 1
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "😰",
+      "date": "2026-09-22",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/square-container-diameter", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "tan", "container": "square", "n": 1},
+      "through": [
+        {"piece": "heptagon", "container": "square", "n": 1}
+      ],
+      "value": "0.447857904413"
+    }
+  },
+  "best": {
+    "value": "-sqrt(2)-2*sqrt(2)*cos(pi/7)+4*sqrt(2)*cos(pi/7)*cos(pi/7)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin(pi/7))",
+      "side": "-sqrt(2)-2*sqrt(2)*cos(pi/7)+4*sqrt(2)*cos(pi/7)*cos(pi/7)",
+      "placements": [
+        {"x": "0", "y": "-4*sqrt(2)*sin(pi/7)/7+6*sqrt(2)*sin(pi/7)*cos(pi/7)/7-4*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "1-sqrt(2)", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

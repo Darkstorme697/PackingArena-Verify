@@ -9,17 +9,40 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Ekanayake and LaFountain",
-      "date": "2024",
+      "name": "Ethan Brewer",
+      "date": "2026-10",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninpen/", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "circle", "container": "circle", "n": 14},
+      "from": {"piece": "pentagon", "container": "pentagon", "n": 2},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 7}
+        {"piece": "circle", "container": "pentagon", "n": 1},
+        {"piece": "pentagon", "container": "circle", "n": 1},
+        {"piece": "circle", "container": "heptagon", "n": 1}
       ],
-      "value": "1.538277662033"
+      "value": "1.67994109901"
+    }
+  },
+  "best": {
+    "value": "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "placements": [
+        {"x": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "0"},
+        {"x": "2*sin(pi/7)/7-10*sin(pi/7)*cos(pi/7)/7-12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "0", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

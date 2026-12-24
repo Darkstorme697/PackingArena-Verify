@@ -30,16 +30,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "The-Anh Vu-Le",
-      "date": "2026-10",
+      "name": "Roy Sadaka",
+      "date": "2026-12",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-24"}
       ],
-      "from": {"piece": "square", "container": "circle", "n": 8},
+      "from": {"piece": "square", "container": "circle", "n": 9},
       "through": [
         {"piece": "square", "container": "l-tromino", "n": 3}
       ],
-      "value": "1.97877"
+      "value": "sqrt(1105)/16"
     }
   }
 }

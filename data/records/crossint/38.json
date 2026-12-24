@@ -22,5 +22,57 @@
       ],
       "value": "6.90255860663"
     }
+  },
+  "best": {
+    "value": "5*sqrt(10)/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin72)",
+      "side": "5*sqrt(10)/2",
+      "placements": [
+        {"x": "-sqrt(10)/4", "y": "3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "3*sqrt(10)/4", "y": "3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/4", "y": "sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-5*sqrt(10)/4", "y": "3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "7*sqrt(10)/4", "y": "3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "5*sqrt(10)/4", "y": "sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/4", "y": "-3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-sqrt(10)/4", "y": "-sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-sqrt(10)/4", "y": "-5*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-3*sqrt(10)/4", "y": "sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-7*sqrt(10)/4", "y": "sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/4", "y": "-7*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "9*sqrt(10)/4", "y": "sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-9*sqrt(10)/4", "y": "3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "3*sqrt(10)/4", "y": "-sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "7*sqrt(10)/4", "y": "-sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-sqrt(10)/4", "y": "-9*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-5*sqrt(10)/4", "y": "-sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-9*sqrt(10)/4", "y": "-sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "11*sqrt(10)/4", "y": "3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "11*sqrt(10)/4", "y": "-sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-11*sqrt(10)/4", "y": "sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/4", "y": "-11*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-3*sqrt(10)/4", "y": "-3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "13*sqrt(10)/4", "y": "sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-13*sqrt(10)/4", "y": "3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-13*sqrt(10)/4", "y": "-sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "13*sqrt(10)/4", "y": "-3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "9*sqrt(10)/4", "y": "-3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "5*sqrt(10)/4", "y": "-3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "3*sqrt(10)/4", "y": "-5*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "3*sqrt(10)/4", "y": "-9*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "3*sqrt(10)/4", "y": "-13*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-sqrt(10)/4", "y": "-13*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-3*sqrt(10)/4", "y": "-7*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-3*sqrt(10)/4", "y": "-11*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-7*sqrt(10)/4", "y": "-3*sqrt(10)/4", "turn": "sqrt(10)-3"},
+        {"x": "-11*sqrt(10)/4", "y": "-3*sqrt(10)/4", "turn": "sqrt(10)-3"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

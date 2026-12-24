@@ -1,0 +1,47 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "heptagon",
+    "n": 2
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "International Math Summer Camp",
+      "date": "2026",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "circle", "n": 4},
+      "through": [
+        {"piece": "heptagon", "container": "circle", "n": 1},
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "1.227208536706"
+    }
+  },
+  "best": {
+    "value": "1.317495626920",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "1.317495626920",
+      "placements": [
+        {"x": "0.36691011600075", "y": "-0.25755376773501", "turn": "-0.29893287442676", "quarter": 1},
+        {"x": "-0.51340094739103", "y": "0.22368329471553", "turn": "-0.29893287442676", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

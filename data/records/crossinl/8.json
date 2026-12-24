@@ -22,5 +22,27 @@
       ],
       "value": "3.666666666666"
     }
+  },
+  "best": {
+    "value": "3*sqrt(10)/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin72)",
+      "side": "3*sqrt(10)/2",
+      "placements": [
+        {"x": "sqrt(10)/2", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2", "y": "2*sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "2*sqrt(10)", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)", "y": "5*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "3*sqrt(10)/2", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "5*sqrt(10)/2", "y": "sqrt(10)", "turn": "sqrt(10)-3"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

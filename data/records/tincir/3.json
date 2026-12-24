@@ -9,18 +9,39 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "unnir",
-      "date": "2026-11-08",
+      "name": "Roy Sadaka",
+      "date": "2026-12",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/12.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/unnir/s12-lower-bound-3.9716/tree/064c2955670765321aaf1c0a2d5c778949daab6b"}
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-24"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 12},
+      "from": {"piece": "square", "container": "circle", "n": 9},
       "through": [
-        {"piece": "circle", "container": "square", "n": 1},
-        {"piece": "square", "container": "t-tetromino", "n": 4}
+        {"piece": "square", "container": "t-tetromino", "n": 3}
       ],
-      "value": "1.9858"
+      "value": "sqrt(1105)/16"
+    }
+  },
+  "best": {
+    "value": "2.572802918171",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2.572802918171",
+      "placements": [
+        {"x": "-1.56298545423725", "y": "0.29342922561869", "turn": "-0.09305535549781", "quarter": 1},
+        {"x": "0.63879067212835", "y": "0.76023258829822", "turn": "-0.22505009518917", "quarter": 2},
+        {"x": "0.31956679131351", "y": "-0.94015114582624", "turn": "0.03580111829348"}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

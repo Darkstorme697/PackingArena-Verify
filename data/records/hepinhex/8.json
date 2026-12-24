@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "hexagon",
+    "n": 8
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Braaksma",
+      "date": "1963",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 8},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "hexagon", "container": "circle", "n": 1}
+      ],
+      "value": "3.431207482597"
+    }
+  }
+}

@@ -21,5 +21,20 @@
       ],
       "value": "1.082392200292"
     }
+  },
+  "best": {
+    "value": "-3+3*sqrt(2)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "-3+3*sqrt(2)",
+      "placements": [
+        {"x": "3/100", "y": "3/100", "turn": "1-sqrt(2)"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

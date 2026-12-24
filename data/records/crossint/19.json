@@ -22,5 +22,38 @@
       ],
       "value": "4.9133"
     }
+  },
+  "best": {
+    "value": "27*sqrt(5)/10",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "27*sqrt(5)/10",
+      "placements": [
+        {"x": "-7*sqrt(5)/20", "y": "13*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "13*sqrt(5)/20", "y": "13*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-27*sqrt(5)/20", "y": "13*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "33*sqrt(5)/20", "y": "13*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-7*sqrt(5)/20", "y": "-7*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-47*sqrt(5)/20", "y": "13*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-7*sqrt(5)/20", "y": "-27*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-7*sqrt(5)/20", "y": "-47*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "13*sqrt(5)/20", "y": "-7*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "53*sqrt(5)/20", "y": "13*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "53*sqrt(5)/20", "y": "-7*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "33*sqrt(5)/20", "y": "-7*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-27*sqrt(5)/20", "y": "-7*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-47*sqrt(5)/20", "y": "-7*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "13*sqrt(5)/20", "y": "-27*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "13*sqrt(5)/20", "y": "-47*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "13*sqrt(5)/20", "y": "-67*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-7*sqrt(5)/20", "y": "-67*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-67*sqrt(5)/20", "y": "13*sqrt(5)/20", "turn": "sqrt(5)-2"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

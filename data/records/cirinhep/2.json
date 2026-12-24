@@ -9,16 +9,32 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Hans Melissen",
-      "date": "1994",
+      "name": "Kunda Shi",
+      "date": "2026-12",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintri/", "accessed": "2026-12-22"}
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinl/", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "circle", "container": "triangle", "n": 12},
+      "from": {"piece": "circle", "container": "l-tromino", "n": 6},
       "through": [
-        {"piece": "heptagon", "container": "triangle", "n": 6}
+        {"piece": "heptagon", "container": "l-tromino", "n": 3}
       ],
-      "value": "1.351242710506"
+      "value": "1.464410131687"
+    }
+  },
+  "best": {
+    "value": "-2-4*cos(pi/7)+8*cos(pi/7)*cos(pi/7)+8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "-2-4*cos(pi/7)+8*cos(pi/7)*cos(pi/7)+8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "placements": [
+        {"x": "1-2*cos(pi/7)", "y": "6*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-1-2*cos(pi/7)+4*cos(pi/7)*cos(pi/7)", "y": "6*sin(pi/7)/7-16*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

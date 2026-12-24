@@ -22,5 +22,26 @@
       ],
       "value": "7.84593232"
     }
+  },
+  "best": {
+    "value": "9",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "9",
+      "placements": [
+        {"x": "51/100", "y": "5/2", "quarter": 1},
+        {"x": "1/2", "y": "13/2", "quarter": 1},
+        {"x": "153/100", "y": "1/2", "quarter": 2},
+        {"x": "38/25", "y": "9/2", "quarter": 3},
+        {"x": "253/100", "y": "89/20", "quarter": 1},
+        {"x": "447/100", "y": "153/100"},
+        {"x": "162/25", "y": "51/100", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

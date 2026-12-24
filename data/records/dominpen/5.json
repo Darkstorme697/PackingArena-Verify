@@ -31,6 +31,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Roy Sadaka",
+      "date": "2026-12",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "square", "container": "circle", "n": 9},
+      "through": [
+        {"piece": "pentagon", "container": "circle", "n": 1},
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "2.442360892302"
+    }
   }
 }

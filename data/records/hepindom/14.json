@@ -1,0 +1,25 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "domino",
+    "n": 14
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Wengerodt",
+      "date": "1987",
+      "sources": [
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 25},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "domino", "container": "square", "n": 2}
+      ],
+      "value": "5.19130349143"
+    }
+  }
+}

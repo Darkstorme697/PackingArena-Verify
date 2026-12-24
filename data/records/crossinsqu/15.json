@@ -21,5 +21,34 @@
       ],
       "value": "9"
     }
+  },
+  "best": {
+    "value": "22*sqrt(5)/5",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "22*sqrt(5)/5",
+      "placements": [
+        {"x": "7*sqrt(5)/10", "y": "7*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "7*sqrt(5)/10", "y": "17*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "17*sqrt(5)/10", "y": "7*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "17*sqrt(5)/10", "y": "17*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "7*sqrt(5)/10", "y": "27*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "17*sqrt(5)/10", "y": "27*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "27*sqrt(5)/10", "y": "7*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "27*sqrt(5)/10", "y": "17*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "27*sqrt(5)/10", "y": "27*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "7*sqrt(5)/10", "y": "37*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "17*sqrt(5)/10", "y": "37*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "27*sqrt(5)/10", "y": "37*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "37*sqrt(5)/10", "y": "7*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "37*sqrt(5)/10", "y": "17*sqrt(5)/10", "turn": "sqrt(5)-2"},
+        {"x": "37*sqrt(5)/10", "y": "27*sqrt(5)/10", "turn": "sqrt(5)-2"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

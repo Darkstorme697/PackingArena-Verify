@@ -1,0 +1,47 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "hexagon",
+    "n": 2
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Kunda Shi",
+      "date": "2026-12",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinl/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "l-tromino", "n": 6},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "hexagon", "container": "l-tromino", "n": 3}
+      ],
+      "value": "1.765581172413"
+    }
+  },
+  "best": {
+    "value": "-1/2+cos(pi/7)-2*cos(pi/7)*cos(pi/7)-sqrt(3)*sin(pi/7)+8*sqrt(3)*sin(pi/7)*cos(pi/7)/3+4*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin(pi/7))",
+      "side": "-1/2+cos(pi/7)-2*cos(pi/7)*cos(pi/7)-sqrt(3)*sin(pi/7)+8*sqrt(3)*sin(pi/7)*cos(pi/7)/3+4*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "placements": [
+        {"x": "1/4+cos(pi/7)/2-3*cos(pi/7)*cos(pi/7)-sqrt(3)*sin(pi/7)/2+2*sqrt(3)*sin(pi/7)*cos(pi/7)+2*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "-17*sin(pi/7)/14+18*sin(pi/7)*cos(pi/7)/7+30*sin(pi/7)*cos(pi/7)*cos(pi/7)/7-sqrt(3)/4+sqrt(3)*cos(pi/7)/2-sqrt(3)*cos(pi/7)*cos(pi/7)", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "-1/4-cos(pi/7)/2+3*cos(pi/7)*cos(pi/7)+sqrt(3)*sin(pi/7)/2-2*sqrt(3)*sin(pi/7)*cos(pi/7)-2*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "17*sin(pi/7)/14-18*sin(pi/7)*cos(pi/7)/7-30*sin(pi/7)*cos(pi/7)*cos(pi/7)/7+sqrt(3)/4-sqrt(3)*cos(pi/7)/2+sqrt(3)*cos(pi/7)*cos(pi/7)", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

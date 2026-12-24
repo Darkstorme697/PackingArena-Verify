@@ -22,5 +22,21 @@
       ],
       "value": "4.242640687119"
     }
+  },
+  "best": {
+    "value": "5",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "5",
+      "placements": [
+        {"x": "1/2", "y": "62/25", "quarter": 1},
+        {"x": "5/2", "y": "1/2", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

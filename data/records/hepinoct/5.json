@@ -1,0 +1,51 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "octagon",
+    "n": 5
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1968",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 5},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "octagon", "container": "circle", "n": 1}
+      ],
+      "value": "2.146590235784"
+    }
+  },
+  "best": {
+    "value": "2.359099057897",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin(pi/7))",
+      "side": "2.359099057897",
+      "placements": [
+        {"x": "0.04335288311231", "y": "1.80942377199027", "turn": "0.34991513394697", "quarter": 2},
+        {"x": "-1.11155495244904", "y": "-1.29621148250905", "turn": "-0.34991513394697", "quarter": 3},
+        {"x": "-1.80942377199027", "y": "0.67442752686087", "turn": "0.34991513394697", "quarter": 3},
+        {"x": "0.96496644412334", "y": "-1.44279999083475"},
+        {"x": "1.80942377199027", "y": "0.49438114808924", "turn": "0.22824347439015"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

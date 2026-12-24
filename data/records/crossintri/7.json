@@ -20,5 +20,32 @@
       ],
       "value": "8+2/sqrt(3)"
     }
+  },
+  "best": {
+    "value": "4*sqrt(5)+4*sqrt(15)/5",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin72)",
+      "side": "4*sqrt(5)+4*sqrt(15)/5",
+      "placements": [
+        {"x": "6003/1000", "y": "2217/1000", "turn": "-3/40"},
+        {"x": "193/40", "y": "2219/500", "turn": "-81/1000"},
+        {"x": "13*sqrt(5)/4+sqrt(15)/4", "y": "sqrt(5)/4+3*sqrt(15)/4", "turn": "-8+4*sqrt(5)-5*sqrt(3)+2*sqrt(15)"},
+        {"x": "11*sqrt(5)/4+sqrt(15)/4", "y": "sqrt(5)/4+5*sqrt(15)/4", "turn": "-8+4*sqrt(5)-5*sqrt(3)+2*sqrt(15)"},
+        {"x": "471/125", "y": "1571/1000", "turn": "-51/500"},
+        {"x": "15*sqrt(5)/4+sqrt(15)/4", "y": "sqrt(5)/4+sqrt(15)/4", "turn": "-8+4*sqrt(5)-5*sqrt(3)+2*sqrt(15)"},
+        {"x": "9*sqrt(5)/4+sqrt(15)/4", "y": "sqrt(5)/4+7*sqrt(15)/4", "turn": "-8+4*sqrt(5)-5*sqrt(3)+2*sqrt(15)"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

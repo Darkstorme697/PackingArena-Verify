@@ -1,0 +1,50 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "domino",
+    "n": 4
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Schaer/Meir",
+      "date": "1964",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 8},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "domino", "container": "square", "n": 2}
+      ],
+      "value": "3.044026344077"
+    }
+  },
+  "best": {
+    "value": "-268/29+1016*cos(pi/7)/29+500*cos(pi/7)*cos(pi/7)/29+448*sin(pi/7)/29-1688*sin(pi/7)*cos(pi/7)/29-1376*sin(pi/7)*cos(pi/7)*cos(pi/7)/29",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "-268/29+1016*cos(pi/7)/29+500*cos(pi/7)*cos(pi/7)/29+448*sin(pi/7)/29-1688*sin(pi/7)*cos(pi/7)/29-1376*sin(pi/7)*cos(pi/7)*cos(pi/7)/29",
+      "placements": [
+        {"x": "-536/29+2032*cos(pi/7)/29+1000*cos(pi/7)*cos(pi/7)/29+6330*sin(pi/7)/203-23922*sin(pi/7)*cos(pi/7)/203-19612*sin(pi/7)*cos(pi/7)*cos(pi/7)/203", "y": "-507/58+1016*cos(pi/7)/29+442*cos(pi/7)*cos(pi/7)/29+448*sin(pi/7)/29-1688*sin(pi/7)*cos(pi/7)/29-1376*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-604/29+2688*cos(pi/7)/29-208*cos(pi/7)*cos(pi/7)/29+6634*sin(pi/7)/203-28158*sin(pi/7)*cos(pi/7)/203-7156*sin(pi/7)*cos(pi/7)*cos(pi/7)/203", "y": "-1/2+2*cos(pi/7)*cos(pi/7)"},
+        {"x": "68/29-656*cos(pi/7)/29+1208*cos(pi/7)*cos(pi/7)/29-362*sin(pi/7)/203+4526*sin(pi/7)*cos(pi/7)/203-12108*sin(pi/7)*cos(pi/7)*cos(pi/7)/203", "y": "-507/58+1016*cos(pi/7)/29+442*cos(pi/7)*cos(pi/7)/29+448*sin(pi/7)/29-1688*sin(pi/7)*cos(pi/7)/29-1376*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1/2+2*cos(pi/7)*cos(pi/7)", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

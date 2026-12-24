@@ -9,16 +9,31 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Hiroaki Hosono",
-      "date": "2026-10",
+      "name": "Frits Göbel",
+      "date": "1979",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "square", "container": "triangle", "n": 4},
+      "from": {"piece": "square", "container": "square", "n": 2},
       "through": [
-        {"piece": "t-tetromino", "container": "triangle", "n": 4}
+        {"piece": "t-tetromino", "container": "square", "n": 2}
       ],
-      "value": "0.563668449883"
+      "value": "0.565685424949"
+    }
+  },
+  "best": {
+    "value": "2*sqrt(2)/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "2*sqrt(2)/3",
+      "placements": [
+        {"x": "0", "y": "-sqrt(2)/6", "turn": "sqrt(2)-1"}
+      ],
+      "credit": {"name": "Packing Arena"}
     }
   }
 }

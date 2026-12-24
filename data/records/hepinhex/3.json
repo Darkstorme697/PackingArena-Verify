@@ -1,0 +1,47 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "hexagon",
+    "n": 3
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "NUE_13 and MinMax Arena",
+      "date": "2026-10-03",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-hexagon-n3", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "hexagon", "n": 3},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1}
+      ],
+      "value": "2.397760374578"
+    }
+  },
+  "best": {
+    "value": "2.541422298087",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin(pi/7))",
+      "side": "2.541422298087",
+      "placements": [
+        {"x": "-0.59130826582828", "y": "-1.08525401319625", "turn": "0.21321887321369", "quarter": 2},
+        {"x": "1.2187631118936", "y": "0.0138169970766", "turn": "-0.3956527951608", "quarter": 3},
+        {"x": "-0.69061314940344", "y": "1.08525401319625", "turn": "0.09818708700181", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

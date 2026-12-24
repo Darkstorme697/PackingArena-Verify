@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "cross",
+    "container": "pentagon",
+    "n": 2
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Roy Sadaka",
+      "date": "2026-12",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "square", "container": "circle", "n": 9},
+      "through": [
+        {"piece": "pentagon", "container": "circle", "n": 1},
+        {"piece": "square", "container": "cross", "n": 5}
+      ],
+      "value": "2.442360892302"
+    }
+  },
+  "best": {
+    "value": "3.578976468040",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "3.578976468040",
+      "placements": [
+        {"x": "-1.16793275663554", "y": "0.27405068005905", "turn": "-0.22256648217845", "quarter": 3},
+        {"x": "1.06739947235975", "y": "0.3314076849946", "turn": "-0.22256648217845", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

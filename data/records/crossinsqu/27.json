@@ -21,5 +21,52 @@
       ],
       "value": "11.8965"
     }
+  },
+  "best": {
+    "value": "39*sqrt(2)/4",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "39*sqrt(2)/4",
+      "placements": [
+        {"x": "23*sqrt(2)/4", "y": "4*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "25*sqrt(2)/4", "y": "11*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "9*sqrt(2)/2", "y": "23*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "4*sqrt(2)", "y": "17*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "123/25", "y": "123/25-3*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "27*sqrt(2)/4", "y": "7*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "-897/100+37*sqrt(2)/4", "y": "897/100", "turn": "-1+sqrt(2)"},
+        {"x": "29*sqrt(2)/4", "y": "7*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "5*sqrt(2)/2", "y": "19*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5*sqrt(2)", "y": "29*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "31*sqrt(2)/4", "y": "5*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "21*sqrt(2)/4", "y": "5*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "-139/50+35*sqrt(2)/4", "y": "139/50", "turn": "-1+sqrt(2)"},
+        {"x": "33*sqrt(2)/4", "y": "13*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "277/100", "y": "277/100+5*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "-279/25+45*sqrt(2)/4", "y": "279/25", "turn": "-1+sqrt(2)"},
+        {"x": "35*sqrt(2)/4", "y": "3*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "29*sqrt(2)/4", "y": "17*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "-197/20+33*sqrt(2)/4", "y": "197/20", "turn": "-1+sqrt(2)"},
+        {"x": "104/25", "y": "104/25-7*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "2", "y": "2+sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "-51/25+39*sqrt(2)/4", "y": "51/25", "turn": "-1+sqrt(2)"},
+        {"x": "35*sqrt(2)/4", "y": "8*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "-601/50+41*sqrt(2)/4", "y": "601/50", "turn": "-1+sqrt(2)"},
+        {"x": "19*sqrt(2)/4", "y": "sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "11*sqrt(2)/2", "y": "35*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "sqrt(2)", "y": "21*sqrt(2)/4", "turn": "-1+sqrt(2)"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

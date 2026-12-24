@@ -1,0 +1,21 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 34
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Markót and Csendes",
+      "date": "2005",
+      "sources": [
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 30},
+      "value": "126/13+5*sqrt(10)/13"
+    }
+  }
+}

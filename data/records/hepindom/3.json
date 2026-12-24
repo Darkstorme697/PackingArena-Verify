@@ -1,0 +1,49 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "domino",
+    "n": 3
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1963",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 6},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "domino", "container": "square", "n": 2}
+      ],
+      "value": "2.766030937503"
+    }
+  },
+  "best": {
+    "value": "3.022905781742",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "3.022905781742",
+      "placements": [
+        {"x": "1.04062400875778", "y": "1.90064670547903", "turn": "0.11507877230295", "quarter": 1},
+        {"x": "5.00518755150524", "y": "1.90064670718066", "turn": "0.11026839147602", "quarter": 3},
+        {"x": "3.02290578174063", "y": "1.03826069828621", "turn": "0.22824347439015", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

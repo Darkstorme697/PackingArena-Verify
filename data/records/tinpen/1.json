@@ -21,5 +21,20 @@
       ],
       "value": "1.662507751109"
     }
+  },
+  "best": {
+    "value": "-3/2+3*sqrt(5)/2+3*sqrt(10-2*sqrt(5))/10-sqrt(10+2*sqrt(5))/10",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "-3/2+3*sqrt(5)/2+3*sqrt(10-2*sqrt(5))/10-sqrt(10+2*sqrt(5))/10",
+      "placements": [
+        {"x": "0", "y": "-sqrt(5)/10+9*sqrt(10-2*sqrt(5))/20-3*sqrt(10+2*sqrt(5))/20"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

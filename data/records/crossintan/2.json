@@ -22,5 +22,27 @@
       ],
       "value": "5"
     }
+  },
+  "best": {
+    "value": "6.922160279707",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "6.922160279707",
+      "placements": [
+        {"x": "1.51699270241128", "y": "3.37053678467802", "turn": "-0.01796658180825", "quarter": 2},
+        {"x": "3.38662637377277", "y": "1.41421356237315", "turn": "-0.4142135623731", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
   }
 }

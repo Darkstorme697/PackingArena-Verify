@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "tan",
+    "container": "cross",
+    "n": 1
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "😰",
+      "date": "2026-09-22",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/square-container-diameter", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "tan", "container": "square", "n": 1},
+      "through": [
+        {"piece": "cross", "container": "square", "n": 1}
+      ],
+      "value": "0.353553390593"
+    }
+  },
+  "best": {
+    "value": "sqrt(2)/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "sqrt(2)/3",
+      "placements": [
+        {"x": "0", "y": "sqrt(2)/6", "turn": "1-sqrt(2)", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

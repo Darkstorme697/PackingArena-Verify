@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "cross",
+    "n": 1
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Wengerodt",
+      "date": "1987",
+      "sources": [
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 25},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "cross", "container": "square", "n": 25}
+      ],
+      "value": "0.859859814716"
+    }
+  },
+  "best": {
+    "value": "2-6*cos(pi/7)-8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)+12*sin(pi/7)*cos(pi/7)+24*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "2-6*cos(pi/7)-8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)+12*sin(pi/7)*cos(pi/7)+24*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "placements": [
+        {"x": "0", "y": "-1/2+3*cos(pi/7)+9*sin(pi/7)/7-38*sin(pi/7)*cos(pi/7)/7-12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}
