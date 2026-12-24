@@ -67,16 +67,18 @@ isosceles triangle), domino (1 × 2 rectangle), L-tromino, T-tetromino (the lett
 squares) and cross (five). The site covers n = 1 to 1000. Beyond the cases of the sources, a case has a
 record when a proof about another case says something of it (`FORMAT.md` § 4), or when the pieces fill
 the container exactly. Nobody has to look for the second ones: no proof is accepted for them, and
-`tools/fill_containers.py` writes their records from the shapes alone, for a new family too.
+`tools/fill_containers.py` writes their records from the shapes alone, for a new family too. For pieces
+and containers made of unit squares, and for the tan as a container, `tools/obvious_packings.py` finds the
+packings that are rows or a piece of a regular tiling, straight or sloped, with their exact size.
 
 ## Sources and credit
 
 * Values and credits from [Erich's Packing Center](https://erich-friedman.github.io/packing/)
   (Erich Friedman), read on 2026-12-21 and 2026-12-22; for squares in a square,
   from [David Ellsworth's page](https://kingbird.myphotos.cc/packing/squares_in_squares.html);
-  for circles in an octagon and in a domino, from
-  [Packomania](https://www.packomania.com/) (Eckard Specht), which also gives the
-  same values for circles in a circle, a square, a pentagon, a hexagon and a tan.
+  for circles in an octagon and in a domino, 25 to 30 circles in a square and 21 to 24 in a
+  circle, from [Packomania](https://www.packomania.com/) (Eckard Specht), which also gives the
+  same values for fewer circles in a circle, a square, a pentagon, a hexagon and a tan.
   Only facts are taken (values, names, dates); no picture.
 * For regular polygons of 3 to 7 sides in one another, the
   [public data](https://github.com/DominikKamp/Packing) of T. Berthold, D. Kamp, G. Mexi, S. Pokutta

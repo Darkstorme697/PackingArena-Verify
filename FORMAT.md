@@ -154,7 +154,7 @@ An **entry**:
 | `published`   | the decimal shown by the source, when it shows one (`"3.76776+"`): the value v satisfies 3.76776 ≤ v < 3.76777; checked against `value` |
 | `found`       | who found the packing: `{name, date, sources}`; left out when the source names nobody             |
 | `proved`      | who proved it optimal: `{name, date, sources}`; left out when no proof is listed                  |
-| `trivial`     | `true` for an obvious construction, for which nobody is credited; it says nothing about a proof; left out otherwise |
+| `trivial`     | `true` for an obvious construction, such as rows or a piece of a regular tiling, for which nobody is credited; it says nothing about a proof; left out otherwise |
 | `fills`       | `true` when the pieces fill the container exactly: the areas alone prove that the value is optimal; left out otherwise. The verifier computes it and refuses a file that says something else |
 | `sources`     | list of `{name, url, id, license, accessed, note}` (name required)                                 |
 | `certificate` | the coordinates, when known (§ 3). Without it the site says "coordinates missing".               |
@@ -330,6 +330,7 @@ of a case is `data/records/<id>/<n>.json`; a covered case may have none.
 
 After a new family or a larger `n_max`, `python tools/fill_containers.py` writes the records of the
 cases whose pieces fill the container, with their coordinates. The check of the data fails if one is missing.
+Then `python tools/obvious_packings.py` gives an obvious packing to the records that have none, or a larger one.
 
 ## 7. MinMax Arena certificates
 
