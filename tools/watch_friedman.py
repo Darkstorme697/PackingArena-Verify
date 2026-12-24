@@ -58,7 +58,6 @@ SETTLED = {
     ("octintri", 14): ("14.23921+", "Aristotle Papowitz"),  # the same
     ("octintri", 17): ("16.06191+", "Bhavithran Ananthan"),  # the same
     ("peninsqu", 26): ("7.57344+", "Beppe Björkland"),  # MinMax Arena
-    ("squinl", 19): ("2.89552+", "Yanis Gomes"),
     ("triinpen", 13): ("2.017+", "Timo Berthold et al."),  # 2.01780 in their data
 }
 

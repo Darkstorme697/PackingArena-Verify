@@ -7,14 +7,14 @@
   },
   "best": {
     "value": "6.085568085717",
+    "published": "6.08556+",
     "found": {
-      "name": "Joshua Wolk",
-      "date": "2026-09"
+      "name": "Yanis Gomes",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Linhex/", "accessed": "2026-12-22"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Linhex/", "accessed": "2026-12-24"}
     ],
-    "note": "Published as 6.08557+; no packing checked here has these digits.",
     "certificate": {
       "field": "Q(sqrt3)",
       "side": "6.085568085717",
@@ -47,8 +47,7 @@
         {"x": "0.14666900624861", "y": "-2.12713491934208", "turn": "-0.07809630418158"},
         {"x": "-0.14666900624861", "y": "2.12713491934208", "turn": "-0.07809630418158", "quarter": 2},
         {"x": "-2.89630132100414", "y": "3.5239720753708", "turn": "-0.26794919243112"}
-      ],
-      "credit": {"name": "Yanis Gomes"}
+      ]
     }
   },
   "credits": {

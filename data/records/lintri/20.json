@@ -7,14 +7,14 @@
   },
   "best": {
     "value": "12.881637273950",
+    "published": "12.88163+",
     "found": {
-      "name": "Joshua Wolk",
-      "date": "2026-09"
+      "name": "Yanis Gomes",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintri/", "accessed": "2026-12-22"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintri/", "accessed": "2026-12-24"}
     ],
-    "note": "Published as 12.88164+; no packing checked here has these digits.",
     "certificate": {
       "field": "Q(sqrt3)",
       "side": "12.881637273950",
@@ -39,8 +39,7 @@
         {"x": "5.73157051994801", "y": "7.89964720429619", "turn": "-0.26806383756495", "quarter": 1},
         {"x": "10.21427399692045", "y": "2.62000871805727", "turn": "0.26794919243112", "quarter": 1},
         {"x": "3.17418816365963", "y": "3.49785517224203", "turn": "-0.26794919243112", "quarter": 3}
-      ],
-      "credit": {"name": "Yanis Gomes"}
+      ]
     }
   },
   "credits": {

@@ -7,14 +7,14 @@
   },
   "best": {
     "value": "-14+14*sqrt(2)",
+    "published": "5.79898+",
     "found": {
-      "name": "Joshua Wolk",
-      "date": "2026-09"
+      "name": "Yanis Gomes",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Linoct/", "accessed": "2026-12-22"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Linoct/", "accessed": "2026-12-24"}
     ],
-    "note": "Published as 5.79899+; no packing checked here has these digits.",
     "certificate": {
       "field": "Q(sqrt2)",
       "side": "-14+14*sqrt(2)",
@@ -68,8 +68,7 @@
         {"x": "-1", "y": "-2"},
         {"x": "0", "y": "-3", "quarter": 1},
         {"x": "-1271/1250", "y": "-4"}
-      ],
-      "credit": {"name": "Yanis Gomes"}
+      ]
     }
   },
   "credits": {
