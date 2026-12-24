@@ -55,7 +55,9 @@ the certificate that GitHub made for it: see `FORMAT.md` § 5 and `lean/README.m
 
 `tools/add_deposit.py` turns a valid deposit into a change of its record file, and
 `tools/change_name.py` puts the new name of a user on the packings that they have
-published; the site runs them by itself.
+published; the site runs them by itself. A proof about squares is also one about the dominoes,
+L's, T's and crosses made of them: `tools/add_deposit.py` gives it to their records too
+(`FORMAT.md` § 4).
 
 ## Families
 

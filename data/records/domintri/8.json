@@ -17,7 +17,8 @@
       "date": "2026-10",
       "sources": [
         {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
-      ]
+      ],
+      "from": {"piece": "square", "container": "triangle", "n": 16}
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/domintri/", "accessed": "2026-12-22"}

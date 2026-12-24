@@ -194,6 +194,14 @@ expression (§ 2) of at most 200 characters, never above the best value nor abov
 the side of its certificate. It exceeds by more than 10⁻⁶ the side at which the container
 has the area of the pieces: that bound is obvious.
 
+A proof about some pieces is also one about the pieces made of them: where n dominoes fit, 2n
+squares fit. A domino is 2 squares, an L 3, a T 4, a cross 5, a square 2 tans and a hexagon 6 triangles.
+So a lower bound for 2n squares is one for n dominoes in the same container, and proves their
+record when it reaches it. `proved` or `lower_bound` is then a copy of the credit of that proof, without `lean`, with
+`"from": {"piece": "square", "container": "square", "n": 14}`, the case that it is about. A credit with
+`from` is computed (`tools/carry_proofs.py`), and the verifier refuses one that does not follow
+from the other records. It never takes the place of the credit of somebody else for as good a proof.
+
 The people of `found` and `proved` have a name; `date` (`YYYY`, `YYYY-MM` or
 `YYYY-MM-DD`, as precise as the source) and `sources` are optional: they are where
 that person's work is, when the sources of the entry do not say it. An entry has at
@@ -273,10 +281,14 @@ A Lean proof about the best value of one case, with the certificate made by `cer
 * `bound`: for `lower_bound` only, the value proved, with the rules of § 4. It must be greater
   by more than 10⁻⁶ than the bound on file and than the one that the areas give. It is refused
   when the best value is already proved optimal.
+* Neither is accepted for what already follows from a proof about smaller pieces (`from`, § 4): a
+  shorter proof is sent for the case of these pieces.
 * `certificate`: the content of the certificate, as it is; the case, the kind and the value or
   the bound must be those that it names.
 * `paper`: optional, the same proof on paper, a link as in § 4. It is shown beside the Lean
   proof and is not checked.
+
+What the proof says of larger pieces goes to their records at the same time.
 
 The credit goes to the GitHub account whose repository has the proof, whoever sends it: it is
 the only name that the certificate proves.

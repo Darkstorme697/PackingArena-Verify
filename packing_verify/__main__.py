@@ -12,11 +12,13 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 from . import __version__, certificates
+from .carry import check_carried
 from .deposits import CONTRIBUTION_FORMAT, check_contribution
 from .records import (FAMILIES_FORMAT, MAX_FILE_BYTES, RECORD_FORMAT, SUBMISSION_FORMAT, Report, check_families, check_record,
-                      check_submission)
+                      check_submission, cut_cases)
 
 
 def check_file(path):
@@ -40,6 +42,9 @@ def check_file(path):
                 rep.error("", "file name should be %d.json" % case["n"])
         if rep.ok and certificates.lean_credits(doc):
             certificates.check_record_certificates(rep, doc, os.path.join(os.path.dirname(path), "..", "..", "certificates"))
+        data = Path(path).resolve().parents[2]
+        if rep.ok and cut_cases(case) and (data / "families.json").is_file():
+            check_carried(rep, doc, data)
         return rep, None
     if fmt == SUBMISSION_FORMAT:
         rep, _side = check_submission(doc, path)

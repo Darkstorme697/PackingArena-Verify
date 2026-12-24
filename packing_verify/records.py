@@ -21,7 +21,7 @@ FAMILIES_FORMAT = "packing-arena-families-1"
 MAX_FILE_BYTES = 2_000_000
 
 CREDIT_SLOTS = ("first_lean_proof", "best_proof", "lower_bound")
-SLOT_KEYS = {"first_lean_proof": ("lean",), "best_proof": ("lean",), "lower_bound": ("value", "lean")}  # besides those of any credit
+SLOT_KEYS = {"first_lean_proof": ("lean",), "best_proof": ("lean",), "lower_bound": ("value", "lean", "from")}  # besides those of any credit
 SHA256 = re.compile(r"[0-9a-f]{64}")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 
@@ -176,6 +176,16 @@ def fills(case, value):
             and compare_values(value, "sqrt(%d/%d)" % (case["n"] * piece, container)) == 0)
 
 
+# The pieces that are made of smaller ones, all of side 1: a domino is two squares, or four tans.
+CUTS = {"square": {"tan": 2}, "domino": {"square": 2, "tan": 4}, "l-tromino": {"square": 3, "tan": 6}, "t-tetromino": {"square": 4, "tan": 8},
+        "cross": {"square": 5, "tan": 10}, "hexagon": {"triangle": 6}}
+
+
+def cut_cases(case):
+    """The same case, once its pieces are cut into smaller ones."""
+    return [{"piece": part, "container": case["container"], "n": k * case["n"]} for part, k in CUTS.get(case["piece"], {}).items()]
+
+
 MAX_SPACE = 10  # times the area of the pieces: the loosest record that a source has takes 3.5
 
 
@@ -283,6 +293,8 @@ def _check_credit(rep, where, credit, *more_keys):
         rep.error(where, "a credit is an object with a name, on one line and without hidden characters")
         return
     check_keys(rep, where, credit, ("name", "date", "sources") + more_keys)
+    if "from" in credit and "lean" in credit:
+        rep.error(where, "a proof about another case has its certificate there")
     if "lean" in credit:
         proof = credit["lean"]
         if not (isinstance(proof, dict) and set(proof) == {"sha256", "bytes"} and isinstance(proof["sha256"], str)
@@ -319,6 +331,11 @@ def check_lower_bound(rep, where, bound, best=None):
         rep.error(where, str(e))
 
 
+def _check_from(rep, where, credit, case):
+    if "from" in credit and credit["from"] not in cut_cases(case):
+        rep.error(where, "from is the case of smaller pieces that this proof is about")
+
+
 def _check_entry(rep, where, entry, case, with_certificate=True):
     if not isinstance(entry, dict):
         rep.error(where, "an entry is a JSON object")
@@ -349,9 +366,11 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
             else:
                 if ok is not True:
                     rep.error(where, "value %s does not match the published %s" % (value, published))
-    for key, more_keys in (("found", ()), ("proved", ("lean",))):
+    for key, more_keys in (("found", ()), ("proved", ("lean", "from"))):
         if key in entry:
             _check_credit(rep, "%s %s" % (where, key), entry[key], *more_keys)
+    if isinstance(entry.get("proved"), dict):
+        _check_from(rep, where + " proved", entry["proved"], case)
     if entry.get("trivial", True) is not True:
         rep.error(where, "trivial is true or left out")
     elif "trivial" in entry and "found" in entry:
@@ -443,6 +462,8 @@ def check_record(record, name="record"):
                 continue
             where = "credits %s" % slot
             _check_credit(rep, where, credit, *SLOT_KEYS.get(slot, ()))
+            if isinstance(credit, dict):
+                _check_from(rep, where, credit, case)
             if slot == "lower_bound" and rep.ok:
                 check_lower_bound(rep, where, credit.get("value"), best)
                 if rep.ok and not beats_area(case, credit["value"]):

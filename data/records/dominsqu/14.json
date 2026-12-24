@@ -48,7 +48,8 @@
         {"name": "The Squares Project", "url": "https://squaremath.org/cases/28.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
         {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
       ],
-      "value": "5.74678933893"
+      "value": "5.74678933893",
+      "from": {"piece": "square", "container": "square", "n": 28}
     }
   }
 }

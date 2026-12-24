@@ -44,6 +44,14 @@
         {"x": "9354642433/1000000000", "y": "52902283/25000000", "turn": "267498787/1000000000", "quarter": 1}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+      ],
+      "from": {"piece": "square", "container": "triangle", "n": 46}
     }
   },
   "credits": {

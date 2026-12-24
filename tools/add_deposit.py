@@ -20,9 +20,11 @@ A contribution (a Lean proof), credited to the account of GitHub that has it, as
   * optimality: says who proved the best entry optimal, if the record still has the
     value that the proof is about. When somebody did already, it fills best_proof if it
     is shorter, or the first one with a certificate;
+    Refused when it follows from the proof about smaller pieces: the shortest one is sent there;
   * lower_bound: fills lower_bound, if the best entry is not proved optimal and the bound is
     greater than the one on file, and than the one that the areas give, by more than
     ROUNDED_CERTIFICATE_GAP: one more digit of the same bound is not another one.
+What it proves of larger pieces goes to their records too (packing_verify/carry.py).
 A name that the records already have is not published on the word of the depositor: the site
 owner asks who it is, and adds the name to confirmed_names.
 The certificate goes to data/certificates; one that the record no longer uses is deleted.
@@ -46,6 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from packing_verify import certificates  # noqa: E402
+from packing_verify.carry import Contradiction, carry, cases_made_of, name_of, reader  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
 from packing_verify.numbers import parse  # noqa: E402
@@ -179,6 +182,8 @@ def merge_contribution(record, deposit):
     if payload["kind"] == "optimality":
         if "fills" in best:
             raise Refused("no proof is needed: the pieces fill the container")
+        if "from" in best.get("proved", {}):
+            raise Refused("no proof is needed: it follows from the one about %s; a shorter one goes there" % name_of(best["proved"]["from"]))
         if "proved" in best:
             return merge_better_proof(record, credit)
         return dict(record, best=dict(best, proved=credit)), "proof that %s is optimal by %s" % (payload["value"], name)
@@ -247,6 +252,22 @@ def merge(record, deposit):
     return new, what
 
 
+def with_others(new, data):
+    """{path: record}: the new record, and those whose pieces are made of its pieces, with what the proofs say."""
+    try:
+        new = carry(new, reader(data, [new]))
+        read = reader(data, [new])
+        others = [(r, carry(r, read)) for r in map(read, cases_made_of(new["case"])) if r]
+    except Contradiction as e:
+        raise Unclear("%s: one of the two is wrong" % e) from None
+    changed = [new] + [after for before, after in others if after is not before]
+    for record in changed:
+        rep = check_record(record)
+        if not rep.ok:
+            raise Unclear("; ".join(rep.errors))
+    return {record_path(data, r["case"]): r for r in changed}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Turn a valid deposit into a change of its record file.")
     ap.add_argument("deposit", type=Path)
@@ -262,16 +283,19 @@ def main(argv=None):
         signed = deposit["payload"]["certificate"] if is_proof(deposit) else None
         if signed:
             certificates.check_signature(signed)
-        content = dumps(new).encode("utf-8")
-        if len(content) > MAX_FILE_BYTES:
-            raise Refused("the record file would have %d bytes, more than %d" % (len(content), MAX_FILE_BYTES))
+        changed = with_others(new, args.data)
+        contents = {p: dumps(r).encode("utf-8") for p, r in changed.items()}
+        size = max(map(len, contents.values()))
+        if size > MAX_FILE_BYTES:
+            raise Refused("the record file would have %d bytes, more than %d" % (size, MAX_FILE_BYTES))
         if new is not record:
             check_name(deposit, args.data)
     except (Refused, certificates.Invalid, certificates.Unavailable) as e:
         print("nothing changed: %s" % e)
         return 3 if isinstance(e, Unclear) else 4 if isinstance(e, certificates.Unavailable) else 1
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(content)
+    for p, content in contents.items():
+        p.write_bytes(content)
     folder = args.data / "certificates"
     if signed:
         claim = certificates.read(signed)
@@ -283,7 +307,8 @@ def main(argv=None):
                      if r else set() for r in (record, new))
     for name in before - after:
         (folder / name).unlink(missing_ok=True)
-    print("%s: %s" % (path.relative_to(args.data).as_posix(), what))
+    others = ["%s/%s" % (p.parent.name, p.stem) for p in contents if p != path]
+    print("%s: %s%s" % (path.relative_to(args.data).as_posix(), what, "; also for " + ", ".join(others) if others else ""))
     return 0
 
 
