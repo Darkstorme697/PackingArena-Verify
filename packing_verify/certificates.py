@@ -226,9 +226,9 @@ def file_name(case, kind, sha256):
 
 def lean_credits(record):
     """(where, credit, kind, value) of the credits of a record that rest on a certificate."""
-    best, credits = record["best"], record.get("credits") or {}
-    slots = [("best proved", best.get("proved"), "optimal", best["value"])]
-    slots += [("credits " + slot, credits.get(slot), "optimal", best["value"]) for slot in ("first_lean_proof", "best_proof")]
+    best, credits = record.get("best", {}), record.get("credits") or {}
+    slots = [("best proved", best.get("proved"), "optimal", best.get("value"))]
+    slots += [("credits " + slot, credits.get(slot), "optimal", best.get("value")) for slot in ("first_lean_proof", "best_proof")]
     bound = credits.get("lower_bound")
     slots.append(("credits lower_bound", bound, "lower_bound", bound and bound["value"]))
     return [s for s in slots if s[1] and "lean" in s[1]]

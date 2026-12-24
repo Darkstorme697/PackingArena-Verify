@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "cross",
+    "container": "tan",
+    "n": 94
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10-13",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/940.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 940},
+      "through": [
+        {"piece": "square", "container": "cross", "n": 5},
+        {"piece": "tan", "container": "square", "n": 2}
+      ],
+      "value": "30.70357463981"
+    }
+  }
+}

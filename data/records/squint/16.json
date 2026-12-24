@@ -1,0 +1,44 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "t-tetromino",
+    "n": 16
+  },
+  "best": {
+    "value": "2",
+    "trivial": true,
+    "fills": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2",
+      "placements": [
+        {"x": "-5/2", "y": "-1/2"},
+        {"x": "-5/2", "y": "1/2"},
+        {"x": "-3/2", "y": "-1/2"},
+        {"x": "-3/2", "y": "1/2"},
+        {"x": "-1/2", "y": "-1/2"},
+        {"x": "-1/2", "y": "1/2"},
+        {"x": "1/2", "y": "-1/2"},
+        {"x": "1/2", "y": "1/2"},
+        {"x": "3/2", "y": "-1/2"},
+        {"x": "3/2", "y": "1/2"},
+        {"x": "5/2", "y": "-1/2"},
+        {"x": "5/2", "y": "1/2"},
+        {"x": "-1/2", "y": "-5/2"},
+        {"x": "-1/2", "y": "-3/2"},
+        {"x": "1/2", "y": "-5/2"},
+        {"x": "1/2", "y": "-3/2"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "hexagon",
+    "n": 54
+  },
+  "best": {
+    "value": "3",
+    "trivial": true,
+    "fills": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3",
+      "placements": [
+        {"x": "2", "y": "-2*sqrt(3)/3", "quarter": 3},
+        {"x": "3/2", "y": "-5*sqrt(3)/6", "quarter": 1},
+        {"x": "1", "y": "-2*sqrt(3)/3", "quarter": 3},
+        {"x": "3/2", "y": "-7*sqrt(3)/6", "quarter": 3},
+        {"x": "1", "y": "-sqrt(3)/3", "quarter": 1},
+        {"x": "3/2", "y": "-sqrt(3)/6", "quarter": 3},
+        {"x": "2", "y": "-sqrt(3)/3", "quarter": 1},
+        {"x": "1/2", "y": "-sqrt(3)/6", "quarter": 3},
+        {"x": "5/2", "y": "-sqrt(3)/6", "quarter": 3},
+        {"x": "-1/2", "y": "-5*sqrt(3)/6", "quarter": 1},
+        {"x": "0", "y": "-2*sqrt(3)/3", "quarter": 3},
+        {"x": "1/2", "y": "-5*sqrt(3)/6", "quarter": 1},
+        {"x": "0", "y": "-sqrt(3)/3", "quarter": 1},
+        {"x": "1/2", "y": "-7*sqrt(3)/6", "quarter": 3},
+        {"x": "0", "y": "-4*sqrt(3)/3", "quarter": 1},
+        {"x": "-1/2", "y": "-7*sqrt(3)/6", "quarter": 3},
+        {"x": "1", "y": "-4*sqrt(3)/3", "quarter": 1},
+        {"x": "-1", "y": "-4*sqrt(3)/3", "quarter": 1},
+        {"x": "-1", "y": "-2*sqrt(3)/3", "quarter": 3},
+        {"x": "-3/2", "y": "-5*sqrt(3)/6", "quarter": 1},
+        {"x": "-2", "y": "-2*sqrt(3)/3", "quarter": 3},
+        {"x": "-3/2", "y": "-7*sqrt(3)/6", "quarter": 3},
+        {"x": "-2", "y": "-sqrt(3)/3", "quarter": 1},
+        {"x": "-3/2", "y": "-sqrt(3)/6", "quarter": 3},
+        {"x": "-1", "y": "-sqrt(3)/3", "quarter": 1},
+        {"x": "-5/2", "y": "-sqrt(3)/6", "quarter": 3},
+        {"x": "-1/2", "y": "-sqrt(3)/6", "quarter": 3},
+        {"x": "-2", "y": "2*sqrt(3)/3", "quarter": 1},
+        {"x": "-3/2", "y": "5*sqrt(3)/6", "quarter": 3},
+        {"x": "-1", "y": "2*sqrt(3)/3", "quarter": 1},
+        {"x": "-3/2", "y": "7*sqrt(3)/6", "quarter": 1},
+        {"x": "-1", "y": "sqrt(3)/3", "quarter": 3},
+        {"x": "-3/2", "y": "sqrt(3)/6", "quarter": 1},
+        {"x": "-2", "y": "sqrt(3)/3", "quarter": 3},
+        {"x": "-1/2", "y": "sqrt(3)/6", "quarter": 1},
+        {"x": "-5/2", "y": "sqrt(3)/6", "quarter": 1},
+        {"x": "1/2", "y": "5*sqrt(3)/6", "quarter": 3},
+        {"x": "0", "y": "2*sqrt(3)/3", "quarter": 1},
+        {"x": "-1/2", "y": "5*sqrt(3)/6", "quarter": 3},
+        {"x": "0", "y": "sqrt(3)/3", "quarter": 3},
+        {"x": "-1/2", "y": "7*sqrt(3)/6", "quarter": 1},
+        {"x": "0", "y": "4*sqrt(3)/3", "quarter": 3},
+        {"x": "1/2", "y": "7*sqrt(3)/6", "quarter": 1},
+        {"x": "-1", "y": "4*sqrt(3)/3", "quarter": 3},
+        {"x": "1", "y": "4*sqrt(3)/3", "quarter": 3},
+        {"x": "1", "y": "2*sqrt(3)/3", "quarter": 1},
+        {"x": "3/2", "y": "5*sqrt(3)/6", "quarter": 3},
+        {"x": "2", "y": "2*sqrt(3)/3", "quarter": 1},
+        {"x": "3/2", "y": "7*sqrt(3)/6", "quarter": 1},
+        {"x": "2", "y": "sqrt(3)/3", "quarter": 3},
+        {"x": "3/2", "y": "sqrt(3)/6", "quarter": 1},
+        {"x": "1", "y": "sqrt(3)/3", "quarter": 3},
+        {"x": "5/2", "y": "sqrt(3)/6", "quarter": 1},
+        {"x": "1/2", "y": "sqrt(3)/6", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "6 triangles in a hexagon, with 9 triangles in each."
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

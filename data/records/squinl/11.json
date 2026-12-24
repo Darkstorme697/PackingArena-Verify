@@ -36,17 +36,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Manasseh Ahmed",
-      "date": "2026-09",
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/11.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/Queuingtheorydotcom/11SquaresOptimal"}
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/132.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 11},
+      "from": {"piece": "square", "container": "square", "n": 132},
       "through": [
-        {"piece": "l-tromino", "container": "square", "n": 1}
+        {"piece": "l-tromino", "container": "square", "n": 12}
       ],
-      "value": "1.93854"
+      "value": "1.959813141666"
     }
   }
 }

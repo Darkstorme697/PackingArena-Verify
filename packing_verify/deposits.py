@@ -25,7 +25,7 @@ def check_contribution(doc, record=None, name="contribution"):
     check_keys(rep, "", doc, ("format", "case", "kind", "value", "bound", "certificate", "paper"))
     if check_case(rep, doc.get("case")) and record is not None and doc["case"] != record["case"]:
         rep.error("case", "the record is about another case")
-    best = None if record is None else record["best"]
+    best = None if record is None else record.get("best")
     kind = doc.get("kind")
     if kind not in KINDS:
         rep.error("kind", "kind must be one of %s" % ", ".join(KINDS))
@@ -37,6 +37,8 @@ def check_contribution(doc, record=None, name="contribution"):
             check_lower_bound(rep, own, doc.get(own), best)
         elif not isinstance(doc.get(own), str):
             rep.error(own, "value must be the record value that the proof is about, as a string")
+        elif record is not None and best is None:
+            rep.error(own, "there is no packing on file for this case")
         elif best is not None and doc[own] != best["value"]:
             rep.error(own, "the proof is about the value %s, and the record is now %s" % (ascii(doc[own])[1:-1][:80], best["value"]))
     if "paper" in doc:
@@ -47,7 +49,7 @@ def check_contribution(doc, record=None, name="contribution"):
         certificates.check_deposit(rep, doc)
     if rep.ok and record is not None:
         what = "optimality" if kind == "optimality" else "lower bound %s" % doc["bound"]
-        rep.notes.append("%s, record %s" % (what, best["value"]))
+        rep.notes.append("%s, record %s" % (what, best["value"] if best else "without a packing"))
     return rep
 
 

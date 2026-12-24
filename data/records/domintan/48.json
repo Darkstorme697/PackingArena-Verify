@@ -74,6 +74,19 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Poojan Vachharajani",
+      "date": "2026-12-15",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/190.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1261"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 190},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2},
+        {"piece": "tan", "container": "square", "n": 2}
+      ],
+      "value": "14"
+    }
   }
 }

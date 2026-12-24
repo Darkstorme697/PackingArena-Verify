@@ -60,6 +60,19 @@
         {"x": "15", "y": "7", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Joost de Winter",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/250.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1290"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 250},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ]
     }
   },
   "credits": {

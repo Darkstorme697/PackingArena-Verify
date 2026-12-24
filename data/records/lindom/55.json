@@ -1,0 +1,95 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "domino",
+    "n": 55
+  },
+  "best": {
+    "value": "19/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "19/2",
+      "placements": [
+        {"x": "14", "y": "1"},
+        {"x": "14", "y": "2", "quarter": 2},
+        {"x": "16", "y": "1"},
+        {"x": "16", "y": "2", "quarter": 2},
+        {"x": "18", "y": "1"},
+        {"x": "18", "y": "2", "quarter": 2},
+        {"x": "14", "y": "4"},
+        {"x": "14", "y": "5", "quarter": 2},
+        {"x": "16", "y": "4"},
+        {"x": "16", "y": "5", "quarter": 2},
+        {"x": "18", "y": "4"},
+        {"x": "18", "y": "5", "quarter": 2},
+        {"x": "14", "y": "7"},
+        {"x": "14", "y": "8", "quarter": 2},
+        {"x": "16", "y": "7"},
+        {"x": "16", "y": "8", "quarter": 2},
+        {"x": "18", "y": "7"},
+        {"x": "18", "y": "8", "quarter": 2},
+        {"x": "8", "y": "1"},
+        {"x": "8", "y": "2", "quarter": 2},
+        {"x": "10", "y": "1"},
+        {"x": "10", "y": "2", "quarter": 2},
+        {"x": "12", "y": "1"},
+        {"x": "12", "y": "2", "quarter": 2},
+        {"x": "8", "y": "4"},
+        {"x": "8", "y": "5", "quarter": 2},
+        {"x": "10", "y": "4"},
+        {"x": "10", "y": "5", "quarter": 2},
+        {"x": "12", "y": "4"},
+        {"x": "12", "y": "5", "quarter": 2},
+        {"x": "8", "y": "7"},
+        {"x": "8", "y": "8", "quarter": 2},
+        {"x": "10", "y": "7"},
+        {"x": "10", "y": "8", "quarter": 2},
+        {"x": "12", "y": "7"},
+        {"x": "12", "y": "8", "quarter": 2},
+        {"x": "1", "y": "1"},
+        {"x": "1", "y": "3", "quarter": 3},
+        {"x": "1", "y": "5"},
+        {"x": "1", "y": "7", "quarter": 1},
+        {"x": "1", "y": "8", "quarter": 3},
+        {"x": "2", "y": "1", "quarter": 2},
+        {"x": "2", "y": "3", "quarter": 1},
+        {"x": "2", "y": "6", "quarter": 1},
+        {"x": "3", "y": "4", "quarter": 2},
+        {"x": "3", "y": "8", "quarter": 3},
+        {"x": "4", "y": "1"},
+        {"x": "4", "y": "2", "quarter": 2},
+        {"x": "4", "y": "6"},
+        {"x": "4", "y": "8", "quarter": 1},
+        {"x": "5", "y": "4", "quarter": 3},
+        {"x": "5", "y": "7", "quarter": 1},
+        {"x": "6", "y": "1", "quarter": 1},
+        {"x": "6", "y": "2", "quarter": 3},
+        {"x": "6", "y": "4", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/330.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 330},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "9.168"
+    }
+  }
+}

@@ -48,13 +48,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from packing_verify import certificates  # noqa: E402
-from packing_verify.carry import Contradiction, carry, key_of, load, name_of  # noqa: E402
+from packing_verify.carry import Contradiction, carry, case_of, key_of, load, n_max, name_of  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
 from packing_verify.numbers import parse  # noqa: E402
 from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, ROUNDED_CERTIFICATE_GAP, _tree, area_side, beats_area, certificate_side,  # noqa: E402
                                     check_record, check_submission, compare_values, dumps, fills, is_exact, is_name, known_digits, link_host,
-                                    proved_value, record_path, side_against)
+                                    proved_value, record_path, side_against, write)
 
 
 class Refused(Exception):
@@ -112,14 +112,15 @@ def best_entry(deposit, name):
             "sources": [deposit_source(deposit)], "certificate": certificate}
 
 
-def first_record(deposit):
+def first_record(deposit, credits):
+    """credits: those of the case, which may have a lower bound without a packing."""
     payload = deposit["payload"]
     rep, _side = check_submission(payload)
     if not rep.ok:
         raise Refused("; ".join(rep.errors))
     name = public_name(deposit)
     best = best_entry(deposit, name)
-    record = {"format": RECORD_FORMAT, "case": payload["case"], "best": best, "credits": dict.fromkeys(CREDIT_SLOTS)}
+    record = {"format": RECORD_FORMAT, "case": payload["case"], "best": best, "credits": credits}
     return record, "first record %s by %s" % (best["value"], name)
 
 
@@ -170,7 +171,7 @@ def merge_packing(record, deposit):
 
 
 def merge_contribution(record, deposit):
-    payload, best, credits = deposit["payload"], record["best"], record["credits"]
+    payload, best, credits = deposit["payload"], record.get("best", {}), record["credits"]
     rep = check_contribution(payload, record)
     if not rep.ok:
         raise Refused("invalid contribution: " + "; ".join(rep.errors))
@@ -221,7 +222,7 @@ def already_there(record, deposit):
     """Was this deposit published before? (The job that publishes may have stopped halfway.)"""
     if record is None:
         return False
-    best, payload = record["best"], deposit["payload"]
+    best, payload = record.get("best", {}), deposit["payload"]
     if not is_proof(deposit):
         holders = [best, best.get("certificate", {}).get("credit") or {}]
         return any(s.get("id") == deposit_source(deposit)["id"] for h in holders for s in h.get("sources", []))
@@ -238,12 +239,12 @@ def merge(record, deposit):
         raise Refused("a proof is written in Lean, and sent with its certificate")
     if already_there(record, deposit):
         return record, "already there"
-    if record is None:
-        if proof:
-            raise Refused("there is no record for this case")
-        new, what = first_record(deposit)
-    elif proof:
+    if proof and record is None:
+        raise Refused("there is no record for this case")
+    if proof:
         new, what = merge_contribution(record, deposit)
+    elif record is None or "best" not in record:
+        new, what = first_record(deposit, record["credits"] if record else dict.fromkeys(CREDIT_SLOTS))
     else:
         new, what = merge_packing(record, deposit)
     rep = check_record(new)
@@ -253,17 +254,17 @@ def merge(record, deposit):
 
 
 def with_others(new, data):
-    """{path: record}: the new record, and the other ones of which the proofs say something else now."""
+    """{path: record}: the new record, and the other ones of which the proofs say something else now, None when nothing is left."""
     key = key_of(new["case"])
     try:
-        changed = {key: new, **carry({**load(data), key: new})}.values()
+        changed = {key: new, **carry({**load(data), key: new}, n_max(data))}
     except Contradiction as e:
         raise Unclear("%s: one of the two is wrong" % e) from None
-    for record in changed:
+    for record in filter(None, changed.values()):
         rep = check_record(record)
         if not rep.ok:
             raise Unclear("; ".join(rep.errors))
-    return {record_path(data, r["case"]): r for r in changed}
+    return {record_path(data, case_of(k)): r for k, r in changed.items()}
 
 
 def main(argv=None):
@@ -282,8 +283,7 @@ def main(argv=None):
         if signed:
             certificates.check_signature(signed)
         changed = with_others(new, args.data)
-        contents = {p: dumps(r).encode("utf-8") for p, r in changed.items()}
-        size = max(map(len, contents.values()))
+        size = max(len(dumps(r).encode("utf-8")) for r in changed.values() if r)
         if size > MAX_FILE_BYTES:
             raise Refused("the record file would have %d bytes, more than %d" % (size, MAX_FILE_BYTES))
         if new is not record:
@@ -291,9 +291,8 @@ def main(argv=None):
     except (Refused, certificates.Invalid, certificates.Unavailable) as e:
         print("nothing changed: %s" % e)
         return 3 if isinstance(e, Unclear) else 4 if isinstance(e, certificates.Unavailable) else 1
-    path.parent.mkdir(parents=True, exist_ok=True)
-    for p, content in contents.items():
-        p.write_bytes(content)
+    for p, r in changed.items():
+        write(p, r)
     folder = args.data / "certificates"
     if signed:
         claim = certificates.read(signed)
@@ -305,7 +304,7 @@ def main(argv=None):
                      if r else set() for r in (record, new))
     for name in before - after:
         (folder / name).unlink(missing_ok=True)
-    others = ["%s/%s" % (p.parent.name, p.stem) for p in contents if p != path]
+    others = ["%s/%s" % (p.parent.name, p.stem) for p in changed if p != path]
     print("%s: %s%s" % (path.relative_to(args.data).as_posix(), what, "; also changes %d other record(s), such as %s" % (len(others), others[0]) if others else ""))
     return 0
 

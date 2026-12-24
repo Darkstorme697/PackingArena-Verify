@@ -272,7 +272,7 @@ class Num:
     __slots__ = ("field", "c", "_bounds")
 
     def __init__(self, field, coeffs):
-        c = [Fraction(x) for x in coeffs]
+        c = [x if type(x) is Fraction else Fraction(x) for x in coeffs]
         if len(c) > field.degree:
             c = _reduce(c, field)
         c += [Fraction(0)] * (field.degree - len(c))
@@ -314,6 +314,10 @@ class Num:
         other = self._coerce(other)
         if other is NotImplemented:
             return other
+        for a, b in ((self, other), (other, self)):
+            q = a.rational()
+            if q is not None:
+                return Num(self.field, [q * x for x in b.c])
         return Num(self.field, _reduce(_poly_mul(_trim(self.c), _trim(other.c)), self.field))
 
     __rmul__ = __mul__

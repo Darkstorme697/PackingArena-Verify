@@ -19,6 +19,19 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Andrey Vlasenko",
+      "date": "2026-09-04",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/287.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 287},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "8.5"
+    }
   }
 }

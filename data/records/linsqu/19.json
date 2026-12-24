@@ -42,6 +42,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/57.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/Hakkush-07/square-packing/tree/27aca0cc4a750ae5af757594885c0ef335f905af"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 57},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "7.914"
+    }
   }
 }

@@ -55,6 +55,19 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/240.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 240},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2},
+        {"piece": "tan", "container": "square", "n": 4}
+      ],
+      "value": "11.10859038407"
+    }
   }
 }

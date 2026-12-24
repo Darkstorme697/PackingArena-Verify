@@ -1,0 +1,111 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "domino",
+    "n": 58
+  },
+  "best": {
+    "value": "17/2+sqrt(2)",
+    "found": {
+      "name": "Joost de Winter",
+      "date": "2026-12-14",
+      "sources": [
+        {
+          "name": "MinMax Arena",
+          "url": "https://minmaxarena.com/en/problems/ells-in-square/p91-n29-v1",
+          "id": "p91-n29-v1",
+          "license": "CC BY 4.0",
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "17/2+sqrt(2)",
+      "placements": [
+        {"x": "1", "y": "1"},
+        {"x": "3", "y": "1"},
+        {"x": "4", "y": "1", "quarter": 2},
+        {"x": "6", "y": "1"},
+        {"x": "2", "y": "2", "quarter": 3},
+        {"x": "1", "y": "3", "quarter": 3},
+        {"x": "4", "y": "3", "quarter": 1},
+        {"x": "3", "y": "4", "quarter": 1},
+        {"x": "1", "y": "5"},
+        {"x": "2", "y": "5", "quarter": 2},
+        {"x": "1", "y": "7"},
+        {"x": "15/2+sqrt(2)", "y": "15/2+sqrt(2)", "quarter": 2},
+        {"x": "11/2+sqrt(2)", "y": "15/2+sqrt(2)", "quarter": 2},
+        {"x": "9/2+sqrt(2)", "y": "15/2+sqrt(2)"},
+        {"x": "5/2+sqrt(2)", "y": "15/2+sqrt(2)", "quarter": 2},
+        {"x": "13/2+sqrt(2)", "y": "13/2+sqrt(2)", "quarter": 1},
+        {"x": "15/2+sqrt(2)", "y": "11/2+sqrt(2)", "quarter": 1},
+        {"x": "9/2+sqrt(2)", "y": "11/2+sqrt(2)", "quarter": 2},
+        {"x": "13/2+sqrt(2)", "y": "9/2+sqrt(2)"},
+        {"x": "15/2+sqrt(2)", "y": "7/2+sqrt(2)", "quarter": 1},
+        {"x": "15/2+sqrt(2)", "y": "3/2+sqrt(2)", "quarter": 2},
+        {"x": "8.485881403", "y": "0.707287492", "turn": "0.4140964099", "quarter": 2},
+        {"x": "5767607343/1000000000+sqrt(2)", "y": "2.232392657", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "5060493491/1000000000+sqrt(2)", "y": "2.939506509", "turn": "1-sqrt(2)"},
+        {"x": "4146272857/1000000000+sqrt(2)", "y": "4.853727143", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "687831801/200000000+sqrt(2)", "y": "5.560840995", "turn": "1-sqrt(2)"},
+        {"x": "506234593/250000000+sqrt(2)", "y": "6.975061628", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "1317824519/1000000000+sqrt(2)", "y": "7.682175481", "turn": "1-sqrt(2)"},
+        {"x": "1.414223551", "y": "9.19298819", "turn": "0.41412436"},
+        {"x": "19/2+sqrt(2)", "y": "1"},
+        {"x": "23/2+sqrt(2)", "y": "1"},
+        {"x": "25/2+sqrt(2)", "y": "1", "quarter": 2},
+        {"x": "29/2+sqrt(2)", "y": "1"},
+        {"x": "21/2+sqrt(2)", "y": "2", "quarter": 3},
+        {"x": "19/2+sqrt(2)", "y": "3", "quarter": 3},
+        {"x": "25/2+sqrt(2)", "y": "3", "quarter": 1},
+        {"x": "23/2+sqrt(2)", "y": "4", "quarter": 1},
+        {"x": "19/2+sqrt(2)", "y": "5"},
+        {"x": "21/2+sqrt(2)", "y": "5", "quarter": 2},
+        {"x": "19/2+sqrt(2)", "y": "7"},
+        {"x": "16+2*sqrt(2)", "y": "15/2+sqrt(2)", "quarter": 2},
+        {"x": "14+2*sqrt(2)", "y": "15/2+sqrt(2)", "quarter": 2},
+        {"x": "13+2*sqrt(2)", "y": "15/2+sqrt(2)"},
+        {"x": "11+2*sqrt(2)", "y": "15/2+sqrt(2)", "quarter": 2},
+        {"x": "15+2*sqrt(2)", "y": "13/2+sqrt(2)", "quarter": 1},
+        {"x": "16+2*sqrt(2)", "y": "11/2+sqrt(2)", "quarter": 1},
+        {"x": "13+2*sqrt(2)", "y": "11/2+sqrt(2)", "quarter": 2},
+        {"x": "15+2*sqrt(2)", "y": "9/2+sqrt(2)"},
+        {"x": "16+2*sqrt(2)", "y": "7/2+sqrt(2)", "quarter": 1},
+        {"x": "16+2*sqrt(2)", "y": "3/2+sqrt(2)", "quarter": 2},
+        {"x": "16985881403/1000000000+sqrt(2)", "y": "0.707287492", "turn": "0.4140964099", "quarter": 2},
+        {"x": "14267607343/1000000000+2*sqrt(2)", "y": "2.232392657", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "13560493491/1000000000+2*sqrt(2)", "y": "2.939506509", "turn": "1-sqrt(2)"},
+        {"x": "12646272857/1000000000+2*sqrt(2)", "y": "4.853727143", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "2387831801/200000000+2*sqrt(2)", "y": "5.560840995", "turn": "1-sqrt(2)"},
+        {"x": "2631234593/250000000+2*sqrt(2)", "y": "6.975061628", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "9817824519/1000000000+2*sqrt(2)", "y": "7.682175481", "turn": "1-sqrt(2)"},
+        {"x": "9914223551/1000000000+sqrt(2)", "y": "9.19298819", "turn": "0.41412436"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "2 squares in a domino, with 29 L's in each."
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/348.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 348},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "9.4095"
+    }
+  }
+}

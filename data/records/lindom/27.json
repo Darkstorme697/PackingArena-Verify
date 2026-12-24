@@ -19,6 +19,19 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/162.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1333"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 162},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "6.5"
+    }
   }
 }

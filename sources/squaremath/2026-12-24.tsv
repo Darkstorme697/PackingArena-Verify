@@ -1,0 +1,1438 @@
+# Squares in a square on The Squares Project (https://squaremath.org, Joshua Levy; records under CC BY 4.0), n = 51 to 1000,
+# and what it has verified since 2026-12-22 for n up to 50. The values above 324 come from a Kaggle contest and still move.
+#   best         who first published the best packing; without a link, see https://squaremath.org/cases/<n>.html
+#   optimal      who proved the value optimal
+#   lower bound  the best verified one, for a value that is not proved optimal
+# A case without a line is the square grid, or follows from a proof about fewer squares.
+family	n	what	number	by	date	link
+squinsqu	29	lower bound	5.849	Joost de Winter	2026-12-21	https://github.com/jlevy/squares/issues/1363
+squinsqu	30	optimal	6	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1368
+squinsqu	51	best	16/3+5*sqrt(2)/3	Ryan Xu	2026-10-08	
+squinsqu	51	lower bound	7.52864017908	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	52	best	7+sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	52	lower bound	7.58754859	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	53	best	13/2+sqrt(7)/2	David Ellsworth	2026-02	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	53	lower bound	7.6519366	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	54	best	7-sqrt(2)/2+sqrt(1+sqrt(2))	Joe DeVincentis	2014-04	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	54	lower bound	7.71552654	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	55	best	7.945771007504	David Ellsworth	2026-02	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	55	lower bound	7.78390224	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	56	lower bound	7.84593232	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	57	lower bound	7.914	Hakan Karakuş	2026-12-19	https://github.com/Hakkush-07/square-packing/tree/27aca0cc4a750ae5af757594885c0ef335f905af
+squinsqu	58	lower bound	7.98035	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	59	optimal	8	Hiroaki Hosono	2026-10-01	https://github.com/wand125/square-packing-bounds/tree/1a25a5ed745fdd905a52f48fcc48150a0669032d/certificates/k2m5_n59_L8
+squinsqu	60	optimal	8	Evan Daniel	2026-09-28	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/s60
+squinsqu	62	optimal	8	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	63	optimal	8	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	65	best	5+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	65	lower bound	8.42350067	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	66	best	3+4*sqrt(2)	Evert Stenlund	1980	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	66	lower bound	8.48685792	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	67	best	8+sqrt(2)/2	Evert Stenlund	1980	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	67	lower bound	8.54690036	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	68	best	8.798795237219	Seth Rehwaldt	2026-10-07	
+squinsqu	68	lower bound	8.60821618	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	69	best	8.82719465573	hmbelvedere	2026-07	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	69	lower bound	8.66371745	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	70	best	8.880960371556	Evan Daniel	2026-10-10	
+squinsqu	70	lower bound	8.72041396	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	71	best	8.944071557571	Thomas Schadt	2025-12	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	71	lower bound	8.77930626	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	72	lower bound	8.83300629	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	73	lower bound	8.88943193	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	74	lower bound	8.9465	Hakan Karakuş	2026-12-19	https://github.com/Hakkush-07/square-packing/tree/27aca0cc4a750ae5af757594885c0ef335f905af
+squinsqu	75	optimal	9	Hakan Karakuş	2026-12-16	https://github.com/jlevy/squares/issues/1309
+squinsqu	76	optimal	9	Ben Greff	2026-10-14	https://github.com/bengreff/s76-certificate
+squinsqu	77	optimal	9	Hiroaki Hosono	2026-10-01	https://github.com/wand125/square-packing-bounds/tree/1a25a5ed745fdd905a52f48fcc48150a0669032d/certificates/k2m4_n77_L9
+squinsqu	78	optimal	9	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	79	optimal	9	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	80	optimal	9	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	82	best	6+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	82	lower bound	9.38754494	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	83	best	9.634757648632	Allen Chang	2026-09	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	83	lower bound	9.44065676	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	84	best	9.697934799015	Francisco Couzo	2026-10-08	
+squinsqu	84	lower bound	9.49635128	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	85	best	11/2+3*sqrt(2)	Erich Friedman	1997	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	85	lower bound	9.54776752	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	86	best	9.820535407497	Francisco Couzo	2026-10-08	
+squinsqu	86	lower bound	9.60269059	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	87	best	9.838815269949	Allen Chang	2026-09	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	87	lower bound	9.65955686	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	88	best	9.882451030482	Siddharth Gupta	2026-10-08	
+squinsqu	88	lower bound	9.71029967	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	89	best	5+7*sqrt(2)/2	Evert Stenlund	1980	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	89	lower bound	9.75631387	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	90	best	9.994038766583	Joost de Winter	2026-11-21	https://github.com/jlevy/squares/issues/997
+squinsqu	90	lower bound	9.80944804	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	91	lower bound	9.85955535	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	92	lower bound	9.90734568	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	93	lower bound	9.975	Hakan Karakuş	2026-12-19	https://github.com/Hakkush-07/square-packing/tree/27aca0cc4a750ae5af757594885c0ef335f905af
+squinsqu	94	optimal	10	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	95	optimal	10	Ben Greff	2026-10-15	https://github.com/bengreff/s95-certificate
+squinsqu	97	optimal	10	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	98	optimal	10	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	99	optimal	10	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	101	best	7+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	101	lower bound	10.35560906	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	102	best	10.605828696432	Evan Daniel	2026-10-10	
+squinsqu	102	lower bound	10.39935412	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	103	best	10.679232047362	Evan Daniel	2026-10-10	
+squinsqu	103	lower bound	10.44708562	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	104	best	10+sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	104	lower bound	10.49405421	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	105	best	10.789303783743	Mykhailo Polkovskyi	2026-10-22	https://github.com/jlevy/squares/issues/719
+squinsqu	105	lower bound	10.54775847	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	106	best	10.822908044134	Evan Daniel	2026-10-05	https://github.com/jlevy/squares/issues/375
+squinsqu	106	lower bound	10.5918388	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	107	best	10-sqrt(2)/2+sqrt(1+sqrt(2))	Joe DeVincentis	2014-04	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	107	lower bound	10.63733989	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	108	best	10.904821012321	Francisco Couzo	2026-10-08	
+squinsqu	108	lower bound	10.68424073	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	109	best	10.949289580946	Samanyu-dev	2026-11-07	
+squinsqu	109	lower bound	10.73093659	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	110	best	10.994566127503	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1372
+squinsqu	110	lower bound	10.7846253	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	111	lower bound	10.8294898	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	112	lower bound	10.8743	Joost de Winter	2026-12-20	https://github.com/jlevy/squares/issues/1351
+squinsqu	113	lower bound	10.915	Joost de Winter	2026-12-20	https://github.com/jlevy/squares/issues/1351
+squinsqu	114	optimal	11	Hakan Karakuş	2026-12-19	https://github.com/jlevy/squares/issues/1333
+squinsqu	115	optimal	11	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	118	optimal	11	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	119	optimal	11	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	120	optimal	11	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	122	best	8+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	122	lower bound	11.31950903	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	123	best	11.591378145498	Evan Daniel	2026-10-10	
+squinsqu	123	lower bound	11.3688244	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	124	best	6+4*sqrt(2)	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	124	lower bound	11.40727838	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	125	best	11+sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	125	lower bound	11.45388992	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	126	best	15/2+3*sqrt(2)	Evan Daniel	2026-10-09	
+squinsqu	126	lower bound	11.50377501	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	127	best	11.798204264379	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1277
+squinsqu	127	lower bound	11.54047318	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	128	best	11.825091968214	David W. Cantrell and David Ellsworth	2025-01	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	128	lower bound	11.58943896	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	129	best	11.870013850405	Daniil Ostashev	2026-10-12	
+squinsqu	129	lower bound	11.6369284	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	130	best	11.902430645983	Mykhailo Polkovskyi	2026-10-30	https://github.com/jlevy/squares/issues/846
+squinsqu	130	lower bound	11.67066825	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	131	best	11.949659588036	Nate Chaoweeraprasit	2026-10-09	https://github.com/jlevy/squares/issues/481
+squinsqu	131	lower bound	11.71654415	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	132	best	11.976048383604	Joost de Winter	2026-11-11	https://github.com/jlevy/squares/issues/958
+squinsqu	132	lower bound	11.75887885	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	133	lower bound	11.81003133	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	134	lower bound	11.8523591	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	135	lower bound	11.8965	Joost de Winter	2026-12-20	https://github.com/jlevy/squares/issues/1351
+squinsqu	136	lower bound	11.933	Joost de Winter	2026-12-20	https://github.com/jlevy/squares/issues/1351
+squinsqu	137	optimal	12	Hakan Karakuş	2026-12-19	https://github.com/jlevy/squares/issues/1333
+squinsqu	138	optimal	12	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	141	optimal	12	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	142	optimal	12	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	143	optimal	12	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	145	best	9+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	145	lower bound	12.29645854	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	146	best	12.583782190152	Evan Daniel	2026-10-14	
+squinsqu	146	lower bound	12.33393693	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	147	best	12.651043553173	Mykhailo Polkovskyi	2026-11-16	https://github.com/jlevy/squares/issues/1009
+squinsqu	147	lower bound	12.38771996	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	148	best	7+4*sqrt(2)	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	148	lower bound	12.41847399	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	149	best	12+sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	149	lower bound	12.46381824	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	150	best	5+11*sqrt(2)/2	David Ellsworth	2025-01	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	150	lower bound	12.51105359	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	151	best	23/2+sqrt(7)/2	David W. Cantrell	2024-12	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	151	lower bound	12.54490951	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	152	best	12.830718800978	Evan Daniel	2026-10-05	https://github.com/jlevy/squares/issues/375
+squinsqu	152	lower bound	12.58798487	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	153	best	12.870013850405	Mykhailo Polkovskyi	2026-10-12	
+squinsqu	153	lower bound	12.61735928	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	154	best	12.921100940762	Evan Daniel	2026-10-20	
+squinsqu	154	lower bound	12.67276523	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	155	best	12.951440609832	Evan Daniel	2026-12-13	https://github.com/jlevy/squares/issues/1243
+squinsqu	155	lower bound	12.70397865	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	156	best	12.977053087495	Mykhailo Polkovskyi	2026-11-16	https://github.com/jlevy/squares/issues/1009
+squinsqu	156	lower bound	12.74847489	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	157	best	12.993302611344	Joost de Winter	2026-11-11	https://github.com/jlevy/squares/issues/958
+squinsqu	157	lower bound	12.78416132	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	158	lower bound	12.82216725	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	159	lower bound	12.87143165	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	160	lower bound	12.9095	Joost de Winter	2026-12-20	https://github.com/jlevy/squares/issues/1351
+squinsqu	161	lower bound	12.9434	Joost de Winter	2026-12-20	https://github.com/jlevy/squares/issues/1351
+squinsqu	162	optimal	13	Hakan Karakuş	2026-12-19	https://github.com/jlevy/squares/issues/1333
+squinsqu	163	optimal	13	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	166	optimal	13	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	167	optimal	13	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	168	optimal	13	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	170	best	10+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	170	lower bound	13.27562957	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	171	best	13.571428571429	David Ellsworth	2025-12	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	171	lower bound	13.30912679	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	172	best	13.614689853284	Joost de Winter	2026-11-10	https://github.com/jlevy/squares/issues/946
+squinsqu	172	lower bound	13.35248971	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	173	best	8+4*sqrt(2)	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	173	lower bound	13.39892911	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	174	best	13+sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	174	lower bound	13.43038107	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	175	best	13.764050051544	Evan Daniel	2026-11-05	https://github.com/jlevy/squares/issues/914
+squinsqu	175	lower bound	13.47385145	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	176	best	13.795872318437	Mykhailo Polkovskyi	2026-10-14	
+squinsqu	176	lower bound	13.51607464	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	177	best	13.82297973417	Evan Daniel	2026-10-05	https://github.com/jlevy/squares/issues/375
+squinsqu	177	lower bound	13.54497787	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	178	best	13-sqrt(2)/2+sqrt(1+sqrt(2))	Joe DeVincentis	2014-04	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	178	lower bound	13.58537649	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	179	best	13.880960371556	Joost de Winter	2026-11-20	
+squinsqu	179	lower bound	13.62538812	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	180	best	13.915618502788	Mykhailo Polkovskyi	2026-11-16	https://github.com/jlevy/squares/issues/1009
+squinsqu	180	lower bound	13.66472293	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	181	best	13.950819531023	Nate Chaoweeraprasit	2026-10-11	https://github.com/jlevy/squares/issues/500
+squinsqu	181	lower bound	13.69997022	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	182	best	13.970916436215	Evan Daniel	2026-10-25	https://github.com/jlevy/squares/issues/1008
+squinsqu	182	lower bound	13.7343911	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	183	best	13.999580178737	Evan Daniel	2026-10-19	
+squinsqu	183	lower bound	13.76915506	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	184	lower bound	13.80370438	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	185	lower bound	13.83825923	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	186	lower bound	13.86185877	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	187	lower bound	13.907	Joost de Winter	2026-12-20	https://github.com/jlevy/squares/issues/1351
+squinsqu	188	lower bound	13.9523	Joost de Winter	2026-12-20	https://github.com/jlevy/squares/issues/1351
+squinsqu	189	optimal	14	Hakan Karakuş	2026-12-19	https://github.com/jlevy/squares/issues/1333
+squinsqu	190	optimal	14	Poojan Vachharajani	2026-12-15	https://github.com/jlevy/squares/issues/1261
+squinsqu	193	optimal	14	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	194	optimal	14	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	195	optimal	14	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	197	best	11+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	197	lower bound	14.25593725	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	198	best	102/7	David Ellsworth	2025-12	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	198	lower bound	14.28813099	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	199	best	14.613209875632	Joost de Winter	2026-12-12	https://github.com/jlevy/squares/issues/1218
+squinsqu	199	lower bound	14.32956912	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	200	best	9+4*sqrt(2)	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	200	lower bound	14.36340518	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	201	best	14+sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	201	lower bound	14.40223213	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	202	best	1417/94-19*sqrt(3)/94	Sergio Fernández Rubio	2026-11-18	https://github.com/jlevy/squares/issues/1037
+squinsqu	202	lower bound	14.4399741	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	203	best	7+11*sqrt(2)/2	David Ellsworth	2024-12	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	203	lower bound	14.47834585	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	204	best	14.802436041462	Sergio Fernández Rubio	2026-11-18	https://github.com/jlevy/squares/issues/1037
+squinsqu	204	lower bound	14.51966203	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	205	best	14.824451146125	David Ellsworth	2025-01	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	205	lower bound	14.55544096	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	206	best	14.860133426996	Evan Daniel	2026-12-13	https://github.com/jlevy/squares/issues/1243
+squinsqu	206	lower bound	14.58186476	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	207	best	14.880960371556	PingYou Ltd	2026-10-13	https://github.com/jlevy/squares/issues/574
+squinsqu	207	lower bound	14.6194757	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	208	best	14.92451877203	Siddharth Gupta	2026-10-08	
+squinsqu	208	lower bound	14.65319046	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	209	best	14.94132244126	Evan Daniel	2026-12-05	https://github.com/jlevy/squares/issues/1135
+squinsqu	209	lower bound	14.68946617	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	210	best	14.971210632446	Joost de Winter	2026-12-12	https://github.com/jlevy/squares/issues/1214
+squinsqu	210	lower bound	14.72241009	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	211	best	14.993269684394	Joost de Winter	2026-12-18	https://github.com/jlevy/squares/issues/1326
+squinsqu	211	lower bound	14.75396193	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	212	lower bound	14.78746468	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	213	lower bound	14.8190081	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	214	lower bound	14.85163294	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	215	lower bound	14.87492066	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	216	lower bound	14.90389211	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	217	lower bound	14.96	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	218	optimal	15	Joost de Winter	2026-12-18	https://github.com/jlevy/squares/issues/1325
+squinsqu	219	optimal	15	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	222	optimal	15	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	223	optimal	15	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	224	optimal	15	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	226	best	12+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	226	lower bound	15.24392936	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	227	best	15.563625652326	Joost de Winter	2026-10-20	
+squinsqu	227	lower bound	15.28023569	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	228	best	15.596043116632	jazivxt	2026-11-18	https://github.com/jlevy/squares/issues/1038
+squinsqu	228	lower bound	15.31802256	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	229	best	15.64981808221	Evan Daniel	2026-12-05	https://github.com/jlevy/squares/issues/1135
+squinsqu	229	lower bound	15.34513872	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	230	best	643/41	David Ellsworth	2025-01	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	230	lower bound	15.37675501	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	231	best	15+sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	231	lower bound	15.41219224	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	232	best	15.758852775263	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1277
+squinsqu	232	lower bound	15.44773293	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	233	best	8+11*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	233	lower bound	15.48363136	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	234	best	15.804554977482	Evan Daniel	2026-12-05	https://github.com/jlevy/squares/issues/1135
+squinsqu	234	lower bound	15.52194253	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	235	best	15.826605633429	David Ellsworth and David W. Cantrell	2025-01	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	235	lower bound	15.55498587	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	236	best	15.861934390608	Evan Daniel	2026-10-16	
+squinsqu	236	lower bound	15.57949471	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	237	best	15.893805580573	Doğa Özden	2026-11-11	https://github.com/jlevy/squares/issues/960
+squinsqu	237	lower bound	15.6130073	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	238	best	15.924106785322	Nate Chaoweeraprasit	2026-10-11	https://github.com/jlevy/squares/issues/500
+squinsqu	238	lower bound	15.64624616	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	239	best	15.948443327301	Nate Chaoweeraprasit	2026-10-11	https://github.com/jlevy/squares/issues/500
+squinsqu	239	lower bound	15.67950237	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	240	best	15.964593587537	Evan Daniel	2026-12-05	https://github.com/jlevy/squares/issues/1135
+squinsqu	240	lower bound	15.70991918	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	241	best	15.987117095151	Francisco Couzo	2026-10-13	https://github.com/jlevy/squares/issues/1008
+squinsqu	241	lower bound	15.74064245	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	242	lower bound	15.77230009	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	243	lower bound	15.80249748	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	244	lower bound	15.8314688	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	245	lower bound	15.85345777	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	246	lower bound	15.8883584	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	247	lower bound	15.93512328	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	248	lower bound	15.9645	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	249	optimal	16	Joost de Winter	2026-12-18	https://github.com/jlevy/squares/issues/1325
+squinsqu	250	optimal	16	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	253	optimal	16	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	254	optimal	16	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	255	optimal	16	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	257	best	13+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	257	lower bound	16.22199125	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	258	best	16.563448002134	Evan Daniel	2026-10-10	
+squinsqu	258	lower bound	16.25195373	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	259	best	16.59001643923	Sergio Fernández Rubio	2026-11-19	https://github.com/jlevy/squares/issues/1040
+squinsqu	259	lower bound	16.28859654	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	260	best	16.63352093984	Mykhailo Polkovskyi	2026-11-16	https://github.com/jlevy/squares/issues/1009
+squinsqu	260	lower bound	16.32460203	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	261	best	16.671025212791	Joost de Winter	2026-12-12	https://github.com/jlevy/squares/issues/1223
+squinsqu	261	lower bound	16.35772256	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	262	best	16.6981150187	Mykhailo Polkovskyi	2026-11-16	https://github.com/jlevy/squares/issues/1009
+squinsqu	262	lower bound	16.38749654	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	263	best	1605/94-19*sqrt(3)/94	Sergio Fernández Rubio	2026-11-18	https://github.com/jlevy/squares/issues/1037
+squinsqu	263	lower bound	16.42071644	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	264	best	16.770288527716	Joost de Winter	2026-12-11	https://github.com/jlevy/squares/issues/1198
+squinsqu	264	lower bound	16.45338512	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	265	best	9+11*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	265	lower bound	16.48910521	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	266	best	16.823028750757	Evan Daniel	2026-10-07	
+squinsqu	266	lower bound	16.52027976	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	267	best	16.838815269949	Francisco Couzo	2026-10-09	https://github.com/jlevy/squares/issues/476
+squinsqu	267	lower bound	16.5485724	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	268	best	16.870013850405	Joost de Winter	2026-11-17	https://github.com/jlevy/squares/issues/1021
+squinsqu	268	lower bound	16.57595503	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	269	best	16.889730073596	Doğa Özden	2026-11-12	https://github.com/jlevy/squares/issues/967
+squinsqu	269	lower bound	16.6075229	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	270	best	16.927314216352	Joost de Winter	2026-11-17	https://github.com/jlevy/squares/issues/1022
+squinsqu	270	lower bound	16.63621208	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	271	best	16.945502780446	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1277
+squinsqu	271	lower bound	16.66826577	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	272	best	16.965501175831	Mykhailo Polkovskyi	2026-11-16	https://github.com/jlevy/squares/issues/1009
+squinsqu	272	lower bound	16.70018041	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	273	best	16.978119363431	Evan Daniel	2026-12-05	https://github.com/jlevy/squares/issues/1135
+squinsqu	273	lower bound	16.729182	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	274	lower bound	16.75810671	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	275	lower bound	16.78651076	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	276	lower bound	16.81566082	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	277	lower bound	16.83167525	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	278	lower bound	16.86384347	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	279	lower bound	16.89272797	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	280	lower bound	16.92332398	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	281	lower bound	16.97	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	282	optimal	17	Joost de Winter	2026-12-18	https://github.com/jlevy/squares/issues/1325
+squinsqu	283	optimal	17	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	286	optimal	17	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	287	optimal	17	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	288	optimal	17	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	290	best	14+5*sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	290	lower bound	17.21293601	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	291	best	14+5*sqrt(2)/2	David Ellsworth		https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	291	lower bound	17.23812635	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	292	best	17.589053943332	Evan Daniel	2026-12-13	https://github.com/jlevy/squares/issues/1243
+squinsqu	292	lower bound	17.27621271	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	293	best	17.623065212061	Evan Daniel	2026-11-05	https://github.com/jlevy/squares/issues/914
+squinsqu	293	lower bound	17.30519244	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	294	best	12+4*sqrt(2)	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	294	lower bound	17.33816449	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	295	best	17.698042929358	Sergio Fernández Rubio	2026-11-18	https://github.com/jlevy/squares/issues/1037
+squinsqu	295	lower bound	17.36517892	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	296	best	17+sqrt(2)/2	Frits Göbel	1979	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	296	lower bound	17.39630158	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	297	best	17.739455512004	Sergio Fernández Rubio	2026-11-18	https://github.com/jlevy/squares/issues/1037
+squinsqu	297	lower bound	17.42786275	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	298	best	17.776880389306	Joost de Winter	2026-12-11	https://github.com/jlevy/squares/issues/1198
+squinsqu	298	lower bound	17.4581493	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	299	best	17.793636991744	Joost de Winter	2026-11-18	https://github.com/jlevy/squares/issues/1031
+squinsqu	299	lower bound	17.48924362	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	300	best	17.824123388479	David Ellsworth	2025-01	https://kingbird.myphotos.cc/packing/squares_in_squares.html
+squinsqu	300	lower bound	17.51008858	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	301	best	17.846667192844	Evan Daniel	2026-10-05	https://github.com/jlevy/squares/issues/375
+squinsqu	301	lower bound	17.54703241	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	302	best	17.870013850405	Mykhailo Polkovskyi	2026-10-13	https://github.com/jlevy/squares/issues/583
+squinsqu	302	lower bound	17.57190897	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	303	best	17.901789273154	Joost de Winter	2026-12-12	https://github.com/jlevy/squares/issues/1223
+squinsqu	303	lower bound	17.60208665	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	304	best	17.920671785176	Sargis Khachatryan	2026-12-16	https://github.com/jlevy/squares/issues/1279
+squinsqu	304	lower bound	17.63169539	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	305	best	17.945755838742	Joost de Winter	2026-11-20	
+squinsqu	305	lower bound	17.65938204	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	306	best	17.962897893543	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1277
+squinsqu	306	lower bound	17.68966747	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	307	best	17.979230960384	Mykhailo Polkovskyi	2026-11-16	https://github.com/jlevy/squares/issues/1009
+squinsqu	307	lower bound	17.71762041	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	308	best	17.993248956825	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1277
+squinsqu	308	lower bound	17.74424349	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	309	lower bound	17.77259221	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	310	lower bound	17.79958655	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	311	lower bound	17.82669138	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	312	lower bound	17.83684389	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	313	lower bound	17.87430418	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	314	lower bound	17.90391446	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	315	lower bound	17.92741787	Joost de Winter	2026-12-18	https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+squinsqu	316	lower bound	17.975	Joost de Winter	2026-12-20	https://github.com/jlevy/squares/issues/1351
+squinsqu	317	optimal	18	Joost de Winter	2026-12-18	https://github.com/jlevy/squares/issues/1325
+squinsqu	318	optimal	18	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	321	optimal	18	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	322	optimal	18	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	323	optimal	18	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	325	best	15+5*sqrt(2)/2	Francisco Couzo	2026-10-15	
+squinsqu	325	lower bound	18.19686	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	326	best	15+5*sqrt(2)/2	Francisco Couzo	2026-10-15	
+squinsqu	326	lower bound	18.22432	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	327	best	18.583291474398	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	327	lower bound	18.25173	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	328	best	18.599535464706	Alex Chilton	2026-12	https://github.com/jlevy/squares/issues/1271
+squinsqu	328	lower bound	18.28	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	329	best	18.647655654722	lucifer19	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	329	lower bound	18.307	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	330	best	18.683795337474	jazivxt	2026-12-21	https://github.com/jlevy/squares/issues/1362
+squinsqu	330	lower bound	18.336	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	331	best	18+sqrt(2)/2	Frits Göbel	1979	
+squinsqu	331	lower bound	18.361	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	332	best	18.731707317074	Alessandro Daldossi	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	332	lower bound	18.389	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	333	best	18.760014152985	Malyshev Danil	2026-12-02	https://github.com/jlevy/squares/issues/1279
+squinsqu	333	lower bound	18.418	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	334	best	18.784456694426	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	334	lower bound	18.443	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	335	best	18.79481592009	Alex Chilton	2026-12	https://github.com/jlevy/squares/issues/1271
+squinsqu	335	lower bound	18.47	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	336	best	18.823597868964	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	336	lower bound	18.498	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	337	best	18.853728982257	prvsiyan	2026-11-10	
+squinsqu	337	lower bound	18.524	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	338	best	18.877615341344	Malyshev Danil	2026-10-28	
+squinsqu	338	lower bound	18.551	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	339	best	18.898300102906	prvsiyan	2026-11-20	
+squinsqu	339	lower bound	18.578	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	340	best	18.916493775447	prvsiyan	2026-11-20	
+squinsqu	340	lower bound	18.606	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	341	best	18.941857358964	prvsiyan	2026-11-20	
+squinsqu	341	lower bound	18.636	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	342	best	18.964037704964	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	342	lower bound	18.659	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	343	best	18.973352742316	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1278
+squinsqu	343	lower bound	18.685	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	344	best	18.990734035767	Alex Chilton	2026-11-17	
+squinsqu	344	lower bound	18.712	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	345	lower bound	18.739	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	346	lower bound	18.765	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	347	lower bound	18.792	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	348	lower bound	18.819	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	349	lower bound	18.845	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	350	lower bound	18.8713	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	351	lower bound	18.898	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	352	lower bound	18.932	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	353	lower bound	18.971	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	354	optimal	19	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	355	optimal	19	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	358	optimal	19	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	359	optimal	19	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	360	optimal	19	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	362	best	16+5*sqrt(2)/2	Francisco Couzo	2026-10-15	
+squinsqu	362	lower bound	19.1867	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	363	best	16+5*sqrt(2)/2	Francisco Couzo	2026-10-15	
+squinsqu	363	lower bound	19.2127	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	364	best	19.571428575293	seshurajup	2026-10-23	
+squinsqu	364	lower bound	19.2387	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	365	best	19.599535465841	prvsiyan	2026-11-20	
+squinsqu	365	lower bound	19.2647	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	366	best	19.645802047949	nilanjansaha123	2026-11-15	
+squinsqu	366	lower bound	19.2906	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	367	best	19.667547420661	Areeb Ali	2026-12-08	https://github.com/jlevy/squares/issues/1279
+squinsqu	367	lower bound	19.3197	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	368	best	21/2+13*sqrt(2)/2	Erich Friedman	1998	
+squinsqu	368	lower bound	19.3455	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	369	best	19+sqrt(2)/2	Frits Göbel	1979	
+squinsqu	369	lower bound	19.3714	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	370	best	19.753204860446	areebbb	2026-11-23	
+squinsqu	370	lower bound	19.3972	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	371	best	19.773882395792	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	371	lower bound	19.422	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	372	best	19.789000107764	JoeGun	2026-12-03	https://github.com/jlevy/squares/issues/1279
+squinsqu	372	lower bound	19.4486	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	373	best	19.80001993072	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1302
+squinsqu	373	lower bound	19.473	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	374	best	19.825475474573	Alex Chilton	2026-12	https://github.com/jlevy/squares/issues/1271
+squinsqu	374	lower bound	19.498	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	375	best	19.855620713437	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	375	lower bound	19.5256	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	376	best	19.870195078855	Alessandro Daldossi	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	376	lower bound	19.5512	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	377	best	19.895011446299	cosmorin	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	377	lower bound	19.5768	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	378	best	19.921799508546	Seddik Turki	2026-12-15	https://github.com/jlevy/squares/issues/1279
+squinsqu	378	lower bound	19.6023	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	379	best	19.929312281196	Alex Chilton	2026-12	https://github.com/jlevy/squares/issues/1271
+squinsqu	379	lower bound	19.6278	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	380	best	19.956281028673	cosmorin	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	380	lower bound	19.6532	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	381	best	19.974413819785	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	381	lower bound	19.6787	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	382	best	19.98534543766	prvsiyan	2026-12-18	https://github.com/jlevy/squares/issues/1279
+squinsqu	382	lower bound	19.7041	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	383	lower bound	19.7294	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	384	lower bound	19.7547	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	385	lower bound	19.777	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	386	lower bound	19.8022	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	387	lower bound	19.8275	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	388	lower bound	19.8527	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	389	lower bound	19.8778	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	390	lower bound	19.903	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	391	lower bound	19.936	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	392	lower bound	19.975	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	393	optimal	20	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	394	optimal	20	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	397	optimal	20	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	398	optimal	20	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	399	optimal	20	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	401	best	20.532231474038	katsudonchan	2026-12-17	https://github.com/jlevy/squares/issues/1279
+squinsqu	401	lower bound	20.1774	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	402	best	17+5*sqrt(2)/2	Francisco Couzo	2026-10-15	
+squinsqu	402	lower bound	20.2022	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	403	best	20.564935731275	Malyshev Danil	2026-11-13	
+squinsqu	403	lower bound	20.2269	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	404	best	20.591378149728	seshurajup	2026-10-23	
+squinsqu	404	lower bound	20.2516	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	405	best	20.633946068933	prvsiyan	2026-11-20	
+squinsqu	405	lower bound	20.2763	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	406	best	20.656854250299	Seth Rehwaldt	2026-10-25	
+squinsqu	406	lower bound	20.3009	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	407	best	20.691456508364	prvsiyan	2026-11-20	
+squinsqu	407	lower bound	20.327	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	408	best	20+sqrt(2)/2	Frits Göbel	1979	
+squinsqu	408	lower bound	20.3528	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	409	best	20.739455513053	samanyu1808	2026-11-15	
+squinsqu	409	lower bound	20.3774	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	410	best	20.762712592479	samanyu1808	2026-12-08	https://github.com/jlevy/squares/issues/1279
+squinsqu	410	lower bound	20.4019	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	411	best	20.774170851754	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	411	lower bound	20.4264	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	412	best	20.793703983743	areebbb	2026-11-23	
+squinsqu	412	lower bound	20.4508	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	413	best	20.816847316331	jazivxt	2026-12-21	https://github.com/jlevy/squares/issues/1362
+squinsqu	413	lower bound	20.4753	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	414	best	20.8406640491	Malyshev Danil	2026-10-28	
+squinsqu	414	lower bound	20.502	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	415	best	20.858948096156	prvsiyan	2026-11-20	
+squinsqu	415	lower bound	20.5241	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	416	best	20.873978211109	Alex Chilton	2026-11-17	
+squinsqu	416	lower bound	20.5484	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	417	best	20.893937590489	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	417	lower bound	20.5727	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	418	best	20.913960990904	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	418	lower bound	20.597	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	419	best	20.933879550966	Malyshev Danil	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	419	lower bound	20.6213	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	420	best	20.956277868079	Alessandro Daldossi	2026-12-18	https://github.com/jlevy/squares/issues/1362
+squinsqu	420	lower bound	20.6455	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	421	best	20.967154020948	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1278
+squinsqu	421	lower bound	20.6697	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	422	best	20.981892179659	samanyu1808	2026-12-05	https://github.com/jlevy/squares/issues/1279
+squinsqu	422	lower bound	20.6939	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	423	best	20.993713390956	Alex Chilton	2026-12	https://github.com/jlevy/squares/issues/1271
+squinsqu	423	lower bound	20.718	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	424	lower bound	20.7422	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	425	lower bound	20.7662	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	426	lower bound	20.7903	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	427	lower bound	20.8143	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	428	lower bound	20.8384	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	429	lower bound	20.8597	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	430	lower bound	20.8837	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	431	lower bound	20.9076	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	432	lower bound	20.939	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	433	lower bound	20.974	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	434	optimal	21	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	435	optimal	21	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	438	optimal	21	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	439	optimal	21	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	440	optimal	21	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	442	best	21.523116687729	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	442	lower bound	21.02827887258	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	443	best	18+5*sqrt(2)/2	Francisco Couzo	2026-10-15	
+squinsqu	443	lower bound	21.05584283482	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	444	best	21.564693168782	prvsiyan	2026-11-20	
+squinsqu	444	lower bound	21.08384957459	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	445	best	21.590016439684	prvsiyan	2026-11-20	
+squinsqu	445	lower bound	21.11181248173	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	446	best	21.623065213858	Malyshev Danil	2026-11-09	
+squinsqu	446	lower bound	21.13918361401	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	447	best	21.646852358039	lucifer19	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	447	lower bound	21.16678795446	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	448	best	21.683795337474	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	448	lower bound	21.19456795138	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	449	best	21+sqrt(2)/2	Frits Göbel	1979	
+squinsqu	449	lower bound	21.225025072	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	450	best	21.72437271015	prvsiyan	2026-11-20	
+squinsqu	450	lower bound	21.25210169013	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	451	best	21.750124755134	Malyshev Danil	2026-11-29	
+squinsqu	451	lower bound	21.27913869328	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	452	best	21.763243563831	Malyshev Danil	2026-11-13	
+squinsqu	452	lower bound	21.3061362548	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	453	best	21.777981500874	areebbb	2026-11-23	
+squinsqu	453	lower bound	21.33309454681	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	454	best	21.793808079424	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	454	lower bound	21.36001374018	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	455	best	21.816826531987	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	455	lower bound	21.475	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	456	best	21.834708528701	jazivxt	2026-12-21	https://github.com/jlevy/squares/issues/1362
+squinsqu	456	lower bound	21.475	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	457	best	21.859700955123	Alessandro Daldossi	2026-12-17	https://github.com/jlevy/squares/issues/1279
+squinsqu	457	lower bound	21.50055370985	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	458	best	21.876663522347	prvsiyan	2026-11-20	
+squinsqu	458	lower bound	21.44585441215	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	459	best	21.894997830805	Alex Chilton	2026-11-17	
+squinsqu	459	lower bound	21.46899085152	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	460	best	21.911601847108	Alessandro Daldossi	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	460	lower bound	21.49214738887	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	461	best	21.928531958759	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	461	lower bound	21.52146218981	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	462	best	21.945792127433	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	462	lower bound	21.54789888603	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	463	best	21.967982466462	areebbb	2026-11-23	
+squinsqu	463	lower bound	21.57429870638	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	464	best	21.976800836198	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1366
+squinsqu	464	lower bound	21.6	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	465	best	21.990520618452	Alessandro Daldossi	2026-12-17	https://github.com/jlevy/squares/issues/1362
+squinsqu	465	lower bound	21.61829347639	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	466	lower bound	21.64408127859	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	467	lower bound	21.66942779061	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	468	lower bound	21.69483004346	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	469	lower bound	21.72037970257	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	470	lower bound	21.74564855201	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	471	lower bound	21.77088519406	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	472	lower bound	21.79608975155	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	473	lower bound	21.80933399042	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	474	lower bound	21.83456625974	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	475	lower bound	21.85976646116	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	476	lower bound	21.957	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	477	optimal	22	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	478	optimal	22	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	481	optimal	22	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	482	optimal	22	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	483	optimal	22	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	485	best	22.523116687729	cosmorin	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	485	lower bound	22.02675263162	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	486	best	19+5*sqrt(2)/2	Francisco Couzo	2026-10-15	
+squinsqu	486	lower bound	22.05287836237	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	487	best	22.564657443516	Malyshev Danil	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	487	lower bound	22.07940477021	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	488	best	22.590016439706	prvsiyan	2026-11-20	
+squinsqu	488	lower bound	22.10589392603	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	489	best	22.604261920875	prvsiyan	2026-11-20	
+squinsqu	489	lower bound	22.13184014829	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	490	best	22.637029402836	prvsiyan	2026-11-10	
+squinsqu	490	lower bound	22.1582074123	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	491	best	22.661647867372	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	491	lower bound	22.18433148409	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	492	best	22.692566222569	prvsiyan	2026-11-20	
+squinsqu	492	lower bound	22.21345375168	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	493	best	22+sqrt(2)/2	Frits Göbel	1979	
+squinsqu	493	lower bound	22.23915559401	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	494	best	22.730791153783	prvsiyan	2026-11-20	
+squinsqu	494	lower bound	22.26482354698	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	495	best	22.756728350565	Alessandro Daldossi	2026-12-14	https://github.com/jlevy/squares/issues/1279
+squinsqu	495	lower bound	22.2904577443	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	496	best	22.764515072734	jazivxt	2026-12-02	https://github.com/jlevy/squares/issues/1279
+squinsqu	496	lower bound	22.31605831879	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	497	best	22.780287243615	Joost de Winter	2026-12-15	https://github.com/jlevy/squares/issues/1270
+squinsqu	497	lower bound	22.34162540241	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	498	best	22.793863123706	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	498	lower bound	22.36715912626	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	499	best	22.819809128344	Seddik Turki	2026-12-21	https://github.com/jlevy/squares/issues/1279
+squinsqu	499	lower bound	22.39306149783	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	500	best	22.83837806038	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	500	lower bound	22.40973510887	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	501	best	22.856839890499	prvsiyan	2026-12-13	https://github.com/jlevy/squares/issues/1279
+squinsqu	501	lower bound	22.50052910052	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	502	best	22.87662323975	Alessandro Daldossi	2026-12-14	https://github.com/jlevy/squares/issues/1279
+squinsqu	502	lower bound	22.44821093179	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	503	best	22.893532921479	areebbb	2026-11-23	
+squinsqu	503	lower bound	22.47042806079	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	504	best	22.909737005079	prvsiyan	2026-11-20	
+squinsqu	504	lower bound	22.4924917509	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	505	best	22.928312297971	Sargis Khachatryan	2026-12-01	
+squinsqu	505	lower bound	22.52038365241	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	506	best	22.941939350882	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	506	lower bound	22.54549494147	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	507	best	22.960231303452	Alex Chilton	2026-11-17	
+squinsqu	507	lower bound	22.57057462111	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	508	best	22.977640047592	Malyshev Danil	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	508	lower bound	22.5956228104	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	509	best	22.985368650718	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1366
+squinsqu	509	lower bound	22.6126682769	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	510	best	22.997127444696	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	510	lower bound	22.63717904612	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	511	lower bound	22.6612976247	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	512	lower bound	22.68547126	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	513	lower bound	22.7097688475	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	514	lower bound	22.73383508167	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	515	lower bound	22.75787348663	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	516	lower bound	22.78188415871	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	517	lower bound	22.8	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	518	lower bound	22.81849716267	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	519	lower bound	22.84250740388	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	520	lower bound	22.86649000947	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	521	lower bound	22.9589	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+squinsqu	522	optimal	23	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	523	optimal	23	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	526	optimal	23	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	527	optimal	23	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	528	optimal	23	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	530	best	23.523116687729	cosmorin	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	530	lower bound	23.02538259858	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	531	best	20+5*sqrt(2)/2	Francisco Couzo	2026-10-15	
+squinsqu	531	lower bound	23.05021238928	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	532	best	23.562384620735	prvsiyan	2026-11-10	
+squinsqu	532	lower bound	23.07540662567	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	533	best	23.583382363902	Joost de Winter	2026-12-17	https://github.com/jlevy/squares/issues/1318
+squinsqu	533	lower bound	23.10056893875	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	534	best	23.596043117768	prvsiyan	2026-11-20	
+squinsqu	534	lower bound	23.12523043327	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	535	best	23.634070720957	Malyshev Danil	2026-11-13	
+squinsqu	535	lower bound	23.15028600355	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	536	best	23.656524965361	JoeGun	2026-12-02	https://github.com/jlevy/squares/issues/1279
+squinsqu	536	lower bound	23.1751138069	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	537	best	23.68414360636	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	537	lower bound	23.20300865486	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	538	best	23.705882354082	Alex Chilton	2026-11-17	
+squinsqu	538	lower bound	23.22746715398	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	539	best	23.727422603427	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	539	lower bound	23.25189644247	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	540	best	23.750050005263	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	540	lower bound	23.27629662474	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	541	best	23.761536402844	Malyshev Danil	2026-11-13	
+squinsqu	541	lower bound	23.30066780456	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	542	best	23.775215989681	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	542	lower bound	23.32501008512	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	543	best	23.787200920461	jazivxt	2026-12-05	https://github.com/jlevy/squares/issues/1279
+squinsqu	543	lower bound	23.34932356898	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	544	best	23.7941295453	Joost de Winter	2026-12-17	https://github.com/jlevy/squares/issues/1318
+squinsqu	544	lower bound	23.37360835809	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	545	best	23.812764113869	Malyshev Danil	2026-11-29	
+squinsqu	545	lower bound	23.39841757882	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	546	best	23.839576650674	Sargis Khachatryan	2026-12-01	
+squinsqu	546	lower bound	23.41304069151	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	547	best	23.857705685739	Alessandro Daldossi	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	547	lower bound	23.50050658561	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	548	best	23.870793243329	Joost de Winter	2026-12-21	https://github.com/jlevy/squares/issues/1359
+squinsqu	548	lower bound	23.45045967748	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	549	best	23.889507234608	Joost de Winter	2026-12-17	https://github.com/jlevy/squares/issues/1318
+squinsqu	549	lower bound	23.47166805633	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	550	best	23.904014382378	prvsiyan	2026-11-20	
+squinsqu	550	lower bound	23.49280717465	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	551	best	23.921012617706	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	551	lower bound	23.51940827963	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	552	best	23.939867893133	Malyshev Danil	2026-11-13	
+squinsqu	552	lower bound	23.54332052541	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	553	best	23.961475297228	Malyshev Danil	2026-11-13	
+squinsqu	553	lower bound	23.56720547217	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	554	best	23.971092852232	prvsiyan	2026-11-20	
+squinsqu	554	lower bound	23.59106321319	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	555	best	23.983800781355	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	555	lower bound	23.60755253404	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	556	best	23.991916564342	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1278
+squinsqu	556	lower bound	23.63090599755	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	557	lower bound	23.65390937496	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	558	lower bound	23.67696689541	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	559	lower bound	23.70012835546	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	560	lower bound	23.72310016421	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	561	lower bound	23.74604776664	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	562	lower bound	23.7689712391	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	563	lower bound	23.79187065757	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	564	lower bound	23.8038906442	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	565	lower bound	23.82681664519	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	566	lower bound	23.84971858422	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	567	lower bound	23.87259653691	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	568	optimal	24	asa.jp	2026-12-23	https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070
+squinsqu	569	optimal	24	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	570	optimal	24	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	573	optimal	24	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	574	optimal	24	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	575	optimal	24	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	577	best	24.51827685758	Alessandro Daldossi	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	577	lower bound	24.02414597298	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	578	best	21+5*sqrt(2)/2	Francisco Couzo	2026-10-15	
+squinsqu	578	lower bound	24.0484919799	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	579	best	24.562332012074	prvsiyan	2026-11-20	
+squinsqu	579	lower bound	24.0717911451	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	580	best	24.580898767058	prvsiyan	2026-11-20	
+squinsqu	580	lower bound	24.09575268631	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	581	best	24.593774881787	Joost de Winter	2026-12-17	https://github.com/jlevy/squares/issues/1318
+squinsqu	581	lower bound	24.11968675951	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	582	best	24.629019102737	Malyshev Danil	2026-11-29	
+squinsqu	582	lower bound	24.14311743821	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	583	best	24.646769353991	prvsiyan	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	583	lower bound	24.16677061497	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	584	best	24.676636298542	prvsiyan	2026-11-20	
+squinsqu	584	lower bound	24.19058403796	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	585	best	24.697411796926	JoeGun	2026-11-24	https://github.com/jlevy/squares/issues/1279
+squinsqu	585	lower bound	24.21686248549	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	586	best	24+sqrt(2)/2	Frits Göbel	1979	
+squinsqu	586	lower bound	24.24016591661	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	587	best	24.737560981936	Sargis Khachatryan	2026-12-16	https://github.com/jlevy/squares/issues/1279
+squinsqu	587	lower bound	24.26344407904	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	588	best	24.75066954786	areebbb	2026-11-23	
+squinsqu	588	lower bound	24.28669705478	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	589	best	24.76475683297	Alessandro Daldossi	2026-12-18	https://github.com/jlevy/squares/issues/1362
+squinsqu	589	lower bound	24.30992492543	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	590	best	24.780132790271	Sargis Khachatryan	2026-12-16	https://github.com/jlevy/squares/issues/1279
+squinsqu	590	lower bound	24.33312777211	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	591	best	24.788765000954	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	591	lower bound	24.35630567554	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	592	best	24.796759942813	Joost de Winter	2026-12-15	https://github.com/jlevy/squares/issues/1270
+squinsqu	592	lower bound	24.37945871598	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	593	best	24.815407554092	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1365
+squinsqu	593	lower bound	24.4	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	594	best	24.840872017816	prvsiyan	2026-11-20	
+squinsqu	594	lower bound	24.4161123742	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	595	best	24.855199376477	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	595	lower bound	24.50048590864	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	596	best	24.869682874352	Alessandro Daldossi	2026-12-17	https://github.com/jlevy/squares/issues/1279
+squinsqu	596	lower bound	24.45244602802	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	597	best	24.889968236334	cosmorin	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	597	lower bound	24.4728081925	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	598	best	24.900374621849	areebbb	2026-11-23	
+squinsqu	598	lower bound	24.49309716126	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	599	best	24.916673469846	Venkateshwar Jambula	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	599	lower bound	24.51852195115	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	600	best	24.932170999634	prvsiyan	2026-11-20	
+squinsqu	600	lower bound	24.54134429227	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	601	best	24.951055715005	Venkateshwar Jambula	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	601	lower bound	24.564142896	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	602	best	24.970896014229	Seddik Turki	2026-12-21	https://github.com/jlevy/squares/issues/1362
+squinsqu	602	lower bound	24.58691783628	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	603	best	24.981007542938	prvsiyan	2026-12-23	https://github.com/jlevy/squares/issues/1390
+squinsqu	603	lower bound	24.6028801847	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	604	best	24.991110559841	prvsiyan	2026-12-13	https://github.com/jlevy/squares/issues/1279
+squinsqu	604	lower bound	24.62518007785	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	605	best	24.999659985713	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	605	lower bound	24.64704271119	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	606	lower bound	24.66906517325	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	607	lower bound	24.69112769888	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	608	lower bound	24.71330320825	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	609	lower bound	24.73525375764	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	610	lower bound	24.75718318484	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	611	lower bound	24.7790915507	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	612	lower bound	24.8	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	613	lower bound	24.81249112608	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	614	lower bound	24.83440423462	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	615	lower bound	24.85629632875	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	616	lower bound	24.87816746882	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	617	optimal	25	asa.jp	2026-12-23	https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070
+squinsqu	618	optimal	25	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	619	optimal	25	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	622	optimal	25	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	623	optimal	25	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	624	optimal	25	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	626	best	25.51168241397	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	626	lower bound	25.02302418357	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	627	best	25.533621227129	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	627	lower bound	25.04624159413	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	628	best	25.535533911216	lightningv08	2026-10-23	
+squinsqu	628	lower bound	25.174	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	629	best	25.566006356247	Malyshev Danil	2026-11-13	
+squinsqu	629	lower bound	25.174	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	630	best	25.591378146733	Malyshev Danil	2026-11-13	
+squinsqu	630	lower bound	25.11422159908	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	631	best	25.608712579682	Malyshev Danil	2026-11-09	
+squinsqu	631	lower bound	25.13659958069	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	632	best	25.637036925724	areebbb	2026-11-23	
+squinsqu	632	lower bound	25.15936217161	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	633	best	25.656854253781	jiwasawa	2026-10-23	
+squinsqu	633	lower bound	25.18192275608	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	634	best	25.683795337474	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	634	lower bound	25.2071982027	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	635	best	25.701109284944	Malyshev Danil	2026-11-29	
+squinsqu	635	lower bound	25.22947399596	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	636	best	25.727251868562	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	636	lower bound	25.25172771507	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	637	best	25.743467616333	Alessandro Daldossi	2026-12-16	https://github.com/jlevy/squares/issues/1279
+squinsqu	637	lower bound	25.27395942554	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	638	best	25.758391491536	Malyshev Danil	2026-11-24	
+squinsqu	638	lower bound	25.29616919254	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	639	best	25.770060714827	Alessandro Daldossi	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	639	lower bound	25.31835708092	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	640	best	25.784097109169	prvsiyan	2026-11-20	
+squinsqu	640	lower bound	25.3405231552	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	641	best	25.793895478303	prvsiyan	2026-12-13	https://github.com/jlevy/squares/issues/1279
+squinsqu	641	lower bound	25.3626674796	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	642	best	25.811564252531	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	642	lower bound	25.38490156072	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	643	best	25.829462439664	prvsiyan	2026-11-20	
+squinsqu	643	lower bound	25.40194070888	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	644	best	25.840013067589	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	644	lower bound	25.41897416751	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	645	best	25.855643951941	Malyshev Danil	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	645	lower bound	25.5004668534	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	646	best	25.868230322695	areebbb	2026-11-23	
+squinsqu	646	lower bound	25.45427909618	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	647	best	25.886279727415	Alessandro Daldossi	2026-12-16	https://github.com/jlevy/squares/issues/1279
+squinsqu	647	lower bound	25.47386007106	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	648	best	25.899654294862	Sargis Khachatryan	2026-12-01	
+squinsqu	648	lower bound	25.49336466886	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	649	best	25.910295917247	areebbb	2026-11-23	
+squinsqu	649	lower bound	25.51771301015	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	650	best	25.926736401966	lucifer19	2026-12-20	https://github.com/jlevy/squares/issues/1362
+squinsqu	650	lower bound	25.53954035085	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	651	best	25.940987948555	prvsiyan	2026-11-20	
+squinsqu	651	lower bound	25.56134692269	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	652	best	25.960793178892	Alex Chilton	2026-11-17	
+squinsqu	652	lower bound	25.58313278487	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	653	best	25.978486112956	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	653	lower bound	25.6	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	654	best	25.98612234096	prvsiyan	2026-12-23	https://github.com/jlevy/squares/issues/1390
+squinsqu	654	lower bound	25.61940971521	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	655	best	25.997197817608	prvsiyan	2026-11-20	
+squinsqu	655	lower bound	25.64088460845	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	656	lower bound	25.6619733818	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	657	lower bound	25.68310212935	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	658	lower bound	25.70432693755	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	659	lower bound	25.72536270553	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	660	lower bound	25.74637988139	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	661	lower bound	25.76737851433	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	662	lower bound	25.78835865334	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	663	lower bound	25.8	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	664	lower bound	25.82036621773	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	665	lower bound	25.84135274891	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	666	lower bound	25.86232081809	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	667	lower bound	25.88327047391	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	668	optimal	26	asa.jp	2026-12-23	https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070
+squinsqu	669	optimal	26	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	670	optimal	26	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	673	optimal	26	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	674	optimal	26	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	675	optimal	26	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	677	best	26.511682413964	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	677	lower bound	26.02200195159	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	678	best	26.523859950519	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1332
+squinsqu	678	lower bound	26.04419061857	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	679	best	26.535533905939	Seth Rehwaldt	2026-10-24	
+squinsqu	679	lower bound	26.06550790966	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	680	best	26.565624195788	Malyshev Danil	2026-11-13	
+squinsqu	680	lower bound	26.08738070792	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	681	best	26.590016439231	windnict	2026-12-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	681	lower bound	26.10923260744	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	682	best	26.608712579732	Malyshev Danil	2026-11-09	
+squinsqu	682	lower bound	26.13064792029	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	683	best	26.634143080863	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	683	lower bound	26.1524254731	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	684	best	26.640137273228	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	684	lower bound	26.17401164405	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	685	best	26.683795337474	Seddik Turki	2026-12-21	https://github.com/jlevy/squares/issues/1362
+squinsqu	685	lower bound	26.19574816227	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	686	best	26.686723584003	Alessandro Daldossi	2026-12-15	https://github.com/jlevy/squares/issues/1279
+squinsqu	686	lower bound	26.21968921546	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	687	best	26.709456025082	areebbb	2026-11-23	
+squinsqu	687	lower bound	26.24100399615	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	688	best	14+9*sqrt(2)	Frits Göbel	1979	
+squinsqu	688	lower bound	26.26229943574	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	689	best	26.74396798631	areebbb	2026-11-23	
+squinsqu	689	lower bound	26.28357558678	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	690	best	26.761536402994	Malyshev Danil	2026-11-13	
+squinsqu	690	lower bound	26.30483250158	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	691	best	26.776007988126	jazivxt	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	691	lower bound	26.32607023224	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	692	best	26.780249069459	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	692	lower bound	26.3472888306	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	693	best	26.792544383367	Joost de Winter	2026-12-21	https://github.com/jlevy/squares/issues/1359
+squinsqu	693	lower bound	26.36848834827	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	694	best	26.812006259742	Malyshev Danil	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	694	lower bound	26.3899151092	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	695	best	26.823784419427	Malyshev Danil	2026-11-24	
+squinsqu	695	lower bound	26.40515004825	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	696	best	26.846071185941	Seddik Turki	2026-12-17	https://github.com/jlevy/squares/issues/1279
+squinsqu	696	lower bound	26.42	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	697	best	26.856620153847	Seddik Turki	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	697	lower bound	26.50044923629	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	698	best	26.87227752183	Sargis Khachatryan	2026-12-16	https://github.com/jlevy/squares/issues/1279
+squinsqu	698	lower bound	26.45605042533	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	699	best	26.884363274727	samanyu1808	2026-12-05	https://github.com/jlevy/squares/issues/1279
+squinsqu	699	lower bound	26.47483356276	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	700	best	26.897221285693	prvsiyan	2026-11-20	
+squinsqu	700	lower bound	26.49361221402	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	701	best	26.911123825501	Sargis Khachatryan	2026-12-01	
+squinsqu	701	lower bound	26.51697174872	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	702	best	26.920341697672	Malyshev Danil	2026-11-29	
+squinsqu	702	lower bound	26.53788712832	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	703	best	26.934610927955	jazivxt	2026-12-21	https://github.com/jlevy/squares/issues/1279
+squinsqu	703	lower bound	26.55878423291	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	704	best	26.958179574982	prvsiyan	2026-11-20	
+squinsqu	704	lower bound	26.5796631103	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	705	best	26.970684973226	prvsiyan	2026-11-20	
+squinsqu	705	lower bound	26.6	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	706	best	26.984800613335	prvsiyan	2026-11-20	
+squinsqu	706	lower bound	26.61463919417	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	707	best	26.991645109444	prvsiyan	2026-12-23	https://github.com/jlevy/squares/issues/1390
+squinsqu	707	lower bound	26.63522022543	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	708	lower bound	26.65545081072	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	709	lower bound	26.67572110468	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	710	lower bound	26.69587140421	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	711	lower bound	26.7162663333	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	712	lower bound	26.73644344838	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	713	lower bound	26.75660415463	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	714	lower bound	26.77674849204	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	715	lower bound	26.7968765004	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	716	lower bound	26.80745231491	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	717	lower bound	26.82760428235	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	718	lower bound	26.8477399022	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	719	lower bound	26.86785921418	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	720	lower bound	26.88796225786	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	721	optimal	27	asa.jp	2026-12-23	https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070
+squinsqu	722	optimal	27	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	723	optimal	27	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	726	optimal	27	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	727	optimal	27	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	728	optimal	27	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	730	best	27.509228552623	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	730	lower bound	27.02106659245	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	731	best	27.523850947699	cosmorin	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	731	lower bound	27.145	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	732	best	27.535533905939	Seth Rehwaldt	2026-10-24	
+squinsqu	732	lower bound	27.145	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	733	best	27.565624196038	Malyshev Danil	2026-11-13	
+squinsqu	733	lower bound	27.145	Joost de Winter	2026-12-19	https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+squinsqu	734	best	27.590016439816	prvsiyan	2026-11-20	
+squinsqu	734	lower bound	27.10466028198	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	735	best	27.596043116632	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1365
+squinsqu	735	lower bound	27.12519193644	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	736	best	27.631618842449	areebbb	2026-11-23	
+squinsqu	736	lower bound	27.14606570141	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	737	best	27.6388285684	Evgen Dvorkin	2026-12	https://github.com/jlevy/squares/issues/1271
+squinsqu	737	lower bound	27.16675761311	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	738	best	27.671404250907	cosmorin	2026-12-20	https://github.com/jlevy/squares/issues/1362
+squinsqu	738	lower bound	27.18759523502	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	739	best	27.6841436077	Malyshev Danil	2026-11-13	
+squinsqu	739	lower bound	27.21070130595	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	740	best	27.699616083947	JoeGun	2026-11-24	https://github.com/jlevy/squares/issues/1362
+squinsqu	740	lower bound	27.23115247463	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	741	best	27.707213624493	Vladimir Silaev	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	741	lower bound	27.25158655733	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	742	best	27.731097788809	areebbb	2026-11-23	
+squinsqu	742	lower bound	27.27200359679	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	743	best	27.750669547893	areebbb	2026-11-23	
+squinsqu	743	lower bound	27.29240363561	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	744	best	27.757483417581	Malyshev Danil	2026-11-13	
+squinsqu	744	lower bound	27.31278671616	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	745	best	27.776008050158	prvsiyan	2026-12-13	https://github.com/jlevy/squares/issues/1279
+squinsqu	745	lower bound	27.33315288067	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	746	best	27.78189815727	Malyshev Danil	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	746	lower bound	27.3535021712	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	747	best	27.793899263269	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	747	lower bound	27.3738346296	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	748	best	27.81636935148	Seddik Turki	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	748	lower bound	27.39450919929	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	749	best	27.82563632051	Seddik Turki	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	749	lower bound	27.40818019684	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	750	best	27.837386461285	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	750	lower bound	27.42133029194	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	751	best	27.858088756681	cosmorin	2026-12-21	https://github.com/jlevy/squares/issues/1279
+squinsqu	751	lower bound	27.50043290043	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	752	best	27.871297442004	Alessandro Daldossi	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	752	lower bound	27.45762510583	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	753	best	27.88618936482	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	753	lower bound	27.47579512261	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	754	best	27.899520439327	Seddik Turki	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	754	lower bound	27.4938419511	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	755	best	27.907306473829	Seddik Turki	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	755	lower bound	27.51629001699	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	756	best	27.921027234737	prvsiyan	2026-11-20	
+squinsqu	756	lower bound	27.53636650658	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	757	best	27.931770989221	Sargis Khachatryan	2026-12-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	757	lower bound	27.55642683143	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	758	best	27.947413373107	Seddik Turki	2026-12-21	https://github.com/jlevy/squares/issues/1279
+squinsqu	758	lower bound	27.57647103053	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	759	best	27.967221486677	Vladimir Silaev	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	759	lower bound	27.5964991427	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	760	best	27.97620980507	prvsiyan	2026-11-20	
+squinsqu	760	lower bound	27.61023442652	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	761	best	27.989020776184	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	761	lower bound	27.62999261928	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	762	best	27.995594884205	prvsiyan	2026-12-23	https://github.com/jlevy/squares/issues/1390
+squinsqu	762	lower bound	27.64931732468	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	763	lower bound	27.66878674081	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	764	lower bound	27.68828531386	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	765	lower bound	27.70787294221	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	766	lower bound	27.72727401695	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	767	lower bound	27.74666050296	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	768	lower bound	27.76603243311	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	769	lower bound	27.78538984013	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	770	lower bound	27.8	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	771	lower bound	27.81491392041	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	772	lower bound	27.83427984759	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	773	lower bound	27.85363126513	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	774	lower bound	27.87296820559	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	775	lower bound	27.89229070142	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	776	optimal	28	asa.jp	2026-12-23	https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070
+squinsqu	777	optimal	28	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	778	optimal	28	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	781	optimal	28	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	782	optimal	28	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	783	optimal	28	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	785	best	28.509094887431	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	785	lower bound	28.02020748779	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	786	best	28.523850947699	cosmorin	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	786	lower bound	28.04058958833	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	787	best	28.535533905939	Seth Rehwaldt	2026-10-24	
+squinsqu	787	lower bound	28.06023476706	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	788	best	28.563162500059	Alex Chilton	2026-11-17	
+squinsqu	788	lower bound	28.08035282532	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	789	best	28.583388862841	Joost de Winter	2026-12-17	https://github.com/jlevy/squares/issues/1318
+squinsqu	789	lower bound	28.10045461832	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	790	best	28.596043116633	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	790	lower bound	28.12017232562	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	791	best	28.608712579056	Alex Chilton	2026-11-17	
+squinsqu	791	lower bound	28.14021395024	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	792	best	28.636789314688	areebbb	2026-11-23	
+squinsqu	792	lower bound	28.16008231656	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	793	best	28.651433594737	Sargis Khachatryan	2026-12-14	https://github.com/jlevy/squares/issues/1279
+squinsqu	793	lower bound	28.18009194417	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	794	best	28.673827047467	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	794	lower bound	28.20241710485	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	795	best	28.687497497291	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	795	lower bound	28.22207134904	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	796	best	28.705882354333	Alex Chilton	2026-11-17	
+squinsqu	796	lower bound	28.24171042634	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	797	best	28.728120904173	prvsiyan	2026-11-20	
+squinsqu	797	lower bound	28.26133437183	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	798	best	28.736239557251	cosmorin	2026-12-21	https://github.com/jlevy/squares/issues/1279
+squinsqu	798	lower bound	28.28094322043	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	799	best	28.753897829464	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	799	lower bound	28.30053700691	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	800	best	28.770032318194	prvsiyan	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	800	lower bound	28.32011576595	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	801	best	28.77896818187	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	801	lower bound	28.33967953205	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	802	best	28.787913287067	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	802	lower bound	28.35922833962	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	803	best	28.793959105627	jazivxt	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	803	lower bound	28.37876222291	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	804	best	28.810060585354	jazivxt	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	804	lower bound	28.39873446046	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	805	best	28.829039894472	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	805	lower bound	28.41102247386	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	806	best	28.841212606012	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	806	lower bound	28.42400385792	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	807	best	28.855571058997	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	807	lower bound	28.50041771094	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	808	best	28.870828693388	jazivxt	2026-12-13	https://github.com/jlevy/squares/issues/1279
+squinsqu	808	lower bound	28.45909077311	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	809	best	28.882891153672	goodpjw2008	2026-12-11	https://github.com/jlevy/squares/issues/1279
+squinsqu	809	lower bound	28.47663460932	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	810	best	28.895495971463	Malyshev Danil	2026-11-29	
+squinsqu	810	lower bound	28.49405573521	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	811	best	28.907453333211	prvsiyan	2026-12-13	https://github.com/jlevy/squares/issues/1279
+squinsqu	811	lower bound	28.51566092277	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	812	best	28.91753968633	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	812	lower bound	28.53496315774	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	813	best	28.928744614947	prvsiyan	2026-11-20	
+squinsqu	813	lower bound	28.55425102565	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	814	best	28.943234136948	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	814	lower bound	28.57352455854	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	815	best	28.956754534037	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	815	lower bound	28.59278378832	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	816	best	28.974250480605	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	816	lower bound	28.60615498179	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	817	best	28.983614747965	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1366
+squinsqu	817	lower bound	28.62515325972	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	818	best	28.994013028168	Alessandro Daldossi	2026-12-20	https://github.com/jlevy/squares/issues/1279
+squinsqu	818	lower bound	28.64376246813	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	819	best	28.999827218612	prvsiyan	2026-12-23	https://github.com/jlevy/squares/issues/1390
+squinsqu	819	lower bound	28.66249803937	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	820	lower bound	28.68126301904	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	821	lower bound	28.70010436765	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	822	lower bound	28.71878643028	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	823	lower bound	28.73745546575	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	824	lower bound	28.75611150125	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	825	lower bound	28.77475456392	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	826	lower bound	28.79338468078	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	827	lower bound	28.80316470928	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	828	lower bound	28.82181694657	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	829	lower bound	28.84045621894	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	830	lower bound	28.85908255338	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	831	lower bound	28.87769597681	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	832	lower bound	28.9340142	cyanseek	2026-12-23	https://github.com/cyanseek/square-contraction-bounds
+squinsqu	833	optimal	29	asa.jp	2026-12-23	https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070
+squinsqu	834	optimal	29	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	835	optimal	29	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	838	optimal	29	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	839	optimal	29	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	840	optimal	29	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	842	best	29.503246676996	Alessandro Daldossi	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	842	lower bound	29.01956871776	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	843	best	29.51850573081	Sargis Khachatryan	2026-12-21	https://github.com/jlevy/squares/issues/1279
+squinsqu	843	lower bound	29.03900037781	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	844	best	29.535533905939	Seth Rehwaldt	2026-10-24	
+squinsqu	844	lower bound	29.05790388682	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	845	best	29.563086648068	Malyshev Danil	2026-11-13	
+squinsqu	845	lower bound	29.07724581694	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	846	best	29.580898767309	prvsiyan	2026-11-20	
+squinsqu	846	lower bound	29.09657329125	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	847	best	29.591769348431	Joost de Winter	2026-12-17	https://github.com/jlevy/squares/issues/1318
+squinsqu	847	lower bound	29.11588634211	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	848	best	29.605884508508	areebbb	2026-11-23	
+squinsqu	848	lower bound	29.13481183869	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	849	best	29.632110476827	areebbb	2026-11-23	
+squinsqu	849	lower bound	29.15407051423	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	850	best	29.642569250209	Alex Chilton	2026-11-17	
+squinsqu	850	lower bound	29.17316386859	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	851	best	29.66315418174	Alessandro Daldossi	2026-12-16	https://github.com/jlevy/squares/issues/1279
+squinsqu	851	lower bound	29.19239414733	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	852	best	29.684143606991	Alex Chilton	2026-11-17	
+squinsqu	852	lower bound	29.21367400478	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	853	best	29.696918907649	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	853	lower bound	29.23257711103	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	854	best	29.705882352948	areebbb	2026-11-23	
+squinsqu	854	lower bound	29.25146672255	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	855	best	29.729472628973	prvsiyan	2026-11-20	
+squinsqu	855	lower bound	29.2703428682	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	856	best	29.744187378274	prvsiyan	2026-11-20	
+squinsqu	856	lower bound	29.28920557672	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	857	best	29.755870657714	JoeGun	2026-11-29	https://github.com/jlevy/squares/issues/1279
+squinsqu	857	lower bound	29.30805487679	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	858	best	29.770226647058	areebbb	2026-11-23	
+squinsqu	858	lower bound	29.32689079695	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	859	best	29.786547691993	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	859	lower bound	29.34571336565	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	860	best	29.788369482698	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	860	lower bound	29.36452261125	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	861	best	29.795414630711	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1367
+squinsqu	861	lower bound	29.38337555617	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	862	best	29.812086455883	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1370
+squinsqu	862	lower bound	29.4	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	863	best	29.830333112866	Seddik Turki	2026-12-21	https://github.com/jlevy/squares/issues/1362
+squinsqu	863	lower bound	29.41369384813	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	864	best	29.841196984944	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	864	lower bound	29.42653702285	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	865	best	29.855507910117	JoeGun	2026-12-03	https://github.com/jlevy/squares/issues/1279
+squinsqu	865	lower bound	29.50040355125	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	866	best	29.866004552863	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	866	lower bound	29.46051939642	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	867	best	29.880269613262	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	867	lower bound	29.47741779558	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	868	best	29.890822455157	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	868	lower bound	29.49425517242	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	869	best	29.904339748026	Malyshev Danil	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	869	lower bound	29.51507859798	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	870	best	29.914378756746	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	870	lower bound	29.53366402726	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	871	best	29.925611513863	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	871	lower bound	29.55223663033	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	872	best	29.936306432567	prvsiyan	2026-11-20	
+squinsqu	872	lower bound	29.57079643372	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	873	best	29.951748165636	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	873	lower bound	29.58934346385	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	874	best	29.968042228239	Venkateshwar Jambula	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	874	lower bound	29.60236616611	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	875	best	29.980857121605	prvsiyan	2026-12-05	https://github.com/jlevy/squares/issues/1279
+squinsqu	875	lower bound	29.62020737203	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	876	best	29.989254462592	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1278
+squinsqu	876	lower bound	29.63860509689	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	877	best	29.998865135044	Venkateshwar Jambula	2026-12-10	https://github.com/jlevy/squares/issues/1362
+squinsqu	877	lower bound	29.65665984609	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	878	lower bound	29.6746198236	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	879	lower bound	29.69272230904	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	880	lower bound	29.71090764093	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	881	lower bound	29.72891002217	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	882	lower bound	29.74690074612	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	883	lower bound	29.76487983539	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	884	lower bound	29.78284731251	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	885	lower bound	29.8	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	886	lower bound	29.81024494995	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	887	lower bound	29.82822203954	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	888	lower bound	29.84618752088	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	889	lower bound	29.8641414164	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	890	lower bound	29.8820837485	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	891	lower bound	29.9385699	cyanseek	2026-12-23	https://github.com/cyanseek/square-contraction-bounds
+squinsqu	892	optimal	30	asa.jp	2026-12-23	https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070
+squinsqu	893	optimal	30	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	894	optimal	30	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	897	optimal	30	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	898	optimal	30	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	899	optimal	30	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	901	best	30.503223384603	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	901	lower bound	30.01883195485	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	902	best	30.514078774062	Joost de Winter	2026-12-17	https://github.com/jlevy/squares/issues/1318
+squinsqu	902	lower bound	30.037530839	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	903	best	30.531702460814	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	903	lower bound	30.05574649989	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	904	best	30.550277584101	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	904	lower bound	30.07436982113	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	905	best	30.566822491284	Malyshev Danil	2026-11-13	
+squinsqu	905	lower bound	30.09298023761	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	906	best	30.59137815084	seshurajup	2026-10-23	
+squinsqu	906	lower bound	30.11157777612	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	907	best	30.598801627958	Joost de Winter	2026-12-17	https://github.com/jlevy/squares/issues/1318
+squinsqu	907	lower bound	30.12980958028	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	908	best	30.605884508462	Alex Chilton	2026-12	https://github.com/jlevy/squares/issues/1271
+squinsqu	908	lower bound	30.14835766047	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	909	best	30.636480958824	areebbb	2026-11-23	
+squinsqu	909	lower bound	30.1667475022	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	910	best	30.648209928751	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	910	lower bound	30.18527021027	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	911	best	30.661172113762	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	911	lower bound	30.20588629457	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	912	best	30.68751051632	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	912	lower bound	30.2241061758	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	913	best	30.698880674138	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	913	lower bound	30.24231397237	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	914	best	30.724353121914	prvsiyan	2026-11-20	
+squinsqu	914	lower bound	30.26050970829	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	915	best	30.733306598798	Seddik Turki	2026-12-21	https://github.com/jlevy/squares/issues/1279
+squinsqu	915	lower bound	30.27869340751	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	916	best	30.747386633912	akibshaikh07	2026-12-21	https://github.com/jlevy/squares/issues/1362
+squinsqu	916	lower bound	30.29686509387	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	917	best	30.755870657727	Venkateshwar Jambula	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	917	lower bound	30.31502479115	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	918	best	30.771766993791	areebbb	2026-11-23	
+squinsqu	918	lower bound	30.33317252305	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	919	best	30.787416779343	Kirill Tymchishin	2026-12-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	919	lower bound	30.35130831319	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	920	best	30.792516284499	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	920	lower bound	30.36943218512	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	921	best	30.809646325721	samanyu1808	2026-12-05	https://github.com/jlevy/squares/issues/1279
+squinsqu	921	lower bound	30.38770209308	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	922	best	30.821298236251	areebbb	2026-11-23	
+squinsqu	922	lower bound	30.40165778373	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	923	best	30.829085339785	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	923	lower bound	30.41620930227	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	924	best	30.841618468929	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1365
+squinsqu	924	lower bound	30.42888619728	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	925	best	30.854303993129	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1365
+squinsqu	925	lower bound	30.50039032006	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	926	best	30.863847768447	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	926	lower bound	30.46179773171	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	927	best	30.87989934303	Alessandro Daldossi	2026-12-14	https://github.com/jlevy/squares/issues/1279
+squinsqu	927	lower bound	30.47815016326	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	928	best	30.889984328906	Sargis Khachatryan	2026-12-01	
+squinsqu	928	lower bound	30.49444166017	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	929	best	30.900112027113	cosmorin	2026-12-21	https://github.com/jlevy/squares/issues/1362
+squinsqu	929	lower bound	30.51453801532	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	930	best	30.912691113075	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	930	lower bound	30.53245792779	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	931	best	30.921103197481	prvsiyan	2026-12-13	https://github.com/jlevy/squares/issues/1279
+squinsqu	931	lower bound	30.55036634234	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	932	best	30.932447667954	Joost de Winter	2026-12-22	https://github.com/jlevy/squares/issues/1371
+squinsqu	932	lower bound	30.56826328106	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	933	best	30.943757717833	prvsiyan	2026-11-20	
+squinsqu	933	lower bound	30.58614876599	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	934	best	30.957739279031	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1358
+squinsqu	934	lower bound	30.6	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	935	best	30.974308477468	seshurajup	2026-12-04	https://github.com/jlevy/squares/issues/1279
+squinsqu	935	lower bound	30.61606683937	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	936	best	30.985264202152	jazivxt	2026-12-04	https://github.com/jlevy/squares/issues/1279
+squinsqu	936	lower bound	30.63380411652	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	937	best	30.993108152723	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1278
+squinsqu	937	lower bound	30.65122554793	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	938	lower bound	30.66856622681	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	939	lower bound	30.68603453517	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	940	lower bound	30.70357463981	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	941	lower bound	30.72095599296	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	942	lower bound	30.73832685341	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	943	lower bound	30.75568724014	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	944	lower bound	30.77303717207	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	945	lower bound	30.79037666806	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	946	lower bound	30.8	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	947	lower bound	30.8168319554	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	948	lower bound	30.83418134872	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	949	lower bound	30.85152030706	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	950	lower bound	30.86884884926	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	951	lower bound	30.88616699404	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	952	lower bound	30.9424512	cyanseek	2026-12-23	https://github.com/cyanseek/square-contraction-bounds
+squinsqu	953	optimal	31	asa.jp	2026-12-23	https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070
+squinsqu	954	optimal	31	Joost de Winter	2026-12-19	https://github.com/jlevy/squares/issues/1330
+squinsqu	955	optimal	31	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1290
+squinsqu	958	optimal	31	Evan Daniel	2026-09-30	https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3
+squinsqu	959	optimal	31	Andrey Vlasenko	2026-09-04	https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md
+squinsqu	960	optimal	31	Hakan Karakuş	2026-09-29	https://arxiv.org/abs/2609.37410
+squinsqu	962	best	31.499691666846	Seddik Turki	2026-12-21	https://github.com/jlevy/squares/issues/1279
+squinsqu	962	lower bound	31.01814863967	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	963	best	31.514078774063	fhjzwh	2026-12-17	https://github.com/jlevy/squares/issues/1279
+squinsqu	963	lower bound	31.03616795353	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	964	best	31.523101154592	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	964	lower bound	31.05374394901	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	965	best	31.547506459959	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	965	lower bound	31.071700029	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	966	best	31.566352424938	prvsiyan	2026-11-20	
+squinsqu	966	lower bound	31.08964454135	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	967	best	31.590219409297	cosmorin	2026-12-20	https://github.com/jlevy/squares/issues/1362
+squinsqu	967	lower bound	31.10757750838	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	968	best	31.598801627959	cosmorin	2026-12-18	https://github.com/jlevy/squares/issues/1362
+squinsqu	968	lower bound	31.12516446108	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	969	best	31.605884508526	areebbb	2026-11-23	
+squinsqu	969	lower bound	31.14305227354	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	970	best	31.634827397836	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	970	lower bound	31.16078832932	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	971	best	31.63678931445	Evgen Dvorkin	2026-12	https://github.com/jlevy/squares/issues/1271
+squinsqu	971	lower bound	31.17865338064	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	972	best	31.651400926041	Venkateshwar Jambula	2026-12-10	https://github.com/jlevy/squares/issues/1279
+squinsqu	972	lower bound	31.19650703925	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	973	best	31.666638344132	katsudonchan	2026-12-17	https://github.com/jlevy/squares/issues/1279
+squinsqu	973	lower bound	31.2162283505	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	974	best	31.688379910497	prvsiyan	2026-12-21	https://github.com/jlevy/squares/issues/1279
+squinsqu	974	lower bound	31.23380145637	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	975	best	31.701977889029	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	975	lower bound	31.25136371864	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	976	best	31.726466718314	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	976	lower bound	31.26891515736	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	977	best	31.738310592555	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	977	lower bound	31.28645579252	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	978	best	31.748891296977	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1362
+squinsqu	978	lower bound	31.30398564404	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	979	best	31.764663410806	areebbb	2026-11-23	
+squinsqu	979	lower bound	31.32150473178	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	980	best	31.770537093939	areebbb	2026-11-23	
+squinsqu	980	lower bound	31.33901307555	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	981	best	31.781027351107	jazivxt	2026-12-20	https://github.com/jlevy/squares/issues/1362
+squinsqu	981	lower bound	31.35651069509	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	982	best	31.793106496169	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1358
+squinsqu	982	lower bound	31.37399761009	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	983	best	31.808830444647	qiuqiuh	2026-12-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	983	lower bound	31.3917185016	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	984	best	31.820734559433	Seddik Turki	2026-12-16	https://github.com/jlevy/squares/issues/1279
+squinsqu	984	lower bound	31.40444380335	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	985	best	31.834018287134	Malyshev Danil	2026-11-29	
+squinsqu	985	lower bound	31.41858211536	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	986	best	31.841110341743	prvsiyan	2026-12-22	https://github.com/jlevy/squares/issues/1369
+squinsqu	986	lower bound	31.43131299873	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	987	best	31.854732232984	akibshaikh07	2026-12-21	https://github.com/jlevy/squares/issues/1362
+squinsqu	987	lower bound	31.50037792894	Hakan Karakuş	2026-12-12	https://github.com/jlevy/squares/issues/1228
+squinsqu	988	best	31.864363315461	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	988	lower bound	31.46299583482	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	989	best	31.874982822594	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	989	lower bound	31.47883650474	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	990	best	31.889072105502	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	990	lower bound	31.49461642012	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	991	best	31.898513741954	Sargis Khachatryan	2026-12-14	https://github.com/jlevy/squares/issues/1279
+squinsqu	991	lower bound	31.51403484289	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	992	best	31.909484837946	Alessandro Daldossi	2026-12-19	https://github.com/jlevy/squares/issues/1279
+squinsqu	992	lower bound	31.53133521704	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	993	best	31.919167479864	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1358
+squinsqu	993	lower bound	31.54862524437	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	994	best	31.928349513811	prvsiyan	2026-11-20	
+squinsqu	994	lower bound	31.56590494343	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	995	best	31.941945628052	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	995	lower bound	31.5831743327	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	996	best	31.953322993505	prvsiyan	2026-11-20	
+squinsqu	996	lower bound	31.6	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	997	best	31.963122429989	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	997	lower bound	31.61220153415	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	998	best	31.982624817156	goodpjw2008	2026-12	https://github.com/jlevy/squares/issues/1279
+squinsqu	998	lower bound	31.62932389667	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	999	best	31.992688923495	Joost de Winter	2026-12-23	https://github.com/jlevy/squares/issues/1395
+squinsqu	999	lower bound	31.64606217319	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form
+squinsqu	1000	best	31.996790888867	Joost de Winter	2026-12-16	https://github.com/jlevy/squares/issues/1278
+squinsqu	1000	lower bound	31.66291718299	Hiroaki Hosono	2026-10-13	https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form

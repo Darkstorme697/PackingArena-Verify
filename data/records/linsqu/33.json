@@ -9,15 +9,6 @@
     "value": "10",
     "published": "10",
     "trivial": true,
-    "proved": {
-      "name": "Ben Greff",
-      "date": "2026-10-15",
-      "sources": [
-        {"name": "GitHub", "url": "https://github.com/bengreff/s95-certificate/tree/dd7297d06adc664268c65005369b895e4ded7547"},
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/96.html", "license": "CC BY 4.0", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "l-tromino", "container": "square", "n": 32}
-    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
     ],
@@ -61,6 +52,18 @@
         {"x": "1", "y": "9"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Andrey Vlasenko",
+      "date": "2026-09-04",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/98.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 98},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ]
     }
   },
   "credits": {

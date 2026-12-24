@@ -9,15 +9,6 @@
     "value": "9",
     "published": "9",
     "trivial": true,
-    "proved": {
-      "name": "Ben Greff",
-      "date": "2026-10-14",
-      "sources": [
-        {"name": "GitHub", "url": "https://github.com/bengreff/s76-certificate/tree/1cb924fa2fb7e8e30d8ddeb9b5e0dfcfae4f9f1f"},
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/76.html", "license": "CC BY 4.0", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "domino", "container": "square", "n": 38}
-    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
     ],
@@ -67,7 +58,19 @@
       ],
       "credit": {"name": "Yanis Gomes"}
     },
-    "note": "39 dominoes are 78 unit squares."
+    "note": "39 dominoes are 78 unit squares.",
+    "proved": {
+      "name": "Evan Daniel",
+      "date": "2026-09-30",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/78.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 78},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

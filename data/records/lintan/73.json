@@ -1,0 +1,113 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "tan",
+    "n": 73
+  },
+  "best": {
+    "value": "22",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "22",
+      "placements": [
+        {"x": "1", "y": "1"},
+        {"x": "1", "y": "3", "quarter": 3},
+        {"x": "1", "y": "5", "quarter": 3},
+        {"x": "1", "y": "7"},
+        {"x": "1", "y": "9", "quarter": 3},
+        {"x": "1", "y": "11"},
+        {"x": "1", "y": "13"},
+        {"x": "1", "y": "15", "quarter": 3},
+        {"x": "1", "y": "17", "quarter": 1},
+        {"x": "1", "y": "18", "quarter": 3},
+        {"x": "1", "y": "20"},
+        {"x": "2", "y": "2"},
+        {"x": "2", "y": "4", "quarter": 2},
+        {"x": "2", "y": "8"},
+        {"x": "2", "y": "12", "quarter": 1},
+        {"x": "2", "y": "14", "quarter": 3},
+        {"x": "3", "y": "1", "quarter": 1},
+        {"x": "3", "y": "3", "quarter": 1},
+        {"x": "3", "y": "6"},
+        {"x": "3", "y": "9"},
+        {"x": "3", "y": "11", "quarter": 1},
+        {"x": "3", "y": "14", "quarter": 1},
+        {"x": "3", "y": "16", "quarter": 3},
+        {"x": "3", "y": "18"},
+        {"x": "4", "y": "4", "quarter": 2},
+        {"x": "4", "y": "7", "quarter": 3},
+        {"x": "4", "y": "10", "quarter": 1},
+        {"x": "4", "y": "13", "quarter": 1},
+        {"x": "4", "y": "16", "quarter": 1},
+        {"x": "5", "y": "1"},
+        {"x": "5", "y": "3", "quarter": 1},
+        {"x": "5", "y": "6", "quarter": 3},
+        {"x": "5", "y": "9", "quarter": 1},
+        {"x": "5", "y": "12", "quarter": 1},
+        {"x": "5", "y": "15", "quarter": 1},
+        {"x": "6", "y": "2", "quarter": 1},
+        {"x": "6", "y": "5", "quarter": 3},
+        {"x": "6", "y": "8", "quarter": 1},
+        {"x": "6", "y": "11", "quarter": 1},
+        {"x": "6", "y": "14", "quarter": 1},
+        {"x": "7", "y": "1", "quarter": 1},
+        {"x": "7", "y": "4", "quarter": 3},
+        {"x": "7", "y": "7", "quarter": 1},
+        {"x": "7", "y": "10", "quarter": 1},
+        {"x": "7", "y": "13", "quarter": 1},
+        {"x": "8", "y": "3", "quarter": 3},
+        {"x": "8", "y": "6", "quarter": 1},
+        {"x": "8", "y": "9", "quarter": 1},
+        {"x": "8", "y": "12", "quarter": 1},
+        {"x": "9", "y": "1"},
+        {"x": "9", "y": "2", "quarter": 2},
+        {"x": "9", "y": "5", "quarter": 1},
+        {"x": "9", "y": "8", "quarter": 1},
+        {"x": "9", "y": "11", "quarter": 1},
+        {"x": "10", "y": "4", "quarter": 1},
+        {"x": "10", "y": "7", "quarter": 1},
+        {"x": "10", "y": "10", "quarter": 1},
+        {"x": "11", "y": "1"},
+        {"x": "11", "y": "3", "quarter": 1},
+        {"x": "11", "y": "6", "quarter": 1},
+        {"x": "11", "y": "9", "quarter": 1},
+        {"x": "12", "y": "2", "quarter": 1},
+        {"x": "12", "y": "5", "quarter": 1},
+        {"x": "12", "y": "8", "quarter": 1},
+        {"x": "13", "y": "1", "quarter": 1},
+        {"x": "13", "y": "4", "quarter": 1},
+        {"x": "13", "y": "7", "quarter": 1},
+        {"x": "14", "y": "3", "quarter": 1},
+        {"x": "14", "y": "6", "quarter": 1},
+        {"x": "15", "y": "1"},
+        {"x": "15", "y": "5", "quarter": 1},
+        {"x": "16", "y": "2", "quarter": 3},
+        {"x": "16", "y": "4", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Evan Daniel",
+      "date": "2026-09-30",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/438.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 438},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3},
+        {"piece": "tan", "container": "square", "n": 2}
+      ],
+      "value": "21"
+    }
+  }
+}

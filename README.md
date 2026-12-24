@@ -64,8 +64,9 @@ in a domino: `tools/add_deposit.py` gives it to all the records that it says som
 Twelve shapes, each as a piece and as a container, so 144 families: circle,
 equilateral triangle, square, regular pentagon, hexagon, heptagon and octagon, tan (right
 isosceles triangle), domino (1 × 2 rectangle), L-tromino, T-tetromino (the letter T, four unit
-squares) and cross (five). The site covers n = 1 to 1000; the first
-records go as far as the sources do.
+squares) and cross (five). The site covers n = 1 to 1000. Beyond the cases of the sources, a case has a
+record when a proof about another case says something of it (`FORMAT.md` § 4), or when the pieces fill
+the container.
 
 ## Sources and credit
 
@@ -81,9 +82,10 @@ records go as far as the sources do.
   and I. Pólik, online since 2026-04-16; for one value, [Math Magic](https://erich-friedman.github.io/mathmagic/).
 * The credit goes to the person who first published the value, on whatever site; then to
   whoever publishes a smaller one, by however little.
-* For squares in a square, recent proofs and the best lower bounds from
+* For squares in a square, the packings of n = 51 to 1000, recent proofs and the best lower bounds from
   [The Squares Project](https://squaremath.org) (Joshua Levy,
-  [repository](https://github.com/jlevy/squares)), whose records are under CC BY 4.0.
+  [repository](https://github.com/jlevy/squares)), whose records are under CC BY 4.0, read on
+  2026-12-24 (`sources/squaremath`): many of these packings improve every day.
   Only what it lists as verified is taken. n dominoes are 2n unit squares, and n
   L-trominoes 3n: the same proofs settle some of these cases, whose records say so.
 * Certificates from [MinMax Arena](https://minmaxarena.com), published under

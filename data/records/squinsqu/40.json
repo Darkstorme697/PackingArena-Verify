@@ -14,7 +14,60 @@
     },
     "sources": [
       {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "4+2*sqrt(2)",
+      "placements": [
+        {"x": "1/2", "y": "7/2+2*sqrt(2)"},
+        {"x": "3/2", "y": "7/2+2*sqrt(2)"},
+        {"x": "5/2", "y": "7/2+2*sqrt(2)"},
+        {"x": "1/2", "y": "5/2+2*sqrt(2)"},
+        {"x": "3/2", "y": "5/2+2*sqrt(2)"},
+        {"x": "1/2", "y": "3/2+2*sqrt(2)"},
+        {"x": "7/2+2*sqrt(2)", "y": "7/2+2*sqrt(2)"},
+        {"x": "5/2+2*sqrt(2)", "y": "7/2+2*sqrt(2)"},
+        {"x": "3/2+2*sqrt(2)", "y": "7/2+2*sqrt(2)"},
+        {"x": "7/2+2*sqrt(2)", "y": "5/2+2*sqrt(2)"},
+        {"x": "5/2+2*sqrt(2)", "y": "5/2+2*sqrt(2)"},
+        {"x": "7/2+2*sqrt(2)", "y": "3/2+2*sqrt(2)"},
+        {"x": "7/2+2*sqrt(2)", "y": "1/2"},
+        {"x": "5/2+2*sqrt(2)", "y": "1/2"},
+        {"x": "3/2+2*sqrt(2)", "y": "1/2"},
+        {"x": "7/2+2*sqrt(2)", "y": "3/2"},
+        {"x": "5/2+2*sqrt(2)", "y": "3/2"},
+        {"x": "7/2+2*sqrt(2)", "y": "5/2"},
+        {"x": "1/2", "y": "1/2"},
+        {"x": "3/2", "y": "1/2"},
+        {"x": "5/2", "y": "1/2"},
+        {"x": "1/2", "y": "3/2"},
+        {"x": "3/2", "y": "3/2"},
+        {"x": "1/2", "y": "5/2"},
+        {"x": "2+sqrt(2)", "y": "2+5*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "2+sqrt(2)/2", "y": "2+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "2", "y": "2+3*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "2-sqrt(2)/2", "y": "2+sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "2+3*sqrt(2)/2", "y": "2+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "2+sqrt(2)", "y": "2+3*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "2+sqrt(2)/2", "y": "2+sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "2", "y": "2+sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "2+2*sqrt(2)", "y": "2+3*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "2+3*sqrt(2)/2", "y": "2+sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "2+sqrt(2)", "y": "2+sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "2+sqrt(2)/2", "y": "2", "turn": "-1+sqrt(2)"},
+        {"x": "2+5*sqrt(2)/2", "y": "2+sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "2+2*sqrt(2)", "y": "2+sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "2+3*sqrt(2)/2", "y": "2", "turn": "-1+sqrt(2)"},
+        {"x": "2+sqrt(2)", "y": "2-sqrt(2)/2", "turn": "-1+sqrt(2)"}
+      ],
+      "credit": {
+        "name": "The Squares Project",
+        "sources": [
+          {"name": "The Squares Project", "url": "https://squaremath.org/cases/40.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+        ]
+      },
+      "note": "Exact form of the coordinates of the source, computed by Packing Arena."
+    }
   },
   "credits": {
     "first_lean_proof": null,

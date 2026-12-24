@@ -1,0 +1,83 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "tan",
+    "n": 42
+  },
+  "best": {
+    "value": "14*sqrt(2)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "14*sqrt(2)",
+      "placements": [
+        {"x": "17*sqrt(2)/2", "y": "5*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "21*sqrt(2)/2", "y": "3*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "25*sqrt(2)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "7*sqrt(2)", "y": "11*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "9*sqrt(2)", "y": "7*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "11*sqrt(2)", "y": "3*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "7*sqrt(2)", "y": "9*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "17*sqrt(2)/2", "y": "3*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "21*sqrt(2)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "11*sqrt(2)/2", "y": "5*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "9*sqrt(2)", "y": "3*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "13*sqrt(2)/2", "y": "3*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "7*sqrt(2)", "y": "5*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "17*sqrt(2)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "5*sqrt(2)", "y": "7*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "5*sqrt(2)", "y": "5*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "13*sqrt(2)/2", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "7*sqrt(2)/2", "y": "3*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "11*sqrt(2)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "3*sqrt(2)", "y": "3*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "7*sqrt(2)/2", "y": "sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "3*sqrt(2)/2", "y": "sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "5*sqrt(2)", "y": "11*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "3*sqrt(2)", "y": "7*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)", "y": "3*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "11*sqrt(2)/2", "y": "7*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "7*sqrt(2)/2", "y": "5*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "3*sqrt(2)/2", "y": "3*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "9*sqrt(2)/2", "y": "7*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "3*sqrt(2)", "y": "11*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)", "y": "7*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "5*sqrt(2)", "y": "17*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "3*sqrt(2)/2", "y": "5*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "3*sqrt(2)", "y": "15*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "5*sqrt(2)/2", "y": "7*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "sqrt(2)", "y": "11*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "7*sqrt(2)/2", "y": "9*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "5*sqrt(2)/2", "y": "9*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "sqrt(2)", "y": "15*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "3*sqrt(2)", "y": "21*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "sqrt(2)", "y": "17*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "3*sqrt(2)/2", "y": "11*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "2 tans in a tan, with 22 T's in each."
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/336.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 336},
+      "through": [
+        {"piece": "square", "container": "t-tetromino", "n": 4},
+        {"piece": "tan", "container": "square", "n": 2}
+      ],
+      "value": "18.498"
+    }
+  }
+}

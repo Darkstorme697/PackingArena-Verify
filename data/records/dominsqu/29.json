@@ -52,6 +52,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/58.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 58},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "7.98035"
+    }
   }
 }

@@ -1,0 +1,118 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "tan",
+    "n": 71
+  },
+  "best": {
+    "value": "19+2*sqrt(2)",
+    "found": {
+      "name": "Maurizio Morandi",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintan/", "accessed": "2026-12-22"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "19+2*sqrt(2)",
+      "placements": [
+        {"x": "19/2+818219483*sqrt(2)/1000000000", "y": "19/2-181780517*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "19/2-5217264423*sqrt(2)/1000000000", "y": "19/2-6217364423*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "19/2-3681980521*sqrt(2)/1000000000", "y": "19/2-4681980521*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "19/2-681790517*sqrt(2)/1000000000", "y": "19/2-1681790517*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "19/2-2681905517*sqrt(2)/1000000000", "y": "19/2-3681905517*sqrt(2)/1000000000", "turn": "1-sqrt(2)"},
+        {"x": "19/2+318214483*sqrt(2)/1000000000", "y": "19/2-681785517*sqrt(2)/1000000000", "turn": "1-sqrt(2)"},
+        {"x": "19/2-8364361043*sqrt(2)/2000000000", "y": "19/2-10364361043*sqrt(2)/2000000000", "turn": "-1+sqrt(2)"},
+        {"x": "19/2-1181795517*sqrt(2)/1000000000", "y": "19/2-2181795517*sqrt(2)/1000000000", "turn": "-1+sqrt(2)"},
+        {"x": "19/2-2181900517*sqrt(2)/1000000000", "y": "19/2-3181900517*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "10+2*sqrt(2)", "y": "1", "quarter": 3},
+        {"x": "13+2*sqrt(2)", "y": "2", "quarter": 3},
+        {"x": "12+2*sqrt(2)", "y": "3", "quarter": 3},
+        {"x": "7+2*sqrt(2)", "y": "3", "quarter": 3},
+        {"x": "6+2*sqrt(2)", "y": "4", "quarter": 3},
+        {"x": "11+2*sqrt(2)", "y": "5", "quarter": 3},
+        {"x": "17+2*sqrt(2)", "y": "1"},
+        {"x": "15+2*sqrt(2)", "y": "1"},
+        {"x": "8+2*sqrt(2)", "y": "1"},
+        {"x": "4+2*sqrt(2)", "y": "1"},
+        {"x": "14+2*sqrt(2)", "y": "4"},
+        {"x": "11+2*sqrt(2)", "y": "7"},
+        {"x": "13+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "11+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "6+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "2+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "5+2*sqrt(2)", "y": "2", "quarter": 1},
+        {"x": "10+2*sqrt(2)", "y": "3", "quarter": 1},
+        {"x": "4+2*sqrt(2)", "y": "3", "quarter": 1},
+        {"x": "9+2*sqrt(2)", "y": "4", "quarter": 1},
+        {"x": "12+2*sqrt(2)", "y": "5", "quarter": 1},
+        {"x": "8+2*sqrt(2)", "y": "5", "quarter": 1},
+        {"x": "7+2*sqrt(2)", "y": "6", "quarter": 1},
+        {"x": "9+2*sqrt(2)", "y": "8", "quarter": 1},
+        {"x": "15+2*sqrt(2)", "y": "2", "quarter": 2},
+        {"x": "8+2*sqrt(2)", "y": "2", "quarter": 2},
+        {"x": "9+2*sqrt(2)", "y": "6", "quarter": 2},
+        {"x": "19/2-181780517*sqrt(2)/1000000000", "y": "19/2+1181780517*sqrt(2)/1000000000", "turn": "-1+sqrt(2)"},
+        {"x": "19/2-6217364423*sqrt(2)/1000000000", "y": "19/2+7217264423*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "19/2-4681980521*sqrt(2)/1000000000", "y": "19/2+5681980521*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "19/2-1681790517*sqrt(2)/1000000000", "y": "19/2+2681790517*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "19/2-3681905517*sqrt(2)/1000000000", "y": "19/2+4681905517*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "19/2-681785517*sqrt(2)/1000000000", "y": "19/2+1681785517*sqrt(2)/1000000000", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "19/2-10364361043*sqrt(2)/2000000000", "y": "19/2+12364361043*sqrt(2)/2000000000", "turn": "1-sqrt(2)"},
+        {"x": "19/2-2181795517*sqrt(2)/1000000000", "y": "19/2+3181795517*sqrt(2)/1000000000", "turn": "1-sqrt(2)"},
+        {"x": "19/2-3181900517*sqrt(2)/1000000000", "y": "19/2+4181900517*sqrt(2)/1000000000", "turn": "-1+sqrt(2)"},
+        {"x": "1", "y": "9", "quarter": 2},
+        {"x": "2", "y": "6", "quarter": 2},
+        {"x": "3", "y": "7", "quarter": 2},
+        {"x": "3", "y": "12", "quarter": 2},
+        {"x": "4", "y": "13", "quarter": 2},
+        {"x": "5", "y": "8", "quarter": 2},
+        {"x": "1", "y": "2", "quarter": 3},
+        {"x": "1", "y": "4", "quarter": 3},
+        {"x": "1", "y": "11", "quarter": 3},
+        {"x": "1", "y": "15", "quarter": 3},
+        {"x": "4", "y": "5", "quarter": 3},
+        {"x": "7", "y": "8", "quarter": 3},
+        {"x": "1", "y": "6"},
+        {"x": "1", "y": "8"},
+        {"x": "1", "y": "13"},
+        {"x": "1", "y": "17"},
+        {"x": "2", "y": "14"},
+        {"x": "3", "y": "9"},
+        {"x": "3", "y": "15"},
+        {"x": "4", "y": "10"},
+        {"x": "5", "y": "7"},
+        {"x": "5", "y": "11"},
+        {"x": "6", "y": "12"},
+        {"x": "8", "y": "10"},
+        {"x": "2", "y": "4", "quarter": 1},
+        {"x": "2", "y": "11", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "2 tans in a tan, with 36 L's in each."
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/426.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 426},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3},
+        {"piece": "tan", "container": "square", "n": 2}
+      ],
+      "value": "20.7903"
+    }
+  }
+}

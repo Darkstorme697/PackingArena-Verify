@@ -194,7 +194,8 @@ def families():
 def record_value(family_id, n):
     """The value of a record of data/, or None."""
     path = ROOT / "data" / "records" / family_id / ("%d.json" % n)
-    return json.loads(path.read_text(encoding="utf-8"))["best"]["value"] if path.is_file() else None
+    record = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    return record["best"]["value"] if "best" in record else None
 
 
 def main(argv=None):

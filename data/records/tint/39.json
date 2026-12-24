@@ -1,0 +1,79 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "t-tetromino",
+    "n": 39
+  },
+  "best": {
+    "value": "20/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "20/3",
+      "placements": [
+        {"x": "-19/2", "y": "-1/6", "quarter": 1},
+        {"x": "-17/2", "y": "-13/6", "quarter": 2},
+        {"x": "-15/2", "y": "5/6"},
+        {"x": "-13/2", "y": "-7/6", "quarter": 3},
+        {"x": "-11/2", "y": "-1/6", "quarter": 1},
+        {"x": "-9/2", "y": "-13/6", "quarter": 2},
+        {"x": "-7/2", "y": "5/6"},
+        {"x": "-5/2", "y": "-7/6", "quarter": 3},
+        {"x": "-3/2", "y": "-1/6", "quarter": 1},
+        {"x": "-1/2", "y": "-13/6", "quarter": 2},
+        {"x": "1/2", "y": "5/6"},
+        {"x": "3/2", "y": "-7/6", "quarter": 3},
+        {"x": "5/2", "y": "-1/6", "quarter": 1},
+        {"x": "7/2", "y": "-13/6", "quarter": 2},
+        {"x": "9/2", "y": "5/6"},
+        {"x": "11/2", "y": "-7/6", "quarter": 3},
+        {"x": "13/2", "y": "-1/6", "quarter": 1},
+        {"x": "15/2", "y": "-13/6", "quarter": 2},
+        {"x": "17/2", "y": "5/6"},
+        {"x": "19/2", "y": "-7/6", "quarter": 3},
+        {"x": "-17/2", "y": "17/6"},
+        {"x": "-13/2", "y": "11/6", "quarter": 2},
+        {"x": "-7/2", "y": "17/6"},
+        {"x": "-3/2", "y": "11/6", "quarter": 2},
+        {"x": "1/2", "y": "17/6"},
+        {"x": "5/2", "y": "11/6", "quarter": 2},
+        {"x": "9/2", "y": "17/6"},
+        {"x": "13/2", "y": "11/6", "quarter": 2},
+        {"x": "17/2", "y": "17/6"},
+        {"x": "-17/6", "y": "-15/2", "quarter": 1},
+        {"x": "-11/6", "y": "-19/2", "quarter": 2},
+        {"x": "-5/6", "y": "-13/2"},
+        {"x": "1/6", "y": "-17/2", "quarter": 3},
+        {"x": "-17/6", "y": "-9/2", "quarter": 1},
+        {"x": "-5/6", "y": "-11/2", "quarter": 2},
+        {"x": "1/6", "y": "-7/2"},
+        {"x": "7/6", "y": "-13/2", "quarter": 1},
+        {"x": "13/6", "y": "-17/2", "quarter": 3},
+        {"x": "13/6", "y": "-9/2", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Andrey Vlasenko",
+      "date": "2026-09-04",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/623.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 623},
+      "through": [
+        {"piece": "square", "container": "t-tetromino", "n": 4},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "6.25"
+    }
+  }
+}

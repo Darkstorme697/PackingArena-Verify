@@ -21,7 +21,7 @@ import certify  # noqa: E402
 import check_certificates  # noqa: E402
 from certified import PROOF, SOURCE, bundle_of, claim_of, contribution  # noqa: E402
 from packing_verify import certificates, lean  # noqa: E402
-from packing_verify.__main__ import check_file  # noqa: E402
+from packing_verify.files import check_file  # noqa: E402
 from packing_verify.deposits import check_contribution  # noqa: E402
 from packing_verify.records import dumps  # noqa: E402
 
@@ -123,11 +123,11 @@ class Merging(unittest.TestCase):
         said = io.StringIO()
         with redirect_stdout(said):
             code = add_deposit.main([str(deposit), "--data", str(self.data)])
-        self.assertEqual(check_file(str(path))[0].errors, [])
+        self.assertEqual(check_file(str(path)).errors, [])
         new = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual({p.name for p in self.data.glob("certificates/*-%d-*.json" % claim["case"]["n"])},
                          {certificates.file_name(new["case"], kind, c["lean"]["sha256"]) for _w, c, kind, _v in certificates.lean_credits(new)})
-        self.assertTrue(all(check_file(str(p))[0].ok for p in self.data.glob("certificates/*.json")))
+        self.assertTrue(all(check_file(str(p)).ok for p in self.data.glob("certificates/*.json")))
         return code, said.getvalue(), new
 
     def test_the_shortest_proof_that_passes_is_the_best(self):
@@ -200,7 +200,7 @@ class Merging(unittest.TestCase):
         self.assertEqual(self.add(claim_of(n=26, kind="lower_bound", value="5.6", owner="eve"))[0], 1)
         self.assertEqual(len(list(self.data.glob("certificates/*.json"))), 3)
         for n in (5, 10, 26):
-            self.assertEqual(check_file(str(self.data / "records/squinsqu" / ("%d.json" % n)))[0].errors, [])
+            self.assertEqual(check_file(str(self.data / "records/squinsqu" / ("%d.json" % n))).errors, [])
 
     def test_a_proof_sent_again_from_elsewhere_changes_nothing(self):
         claim = claim_of()
@@ -226,11 +226,11 @@ class Merging(unittest.TestCase):
         path, (kept,) = self.data / "records/squinsqu/5.json", self.data.glob("certificates/*.json")
         text = path.read_text(encoding="utf-8")
         path.write_text(text.replace('"bytes": %d' % (len(PROOF) - 1), '"bytes": 1'), encoding="utf-8")
-        self.assertIn("is about something else", check_file(str(path))[0].errors[0])
+        self.assertIn("is about something else", check_file(str(path)).errors[0])
         path.write_text(text, encoding="utf-8")
         moved = kept.rename(kept.with_name("0" * 64 + ".json"))
-        self.assertIn("there is no certificate", check_file(str(path))[0].errors[0])
-        self.assertIn("file name should be squinsqu-5-optimal-", check_file(str(moved))[0].errors[0])
+        self.assertIn("there is no certificate", check_file(str(path)).errors[0])
+        self.assertIn("file name should be squinsqu-5-optimal-", check_file(str(moved)).errors[0])
 
 
 class Certify(unittest.TestCase):

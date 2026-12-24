@@ -33,23 +33,23 @@
         {"x": "5/2", "y": "5/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Joost de Winter",
+      "date": "2026-12-22",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/30.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1368"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 30},
+      "through": [
+        {"piece": "tan", "container": "square", "n": 2}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Joost de Winter",
-      "date": "2026-12-19",
-      "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/30.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19"}
-      ],
-      "from": {"piece": "square", "container": "square", "n": 30},
-      "through": [
-        {"piece": "tan", "container": "square", "n": 2}
-      ],
-      "value": "21011063/3564000"
-    }
+    "lower_bound": null
   }
 }

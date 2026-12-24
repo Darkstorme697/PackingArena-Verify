@@ -10,10 +10,15 @@
     "published": "9",
     "trivial": true,
     "proved": {
-      "name": "59.27%",
-      "date": "2026-12-06",
+      "name": "Evan Daniel",
+      "date": "2026-09-30",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/ells-in-square-unit-square-bounds", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/78.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/k2m3"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 78},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
       ]
     },
     "sources": [
@@ -56,7 +61,13 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "59.27%",
+      "date": "2026-12-06",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/ells-in-square-unit-square-bounds", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ]
+    },
     "lower_bound": null
   }
 }

@@ -32,6 +32,19 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/645.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1228"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 645},
+      "through": [
+        {"piece": "l-tromino", "container": "square", "n": 27},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "2.833385205933"
+    }
   }
 }

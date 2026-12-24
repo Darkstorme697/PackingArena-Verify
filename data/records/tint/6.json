@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "t-tetromino",
+    "n": 6
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Ben Greff",
+      "date": "2026-10-15",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/95.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/bengreff/s95-certificate"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 95},
+      "through": [
+        {"piece": "square", "container": "t-tetromino", "n": 4},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "2.5"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "cross",
+    "container": "domino",
+    "n": 57
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/570.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1290"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 570},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "cross", "n": 5}
+      ],
+      "value": "12"
+    }
+  }
+}

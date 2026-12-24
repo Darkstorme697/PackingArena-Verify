@@ -1,0 +1,95 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "square",
+    "n": 51
+  },
+  "best": {
+    "value": "16/3+5*sqrt(2)/3",
+    "found": {
+      "name": "Ryan Xu",
+      "date": "2026-10-08"
+    },
+    "sources": [
+      {"name": "The Squares Project", "url": "https://squaremath.org/cases/51.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "16/3+5*sqrt(2)/3",
+      "placements": [
+        {"x": "29/6+5*sqrt(2)/3", "y": "29/6+5*sqrt(2)/3"},
+        {"x": "23/6+5*sqrt(2)/3", "y": "29/6+5*sqrt(2)/3"},
+        {"x": "7/2", "y": "29/6+5*sqrt(2)/3"},
+        {"x": "5/2", "y": "29/6+5*sqrt(2)/3"},
+        {"x": "3/2", "y": "29/6+5*sqrt(2)/3"},
+        {"x": "1/2", "y": "29/6+5*sqrt(2)/3"},
+        {"x": "2489/500", "y": "349/50", "turn": "-1+sqrt(2)"},
+        {"x": "1069/250", "y": "3457/750+7*sqrt(2)/6", "turn": "-1+sqrt(2)"},
+        {"x": "29/6+5*sqrt(2)/3", "y": "23/6+5*sqrt(2)/3"},
+        {"x": "5/2", "y": "23/6+5*sqrt(2)/3"},
+        {"x": "3/2", "y": "23/6+5*sqrt(2)/3"},
+        {"x": "1/2", "y": "23/6+5*sqrt(2)/3"},
+        {"x": "11/3+4*sqrt(2)/3", "y": "4+3*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "713/200", "y": "2339/600+7*sqrt(2)/6", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "1363/600+17*sqrt(2)/6", "y": "1079/200", "turn": "-1+sqrt(2)"},
+        {"x": "11/3+5*sqrt(2)/6", "y": "4+sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "3/2", "y": "17/6+5*sqrt(2)/3"},
+        {"x": "1/2", "y": "17/6+5*sqrt(2)/3"},
+        {"x": "567/200", "y": "971/200", "turn": "-1+sqrt(2)"},
+        {"x": "11/3+4*sqrt(2)/3", "y": "4+sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "11/3+sqrt(2)/3", "y": "4+sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "3587/500", "y": "567/125"},
+        {"x": "1/2", "y": "11/6+5*sqrt(2)/3"},
+        {"x": "1071/500", "y": "3713/1500+7*sqrt(2)/6", "turn": "-1+sqrt(2)"},
+        {"x": "4/3+7*sqrt(2)/6", "y": "5/3+4*sqrt(2)/3", "turn": "-1+sqrt(2)"},
+        {"x": "29/6+5*sqrt(2)/3", "y": "1763/500"},
+        {"x": "23/6+5*sqrt(2)/3", "y": "1763/500"},
+        {"x": "17/6+5*sqrt(2)/3", "y": "7/2"},
+        {"x": "11/6+5*sqrt(2)/3", "y": "7/2"},
+        {"x": "1431/1000", "y": "5293/3000+7*sqrt(2)/6", "turn": "-1+sqrt(2)"},
+        {"x": "4/3+2*sqrt(2)/3", "y": "5/3+5*sqrt(2)/6", "turn": "-1+sqrt(2)"},
+        {"x": "711/1000", "y": "339/125", "turn": "-1+sqrt(2)"},
+        {"x": "29/6+5*sqrt(2)/3", "y": "503/200"},
+        {"x": "23/6+5*sqrt(2)/3", "y": "1257/500"},
+        {"x": "17/6+5*sqrt(2)/3", "y": "5/2"},
+        {"x": "11/6+5*sqrt(2)/3", "y": "5/2"},
+        {"x": "4/3+7*sqrt(2)/6", "y": "5/3+sqrt(2)/3", "turn": "-1+sqrt(2)"},
+        {"x": "873/1000+sqrt(2)/2", "y": "2127/1000", "turn": "-1+sqrt(2)"},
+        {"x": "7187/1000", "y": "1507/1000"},
+        {"x": "6179/1000", "y": "3/2"},
+        {"x": "517/100", "y": "3/2"},
+        {"x": "4161/1000", "y": "3/2"},
+        {"x": "1/2", "y": "3/2"},
+        {"x": "1591/1000+sqrt(2)/2", "y": "1409/1000", "turn": "-1+sqrt(2)"},
+        {"x": "7187/1000", "y": "63/125"},
+        {"x": "6179/1000", "y": "1/2"},
+        {"x": "5171/1000", "y": "1/2"},
+        {"x": "4161/1000", "y": "1/2"},
+        {"x": "3153/1000", "y": "259/500"},
+        {"x": "3/2", "y": "1/2"},
+        {"x": "1/2", "y": "1/2"}
+      ],
+      "credit": {
+        "name": "The Squares Project",
+        "sources": [
+          {"name": "The Squares Project", "url": "https://squaremath.org/cases/51.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+        ]
+      },
+      "note": "Exact form of the coordinates of the source, computed by Packing Arena."
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/51.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "value": "7.52864017908"
+    }
+  }
+}

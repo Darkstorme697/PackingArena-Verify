@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "cross",
+    "container": "domino",
+    "n": 9
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/90.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 90},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "cross", "n": 5}
+      ],
+      "value": "4.90472402"
+    }
+  }
+}

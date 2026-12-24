@@ -1,0 +1,122 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "square",
+    "n": 76
+  },
+  "best": {
+    "value": "13+2*sqrt(2)",
+    "found": {
+      "name": "Maurizio Morandi",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintan/", "accessed": "2026-12-22"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "13+2*sqrt(2)",
+      "placements": [
+        {"x": "8", "y": "4"},
+        {"x": "7", "y": "3"},
+        {"x": "6", "y": "5"},
+        {"x": "3", "y": "9"},
+        {"x": "3", "y": "1"},
+        {"x": "1", "y": "11"},
+        {"x": "1", "y": "8"},
+        {"x": "1", "y": "4"},
+        {"x": "1", "y": "1"},
+        {"x": "10", "y": "1", "quarter": 1},
+        {"x": "8", "y": "1", "quarter": 1},
+        {"x": "5", "y": "1", "quarter": 1},
+        {"x": "4", "y": "7", "quarter": 1},
+        {"x": "4", "y": "2", "quarter": 1},
+        {"x": "3", "y": "3", "quarter": 1},
+        {"x": "9", "y": "2", "quarter": 2},
+        {"x": "6.000300011", "y": "600001/100000", "quarter": 2},
+        {"x": "5", "y": "3", "quarter": 2},
+        {"x": "4", "y": "5", "quarter": 2},
+        {"x": "1", "y": "9", "quarter": 2},
+        {"x": "1", "y": "2", "quarter": 2},
+        {"x": "7", "y": "1", "quarter": 3},
+        {"x": "3", "y": "7", "quarter": 3},
+        {"x": "3", "y": "4", "quarter": 3},
+        {"x": "2", "y": "5", "quarter": 3},
+        {"x": "1", "y": "6", "quarter": 3},
+        {"x": "2719638753/250000000+sqrt(2)", "y": "2.121444988", "turn": "-1+sqrt(2)"},
+        {"x": "4378610263/500000000+sqrt(2)", "y": "4.242779474", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "254286029/25000000+sqrt(2)", "y": "2.82855884", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "13.706881634", "y": "0.707116781", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "6586173/3906250+sqrt(2)", "y": "11.313939712", "turn": "-1+sqrt(2)"},
+        {"x": "0.978684721", "y": "13.435128835", "turn": "-0.4142002365", "quarter": 2},
+        {"x": "1903722387/500000000+sqrt(2)", "y": "9.192555226", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "165897151/25000000+sqrt(2)", "y": "6.36411396", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "244736609/250000000+sqrt(2)", "y": "12.021053564", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "6.564671157", "y": "7.707126781", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "3100280921/1000000000+sqrt(2)", "y": "9.899719079", "turn": "1-sqrt(2)"},
+        {"x": "4025053337/500000000+sqrt(2)", "y": "4.949893326", "turn": "1-sqrt(2)"},
+        {"x": "5+2*sqrt(2)", "y": "9+2*sqrt(2)", "quarter": 2},
+        {"x": "6+2*sqrt(2)", "y": "10+2*sqrt(2)", "quarter": 2},
+        {"x": "7+2*sqrt(2)", "y": "8+2*sqrt(2)", "quarter": 2},
+        {"x": "10+2*sqrt(2)", "y": "4+2*sqrt(2)", "quarter": 2},
+        {"x": "10+2*sqrt(2)", "y": "12+2*sqrt(2)", "quarter": 2},
+        {"x": "12+2*sqrt(2)", "y": "2+2*sqrt(2)", "quarter": 2},
+        {"x": "12+2*sqrt(2)", "y": "5+2*sqrt(2)", "quarter": 2},
+        {"x": "12+2*sqrt(2)", "y": "9+2*sqrt(2)", "quarter": 2},
+        {"x": "12+2*sqrt(2)", "y": "12+2*sqrt(2)", "quarter": 2},
+        {"x": "3+2*sqrt(2)", "y": "12+2*sqrt(2)", "quarter": 3},
+        {"x": "5+2*sqrt(2)", "y": "12+2*sqrt(2)", "quarter": 3},
+        {"x": "8+2*sqrt(2)", "y": "12+2*sqrt(2)", "quarter": 3},
+        {"x": "9+2*sqrt(2)", "y": "6+2*sqrt(2)", "quarter": 3},
+        {"x": "9+2*sqrt(2)", "y": "11+2*sqrt(2)", "quarter": 3},
+        {"x": "10+2*sqrt(2)", "y": "10+2*sqrt(2)", "quarter": 3},
+        {"x": "4+2*sqrt(2)", "y": "11+2*sqrt(2)"},
+        {"x": "6999699989/1000000000+2*sqrt(2)", "y": "699999/100000+2*sqrt(2)"},
+        {"x": "8+2*sqrt(2)", "y": "10+2*sqrt(2)"},
+        {"x": "9+2*sqrt(2)", "y": "8+2*sqrt(2)"},
+        {"x": "12+2*sqrt(2)", "y": "4+2*sqrt(2)"},
+        {"x": "12+2*sqrt(2)", "y": "11+2*sqrt(2)"},
+        {"x": "6+2*sqrt(2)", "y": "12+2*sqrt(2)", "quarter": 1},
+        {"x": "10+2*sqrt(2)", "y": "6+2*sqrt(2)", "quarter": 1},
+        {"x": "10+2*sqrt(2)", "y": "9+2*sqrt(2)", "quarter": 1},
+        {"x": "11+2*sqrt(2)", "y": "8+2*sqrt(2)", "quarter": 1},
+        {"x": "12+2*sqrt(2)", "y": "7+2*sqrt(2)", "quarter": 1},
+        {"x": "530361247/250000000+sqrt(2)", "y": "2719638753/250000000+2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "2121389737/500000000+sqrt(2)", "y": "4378610263/500000000+2*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "70713971/25000000+sqrt(2)", "y": "254286029/25000000+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "-353440817/500000000+2*sqrt(2)", "y": "12292883219/1000000000+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "44195077/3906250+sqrt(2)", "y": "6586173/3906250+2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "12021315279/1000000000+2*sqrt(2)", "y": "-87025767/200000000+2*sqrt(2)", "turn": "-0.4142002365"},
+        {"x": "4596277613/500000000+sqrt(2)", "y": "1903722387/500000000+2*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "159102849/25000000+sqrt(2)", "y": "165897151/25000000+2*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "3005263391/250000000+sqrt(2)", "y": "244736609/250000000+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "6435328843/1000000000+2*sqrt(2)", "y": "5292873219/1000000000+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "9899719079/1000000000+sqrt(2)", "y": "3100280921/1000000000+2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "2474946663/500000000+sqrt(2)", "y": "4025053337/500000000+2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "2 tans in a square, with 38 L's in each."
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/228.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 228},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "15.31802256"
+    }
+  }
+}

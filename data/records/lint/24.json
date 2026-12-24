@@ -1,0 +1,64 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "t-tetromino",
+    "n": 24
+  },
+  "best": {
+    "value": "14/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "14/3",
+      "placements": [
+        {"x": "2", "y": "-2/3"},
+        {"x": "3", "y": "-2/3", "quarter": 2},
+        {"x": "5", "y": "-2/3"},
+        {"x": "6", "y": "-2/3", "quarter": 2},
+        {"x": "2", "y": "4/3"},
+        {"x": "3", "y": "4/3", "quarter": 2},
+        {"x": "5", "y": "4/3"},
+        {"x": "6", "y": "4/3", "quarter": 2},
+        {"x": "-6", "y": "-2/3", "quarter": 3},
+        {"x": "-6", "y": "4/3", "quarter": 2},
+        {"x": "-5", "y": "-2/3", "quarter": 1},
+        {"x": "-4", "y": "4/3", "quarter": 3},
+        {"x": "-3", "y": "-2/3"},
+        {"x": "-3", "y": "1/3", "quarter": 2},
+        {"x": "-1", "y": "-2/3"},
+        {"x": "-1", "y": "4/3", "quarter": 3},
+        {"x": "0", "y": "-2/3", "quarter": 2},
+        {"x": "0", "y": "4/3", "quarter": 1},
+        {"x": "-4/3", "y": "-6"},
+        {"x": "-4/3", "y": "-5", "quarter": 2},
+        {"x": "-4/3", "y": "-3", "quarter": 3},
+        {"x": "2/3", "y": "-6"},
+        {"x": "2/3", "y": "-5", "quarter": 2},
+        {"x": "2/3", "y": "-3", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Andrey Vlasenko",
+      "date": "2026-09-04",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/287.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 287},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "4.25"
+    }
+  }
+}

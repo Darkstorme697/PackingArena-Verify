@@ -32,9 +32,9 @@ from packing_verify.records import check_record, dumps, record_path  # noqa: E40
 def named(record, ids, name):
     """The record with this name on what came from these deposits."""
     record = copy.deepcopy(record)
-    best = record["best"]
+    best = record.get("best", {})
     credit = best.get("certificate", {}).get("credit", {})
-    for person, sources in ((best.get("found"), best["sources"]), (credit, credit.get("sources", []))):
+    for person, sources in ((best.get("found"), best.get("sources", [])), (credit, credit.get("sources", []))):
         if person and any(s.get("id") in ids for s in sources):
             person["name"] = name
     return record

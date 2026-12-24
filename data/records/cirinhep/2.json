@@ -1,0 +1,24 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "heptagon",
+    "n": 2
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hans Melissen",
+      "date": "1994",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintri/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "triangle", "n": 12},
+      "through": [
+        {"piece": "heptagon", "container": "triangle", "n": 6}
+      ],
+      "value": "1.351242710506"
+    }
+  }
+}

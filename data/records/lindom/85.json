@@ -1,0 +1,132 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "domino",
+    "n": 85
+  },
+  "best": {
+    "value": "21/2+sqrt(2)",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-20",
+      "sources": [
+        {"name": "Packing Arena", "license": "CC BY 4.0"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "21/2+sqrt(2)",
+      "placements": [
+        {"x": "7/2+sqrt(2)", "y": "1"},
+        {"x": "15/2+sqrt(2)", "y": "1"},
+        {"x": "13/2+sqrt(2)", "y": "3"},
+        {"x": "17/2+sqrt(2)", "y": "5"},
+        {"x": "3/2+sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "11/2+sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "19/2+sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "9/2+sqrt(2)", "y": "2", "quarter": 1},
+        {"x": "17/2+sqrt(2)", "y": "2", "quarter": 1},
+        {"x": "7/2+sqrt(2)", "y": "3", "quarter": 1},
+        {"x": "15/2+sqrt(2)", "y": "7", "quarter": 1},
+        {"x": "19/2+sqrt(2)", "y": "7", "quarter": 1},
+        {"x": "15/2+sqrt(2)", "y": "3", "quarter": 2},
+        {"x": "19/2+sqrt(2)", "y": "3", "quarter": 2},
+        {"x": "13/2+sqrt(2)", "y": "5", "quarter": 2},
+        {"x": "19/2+sqrt(2)", "y": "5", "quarter": 2},
+        {"x": "11/2+sqrt(2)", "y": "4", "quarter": 3},
+        {"x": "19/2+sqrt(2)", "y": "8", "quarter": 3},
+        {"x": "10.913813562", "y": "10.913813562", "turn": "-0.000195007", "quarter": 2},
+        {"x": "1", "y": "13/2+sqrt(2)"},
+        {"x": "5", "y": "15/2+sqrt(2)"},
+        {"x": "3", "y": "19/2+sqrt(2)"},
+        {"x": "2", "y": "9/2+sqrt(2)", "quarter": 1},
+        {"x": "1", "y": "17/2+sqrt(2)", "quarter": 1},
+        {"x": "6", "y": "17/2+sqrt(2)", "quarter": 1},
+        {"x": "2", "y": "13/2+sqrt(2)", "quarter": 2},
+        {"x": "3", "y": "15/2+sqrt(2)", "quarter": 2},
+        {"x": "4", "y": "19/2+sqrt(2)", "quarter": 2},
+        {"x": "1", "y": "5/2+sqrt(2)", "quarter": 3},
+        {"x": "1", "y": "9/2+sqrt(2)", "quarter": 3},
+        {"x": "400001/100000", "y": "6.914203562", "quarter": 3},
+        {"x": "1", "y": "19/2+sqrt(2)", "quarter": 3},
+        {"x": "6", "y": "19/2+sqrt(2)", "quarter": 3},
+        {"x": "8", "y": "19/2+sqrt(2)", "quarter": 3},
+        {"x": "2.378186733", "y": "2.878186733", "turn": "-1+sqrt(2)"},
+        {"x": "4.499620672", "y": "4.99957246", "turn": "0.4141511405"},
+        {"x": "6.628179661", "y": "7.128179661", "turn": "-1+sqrt(2)"},
+        {"x": "0.928432196", "y": "1.499500002", "turn": "0.4142135623461901", "quarter": 1},
+        {"x": "9.456713852", "y": "9.956713852", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "3.085300585", "y": "3.585300585", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "5.207150923", "y": "5.707116781", "turn": "0.4142135623461901", "quarter": 2},
+        {"x": "7.335293514", "y": "7.835293514", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "10937/1250", "y": "5781/625", "turn": "1-sqrt(2)"},
+        {"x": "14+2*sqrt(2)", "y": "1"},
+        {"x": "18+2*sqrt(2)", "y": "1"},
+        {"x": "17+2*sqrt(2)", "y": "3"},
+        {"x": "19+2*sqrt(2)", "y": "5"},
+        {"x": "12+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "16+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "20+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "15+2*sqrt(2)", "y": "2", "quarter": 1},
+        {"x": "19+2*sqrt(2)", "y": "2", "quarter": 1},
+        {"x": "14+2*sqrt(2)", "y": "3", "quarter": 1},
+        {"x": "18+2*sqrt(2)", "y": "7", "quarter": 1},
+        {"x": "20+2*sqrt(2)", "y": "7", "quarter": 1},
+        {"x": "18+2*sqrt(2)", "y": "3", "quarter": 2},
+        {"x": "20+2*sqrt(2)", "y": "3", "quarter": 2},
+        {"x": "17+2*sqrt(2)", "y": "5", "quarter": 2},
+        {"x": "20+2*sqrt(2)", "y": "5", "quarter": 2},
+        {"x": "16+2*sqrt(2)", "y": "4", "quarter": 3},
+        {"x": "20+2*sqrt(2)", "y": "8", "quarter": 3},
+        {"x": "10706906781/500000000+sqrt(2)", "y": "10.913813562", "turn": "-0.000195007", "quarter": 2},
+        {"x": "23/2+sqrt(2)", "y": "13/2+sqrt(2)"},
+        {"x": "31/2+sqrt(2)", "y": "15/2+sqrt(2)"},
+        {"x": "27/2+sqrt(2)", "y": "19/2+sqrt(2)"},
+        {"x": "25/2+sqrt(2)", "y": "9/2+sqrt(2)", "quarter": 1},
+        {"x": "23/2+sqrt(2)", "y": "17/2+sqrt(2)", "quarter": 1},
+        {"x": "33/2+sqrt(2)", "y": "17/2+sqrt(2)", "quarter": 1},
+        {"x": "25/2+sqrt(2)", "y": "13/2+sqrt(2)", "quarter": 2},
+        {"x": "27/2+sqrt(2)", "y": "15/2+sqrt(2)", "quarter": 2},
+        {"x": "29/2+sqrt(2)", "y": "19/2+sqrt(2)", "quarter": 2},
+        {"x": "23/2+sqrt(2)", "y": "5/2+sqrt(2)", "quarter": 3},
+        {"x": "23/2+sqrt(2)", "y": "9/2+sqrt(2)", "quarter": 3},
+        {"x": "1450001/100000+sqrt(2)", "y": "6.914203562", "quarter": 3},
+        {"x": "23/2+sqrt(2)", "y": "19/2+sqrt(2)", "quarter": 3},
+        {"x": "33/2+sqrt(2)", "y": "19/2+sqrt(2)", "quarter": 3},
+        {"x": "37/2+sqrt(2)", "y": "19/2+sqrt(2)", "quarter": 3},
+        {"x": "12878186733/1000000000+sqrt(2)", "y": "2.878186733", "turn": "-1+sqrt(2)"},
+        {"x": "234369073/15625000+sqrt(2)", "y": "4.99957246", "turn": "0.4141511405"},
+        {"x": "17128179661/1000000000+sqrt(2)", "y": "7.128179661", "turn": "-1+sqrt(2)"},
+        {"x": "2857108049/250000000+sqrt(2)", "y": "1.499500002", "turn": "0.4142135623461901", "quarter": 1},
+        {"x": "4989178463/250000000+sqrt(2)", "y": "9.956713852", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "2717060117/200000000+sqrt(2)", "y": "3.585300585", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "15707150923/1000000000+sqrt(2)", "y": "5.707116781", "turn": "0.4142135623461901", "quarter": 2},
+        {"x": "8917646757/500000000+sqrt(2)", "y": "7.835293514", "turn": "-1+sqrt(2)", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "2 squares in a domino, with 43 L's in each."
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10-13",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/510.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 510},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "11.31858952306"
+    }
+  }
+}

@@ -11,6 +11,7 @@ is used: a single overlap of 10**-30 is an overlap.
 
 from __future__ import annotations
 
+import itertools
 from fractions import Fraction
 from math import sqrt
 
@@ -168,6 +169,20 @@ def _boxes_apart(a, b):
     return a[1] < b[0] or b[1] < a[0] or a[3] < b[2] or b[3] < a[2]
 
 
+def _neighbours(pieces):
+    """The pairs i < j of the pieces, given as lists of boxes, that may overlap: all the other ones
+    are apart from left to right. From left to right, a piece is only compared with those that start
+    before its right end."""
+    spans = sorted((min(b[0] for b in boxes), max(b[1] for b in boxes), i) for i, boxes in enumerate(pieces))
+    pairs = []
+    for a, (_left, right, i) in enumerate(spans):
+        for left, _right, j in itertools.islice(spans, a + 1, None):
+            if left > right:
+                break
+            pairs.append((min(i, j), max(i, j)))
+    return sorted(pairs)
+
+
 def _read(text, field, what, scale=1.0, squared=False):
     """The value of a number string, or its square. scale: see keeps_its_value."""
     if not isinstance(text, str):
@@ -267,15 +282,14 @@ def _check(case, cert, res):
         if len(res.errors) >= 10:
             return
 
-    for i in range(n):
-        for j in range(i + 1, n):
-            for pa, ba in pieces[i]:
-                if all(_boxes_apart(ba, bb) or separated(pa, pb) for pb, bb in pieces[j]):
-                    continue
-                res.fail("pieces %d and %d overlap" % (i + 1, j + 1))
-                if len(res.errors) >= 10:
-                    return
-                break
+    for i, j in _neighbours([[box for _part, box in piece] for piece in pieces]):
+        for pa, ba in pieces[i]:
+            if all(_boxes_apart(ba, bb) or separated(pa, pb) for pb, bb in pieces[j]):
+                continue
+            res.fail("pieces %d and %d overlap" % (i + 1, j + 1))
+            if len(res.errors) >= 10:
+                return
+            break
 
 
 __all__ = ["check_certificate", "CertificateError", "Result", "rotation", "inside", "separated"]

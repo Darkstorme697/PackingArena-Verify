@@ -8,8 +8,8 @@ import unittest
 from fractions import Fraction
 
 from certified import bundle_of, claim_of
-from packing_verify.__main__ import check_file
 from packing_verify.deposits import check_contribution, outcome, useless_from
+from packing_verify.files import check_file
 from packing_verify.records import certificate_side, check_record, check_submission, link_host, side_against, value_interval
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -276,9 +276,19 @@ class CommandLine(unittest.TestCase):
                              ('{"format": ' + "[" * 500 + "]" * 500 + "}", False), ('{"format": "\\ud800"}', False)):
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(text)
-                self.assertEqual(check_file(path)[0].ok, ok, text[:80])
+                self.assertEqual(check_file(path).ok, ok, text[:80])
                 r = subprocess.run([sys.executable, "-m", "packing_verify", path], cwd=ROOT, capture_output=True, text=True)
                 self.assertEqual((r.returncode, r.stderr), (0 if ok else 1, ""), text[:80])
+
+    def test_many_files_are_shared_between_processes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for i in range(150):
+                with open(os.path.join(tmp, "%d.json" % i), "w", encoding="utf-8") as f:
+                    json.dump(contribution(**({} if i != 120 else {"paper": "http://arxiv.org"})), f)
+            r = subprocess.run([sys.executable, "-m", "packing_verify", "--quiet", tmp], cwd=ROOT, capture_output=True, text=True, timeout=120)
+        self.assertEqual((r.returncode, r.stderr), (1, ""))
+        self.assertIn("120.json", r.stdout)
+        self.assertIn("150 file(s), 1 invalid", r.stdout)
 
 
 if __name__ == "__main__":

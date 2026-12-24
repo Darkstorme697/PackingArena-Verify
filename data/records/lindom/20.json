@@ -44,14 +44,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-06",
+      "name": "Andrey Vlasenko",
+      "date": "2026-09-04",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/ells-in-square-unit-square-bounds", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/119.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md"}
       ],
-      "from": {"piece": "l-tromino", "container": "square", "n": 40},
+      "from": {"piece": "square", "container": "square", "n": 119},
       "through": [
-        {"piece": "domino", "container": "square", "n": 2}
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "l-tromino", "n": 3}
       ],
       "value": "5.5"
     }

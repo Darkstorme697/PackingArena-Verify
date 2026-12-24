@@ -1,0 +1,66 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "t-tetromino",
+    "n": 26
+  },
+  "best": {
+    "value": "11/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "11/2",
+      "placements": [
+        {"x": "-31/4", "y": "1/4", "quarter": 1},
+        {"x": "-27/4", "y": "-7/4", "quarter": 2},
+        {"x": "-27/4", "y": "9/4"},
+        {"x": "-19/4", "y": "-3/4"},
+        {"x": "-19/4", "y": "1/4", "quarter": 2},
+        {"x": "-15/4", "y": "9/4"},
+        {"x": "-11/4", "y": "-3/4", "quarter": 1},
+        {"x": "-7/4", "y": "5/4", "quarter": 3},
+        {"x": "-3/4", "y": "-7/4", "quarter": 2},
+        {"x": "-3/4", "y": "5/4", "quarter": 1},
+        {"x": "5/4", "y": "1/4"},
+        {"x": "5/4", "y": "9/4"},
+        {"x": "9/4", "y": "-7/4", "quarter": 2},
+        {"x": "13/4", "y": "5/4", "quarter": 3},
+        {"x": "17/4", "y": "-3/4"},
+        {"x": "17/4", "y": "5/4", "quarter": 1},
+        {"x": "25/4", "y": "-7/4", "quarter": 2},
+        {"x": "25/4", "y": "9/4"},
+        {"x": "29/4", "y": "1/4", "quarter": 3},
+        {"x": "-9/4", "y": "-27/4", "quarter": 1},
+        {"x": "-9/4", "y": "-15/4", "quarter": 1},
+        {"x": "-1/4", "y": "-31/4", "quarter": 2},
+        {"x": "-1/4", "y": "-23/4", "quarter": 2},
+        {"x": "-1/4", "y": "-11/4"},
+        {"x": "7/4", "y": "-27/4", "quarter": 3},
+        {"x": "7/4", "y": "-15/4", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/416.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 416},
+      "through": [
+        {"piece": "square", "container": "t-tetromino", "n": 4},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "5.1371"
+    }
+  }
+}

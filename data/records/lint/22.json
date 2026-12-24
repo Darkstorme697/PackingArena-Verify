@@ -1,0 +1,62 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "t-tetromino",
+    "n": 22
+  },
+  "best": {
+    "value": "13/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "13/3",
+      "placements": [
+        {"x": "3/2", "y": "-5/6"},
+        {"x": "5/2", "y": "-5/6", "quarter": 2},
+        {"x": "9/2", "y": "-5/6"},
+        {"x": "11/2", "y": "-5/6", "quarter": 2},
+        {"x": "3/2", "y": "7/6"},
+        {"x": "5/2", "y": "7/6", "quarter": 2},
+        {"x": "9/2", "y": "7/6"},
+        {"x": "11/2", "y": "7/6", "quarter": 2},
+        {"x": "-11/2", "y": "-5/6", "quarter": 3},
+        {"x": "-11/2", "y": "7/6"},
+        {"x": "-9/2", "y": "-5/6", "quarter": 1},
+        {"x": "-9/2", "y": "7/6", "quarter": 2},
+        {"x": "-5/2", "y": "-5/6", "quarter": 3},
+        {"x": "-5/2", "y": "7/6", "quarter": 3},
+        {"x": "-3/2", "y": "1/6", "quarter": 2},
+        {"x": "-1/2", "y": "-5/6", "quarter": 1},
+        {"x": "-1/2", "y": "7/6", "quarter": 2},
+        {"x": "-7/6", "y": "-11/2", "quarter": 2},
+        {"x": "-7/6", "y": "-7/2", "quarter": 3},
+        {"x": "-1/6", "y": "-9/2", "quarter": 2},
+        {"x": "5/6", "y": "-11/2", "quarter": 1},
+        {"x": "5/6", "y": "-7/2", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/264.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 264},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "4.11334628"
+    }
+  }
+}

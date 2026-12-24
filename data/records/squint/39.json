@@ -1,0 +1,78 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "t-tetromino",
+    "n": 39
+  },
+  "best": {
+    "value": "10/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "10/3",
+      "placements": [
+        {"x": "-9/2", "y": "-5/6"},
+        {"x": "-9/2", "y": "1/6"},
+        {"x": "-9/2", "y": "7/6"},
+        {"x": "-7/2", "y": "-5/6"},
+        {"x": "-7/2", "y": "1/6"},
+        {"x": "-7/2", "y": "7/6"},
+        {"x": "-5/2", "y": "-5/6"},
+        {"x": "-5/2", "y": "1/6"},
+        {"x": "-5/2", "y": "7/6"},
+        {"x": "-3/2", "y": "-5/6"},
+        {"x": "-3/2", "y": "1/6"},
+        {"x": "-3/2", "y": "7/6"},
+        {"x": "-1/2", "y": "-5/6"},
+        {"x": "-1/2", "y": "1/6"},
+        {"x": "-1/2", "y": "7/6"},
+        {"x": "1/2", "y": "-5/6"},
+        {"x": "1/2", "y": "1/6"},
+        {"x": "1/2", "y": "7/6"},
+        {"x": "3/2", "y": "-5/6"},
+        {"x": "3/2", "y": "1/6"},
+        {"x": "3/2", "y": "7/6"},
+        {"x": "5/2", "y": "-5/6"},
+        {"x": "5/2", "y": "1/6"},
+        {"x": "5/2", "y": "7/6"},
+        {"x": "7/2", "y": "-5/6"},
+        {"x": "7/2", "y": "1/6"},
+        {"x": "7/2", "y": "7/6"},
+        {"x": "9/2", "y": "-5/6"},
+        {"x": "9/2", "y": "1/6"},
+        {"x": "9/2", "y": "7/6"},
+        {"x": "-7/6", "y": "-9/2"},
+        {"x": "-7/6", "y": "-7/2"},
+        {"x": "-7/6", "y": "-5/2"},
+        {"x": "-1/6", "y": "-9/2"},
+        {"x": "-1/6", "y": "-7/2"},
+        {"x": "-1/6", "y": "-5/2"},
+        {"x": "5/6", "y": "-9/2"},
+        {"x": "5/6", "y": "-7/2"},
+        {"x": "5/6", "y": "-5/2"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/156.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 156},
+      "through": [
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "3.1871187225"
+    }
+  }
+}

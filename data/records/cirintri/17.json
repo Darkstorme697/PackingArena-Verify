@@ -1,0 +1,21 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "triangle",
+    "n": 17
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Erdős/Groemer",
+      "date": "1961",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintri/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "triangle", "n": 15},
+      "value": "8+2*sqrt(3)"
+    }
+  }
+}

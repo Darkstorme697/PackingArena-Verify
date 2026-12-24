@@ -52,7 +52,8 @@ def records():
         folder = ROOT / "data" / "records" / name
         for path in sorted(folder.glob("*.json"), key=lambda p: int(p.stem)):
             record = json.loads(path.read_text(encoding="utf-8"))
-            yield family, record["case"]["n"], record["best"]["value"]
+            if "best" in record:
+                yield family, record["case"]["n"], record["best"]["value"]
 
 
 def claims():

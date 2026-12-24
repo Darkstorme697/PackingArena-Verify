@@ -48,6 +48,18 @@
         {"x": "0.5", "y": "3.5"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Evan Daniel",
+      "date": "2026-09-28",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/60.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/s60"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 60},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2}
+      ]
     }
   },
   "credits": {

@@ -107,7 +107,7 @@ def compare(family, n, columns, record):
     text = shown if shown and shown != value else ""
     text = "%s = %s" % (value, text) if text else value
     where = "%s %d: " % (family, n)
-    if record is None:
+    if not record or "best" not in record:
         return [where + "no record; the page has %s%s%s" % (
             text, ", found by " + who(found) if finder else "", ", proved by " + who(proved) if prover else "")]
     if SETTLED.get((family, n)) == (value, finder):
@@ -151,7 +151,7 @@ def differences(family, link, page, records):
         out += lines
         if remark and remark.startswith("no credit"):
             out.append("%s %d: the credit on the page could not be read" % (family, n))
-    cited = {n for n, record in records.items() if any(s.get("url") == link for s in record["best"]["sources"])}
+    cited = {n for n, record in records.items() if any(s.get("url") == link for s in record.get("best", {}).get("sources", []))}
     lost = sorted(cited - read)
     if not read or 4 * len(lost) > len(cited):
         raise Unreadable("%d cases read, %d of the %d records that cite the page are missing" % (len(read), len(lost), len(cited)))

@@ -1,0 +1,54 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "t-tetromino",
+    "n": 14
+  },
+  "best": {
+    "value": "4",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4",
+      "placements": [
+        {"x": "-11/2", "y": "1/2", "quarter": 1},
+        {"x": "-9/2", "y": "-3/2", "quarter": 2},
+        {"x": "-7/2", "y": "3/2"},
+        {"x": "-5/2", "y": "-1/2", "quarter": 3},
+        {"x": "-3/2", "y": "1/2", "quarter": 1},
+        {"x": "-1/2", "y": "-3/2", "quarter": 2},
+        {"x": "1/2", "y": "3/2"},
+        {"x": "3/2", "y": "-1/2", "quarter": 3},
+        {"x": "5/2", "y": "1/2", "quarter": 1},
+        {"x": "7/2", "y": "-3/2", "quarter": 2},
+        {"x": "9/2", "y": "3/2"},
+        {"x": "11/2", "y": "-1/2", "quarter": 3},
+        {"x": "-3/2", "y": "-7/2", "quarter": 1},
+        {"x": "-1/2", "y": "-11/2", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Andrey Vlasenko",
+      "date": "2026-09-04",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/223.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 223},
+      "through": [
+        {"piece": "square", "container": "t-tetromino", "n": 4},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "3.75"
+    }
+  }
+}

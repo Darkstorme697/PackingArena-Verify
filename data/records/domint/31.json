@@ -1,0 +1,71 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "t-tetromino",
+    "n": 31
+  },
+  "best": {
+    "value": "4",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4",
+      "placements": [
+        {"x": "-5", "y": "-3/2"},
+        {"x": "-3", "y": "-3/2"},
+        {"x": "-1", "y": "-3/2"},
+        {"x": "1", "y": "-3/2"},
+        {"x": "3", "y": "-3/2"},
+        {"x": "5", "y": "-3/2"},
+        {"x": "-5", "y": "-1/2"},
+        {"x": "-3", "y": "-1/2"},
+        {"x": "-1", "y": "-1/2"},
+        {"x": "1", "y": "-1/2"},
+        {"x": "3", "y": "-1/2"},
+        {"x": "5", "y": "-1/2"},
+        {"x": "-5", "y": "1/2"},
+        {"x": "-3", "y": "1/2"},
+        {"x": "-1", "y": "1/2"},
+        {"x": "1", "y": "1/2"},
+        {"x": "3", "y": "1/2"},
+        {"x": "5", "y": "1/2"},
+        {"x": "-5", "y": "3/2"},
+        {"x": "-3", "y": "3/2"},
+        {"x": "-1", "y": "3/2"},
+        {"x": "1", "y": "3/2"},
+        {"x": "3", "y": "3/2"},
+        {"x": "5", "y": "3/2"},
+        {"x": "-1", "y": "-11/2"},
+        {"x": "1", "y": "-11/2"},
+        {"x": "-1", "y": "-9/2"},
+        {"x": "1", "y": "-9/2"},
+        {"x": "-1", "y": "-7/2"},
+        {"x": "1", "y": "-7/2"},
+        {"x": "-1", "y": "-5/2"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/248.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 248},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "3.991125"
+    }
+  }
+}

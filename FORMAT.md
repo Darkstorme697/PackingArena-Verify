@@ -144,6 +144,8 @@ rigorous rational intervals.
 }
 ```
 
+`best` is left out when only a lower bound is known, and no packing.
+
 An **entry**:
 
 | key           | meaning                                                                                           |
@@ -260,7 +262,9 @@ The site publishes these changes by itself (`tools/add_deposit.py`), except what
 cannot settle, such as a side below a value that is proved optimal.
 
 A covered case (§ 6) that has no record yet gets one from its first valid
-packing (outcome `first`). A deposit for a case that is not covered is refused.
+packing (outcome `first`), or from a proof about another case that gives it a lower bound (§ 4):
+then it has no `best` until its first packing, and keeps the bound. A deposit for a case that is not
+covered is refused.
 
 For each case, one packing of each depositor waits at most: a new one takes the place of
 the last, unless that one is already checked.

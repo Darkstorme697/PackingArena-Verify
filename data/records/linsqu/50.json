@@ -14,11 +14,81 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "10+2*sqrt(2)",
+      "placements": [
+        {"x": "10.706806785", "y": "0.707116781", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "1426780963/250000000+sqrt(2)", "y": "4.292876148", "turn": "-1+sqrt(2)"},
+        {"x": "1", "y": "2", "quarter": 3},
+        {"x": "1", "y": "1", "quarter": 1},
+        {"x": "4", "y": "5"},
+        {"x": "3", "y": "1", "quarter": 1},
+        {"x": "0.707116781", "y": "10.706806787", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "1", "y": "4", "quarter": 3},
+        {"x": "1", "y": "8"},
+        {"x": "6", "y": "1", "quarter": 1},
+        {"x": "3535833901/1000000000+sqrt(2)", "y": "6.464166099", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "6", "y": "3"},
+        {"x": "282899883/200000000+sqrt(2)", "y": "8.585500585", "turn": "-1+sqrt(2)"},
+        {"x": "1424284067/200000000+sqrt(2)", "y": "2.878579665", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "2", "y": "6", "quarter": 1},
+        {"x": "707385563/1000000000+sqrt(2)", "y": "9.292614437", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "500001/100000+sqrt(2)", "y": "499999/100000", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "1", "y": "6", "quarter": 3},
+        {"x": "5", "y": "1", "quarter": 3},
+        {"x": "2", "y": "4", "quarter": 1},
+        {"x": "2828720049/1000000000+sqrt(2)", "y": "7.171279951", "turn": "1-sqrt(2)"},
+        {"x": "4", "y": "3", "quarter": 2},
+        {"x": "7878517587/1000000000+sqrt(2)", "y": "2.121482413", "turn": "-1+sqrt(2)"},
+        {"x": "8", "y": "1"},
+        {"x": "3", "y": "2", "quarter": 3},
+        {"x": "-141361357/200000000+2*sqrt(2)", "y": "9292883219/1000000000+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "1073219037/250000000+sqrt(2)", "y": "1426780963/250000000+2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "9+2*sqrt(2)", "y": "8+2*sqrt(2)", "quarter": 1},
+        {"x": "9+2*sqrt(2)", "y": "9+2*sqrt(2)", "quarter": 3},
+        {"x": "6+2*sqrt(2)", "y": "5+2*sqrt(2)", "quarter": 2},
+        {"x": "7+2*sqrt(2)", "y": "9+2*sqrt(2)", "quarter": 3},
+        {"x": "9292883219/1000000000+2*sqrt(2)", "y": "-706806787/1000000000+2*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "9+2*sqrt(2)", "y": "6+2*sqrt(2)", "quarter": 1},
+        {"x": "9+2*sqrt(2)", "y": "2+2*sqrt(2)", "quarter": 2},
+        {"x": "4+2*sqrt(2)", "y": "9+2*sqrt(2)", "quarter": 3},
+        {"x": "6464166099/1000000000+sqrt(2)", "y": "3535833901/1000000000+2*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "4+2*sqrt(2)", "y": "7+2*sqrt(2)", "quarter": 2},
+        {"x": "1717100117/200000000+sqrt(2)", "y": "282899883/200000000+2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "575715933/200000000+sqrt(2)", "y": "1424284067/200000000+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "8+2*sqrt(2)", "y": "4+2*sqrt(2)", "quarter": 3},
+        {"x": "9292614437/1000000000+sqrt(2)", "y": "707385563/1000000000+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "499999/100000+sqrt(2)", "y": "500001/100000+2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "9+2*sqrt(2)", "y": "4+2*sqrt(2)", "quarter": 1},
+        {"x": "5+2*sqrt(2)", "y": "9+2*sqrt(2)", "quarter": 1},
+        {"x": "8+2*sqrt(2)", "y": "6+2*sqrt(2)", "quarter": 3},
+        {"x": "7171279951/1000000000+sqrt(2)", "y": "2828720049/1000000000+2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "6+2*sqrt(2)", "y": "7+2*sqrt(2)"},
+        {"x": "2121482413/1000000000+sqrt(2)", "y": "7878517587/1000000000+2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "2+2*sqrt(2)", "y": "9+2*sqrt(2)", "quarter": 2},
+        {"x": "7+2*sqrt(2)", "y": "8+2*sqrt(2)", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "2 tans in a square, with 25 L's in each."
+    }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/150.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 150},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "12.51105359"
+    }
   }
 }

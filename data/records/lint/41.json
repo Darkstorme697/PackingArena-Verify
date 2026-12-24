@@ -1,0 +1,81 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "t-tetromino",
+    "n": 41
+  },
+  "best": {
+    "value": "6",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "6",
+      "placements": [
+        {"x": "4", "y": "-2"},
+        {"x": "4", "y": "-1", "quarter": 2},
+        {"x": "6", "y": "-2"},
+        {"x": "6", "y": "-1", "quarter": 2},
+        {"x": "8", "y": "-2"},
+        {"x": "8", "y": "-1", "quarter": 2},
+        {"x": "4", "y": "1"},
+        {"x": "4", "y": "2", "quarter": 2},
+        {"x": "6", "y": "1"},
+        {"x": "6", "y": "2", "quarter": 2},
+        {"x": "8", "y": "1"},
+        {"x": "8", "y": "2", "quarter": 2},
+        {"x": "-8", "y": "-2"},
+        {"x": "-8", "y": "0"},
+        {"x": "-8", "y": "2", "quarter": 3},
+        {"x": "-7", "y": "-2", "quarter": 2},
+        {"x": "-7", "y": "1"},
+        {"x": "-6", "y": "-1", "quarter": 2},
+        {"x": "-6", "y": "2", "quarter": 3},
+        {"x": "-5", "y": "-2", "quarter": 1},
+        {"x": "-5", "y": "0", "quarter": 2},
+        {"x": "-5", "y": "2", "quarter": 1},
+        {"x": "-3", "y": "-2"},
+        {"x": "-3", "y": "-1", "quarter": 2},
+        {"x": "-3", "y": "1"},
+        {"x": "-3", "y": "2", "quarter": 2},
+        {"x": "-1", "y": "-2", "quarter": 3},
+        {"x": "-1", "y": "0", "quarter": 3},
+        {"x": "-1", "y": "2", "quarter": 3},
+        {"x": "0", "y": "-2", "quarter": 1},
+        {"x": "0", "y": "0", "quarter": 1},
+        {"x": "0", "y": "2", "quarter": 1},
+        {"x": "2", "y": "-2", "quarter": 1},
+        {"x": "2", "y": "-1", "quarter": 3},
+        {"x": "2", "y": "1"},
+        {"x": "2", "y": "2", "quarter": 2},
+        {"x": "-2", "y": "-8"},
+        {"x": "-2", "y": "-6", "quarter": 3},
+        {"x": "-2", "y": "-4", "quarter": 3},
+        {"x": "-1", "y": "-8", "quarter": 2},
+        {"x": "-1", "y": "-6", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10-13",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/492.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 492},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "5.55336343792"
+    }
+  }
+}

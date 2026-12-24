@@ -4,7 +4,6 @@ import os
 import unittest
 from pathlib import Path
 
-from packing_verify.__main__ import check_file, files_under
 from packing_verify.records import _area, check_families, check_record, check_submission, compare_values, fills, is_exact, is_name, record_path
 from packing_verify.shapes import SHAPES
 
@@ -18,13 +17,7 @@ def load(family, n):
 
 
 class DataFiles(unittest.TestCase):
-    def test_every_data_file_is_valid(self):
-        files = list(files_under([DATA]))
-        self.assertGreaterEqual(len(files), 301)
-        for path in files:
-            rep, _ = check_file(path)
-            self.assertTrue(rep.ok, (path, rep.errors))
-
+    # python -m packing_verify data checks each file.
     def test_one_record_per_case(self):
         with open(os.path.join(DATA, "families.json"), encoding="utf-8") as f:
             doc = json.load(f)
@@ -38,7 +31,6 @@ class DataFiles(unittest.TestCase):
                 self.assertEqual(rec["case"], {"piece": fam["piece"], "container": fam["container"], "n": n})
             logo = load(fam["id"], fam["logo_n"])
             self.assertIn("certificate", logo["best"], fam["id"])
-
 
     def test_record_path(self):
         data = Path(DATA)

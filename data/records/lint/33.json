@@ -1,0 +1,73 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "t-tetromino",
+    "n": 33
+  },
+  "best": {
+    "value": "5",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "5",
+      "placements": [
+        {"x": "5/2", "y": "-3/2"},
+        {"x": "7/2", "y": "-3/2", "quarter": 2},
+        {"x": "11/2", "y": "-3/2"},
+        {"x": "13/2", "y": "-3/2", "quarter": 2},
+        {"x": "5/2", "y": "1/2"},
+        {"x": "5/2", "y": "3/2", "quarter": 2},
+        {"x": "9/2", "y": "1/2"},
+        {"x": "9/2", "y": "3/2", "quarter": 2},
+        {"x": "13/2", "y": "1/2"},
+        {"x": "13/2", "y": "3/2", "quarter": 2},
+        {"x": "-13/2", "y": "-3/2"},
+        {"x": "-13/2", "y": "-1/2", "quarter": 2},
+        {"x": "-13/2", "y": "3/2", "quarter": 3},
+        {"x": "-11/2", "y": "1/2", "quarter": 2},
+        {"x": "-9/2", "y": "-3/2"},
+        {"x": "-9/2", "y": "3/2", "quarter": 2},
+        {"x": "-7/2", "y": "-1/2", "quarter": 3},
+        {"x": "-5/2", "y": "-3/2"},
+        {"x": "-5/2", "y": "3/2", "quarter": 3},
+        {"x": "-3/2", "y": "-3/2", "quarter": 2},
+        {"x": "-3/2", "y": "1/2"},
+        {"x": "-1/2", "y": "3/2"},
+        {"x": "1/2", "y": "-3/2", "quarter": 1},
+        {"x": "1/2", "y": "-1/2", "quarter": 3},
+        {"x": "1/2", "y": "3/2", "quarter": 2},
+        {"x": "-3/2", "y": "-13/2"},
+        {"x": "-3/2", "y": "-9/2", "quarter": 1},
+        {"x": "-3/2", "y": "-7/2", "quarter": 3},
+        {"x": "-1/2", "y": "-11/2", "quarter": 1},
+        {"x": "1/2", "y": "-13/2", "quarter": 1},
+        {"x": "1/2", "y": "-7/2"},
+        {"x": "3/2", "y": "-11/2", "quarter": 2},
+        {"x": "3/2", "y": "-7/2", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "proved": {
+      "name": "Joost de Winter",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/394.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1290"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 394},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

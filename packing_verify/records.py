@@ -454,9 +454,11 @@ def check_record(record, name="record"):
     case = record.get("case")
     if not check_case(rep, case):
         return rep
-    best = record.get("best")
-    _check_entry(rep, "best", best, case)
-    credits = record.get("credits", {})
+    best, credits = record.get("best"), record.get("credits", {})
+    if "best" in record:
+        _check_entry(rep, "best", best, case)
+    elif not isinstance(credits, dict) or not credits.get("lower_bound"):
+        rep.error("best", "a record has a packing, a lower bound, or both")
     if not isinstance(credits, dict) or set(credits) - set(CREDIT_SLOTS):
         rep.error("credits", "credits may only have the slots %s" % ", ".join(CREDIT_SLOTS))
     else:
@@ -471,7 +473,7 @@ def check_record(record, name="record"):
                 check_lower_bound(rep, where, credit.get("value"), best)
                 if rep.ok and not beats_area(case, credit["value"]):
                     rep.error(where, "the areas alone give this bound")
-            if slot == "best_proof" and isinstance(best, dict) and "proved" not in best:
+            if slot == "best_proof" and "proved" not in (best if isinstance(best, dict) else {}):
                 rep.error(where, "the best entry does not say who proved it optimal")
     return rep
 
@@ -541,6 +543,15 @@ def record_path(data, case):
 
 # ----------------------------------------------------------------------------
 # writing JSON the way the data files are written
+
+
+def write(path, record):
+    """None: the case has no record any more."""
+    if record is None:
+        path.unlink(missing_ok=True)
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(dumps(record).encode("utf-8"))
 
 
 def dumps(obj):

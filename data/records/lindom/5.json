@@ -23,24 +23,24 @@
         {"x": "5", "y": "1"}
       ],
       "credit": {"name": "Yanis Gomes"}
-    }
-  },
-  "credits": {
-    "first_lean_proof": null,
-    "best_proof": null,
-    "lower_bound": {
+    },
+    "proved": {
       "name": "Joost de Winter",
-      "date": "2026-12-19",
+      "date": "2026-12-22",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/30.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19"}
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/30.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1368"}
       ],
       "from": {"piece": "square", "container": "square", "n": 30},
       "through": [
         {"piece": "domino", "container": "square", "n": 2},
         {"piece": "square", "container": "l-tromino", "n": 3}
-      ],
-      "value": "2.947679994388"
+      ]
     }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
   }
 }

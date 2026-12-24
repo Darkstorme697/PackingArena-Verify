@@ -1,0 +1,110 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "square",
+    "n": 65
+  },
+  "best": {
+    "value": "5+5*sqrt(2)/2",
+    "found": {
+      "name": "Frits Göbel",
+      "date": "1979"
+    },
+    "sources": [
+      {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-24"},
+      {"name": "The Squares Project", "url": "https://squaremath.org/cases/65.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "5+5*sqrt(2)/2",
+      "placements": [
+        {"x": "1/2", "y": "9/2+5*sqrt(2)/2"},
+        {"x": "3/2", "y": "9/2+5*sqrt(2)/2"},
+        {"x": "5/2", "y": "9/2+5*sqrt(2)/2"},
+        {"x": "7/2", "y": "9/2+5*sqrt(2)/2"},
+        {"x": "1/2", "y": "7/2+5*sqrt(2)/2"},
+        {"x": "3/2", "y": "7/2+5*sqrt(2)/2"},
+        {"x": "5/2", "y": "7/2+5*sqrt(2)/2"},
+        {"x": "1/2", "y": "5/2+5*sqrt(2)/2"},
+        {"x": "3/2", "y": "5/2+5*sqrt(2)/2"},
+        {"x": "1/2", "y": "3/2+5*sqrt(2)/2"},
+        {"x": "9/2+5*sqrt(2)/2", "y": "9/2+5*sqrt(2)/2"},
+        {"x": "7/2+5*sqrt(2)/2", "y": "9/2+5*sqrt(2)/2"},
+        {"x": "5/2+5*sqrt(2)/2", "y": "9/2+5*sqrt(2)/2"},
+        {"x": "3/2+5*sqrt(2)/2", "y": "9/2+5*sqrt(2)/2"},
+        {"x": "9/2+5*sqrt(2)/2", "y": "7/2+5*sqrt(2)/2"},
+        {"x": "7/2+5*sqrt(2)/2", "y": "7/2+5*sqrt(2)/2"},
+        {"x": "5/2+5*sqrt(2)/2", "y": "7/2+5*sqrt(2)/2"},
+        {"x": "9/2+5*sqrt(2)/2", "y": "5/2+5*sqrt(2)/2"},
+        {"x": "7/2+5*sqrt(2)/2", "y": "5/2+5*sqrt(2)/2"},
+        {"x": "9/2+5*sqrt(2)/2", "y": "3/2+5*sqrt(2)/2"},
+        {"x": "1/2", "y": "1/2"},
+        {"x": "3/2", "y": "1/2"},
+        {"x": "5/2", "y": "1/2"},
+        {"x": "7/2", "y": "1/2"},
+        {"x": "1/2", "y": "3/2"},
+        {"x": "3/2", "y": "3/2"},
+        {"x": "5/2", "y": "3/2"},
+        {"x": "1/2", "y": "5/2"},
+        {"x": "3/2", "y": "5/2"},
+        {"x": "1/2", "y": "7/2"},
+        {"x": "9/2+5*sqrt(2)/2", "y": "1/2"},
+        {"x": "7/2+5*sqrt(2)/2", "y": "1/2"},
+        {"x": "5/2+5*sqrt(2)/2", "y": "1/2"},
+        {"x": "3/2+5*sqrt(2)/2", "y": "1/2"},
+        {"x": "9/2+5*sqrt(2)/2", "y": "3/2"},
+        {"x": "7/2+5*sqrt(2)/2", "y": "3/2"},
+        {"x": "5/2+5*sqrt(2)/2", "y": "3/2"},
+        {"x": "9/2+5*sqrt(2)/2", "y": "5/2"},
+        {"x": "7/2+5*sqrt(2)/2", "y": "5/2"},
+        {"x": "9/2+5*sqrt(2)/2", "y": "7/2"},
+        {"x": "5/2+5*sqrt(2)/4", "y": "5/2+13*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+3*sqrt(2)/4", "y": "5/2+11*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "-696793/1000000+5*sqrt(2)/2", "y": "5696793/1000000", "turn": "-1+sqrt(2)"},
+        {"x": "5/2-sqrt(2)/4", "y": "5/2+7*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2-3*sqrt(2)/4", "y": "5/2+5*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+7*sqrt(2)/4", "y": "5/2+11*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+5*sqrt(2)/4", "y": "5/2+9*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "12563/500000+5*sqrt(2)/2", "y": "2487437/500000", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+sqrt(2)/4", "y": "5/2+5*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2-sqrt(2)/4", "y": "5/2+3*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "2848177/500000", "y": "2848177/500000", "turn": "-1+sqrt(2)"},
+        {"x": "2487437/500000", "y": "2487437/500000", "turn": "-1+sqrt(2)"},
+        {"x": "4267767/1000000", "y": "4267767/1000000", "turn": "-1+sqrt(2)"},
+        {"x": "178033/50000", "y": "178033/50000", "turn": "-1+sqrt(2)"},
+        {"x": "1419371/500000", "y": "1419371/500000", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+11*sqrt(2)/4", "y": "5/2+7*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+9*sqrt(2)/4", "y": "5/2+5*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "71967/50000+5*sqrt(2)/2", "y": "178033/50000", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+5*sqrt(2)/4", "y": "5/2+sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+3*sqrt(2)/4", "y": "5/2-sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+13*sqrt(2)/4", "y": "5/2+5*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+11*sqrt(2)/4", "y": "5/2+3*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "2162353/1000000+5*sqrt(2)/2", "y": "2837647/1000000", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+7*sqrt(2)/4", "y": "5/2-sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "5/2+5*sqrt(2)/4", "y": "5/2-3*sqrt(2)/4", "turn": "-1+sqrt(2)"}
+      ],
+      "credit": {
+        "name": "The Squares Project",
+        "sources": [
+          {"name": "The Squares Project", "url": "https://squaremath.org/cases/65.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+        ]
+      },
+      "note": "Exact form of the coordinates of the source, computed by Packing Arena."
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/65.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "value": "8.42350067"
+    }
+  }
+}

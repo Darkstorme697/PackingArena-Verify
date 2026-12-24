@@ -1,0 +1,47 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "square",
+    "n": 8
+  },
+  "best": {
+    "value": "6",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "6",
+      "placements": [
+        {"x": "1/2", "y": "5/2", "quarter": 1},
+        {"x": "3/2", "y": "1/2", "quarter": 2},
+        {"x": "5/2", "y": "7/2"},
+        {"x": "7/2", "y": "3/2", "quarter": 3},
+        {"x": "5/2", "y": "9/2", "quarter": 2},
+        {"x": "9/2", "y": "3/2", "quarter": 1},
+        {"x": "9/2", "y": "11/2"},
+        {"x": "11/2", "y": "7/2", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "proved": {
+      "name": "Evan Daniel",
+      "date": "2026-09-26",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/32.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/167d842cd27ba1451cb2833773ea930c80b9e65b/s12/certificates/s32"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 32},
+      "through": [
+        {"piece": "square", "container": "t-tetromino", "n": 4}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

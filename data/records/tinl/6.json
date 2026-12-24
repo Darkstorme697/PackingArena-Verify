@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "l-tromino",
+    "n": 6
+  },
+  "best": {
+    "value": "3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "3",
+      "placements": [
+        {"x": "1/2", "y": "7/2", "quarter": 1},
+        {"x": "3/2", "y": "3/2", "quarter": 3},
+        {"x": "3/2", "y": "11/2"},
+        {"x": "5/2", "y": "5/2", "quarter": 1},
+        {"x": "7/2", "y": "1/2", "quarter": 2},
+        {"x": "11/2", "y": "3/2", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/645.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1228"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 645},
+      "through": [
+        {"piece": "l-tromino", "container": "square", "n": 27},
+        {"piece": "square", "container": "t-tetromino", "n": 4}
+      ],
+      "value": "2.833385205933"
+    }
+  }
+}

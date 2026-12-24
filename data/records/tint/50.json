@@ -1,0 +1,90 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "t-tetromino",
+    "n": 50
+  },
+  "best": {
+    "value": "15/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "15/2",
+      "placements": [
+        {"x": "-43/4", "y": "-7/4", "quarter": 1},
+        {"x": "-43/4", "y": "9/4", "quarter": 1},
+        {"x": "-39/4", "y": "1/4", "quarter": 3},
+        {"x": "-35/4", "y": "-7/4", "quarter": 1},
+        {"x": "-35/4", "y": "13/4"},
+        {"x": "-31/4", "y": "1/4"},
+        {"x": "-31/4", "y": "5/4", "quarter": 2},
+        {"x": "-27/4", "y": "-11/4", "quarter": 2},
+        {"x": "-23/4", "y": "-3/4", "quarter": 3},
+        {"x": "-23/4", "y": "13/4"},
+        {"x": "-19/4", "y": "-3/4", "quarter": 1},
+        {"x": "-19/4", "y": "5/4", "quarter": 2},
+        {"x": "-15/4", "y": "-11/4", "quarter": 2},
+        {"x": "-11/4", "y": "1/4", "quarter": 3},
+        {"x": "-11/4", "y": "13/4"},
+        {"x": "-7/4", "y": "-7/4"},
+        {"x": "-7/4", "y": "1/4", "quarter": 1},
+        {"x": "-3/4", "y": "9/4", "quarter": 3},
+        {"x": "1/4", "y": "-11/4", "quarter": 2},
+        {"x": "1/4", "y": "-3/4", "quarter": 2},
+        {"x": "1/4", "y": "9/4", "quarter": 1},
+        {"x": "9/4", "y": "-7/4", "quarter": 3},
+        {"x": "9/4", "y": "5/4"},
+        {"x": "9/4", "y": "13/4"},
+        {"x": "13/4", "y": "-7/4", "quarter": 1},
+        {"x": "17/4", "y": "1/4"},
+        {"x": "17/4", "y": "9/4", "quarter": 3},
+        {"x": "21/4", "y": "-11/4", "quarter": 2},
+        {"x": "21/4", "y": "9/4", "quarter": 1},
+        {"x": "25/4", "y": "-3/4", "quarter": 2},
+        {"x": "29/4", "y": "-7/4"},
+        {"x": "29/4", "y": "13/4"},
+        {"x": "33/4", "y": "1/4"},
+        {"x": "33/4", "y": "5/4", "quarter": 2},
+        {"x": "37/4", "y": "-11/4", "quarter": 2},
+        {"x": "41/4", "y": "-3/4", "quarter": 3},
+        {"x": "41/4", "y": "9/4", "quarter": 3},
+        {"x": "-13/4", "y": "-35/4", "quarter": 1},
+        {"x": "-9/4", "y": "-43/4", "quarter": 2},
+        {"x": "-5/4", "y": "-31/4"},
+        {"x": "-1/4", "y": "-39/4", "quarter": 3},
+        {"x": "-13/4", "y": "-19/4", "quarter": 1},
+        {"x": "-9/4", "y": "-27/4", "quarter": 2},
+        {"x": "-5/4", "y": "-15/4"},
+        {"x": "-1/4", "y": "-23/4", "quarter": 3},
+        {"x": "3/4", "y": "-27/4", "quarter": 1},
+        {"x": "7/4", "y": "-43/4", "quarter": 2},
+        {"x": "7/4", "y": "-15/4"},
+        {"x": "11/4", "y": "-35/4", "quarter": 3},
+        {"x": "11/4", "y": "-23/4", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10-13",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/800.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 800},
+      "through": [
+        {"piece": "square", "container": "t-tetromino", "n": 4},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "7.080028941487"
+    }
+  }
+}

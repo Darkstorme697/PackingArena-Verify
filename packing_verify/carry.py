@@ -13,7 +13,7 @@ The record of the other case then has the credit of the proof, with "from": the 
 about, and "through": the packings that lead there. Such a credit is never written by hand: carry()
 computes them all from the other ones, tools/add_deposit.py at each deposit, and the check of the
 data refuses any other. For the same thing, the credit goes to the first proof published, whatever
-its author said of these pieces.
+its author said of these pieces. A case without a record gets one for its lower bound alone.
 """
 
 from __future__ import annotations
@@ -22,9 +22,10 @@ import copy
 import json
 from collections import defaultdict
 from functools import cache
+from itertools import takewhile
 from typing import NamedTuple
 
-from .records import CUTS, area_side, beats_area, compare_values, is_exact, known_digits, value_interval
+from .records import CREDIT_SLOTS, CUTS, RECORD_FORMAT, area_side, beats_area, compare_values, is_exact, known_digits, value_interval
 
 GAP = "0.000001"  # as for a deposit, one more digit of the same bound is not another one
 SAME = 1e-11  # floating point: the exact comparison comes after
@@ -68,7 +69,7 @@ def _better(new, old):
 
 def _proof(record):
     """(value, credit): what is proved about the case of the record itself, or None."""
-    best, bound = record["best"], record["credits"].get("lower_bound")
+    best, bound = record.get("best", {}), record["credits"].get("lower_bound")
     proved = best.get("proved")
     if proved:
         # The optimum is a little below a decimal value, but not below the digits that a source gives.
@@ -79,10 +80,10 @@ def _proof(record):
 
 def _own(record):
     """The record without the credits that come from other cases."""
-    best, credits = record["best"], record["credits"]
-    if "from" in best.get("proved", {}):
-        best = {k: v for k, v in best.items() if k != "proved"}
-    return dict(record, best=best, credits={slot: None if "from" in (credit or {}) else credit for slot, credit in credits.items()})
+    new = dict(record, credits={slot: None if "from" in (credit or {}) else credit for slot, credit in record["credits"].items()})
+    if "from" in record.get("best", {}).get("proved", {}):
+        new["best"] = {k: v for k, v in record["best"].items() if k != "proved"}
+    return new
 
 
 def _spread(proofs, sizes):
@@ -91,23 +92,28 @@ def _spread(proofs, sizes):
 
     @cache
     def area(key):
-        return area_side(case_of(key)) + float(GAP)
+        return area_side(case_of(key))
 
-    into, holds = defaultdict(list), defaultdict(list)  # (Q, k, size) by P, (D, n, size) by C
+    into, holds = defaultdict(list), defaultdict(list)  # (loss, Q, k, size) by P, (loss, D, n, size) by C
     for (p, q, k), size in sizes.items():
-        into[p].append((q, k, size))
-        holds[q].append((p, k, size))
+        loss = size / area((p, q, k))
+        into[p].append((loss, q, k, size))
+        holds[q].append((loss, p, k, size))
+    for packings in (*into.values(), *holds.values()):
+        packings.sort()
     best, came = dict(proofs), {}
     waiting = list(proofs)
     while waiting:
         key = waiting.pop()
         bound = best[key]
         p, c, m = key
+        # A packing that loses more room than the bound does says less than the areas.
+        room = bound.size / area(key) * (1 + SAME)
         others = [((p, c, m + 1), 1.0, None)]
-        others += [((q, c, -(-m // k)), size, (p, q, k)) for q, k, size in into[p] if k <= m]
-        others += [((p, d, -(-m // n)), size, (d, c, n)) for d, n, size in holds[c] if n <= m]
+        others += [((q, c, -(-m // k)), size, (p, q, k)) for _loss, q, k, size in takewhile(lambda x: x[0] < room, into[p]) if k <= m]
+        others += [((p, d, -(-m // n)), size, (d, c, n)) for _loss, d, n, size in takewhile(lambda x: x[0] < room, holds[c]) if n <= m]
         for other, size, step in others:
-            if bound.origin == other or bound.size / size <= area(other):
+            if bound.origin == other or bound.size / size <= area(other) + float(GAP):
                 continue
             new = Bound(bound.size / size, bound.date, bound.steps + (step,) if step else bound.steps, bound.origin)
             if _better(new, came.get(other)):
@@ -132,36 +138,42 @@ def _written(value):
     return (digits[:-DIGITS] + "." + digits[-DIGITS:]).rstrip("0").rstrip(".")
 
 
-def carry(records):
+def carry(records, n_max=0):
     """The records that change, {key: record}, once each one has what the proofs about the other ones
-    say. records: {key: record}, all those of the data."""
+    say. records: {key: record}, all those of the data. A case without a record gets one, up to n_max
+    pieces; a record that has nothing left is None."""
     values = {(part, piece, k): "1" for piece, parts in CUTS.items() for part, k in parts.items()}
-    values.update((key, r["best"]["value"]) for key, r in records.items() if "certificate" in r["best"])
+    values.update((key, r["best"]["value"]) for key, r in records.items() if "certificate" in r.get("best", {}))
     sizes = {key: float(value_interval(value)[1]) for key, value in values.items()}
     own = {key: _own(r) for key, r in records.items()}
     proofs = {key: proof for key, r in own.items() if (proof := _proof(r))}
     start = {key: Bound(float(value_interval(value)[0]), credit.get("date") or "", (), key) for key, (value, credit) in proofs.items()}
-    new = {key: _with(own[key], bound, own[bound.origin], proofs[bound.origin], [values[s] for s in bound.steps])
-           for key, bound in _spread(start, sizes).items() if key in own}
-    return {key: r for key, old in records.items() if (r := new.get(key, own[key])) != old}
+    new = dict(own)
+    for key, bound in _spread(start, sizes).items():
+        if key in own or key[2] <= n_max:
+            record = own.get(key) or {"format": RECORD_FORMAT, "case": case_of(key), "credits": dict.fromkeys(CREDIT_SLOTS)}
+            new[key] = _with(record, bound, own[bound.origin], proofs[bound.origin], [values[s] for s in bound.steps])
+    said = {key: r if "best" in r or any(r["credits"].values()) else None for key, r in new.items()}
+    return {key: r for key, r in said.items() if r != records.get(key)}
 
 
 def _with(record, bound, source, proof, sizes):
     """The record with what this bound says of it."""
     value, credit = proof
-    best, credits = dict(record["best"]), dict(record["credits"])
+    best, credits = dict(record.get("best", {})), dict(record["credits"])
     sizes = [s for s in sizes if s != "1"]
     exact = "(%s)/(%s)" % (value, "*".join("(%s)" % s for s in sizes)) if sizes else value
 
     def carried(credit):
         new = {k: copy.deepcopy(credit[k]) for k in ("name", "date", "sources") if k in credit}
-        new.setdefault("sources", copy.deepcopy(source["best"]["sources"]))
+        if "best" in source:
+            new.setdefault("sources", copy.deepcopy(source["best"]["sources"]))
         new["from"] = source["case"]
         if bound.steps:
             new["through"] = [case_of(s) for s in bound.steps]
         return new
 
-    side = compare_values(exact, best["value"])
+    side = compare_values(exact, best["value"]) if best else -1
     if side == 1:
         raise Contradiction("%s needs %s, and %s has a packing on file with %s" % (name_of(source["case"]), value, name_of(record["case"]), best["value"]))
     if side == 0:
@@ -177,17 +189,21 @@ def _with(record, bound, source, proof, sizes):
             as_good = old and compare_values(value, old["value"]) in (0, 1)
             if not old or more or (as_good and _takes(credit, old)):
                 credits["lower_bound"] = dict(carried(credit), value=value)
-    return dict(record, best=best, credits=credits)
+    return dict(record, **({"best": best} if best else {}), credits=credits)
 
 
 def problems(data):
     """What is wrong with the credits of the folder data that come from other cases."""
     try:
-        changed = carry(load(data))
+        changed = carry(load(data), n_max(data))
     except Contradiction as e:
         return [str(e)]
     names = ", ".join(sorted(name_of(case_of(key)) for key in changed)[:5])
     return ["the credits with \"from\" are not those that the other records give (%s): run tools/carry_proofs.py" % names] if changed else []
+
+
+def n_max(data):
+    return json.loads((data / "families.json").read_text(encoding="utf-8"))["n_max"]
 
 
 def load(data):

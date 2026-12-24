@@ -1,0 +1,63 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "t-tetromino",
+    "n": 23
+  },
+  "best": {
+    "value": "9/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "9/2",
+      "placements": [
+        {"x": "5/4", "y": "-3/4"},
+        {"x": "9/4", "y": "-3/4", "quarter": 2},
+        {"x": "17/4", "y": "-3/4"},
+        {"x": "21/4", "y": "-3/4", "quarter": 2},
+        {"x": "5/4", "y": "5/4"},
+        {"x": "9/4", "y": "5/4", "quarter": 2},
+        {"x": "17/4", "y": "5/4"},
+        {"x": "21/4", "y": "5/4", "quarter": 2},
+        {"x": "-23/4", "y": "-3/4", "quarter": 3},
+        {"x": "-23/4", "y": "5/4"},
+        {"x": "-19/4", "y": "-3/4", "quarter": 1},
+        {"x": "-19/4", "y": "5/4", "quarter": 2},
+        {"x": "-11/4", "y": "-3/4", "quarter": 3},
+        {"x": "-11/4", "y": "5/4", "quarter": 3},
+        {"x": "-7/4", "y": "1/4", "quarter": 2},
+        {"x": "-3/4", "y": "-3/4", "quarter": 1},
+        {"x": "-3/4", "y": "5/4", "quarter": 2},
+        {"x": "-5/4", "y": "-23/4"},
+        {"x": "-5/4", "y": "-19/4", "quarter": 2},
+        {"x": "-5/4", "y": "-11/4", "quarter": 3},
+        {"x": "3/4", "y": "-23/4"},
+        {"x": "3/4", "y": "-19/4", "quarter": 2},
+        {"x": "3/4", "y": "-11/4", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/276.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 276},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "4.203915205"
+    }
+  }
+}

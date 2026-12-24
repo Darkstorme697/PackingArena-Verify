@@ -1,0 +1,63 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "t-tetromino",
+    "n": 23
+  },
+  "best": {
+    "value": "5",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "5",
+      "placements": [
+        {"x": "-7", "y": "0", "quarter": 1},
+        {"x": "-6", "y": "-2", "quarter": 2},
+        {"x": "-6", "y": "2"},
+        {"x": "-4", "y": "-1"},
+        {"x": "-4", "y": "1", "quarter": 3},
+        {"x": "-3", "y": "1", "quarter": 1},
+        {"x": "-2", "y": "-6", "quarter": 1},
+        {"x": "-2", "y": "-2", "quarter": 3},
+        {"x": "-1", "y": "-4", "quarter": 3},
+        {"x": "-1", "y": "0"},
+        {"x": "-1", "y": "2"},
+        {"x": "0", "y": "-7", "quarter": 2},
+        {"x": "0", "y": "-4", "quarter": 1},
+        {"x": "0", "y": "-2", "quarter": 2},
+        {"x": "1", "y": "0", "quarter": 1},
+        {"x": "2", "y": "-6", "quarter": 3},
+        {"x": "2", "y": "-3", "quarter": 3},
+        {"x": "2", "y": "2"},
+        {"x": "3", "y": "-1", "quarter": 3},
+        {"x": "4", "y": "-1", "quarter": 1},
+        {"x": "4", "y": "1", "quarter": 2},
+        {"x": "6", "y": "-2", "quarter": 2},
+        {"x": "6", "y": "2"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/368.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 368},
+      "through": [
+        {"piece": "square", "container": "t-tetromino", "n": 4},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "4.836375"
+    }
+  }
+}

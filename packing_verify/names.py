@@ -61,7 +61,7 @@ class Credited:
                 self._add(words(name))
             if '"lean"' in text:
                 record = json.loads(text)
-                credits = [record["best"].get("proved"), *(record.get("credits") or {}).values()]
+                credits = [record.get("best", {}).get("proved"), *(record.get("credits") or {}).values()]
                 self.accounts.update(c["name"].casefold() for c in credits if c and "lean" in c)
 
     def _add(self, parts):

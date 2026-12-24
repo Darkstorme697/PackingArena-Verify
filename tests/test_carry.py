@@ -16,9 +16,9 @@ import add_deposit  # noqa: E402
 import carry_proofs  # noqa: E402
 from certified import bundle_of, claim_of  # noqa: E402
 from packing_verify import certificates  # noqa: E402
-from packing_verify.__main__ import check_file  # noqa: E402
+from packing_verify.files import check_file  # noqa: E402
 from packing_verify.__main__ import main as verify  # noqa: E402
-from packing_verify.carry import Contradiction, carry, key_of, load, name_of, problems  # noqa: E402
+from packing_verify.carry import Contradiction, carry, case_of, key_of, load, n_max, name_of, problems  # noqa: E402
 from packing_verify.records import CUTS, area_side, check_record, check_submission, compare_values, dumps, fills, is_exact, known_digits, value_interval  # noqa: E402
 
 
@@ -212,13 +212,16 @@ class Files(unittest.TestCase):
         (self.data / ("records/%s.json" % name)).write_text(dumps(record), encoding="utf-8")
 
     def errors(self, name):
-        return check_file(str(self.data / ("records/%s.json" % name)))[0].errors
+        return check_file(str(self.data / ("records/%s.json" % name))).errors
 
     def send(self, family, n, kind, value):
         claim = claim_of(family, n, kind, value)
         payload = {"format": "packing-arena-contribution-1", "case": claim["case"], "kind": "optimality" if kind == "optimal" else kind,
                    "value" if kind == "optimal" else "bound": value, "certificate": bundle_of(claim)}
-        (self.data / "deposit.json").write_text(json.dumps({"id": 7, "created_at": "2026-12-24T00:00:00", "display_name": "Ada", "payload": payload}), encoding="utf-8")
+        return self.deposit(payload)
+
+    def deposit(self, payload, name="Ada"):
+        (self.data / "deposit.json").write_text(json.dumps({"id": 7, "created_at": "2026-12-24T00:00:00", "display_name": name, "payload": payload}), encoding="utf-8")
         said = io.StringIO()
         with contextlib.redirect_stdout(said):
             code = add_deposit.main([str(self.data / "deposit.json"), "--data", str(self.data)])
@@ -227,7 +230,7 @@ class Files(unittest.TestCase):
     def test_a_deposit_goes_to_the_other_records(self):
         code, said = self.send("squinsqu", 12, "lower_bound", "3.99")
         self.assertEqual(code, 0, said)
-        self.assertIn("; also changes 2 other record(s), such as ", said)
+        self.assertIn(" other record(s), such as ", said)
         for name in ("dominsqu/6", "linsqu/4"):
             bound = self.read(name)["credits"]["lower_bound"]
             self.assertEqual((bound["value"], bound["from"], "lean" in bound), ("3.99", case("square", 12), False))
@@ -239,6 +242,33 @@ class Files(unittest.TestCase):
         self.assertEqual([self.read(name)["credits"]["lower_bound"] for name in ("dominsqu/6", "linsqu/4")], [None] * 2)
         code, said = self.send("dominsqu", 6, "optimal", "4")
         self.assertEqual((code, said), (1, "nothing changed: no proof is needed: it follows from the one about square in square, n = 12; a shorter one goes there\n"))
+
+    def test_a_case_without_a_record(self):
+        self.send("squinsqu", 12, "lower_bound", "3.99")
+        thirteen = self.read("squinsqu/13")
+        self.assertEqual((list(thirteen), thirteen["credits"]["lower_bound"]["value"], thirteen["credits"]["lower_bound"]["from"]),
+                         (["format", "case", "credits"], "3.99", case("square", 12)))
+        self.assertEqual(self.errors("squinsqu/13"), [])
+        self.assertEqual(problems(self.data), [])
+        # A proof about it, then its first packing, which keeps the bound.
+        self.assertIn("there is no packing on file", self.send("squinsqu", 13, "optimal", "4")[1])
+        self.assertEqual(self.send("squinsqu", 13, "lower_bound", "3.995")[0], 0)
+        own = self.read("squinsqu/13")["credits"]["lower_bound"]
+        self.assertEqual((own["value"], "lean" in own), ("3.995", True))
+        placements = [{"x": "%d.5" % x, "y": "%d.5" % y} for x in range(4) for y in range(4)][:13]
+        for side, code in (("3.9", 1), ("4", 0)):
+            payload = {"format": "packing-arena-submission-1", "case": case("square", 13), "certificate": {"field": "Q", "side": side, "placements": placements}}
+            self.assertEqual(self.deposit(payload, "Bob Stone")[0], code)
+        self.assertEqual((self.read("squinsqu/13")["best"]["value"], self.read("squinsqu/13")["credits"]["lower_bound"]), ("4", own))
+        # Nothing is left of a bound when the proof goes.
+        self.assertEqual(self.errors("squinsqu/12"), [])
+        for name in ("squinsqu/12", "squinsqu/13", "squinsqu/14"):
+            r = self.read(name)
+            self.write(name, dict(r, best={k: v for k, v in r["best"].items() if k != "proved"}, credits=dict.fromkeys(r["credits"])))
+        with contextlib.redirect_stdout(io.StringIO()):
+            carry_proofs.main(["--data", str(self.data)])
+        self.assertEqual(problems(self.data), [])
+        self.assertEqual([p.stem for p in self.data.glob("records/*/*.json") if "best" not in json.loads(p.read_text(encoding="utf-8"))], [])
 
     def test_a_deposit_against_another_record(self):
         four = self.read("linsqu/4")
@@ -290,7 +320,7 @@ class Published(unittest.TestCase):
         cls.records = load(ROOT / "data")
 
     def test_nothing_is_missing_nor_added(self):
-        self.assertEqual([name_of(r["case"]) for r in carry(self.records).values()], [])
+        self.assertEqual([name_of(case_of(key)) for key in carry(self.records, n_max(ROOT / "data"))], [])
 
     def test_each_one_follows_from_its_proof(self):
         ones = {(part, piece, k): "1" for piece, parts in CUTS.items() for part, k in parts.items()}
@@ -305,14 +335,15 @@ class Published(unittest.TestCase):
 
         seen = 0
         for key, r in self.records.items():
-            proved, bound = r["best"].get("proved") or {}, r["credits"]["lower_bound"] or {}
-            for credit, value in ((proved, r["best"]["value"]), (bound, bound.get("value"))):
+            best = r.get("best", {})
+            proved, bound = best.get("proved") or {}, r["credits"]["lower_bound"] or {}
+            for credit, value in ((proved, best.get("value")), (bound, bound.get("value"))):
                 if "from" not in credit:
                     continue
                 seen += 1
                 origin, through = self.records[key_of(credit["from"])], [key_of(c) for c in credit.get("through", [])]
                 self.assertTrue(leads(key_of(credit["from"]), through, key), key)
-                own, below = origin["best"].get("proved") or {}, origin["credits"]["lower_bound"] or {}
+                own, below = origin.get("best", {}).get("proved") or {}, origin["credits"]["lower_bound"] or {}
                 known = below["value"] if below else origin["best"]["value"]
                 if not (below or is_exact(known)):  # the optimum may be below a decimal value
                     known = known_digits(origin["best"])[:-1]
@@ -321,7 +352,7 @@ class Published(unittest.TestCase):
                 product = "*".join([value] + ["(%s)" % s for s in sizes if s != "1"]) if set(sizes) <= {"1"} else "*".join("(%s)" % s for s in [value] + sizes)
                 self.assertIn(compare_values(product, known), (0,) if credit is proved else (-1, 0), key)
                 if credit is bound:
-                    self.assertEqual(compare_values(value, r["best"]["value"]), -1, key)
+                    self.assertTrue(not best or compare_values(value, best["value"]) == -1, key)
                     self.assertGreater(float(value_interval(value)[0]), area_side(r["case"]) + 1e-6, key)
         self.assertGreater(seen, 800)
 
