@@ -6,7 +6,7 @@
     "n": 5
   },
   "best": {
-    "value": "1.240075741323",
+    "value": "5/4-sqrt(5)/4+sqrt(30+6*sqrt(5))/12",
     "published": "1.240+",
     "found": {
       "name": "Erich Friedman",
@@ -17,13 +17,13 @@
     ],
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "1.240075741323",
+      "side": "5/4-sqrt(5)/4+sqrt(3)*sqrt(10+2*sqrt(5))/12",
       "placements": [
-        {"x": "-0.50000000000001", "y": "-0.28867513459482", "turn": "-0.105104235265676", "quarter": 3},
-        {"x": "0.12003787066131", "y": "-0.56473378059086", "quarter": 1},
-        {"x": "0.57418748400586", "y": "-0.06034953640556", "turn": "0.105104235265677", "quarter": 3},
-        {"x": "0.2348295103691", "y": "0.52743571588693", "turn": "-0.052407779283041"},
-        {"x": "-0.42905486503626", "y": "0.38632273570431", "turn": "0.052407779283041", "quarter": 2}
+        {"x": "-1/2", "y": "-sqrt(3)/6", "turn": "-sqrt(10-2*sqrt(5))/2-sqrt(3)/2+sqrt(15)/2", "quarter": 3},
+        {"x": "1/8-sqrt(5)/8+sqrt(3)*sqrt(10+2*sqrt(5))/24", "y": "-sqrt(10+2*sqrt(5))/8+sqrt(3)/24-sqrt(15)/24", "quarter": 1},
+        {"x": "1/8+sqrt(5)/8+sqrt(3)*sqrt(10-2*sqrt(5))/24", "y": "-sqrt(10-2*sqrt(5))/8+sqrt(3)/24+sqrt(15)/24", "turn": "sqrt(10-2*sqrt(5))/2+sqrt(3)/2-sqrt(15)/2", "quarter": 3},
+        {"x": "1/8+sqrt(5)/8-sqrt(3)*sqrt(10-2*sqrt(5))/24", "y": "sqrt(10-2*sqrt(5))/8+sqrt(3)/24+sqrt(15)/24", "turn": "-2-sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))+3*sqrt(3)/2+sqrt(15)/2-sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "1/8-sqrt(5)/8-sqrt(3)*sqrt(10+2*sqrt(5))/24", "y": "sqrt(10+2*sqrt(5))/8+sqrt(3)/24-sqrt(15)/24", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

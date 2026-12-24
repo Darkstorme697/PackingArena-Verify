@@ -6,7 +6,7 @@
     "n": 3
   },
   "best": {
-    "value": "3.015862478267",
+    "value": "1-sqrt(10-2*sqrt(5))+sqrt(10+2*sqrt(5))+3*sqrt(3)*sqrt(10-2*sqrt(5))/10-sqrt(3)*sqrt(10+2*sqrt(5))/10",
     "published": "3.015+",
     "found": {
       "name": "George Sicherman",
@@ -21,12 +21,12 @@
       {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "3.015862478267",
+      "field": "Q(sqrt3,sin72)",
+      "side": "1-sqrt(10-2*sqrt(5))+sqrt(10+2*sqrt(5))+3*sqrt(3)*sqrt(10-2*sqrt(5))/10-sqrt(3)*sqrt(10+2*sqrt(5))/10",
       "placements": [
-        {"x": "-1.00000000000002", "y": "-0.40267293005315"},
-        {"x": "1.00000000000002", "y": "-0.40267293005315"},
-        {"x": "0", "y": "1.32937787751576"}
+        {"x": "-1", "y": "sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/10-sqrt(3)/2-sqrt(15)/10"},
+        {"x": "1", "y": "sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/10-sqrt(3)/2-sqrt(15)/10"},
+        {"x": "0", "y": "sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/10+sqrt(3)/2-sqrt(15)/10"}
       ],
       "credit": {
         "name": "MinMax Arena",

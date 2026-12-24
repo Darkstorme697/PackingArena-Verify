@@ -6,7 +6,7 @@
     "n": 3
   },
   "best": {
-    "value": "3.744125627003",
+    "value": "-2+sqrt(5)-sqrt(10-2*sqrt(5))+sqrt(10+2*sqrt(5))-sqrt(2)*sqrt(10-2*sqrt(5))+sqrt(2)*sqrt(10+2*sqrt(5))",
     "found": {
       "name": "Bhavithran Ananthan",
       "date": "2026-05"
@@ -17,11 +17,11 @@
     "note": "Published as 3.74411+; no packing checked here has these digits.",
     "certificate": {
       "field": "Q(sqrt2,sin72)",
-      "side": "3.744125627003",
+      "side": "-2+sqrt(5)-sqrt(10-2*sqrt(5))+sqrt(10+2*sqrt(5))-sqrt(2)*sqrt(10-2*sqrt(5))+sqrt(2)*sqrt(10+2*sqrt(5))",
       "placements": [
-        {"x": "1.52874581415493", "y": "0.58217860504006", "turn": "0.078701706824618"},
-        {"x": "-1.52884581462109", "y": "0.58210595044858", "turn": "-0.078701706824619"},
-        {"x": "0", "y": "-1.36956662930303"}
+        {"x": "38/25", "y": "-1/2+sqrt(5)/2+9*sqrt(10-2*sqrt(5))/25-23*sqrt(10+2*sqrt(5))/50-sqrt(2)/2+sqrt(10)/2", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-38/25", "y": "-1/2+sqrt(5)/2+9*sqrt(10-2*sqrt(5))/25-23*sqrt(10+2*sqrt(5))/50-sqrt(2)/2+sqrt(10)/2", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "0", "y": "-1/2-3*sqrt(10-2*sqrt(5))/20+sqrt(10+2*sqrt(5))/20-sqrt(2)/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

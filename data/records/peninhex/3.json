@@ -6,7 +6,7 @@
     "n": 3
   },
   "best": {
-    "value": "1.73245463678",
+    "value": "13/4+5*sqrt(5)/4-sqrt(3)*sqrt(10-2*sqrt(5))/4-sqrt(3)*sqrt(10+2*sqrt(5))/2",
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninhex/", "accessed": "2026-12-22"}
@@ -14,11 +14,11 @@
     "note": "Published as 1.73240+; no packing checked here has these digits.",
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "1.73245463678",
+      "side": "13/4+5*sqrt(5)/4-sqrt(3)*sqrt(10-2*sqrt(5))/4-sqrt(3)*sqrt(10+2*sqrt(5))/2",
       "placements": [
-        {"x": "0.88646378256035", "y": "0.08891722177443", "turn": "-0.052407779283041"},
-        {"x": "-0.52023646417076", "y": "0.72324154434489", "turn": "0.052407779283041", "quarter": 2},
-        {"x": "-0.36622731838958", "y": "-0.81215876611932", "quarter": 1}
+        {"x": "3+5*sqrt(5)/4-11*sqrt(3)*sqrt(10-2*sqrt(5))/40-23*sqrt(3)*sqrt(10+2*sqrt(5))/40", "y": "-sqrt(10-2*sqrt(5))/40-3*sqrt(10+2*sqrt(5))/40+sqrt(3)/4", "turn": "-2-sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))+3*sqrt(3)/2+sqrt(15)/2-sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-15/8-5*sqrt(5)/8+3*sqrt(3)*sqrt(10-2*sqrt(5))/20+13*sqrt(3)*sqrt(10+2*sqrt(5))/40", "y": "-2*sqrt(10-2*sqrt(5))/5-33*sqrt(10+2*sqrt(5))/40+11*sqrt(3)/8+5*sqrt(15)/8", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-9/8-5*sqrt(5)/8+sqrt(3)*sqrt(10-2*sqrt(5))/8+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "17*sqrt(10-2*sqrt(5))/40+9*sqrt(10+2*sqrt(5))/10-13*sqrt(3)/8-5*sqrt(15)/8", "quarter": 1}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

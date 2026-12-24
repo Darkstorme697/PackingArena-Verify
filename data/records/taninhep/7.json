@@ -6,7 +6,7 @@
     "n": 7
   },
   "best": {
-    "value": "1.112672939901",
+    "value": "-1+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)",
     "found": {
       "name": "Yanis Gomes",
       "date": "2026-12-22"
@@ -16,15 +16,15 @@
     ],
     "certificate": {
       "field": "Q(sin(pi/7))",
-      "side": "1.112672939901",
+      "side": "-1+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)",
       "placements": [
-        {"x": "0.47716562964550", "y": "-0.45258394138152", "turn": "-0.349915133946973", "quarter": 2},
-        {"x": "0.65135227771301", "y": "0.09088163967212", "turn": "0.112672939900111", "quarter": 2},
-        {"x": "0.33505737549754", "y": "0.56591149240506", "turn": "-0.228243474390150", "quarter": 3},
-        {"x": "-0.23354256439248", "y": "0.61479844886630", "turn": "0.228243474390150", "quarter": 3},
-        {"x": "-0.62628018989483", "y": "0.20072963372835", "turn": "-0.112672939900111"},
-        {"x": "-0.54741605861868", "y": "-0.36449268974537", "turn": "0.349915133946973"},
-        {"x": "-0.05633646995007", "y": "-0.65524458354494", "quarter": 1}
+        {"x": "-1+5*cos(pi/7)*cos(pi/7)-3*sin(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "-1+2*cos(pi/7)+5*cos(pi/7)*cos(pi/7)+2*sin(pi/7)-5*sin(pi/7)*cos(pi/7)-12*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "-1/4+5*cos(pi/7)/2+5*cos(pi/7)*cos(pi/7)+5*sin(pi/7)/2-4*sin(pi/7)*cos(pi/7)-14*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "-1/4+cos(pi/7)/2+cos(pi/7)*cos(pi/7)-sin(pi/7)/2-2*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "-1+5*cos(pi/7)/2+4*cos(pi/7)*cos(pi/7)+sin(pi/7)/2-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "1-3*cos(pi/7)/2-4*cos(pi/7)*cos(pi/7)-sin(pi/7)/2+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "-cos(pi/7)/2+sin(pi/7)/2", "y": "-5*cos(pi/7)/2-4*cos(pi/7)*cos(pi/7)-5*sin(pi/7)/2+4*sin(pi/7)*cos(pi/7)+16*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "5/4-5*cos(pi/7)/2-5*cos(pi/7)*cos(pi/7)-3*sin(pi/7)/2+4*sin(pi/7)*cos(pi/7)+10*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "5/4-cos(pi/7)/2-5*cos(pi/7)*cos(pi/7)-sin(pi/7)/2+4*sin(pi/7)*cos(pi/7)+6*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "2-8*cos(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "-2*cos(pi/7)-5*cos(pi/7)*cos(pi/7)-2*sin(pi/7)+5*sin(pi/7)*cos(pi/7)+12*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "-1+3*cos(pi/7)*cos(pi/7)-sin(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "1-4*cos(pi/7)*cos(pi/7)+2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "2*cos(pi/7)+4*cos(pi/7)*cos(pi/7)+2*sin(pi/7)-6*sin(pi/7)*cos(pi/7)-12*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 1}
       ]
     }
   },

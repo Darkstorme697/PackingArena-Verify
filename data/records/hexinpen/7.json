@@ -6,7 +6,7 @@
     "n": 7
   },
   "best": {
-    "value": "3.797494110057",
+    "value": "-15/2-3*sqrt(5)/2+sqrt(3)*sqrt(10-2*sqrt(5))/5+21*sqrt(3)*sqrt(10+2*sqrt(5))/10",
     "published": "3.79749+",
     "found": {
       "name": "Timo Berthold et al.",
@@ -21,15 +21,15 @@
     ],
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "3.797494110057",
+      "side": "-15/2-3*sqrt(5)/2+sqrt(3)*sqrt(10-2*sqrt(5))/5+21*sqrt(3)*sqrt(10+2*sqrt(5))/10",
       "placements": [
-        {"x": "-1.25357553153952", "y": "1.14399499411671", "turn": "-0.383864035035416", "quarter": 1},
-        {"x": "1.32075365867803", "y": "-1.17394142010916", "turn": "-0.383864035035416", "quarter": 1},
-        {"x": "0.06653700545593", "y": "0.02161918360099", "turn": "-0.383864035035416", "quarter": 1},
-        {"x": "0.37848670145797", "y": "1.72605808175124", "turn": "-0.383864035035416", "quarter": 1},
-        {"x": "-1.66185305950532", "y": "-0.5399687912782", "turn": "-0.383864035035416", "quarter": 1},
-        {"x": "1.70460961525033", "y": "0.60234255031561", "turn": "-0.383921403716457", "quarter": 1},
-        {"x": "-0.34174052250986", "y": "-1.66234460179392", "turn": "-0.383864035035416", "quarter": 1}
+        {"x": "-71/8-31*sqrt(5)/8+37*sqrt(3)*sqrt(10-2*sqrt(5))/40+19*sqrt(3)*sqrt(10+2*sqrt(5))/10", "y": "-27*sqrt(10-2*sqrt(5))/8-4*sqrt(10+2*sqrt(5))+59*sqrt(3)/8+119*sqrt(15)/40", "turn": "2-sqrt(5)+sqrt(10-2*sqrt(5))-sqrt(10+2*sqrt(5))/2+3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "-77/8-25*sqrt(5)/8+37*sqrt(3)*sqrt(10-2*sqrt(5))/40+43*sqrt(3)*sqrt(10+2*sqrt(5))/20", "y": "-27*sqrt(10-2*sqrt(5))/8-19*sqrt(10+2*sqrt(5))/4+57*sqrt(3)/8+129*sqrt(15)/40", "turn": "2-sqrt(5)+sqrt(10-2*sqrt(5))-sqrt(10+2*sqrt(5))/2+3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "-225/8-87*sqrt(5)/8+71*sqrt(3)*sqrt(10-2*sqrt(5))/20+231*sqrt(3)*sqrt(10+2*sqrt(5))/40", "y": "-3*sqrt(10-2*sqrt(5))-21*sqrt(10+2*sqrt(5))/8+39*sqrt(3)/8+89*sqrt(15)/40", "turn": "2-sqrt(5)+sqrt(10-2*sqrt(5))-sqrt(10+2*sqrt(5))/2+3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "-59/4-25*sqrt(5)/4+41*sqrt(3)*sqrt(10-2*sqrt(5))/20+63*sqrt(3)*sqrt(10+2*sqrt(5))/20", "y": "3*sqrt(10-2*sqrt(5))/4+5*sqrt(10+2*sqrt(5))/2-7*sqrt(3)/2-9*sqrt(15)/10", "turn": "2-sqrt(5)+sqrt(10-2*sqrt(5))-sqrt(10+2*sqrt(5))/2+3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "15/4+3*sqrt(5)/2-23*sqrt(3)*sqrt(10-2*sqrt(5))/40-39*sqrt(3)*sqrt(10+2*sqrt(5))/40", "y": "3*sqrt(10-2*sqrt(5))/8+3*sqrt(10+2*sqrt(5))/8-3*sqrt(3)/4-2*sqrt(15)/5", "turn": "2-sqrt(5)+sqrt(10-2*sqrt(5))-sqrt(10+2*sqrt(5))/2+3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "43/25", "y": "3/5", "turn": "-19/50", "quarter": 1},
+        {"x": "-31/2-11*sqrt(5)/2+41*sqrt(3)*sqrt(10-2*sqrt(5))/20+29*sqrt(3)*sqrt(10+2*sqrt(5))/10", "y": "3*sqrt(10-2*sqrt(5))/4+7*sqrt(10+2*sqrt(5))/4-13*sqrt(3)/4-23*sqrt(15)/20", "turn": "2-sqrt(5)+sqrt(10-2*sqrt(5))-sqrt(10+2*sqrt(5))/2+3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 1}
       ],
       "credit": {"name": "Packing Arena"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."

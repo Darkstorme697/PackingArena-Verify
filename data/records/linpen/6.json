@@ -6,7 +6,7 @@
     "n": 6
   },
   "best": {
-    "value": "3.747438806936",
+    "value": "2*sqrt(2)+3*sqrt(2)*sqrt(10-2*sqrt(5))/5-sqrt(2)*sqrt(10+2*sqrt(5))/5",
     "published": "3.74743+",
     "found": {
       "name": "Jake Loyd",
@@ -16,15 +16,15 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Linpen/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "3.747438806936",
+      "field": "Q(sqrt2,sin72)",
+      "side": "2*sqrt(2)+3*sqrt(2)*sqrt(10-2*sqrt(5))/5-sqrt(2)*sqrt(10+2*sqrt(5))/5",
       "placements": [
-        {"x": "-0.211211652358", "y": "-0.29070789969841", "turn": "0.078701706824618", "quarter": 1},
-        {"x": "-1.04246552791293", "y": "-1.4348307053338", "turn": "0.078701706824618"},
-        {"x": "1.65843630298173", "y": "1.10460587628312", "turn": "0.076328635606393"},
-        {"x": "0.93291115327739", "y": "-1.12196177525333", "turn": "0.078701706824618", "quarter": 1},
-        {"x": "-0.45733836462861", "y": "1.70330263122863", "turn": "0.074688511783069", "quarter": 1},
-        {"x": "-1.3553344579934", "y": "0.54054597585652", "turn": "0.078701706824619"}
+        {"x": "-sqrt(2)+sqrt(2)*sqrt(10-2*sqrt(5))/5+sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "sqrt(2)/2+3*sqrt(10)/10-sqrt(2)*sqrt(10-2*sqrt(5))/10-3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "-sqrt(2)-sqrt(2)*sqrt(10-2*sqrt(5))/20+sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "sqrt(2)/4+sqrt(10)/20-sqrt(2)*sqrt(10-2*sqrt(5))/10-3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "33/20", "y": "11/10", "turn": "2/25"},
+        {"x": "-3*sqrt(2)/4+sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))/5+sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "sqrt(2)/2+3*sqrt(10)/10-7*sqrt(2)*sqrt(10-2*sqrt(5))/20-3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "-12/25", "y": "43/25", "turn": "7/100", "quarter": 1},
+        {"x": "-5*sqrt(2)/4-sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))/5+sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "sqrt(2)/2+3*sqrt(10)/10+3*sqrt(2)*sqrt(10-2*sqrt(5))/20-3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

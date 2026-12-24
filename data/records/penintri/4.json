@@ -6,7 +6,7 @@
     "n": 4
   },
   "best": {
-    "value": "5.219832800866",
+    "value": "-3/4+sqrt(5)/4+sqrt(3)*sqrt(10-2*sqrt(5))/4+2*sqrt(3)*sqrt(10+2*sqrt(5))/3",
     "published": "5.21983+",
     "found": {
       "name": "Timo Berthold et al.",
@@ -21,12 +21,12 @@
     ],
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "5.219832800866",
+      "side": "-3/4+sqrt(5)/4+sqrt(3)*sqrt(10-2*sqrt(5))/4+2*sqrt(3)*sqrt(10+2*sqrt(5))/3",
       "placements": [
-        {"x": "1.2750457192551", "y": "0.83206204725184", "turn": "0.052407779283041", "quarter": 2},
-        {"x": "3.94478708161064", "y": "0.83206204725184", "turn": "-0.052407779283041"},
-        {"x": "2.52685238961544", "y": "3.00025480156958", "turn": "0.052407779283041", "quarter": 2},
-        {"x": "2.58667735153811", "y": "1.52025300748744", "turn": "0.052407779283041"}
+        {"x": "1/8+sqrt(5)/8+sqrt(3)*sqrt(10-2*sqrt(5))/40+7*sqrt(3)*sqrt(10+2*sqrt(5))/60", "y": "-sqrt(10-2*sqrt(5))/40+sqrt(10+2*sqrt(5))/20+sqrt(3)/8+sqrt(15)/8", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-7/8+sqrt(5)/8+9*sqrt(3)*sqrt(10-2*sqrt(5))/40+11*sqrt(3)*sqrt(10+2*sqrt(5))/20", "y": "-sqrt(10-2*sqrt(5))/40+sqrt(10+2*sqrt(5))/20+sqrt(3)/8+sqrt(15)/8", "turn": "-2-sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))+3*sqrt(3)/2+sqrt(15)/2-sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-1/2+3*sqrt(3)*sqrt(10-2*sqrt(5))/20+11*sqrt(3)*sqrt(10+2*sqrt(5))/30", "y": "7*sqrt(10-2*sqrt(5))/20+4*sqrt(10+2*sqrt(5))/5-sqrt(3)/2", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-9/8-sqrt(5)/8+9*sqrt(3)*sqrt(10-2*sqrt(5))/40+7*sqrt(3)*sqrt(10+2*sqrt(5))/15", "y": "sqrt(10-2*sqrt(5))/40+sqrt(10+2*sqrt(5))/5+sqrt(3)/8+sqrt(15)/8", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

@@ -6,7 +6,7 @@
     "n": 15
   },
   "best": {
-    "value": "8.456654767428",
+    "value": "-8+4*sqrt(5)-sqrt(10-2*sqrt(5))+2*sqrt(10+2*sqrt(5))-sqrt(2)/4+sqrt(10)/2-sqrt(2)*sqrt(10-2*sqrt(5))/2+sqrt(2)*sqrt(10+2*sqrt(5))/2",
     "published": "8.45665+",
     "found": {
       "name": "Joshua Wolk",
@@ -16,24 +16,24 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "8.456654767428",
+      "field": "Q(sqrt2,sin72)",
+      "side": "-8+4*sqrt(5)-sqrt(10-2*sqrt(5))+2*sqrt(10+2*sqrt(5))-sqrt(2)/4+sqrt(10)/2-sqrt(2)*sqrt(10-2*sqrt(5))/2+sqrt(2)*sqrt(10+2*sqrt(5))/2",
       "placements": [
-        {"x": "4.51139351661612", "y": "2.97201226134373", "turn": "0.078701706824618"},
-        {"x": "6.57439284506214", "y": "0.69535863980111", "turn": "-0.007233779141328", "quarter": 1},
-        {"x": "0.6881909602356", "y": "2.60137433401911"},
-        {"x": "0.79702883464732", "y": "6.55929553254204", "turn": "-0.025679805921762"},
-        {"x": "0.6881909602356", "y": "4.63994612038268"},
-        {"x": "4.63994612038268", "y": "0.6881909602356", "quarter": 1},
-        {"x": "2.00978848031436", "y": "2.00978852690206", "turn": "0.078701656514902", "quarter": 2},
-        {"x": "1.64893802734722", "y": "3.62066022720089", "quarter": 2},
-        {"x": "5.51403125005973", "y": "1.75443255713226", "quarter": 3},
-        {"x": "1.75443255713225", "y": "5.51403125005973", "quarter": 2},
-        {"x": "3.62066022720089", "y": "1.64893802734722", "quarter": 3},
-        {"x": "2.60137433401911", "y": "0.6881909602356", "quarter": 1},
-        {"x": "3.09791395334964", "y": "3.09791395334964", "turn": "0.078701706824618", "quarter": 2},
-        {"x": "0.95636640432742", "y": "0.77059872714042", "turn": "0.061727917029612"},
-        {"x": "2.97201226134373", "y": "4.51139351661612", "turn": "0.078701706824618"}
+        {"x": "-19/4+11*sqrt(5)/4-13*sqrt(10-2*sqrt(5))/20+13*sqrt(10+2*sqrt(5))/10-sqrt(2)/2+sqrt(10)/4-2*sqrt(2)*sqrt(10-2*sqrt(5))/5+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-13/4+5*sqrt(5)/4-7*sqrt(10-2*sqrt(5))/20+7*sqrt(10+2*sqrt(5))/10+sqrt(2)/4+sqrt(10)/4-3*sqrt(2)*sqrt(10-2*sqrt(5))/20+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "657/100", "y": "71/100", "turn": "-1/100", "quarter": 1},
+        {"x": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "y": "-6+2*sqrt(5)-sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4+sqrt(2)+sqrt(10)/2-3*sqrt(2)*sqrt(10-2*sqrt(5))/8+3*sqrt(2)*sqrt(10+2*sqrt(5))/8"},
+        {"x": "79/100", "y": "164/25", "turn": "-3/100"},
+        {"x": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "y": "-5+2*sqrt(5)-sqrt(10-2*sqrt(5))/4+3*sqrt(10+2*sqrt(5))/4+3*sqrt(2)/8+3*sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/4+3*sqrt(2)*sqrt(10+2*sqrt(5))/8"},
+        {"x": "-5+2*sqrt(5)-sqrt(10-2*sqrt(5))/4+3*sqrt(10+2*sqrt(5))/4+3*sqrt(2)/8+3*sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/4+3*sqrt(2)*sqrt(10+2*sqrt(5))/8", "y": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "quarter": 1},
+        {"x": "-7/4+5*sqrt(5)/4+sqrt(10-2*sqrt(5))+sqrt(10+2*sqrt(5))/4+sqrt(2)/2-sqrt(10)/8-33*sqrt(2)*sqrt(10-2*sqrt(5))/80-19*sqrt(2)*sqrt(10+2*sqrt(5))/80", "y": "-7/4+5*sqrt(5)/4+sqrt(10-2*sqrt(5))+sqrt(10+2*sqrt(5))/4+sqrt(2)/2-sqrt(10)/8-33*sqrt(2)*sqrt(10-2*sqrt(5))/80-19*sqrt(2)*sqrt(10+2*sqrt(5))/80", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-5/4+sqrt(5)/4+7*sqrt(10-2*sqrt(5))/10+sqrt(10+2*sqrt(5))/10+5*sqrt(2)/16-3*sqrt(10)/16-sqrt(2)*sqrt(10-2*sqrt(5))/16+sqrt(2)*sqrt(10+2*sqrt(5))/8", "y": "-11/2+2*sqrt(5)-sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/2+11*sqrt(2)/16+7*sqrt(10)/16-5*sqrt(2)*sqrt(10-2*sqrt(5))/16+3*sqrt(2)*sqrt(10+2*sqrt(5))/8", "quarter": 2},
+        {"x": "-19/4+11*sqrt(5)/4-sqrt(10-2*sqrt(5))/2+5*sqrt(10+2*sqrt(5))/4-sqrt(2)/4+sqrt(10)/4-3*sqrt(2)*sqrt(10-2*sqrt(5))/8+sqrt(2)*sqrt(10+2*sqrt(5))/4", "y": "-15/4+5*sqrt(5)/4-11*sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/5+sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/8+sqrt(2)*sqrt(10+2*sqrt(5))/4", "quarter": 3},
+        {"x": "-15/4+5*sqrt(5)/4-11*sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/5+sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/8+sqrt(2)*sqrt(10+2*sqrt(5))/4", "y": "-19/4+11*sqrt(5)/4-sqrt(10-2*sqrt(5))/2+5*sqrt(10+2*sqrt(5))/4-sqrt(2)/4+sqrt(10)/4-3*sqrt(2)*sqrt(10-2*sqrt(5))/8+sqrt(2)*sqrt(10+2*sqrt(5))/4", "quarter": 2},
+        {"x": "-11/2+2*sqrt(5)-sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/2+11*sqrt(2)/16+7*sqrt(10)/16-5*sqrt(2)*sqrt(10-2*sqrt(5))/16+3*sqrt(2)*sqrt(10+2*sqrt(5))/8", "y": "-5/4+sqrt(5)/4+7*sqrt(10-2*sqrt(5))/10+sqrt(10+2*sqrt(5))/10+5*sqrt(2)/16-3*sqrt(10)/16-sqrt(2)*sqrt(10-2*sqrt(5))/16+sqrt(2)*sqrt(10+2*sqrt(5))/8", "quarter": 3},
+        {"x": "-6+2*sqrt(5)-sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4+sqrt(2)+sqrt(10)/2-3*sqrt(2)*sqrt(10-2*sqrt(5))/8+3*sqrt(2)*sqrt(10+2*sqrt(5))/8", "y": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "quarter": 1},
+        {"x": "-7/4+5*sqrt(5)/4+sqrt(10-2*sqrt(5))+sqrt(10+2*sqrt(5))/4+sqrt(2)/2-sqrt(10)/8-23*sqrt(2)*sqrt(10-2*sqrt(5))/80-9*sqrt(2)*sqrt(10+2*sqrt(5))/80", "y": "-7/4+5*sqrt(5)/4+sqrt(10-2*sqrt(5))+sqrt(10+2*sqrt(5))/4+sqrt(2)/2-sqrt(10)/8-23*sqrt(2)*sqrt(10-2*sqrt(5))/80-9*sqrt(2)*sqrt(10+2*sqrt(5))/80", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "19/20", "y": "39/50", "turn": "3/50"},
+        {"x": "-13/4+5*sqrt(5)/4-7*sqrt(10-2*sqrt(5))/20+7*sqrt(10+2*sqrt(5))/10+sqrt(2)/4+sqrt(10)/4-3*sqrt(2)*sqrt(10-2*sqrt(5))/20+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-19/4+11*sqrt(5)/4-13*sqrt(10-2*sqrt(5))/20+13*sqrt(10+2*sqrt(5))/10-sqrt(2)/2+sqrt(10)/4-2*sqrt(2)*sqrt(10-2*sqrt(5))/5+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

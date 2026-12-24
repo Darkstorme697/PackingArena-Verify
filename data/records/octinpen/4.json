@@ -6,7 +6,7 @@
     "n": 4
   },
   "best": {
-    "value": "4.101259673113",
+    "value": "-33-16*sqrt(5)+41*sqrt(10-2*sqrt(5))/5+68*sqrt(10+2*sqrt(5))/5-24*sqrt(2)-12*sqrt(10)+6*sqrt(2)*sqrt(10-2*sqrt(5))+10*sqrt(2)*sqrt(10+2*sqrt(5))",
     "published": "4.10125+",
     "found": {
       "name": "Bhavithran Ananthan",
@@ -17,12 +17,12 @@
     ],
     "certificate": {
       "field": "Q(sqrt2,sin72)",
-      "side": "4.101259673113",
+      "side": "-33-16*sqrt(5)+41*sqrt(10-2*sqrt(5))/5+68*sqrt(10+2*sqrt(5))/5-24*sqrt(2)-12*sqrt(10)+6*sqrt(2)*sqrt(10-2*sqrt(5))+10*sqrt(2)*sqrt(10+2*sqrt(5))",
       "placements": [
-        {"x": "0", "y": "-1.61534305142817"},
-        {"x": "1.64736113115635", "y": "0.15150937978865"},
-        {"x": "0", "y": "1.91836181100546"},
-        {"x": "-1.64736113115635", "y": "0.15150937978865"}
+        {"x": "0", "y": "-24-109*sqrt(5)/10+113*sqrt(10-2*sqrt(5))/20+179*sqrt(10+2*sqrt(5))/20-35*sqrt(2)/2-8*sqrt(10)+21*sqrt(2)*sqrt(10-2*sqrt(5))/5+33*sqrt(2)*sqrt(10+2*sqrt(5))/5"},
+        {"x": "-99/4-49*sqrt(5)/4+6*sqrt(10-2*sqrt(5))+41*sqrt(10+2*sqrt(5))/4-37*sqrt(2)/2-9*sqrt(10)+9*sqrt(2)*sqrt(10-2*sqrt(5))/2+15*sqrt(2)*sqrt(10+2*sqrt(5))/2", "y": "11/4+27*sqrt(5)/20-7*sqrt(10-2*sqrt(5))/20-13*sqrt(10+2*sqrt(5))/10+2*sqrt(2)+sqrt(10)-3*sqrt(2)*sqrt(10-2*sqrt(5))/10-9*sqrt(2)*sqrt(10+2*sqrt(5))/10"},
+        {"x": "0", "y": "59/2+68*sqrt(5)/5-127*sqrt(10-2*sqrt(5))/20-231*sqrt(10+2*sqrt(5))/20+43*sqrt(2)/2+10*sqrt(10)-24*sqrt(2)*sqrt(10-2*sqrt(5))/5-42*sqrt(2)*sqrt(10+2*sqrt(5))/5"},
+        {"x": "99/4+49*sqrt(5)/4-6*sqrt(10-2*sqrt(5))-41*sqrt(10+2*sqrt(5))/4+37*sqrt(2)/2+9*sqrt(10)-9*sqrt(2)*sqrt(10-2*sqrt(5))/2-15*sqrt(2)*sqrt(10+2*sqrt(5))/2", "y": "11/4+27*sqrt(5)/20-7*sqrt(10-2*sqrt(5))/20-13*sqrt(10+2*sqrt(5))/10+2*sqrt(2)+sqrt(10)-3*sqrt(2)*sqrt(10-2*sqrt(5))/10-9*sqrt(2)*sqrt(10+2*sqrt(5))/10"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

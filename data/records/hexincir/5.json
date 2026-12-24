@@ -16,14 +16,14 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexincir/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "2.471349877016",
+      "field": "Q(sqrt3,sin72)",
+      "side": "sqrt(7/2+sqrt(5)/10+sqrt(3)*sqrt(10-2*sqrt(5))/10+3*sqrt(3)*sqrt(10+2*sqrt(5))/10)",
       "placements": [
-        {"x": "-0.44093241821725", "y": "-1.49035804716613", "turn": "0.118524122201126", "quarter": 1},
-        {"x": "1.28115912177029", "y": "-0.87989761386908", "turn": "-0.039125833240774"},
-        {"x": "1.23273230046825", "y": "0.9465514151751", "turn": "0.065708190837425"},
-        {"x": "-0.51928866105106", "y": "1.46489856054661", "turn": "-0.09172168766393", "quarter": 1},
-        {"x": "-1.55367034297023", "y": "-0.0411943146865", "turn": "0.013254767168265", "quarter": 1}
+        {"x": "-3/4-sqrt(3)*sqrt(10-2*sqrt(5))/40-3*sqrt(3)*sqrt(10+2*sqrt(5))/40", "y": "sqrt(10-2*sqrt(5))/40+3*sqrt(10+2*sqrt(5))/40+sqrt(3)/4"},
+        {"x": "-sqrt(5)/4-sqrt(3)*sqrt(10-2*sqrt(5))/40-3*sqrt(3)*sqrt(10+2*sqrt(5))/40", "y": "sqrt(10-2*sqrt(5))/40-7*sqrt(10+2*sqrt(5))/40-sqrt(3)/4", "turn": "-1-sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2", "quarter": 3},
+        {"x": "1/8+sqrt(5)/8-sqrt(3)*sqrt(10-2*sqrt(5))/40+sqrt(3)*sqrt(10+2*sqrt(5))/20", "y": "-9*sqrt(10-2*sqrt(5))/40-sqrt(10+2*sqrt(5))/20-sqrt(3)/8-sqrt(15)/8", "turn": "-2-sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))+3*sqrt(3)/2+sqrt(15)/2-sqrt(3)*sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 3},
+        {"x": "1/4+sqrt(5)/4+sqrt(3)*sqrt(10-2*sqrt(5))/10+sqrt(3)*sqrt(10+2*sqrt(5))/20", "y": "3*sqrt(10-2*sqrt(5))/20-sqrt(10+2*sqrt(5))/20", "turn": "sqrt(10-2*sqrt(5))-sqrt(10+2*sqrt(5))/2-3*sqrt(3)/2+sqrt(15)/2"},
+        {"x": "3/8-sqrt(5)/8-sqrt(3)*sqrt(10-2*sqrt(5))/40+sqrt(3)*sqrt(10+2*sqrt(5))/20", "y": "sqrt(10-2*sqrt(5))/40+sqrt(10+2*sqrt(5))/5+sqrt(3)/8+sqrt(15)/8", "turn": "-sqrt(10-2*sqrt(5))/2-sqrt(3)/2+sqrt(15)/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

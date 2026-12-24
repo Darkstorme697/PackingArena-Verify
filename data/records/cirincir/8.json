@@ -6,7 +6,7 @@
     "n": 8
   },
   "best": {
-    "value": "3.304764870963",
+    "value": "1+1/sin(pi/7)",
     "published": "3.304+",
     "proved": {
       "name": "Braaksma",
@@ -17,17 +17,17 @@
       {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "3.304764870963",
+      "field": "Q(sin(pi/7))",
+      "side": "1+4*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
       "placements": [
-        {"x": "0.2108257665314", "y": "0.235828053174"},
-        {"x": "-2.3031037779355", "y": "0.0874877047485"},
-        {"x": "0.59778300899656", "y": "2.2258923119904"},
-        {"x": "0.42719459833249", "y": "-2.26482800353106"},
-        {"x": "2.11298429593143", "y": "0.92045558044379"},
-        {"x": "2.03706531100524", "y": "-1.07810297704907"},
-        {"x": "-1.36756107626386", "y": "1.85518673267975"},
-        {"x": "-1.50436236006635", "y": "-1.74609134928232"}
+        {"x": "-1/5", "y": "-6/25", "quarter": 2},
+        {"x": "4*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "0", "quarter": 2},
+        {"x": "4*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "1-4*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "4*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1+4*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "4*sin(pi/7)/7-20*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1", "quarter": 2},
+        {"x": "4*sin(pi/7)/7-20*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "1", "quarter": 2},
+        {"x": "-10*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-2*cos(pi/7)", "quarter": 2},
+        {"x": "-10*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "2*cos(pi/7)", "quarter": 2}
       ],
       "credit": {"name": "Packing Arena"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."

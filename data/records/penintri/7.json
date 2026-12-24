@@ -6,7 +6,7 @@
     "n": 7
   },
   "best": {
-    "value": "6.500347560256",
+    "value": "-5+2*sqrt(15-6*sqrt(5))/3+2*sqrt(15+6*sqrt(5))",
     "published": "6.50034+",
     "found": {
       "name": "Timo Berthold et al.",
@@ -21,15 +21,15 @@
     ],
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "6.500347560256",
+      "side": "-5+2*sqrt(3)*sqrt(10-2*sqrt(5))/3+4*sqrt(3)*sqrt(10+2*sqrt(5))/3",
       "placements": [
-        {"x": "3.82671918258588", "y": "1.5436200635603", "turn": "0.052407779283042", "quarter": 2},
-        {"x": "3.90957086307386", "y": "2.93314050656319", "turn": "0.052407779283041"},
-        {"x": "2.66478502011156", "y": "0.77710818201003", "turn": "0.052407779283041"},
-        {"x": "3.16710976931008", "y": "4.1092131131216", "turn": "0.052407779283041", "quarter": 2},
-        {"x": "5.14223783018249", "y": "0.6881909602356", "quarter": 1},
-        {"x": "2.38139507519775", "y": "2.47592224005325", "turn": "-0.072711445985722"},
-        {"x": "1.2750457192551", "y": "0.83206204725184", "turn": "0.052407779283041", "quarter": 2}
+        {"x": "-65/8-13*sqrt(5)/8+113*sqrt(3)*sqrt(10-2*sqrt(5))/120+107*sqrt(3)*sqrt(10+2*sqrt(5))/60", "y": "-11*sqrt(10-2*sqrt(5))/40-9*sqrt(10+2*sqrt(5))/20+25*sqrt(3)/24+13*sqrt(15)/24", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-4+sqrt(5)/4+37*sqrt(3)*sqrt(10-2*sqrt(5))/120+37*sqrt(3)*sqrt(10+2*sqrt(5))/40", "y": "41*sqrt(10-2*sqrt(5))/40+43*sqrt(10+2*sqrt(5))/40-3*sqrt(3)/2-sqrt(15)/4", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-9/4+sqrt(5)/2-sqrt(3)*sqrt(10-2*sqrt(5))/40+71*sqrt(3)*sqrt(10+2*sqrt(5))/120", "y": "sqrt(10-2*sqrt(5))/40+3*sqrt(10+2*sqrt(5))/40+sqrt(3)/4", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-21/8-sqrt(5)/8+43*sqrt(3)*sqrt(10-2*sqrt(5))/120+7*sqrt(3)*sqrt(10+2*sqrt(5))/10", "y": "39*sqrt(10-2*sqrt(5))/40+9*sqrt(10+2*sqrt(5))/5-21*sqrt(3)/8-sqrt(15)/8", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-21/4-sqrt(5)/4+2*sqrt(3)*sqrt(10-2*sqrt(5))/3+5*sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "quarter": 1},
+        {"x": "239/100", "y": "247/100", "turn": "-7/100"},
+        {"x": "1/8+sqrt(5)/8+sqrt(3)*sqrt(10-2*sqrt(5))/40+7*sqrt(3)*sqrt(10+2*sqrt(5))/60", "y": "-sqrt(10-2*sqrt(5))/40+sqrt(10+2*sqrt(5))/20+sqrt(3)/8+sqrt(15)/8", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

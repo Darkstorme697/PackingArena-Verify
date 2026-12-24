@@ -6,7 +6,7 @@
     "n": 11
   },
   "best": {
-    "value": "7.347295073434",
+    "value": "-5-9*sqrt(5)/20+57*sqrt(10-2*sqrt(5))/40+91*sqrt(10+2*sqrt(5))/40-5*sqrt(2)/4-4*sqrt(10)/5+21*sqrt(2)*sqrt(10-2*sqrt(5))/40+29*sqrt(2)*sqrt(10+2*sqrt(5))/40",
     "published": "7.34729+",
     "found": {
       "name": "Jonathan Viquerat",
@@ -16,20 +16,20 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "7.347295073434",
+      "field": "Q(sqrt2,sin72)",
+      "side": "-5-9*sqrt(5)/20+57*sqrt(10-2*sqrt(5))/40+91*sqrt(10+2*sqrt(5))/40-5*sqrt(2)/4-4*sqrt(10)/5+21*sqrt(2)*sqrt(10-2*sqrt(5))/40+29*sqrt(2)*sqrt(10+2*sqrt(5))/40",
       "placements": [
-        {"x": "2.05284720306876", "y": "3.04974196831514", "quarter": 2},
-        {"x": "3.42922912353996", "y": "2.84618339945893"},
-        {"x": "3.51270955199085", "y": "0.6881909602356", "quarter": 1},
-        {"x": "2.41797551550036", "y": "1.5941217425744", "quarter": 3},
-        {"x": "1.82388801532334", "y": "4.55015806864233", "turn": "0.078701706824619"},
-        {"x": "0.6881909602356", "y": "5.58722156276328"},
-        {"x": "4.45216819026965", "y": "1.70693592292816", "quarter": 3},
-        {"x": "1.32324147900986", "y": "0.6881909602356", "quarter": 1},
-        {"x": "5.5050131806516", "y": "0.77036739640652", "turn": "-0.000164726088587", "quarter": 1},
-        {"x": "0.80901699437496", "y": "2.01588661991082", "quarter": 3},
-        {"x": "0.6881909602356", "y": "3.51309457452138"}
+        {"x": "-5/4-3*sqrt(5)/4+sqrt(10-2*sqrt(5))/5+11*sqrt(10+2*sqrt(5))/10-3*sqrt(2)/4-sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))/4+sqrt(2)*sqrt(10+2*sqrt(5))/4", "y": "-1/4+4*sqrt(5)/5+17*sqrt(10-2*sqrt(5))/40+11*sqrt(10+2*sqrt(5))/40+3*sqrt(2)/4+sqrt(10)/5-9*sqrt(2)*sqrt(10-2*sqrt(5))/40-11*sqrt(2)*sqrt(10+2*sqrt(5))/40", "quarter": 2},
+        {"x": "-5/4-3*sqrt(5)/4+3*sqrt(10-2*sqrt(5))/10+7*sqrt(10+2*sqrt(5))/5-3*sqrt(2)/4-sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))/4+sqrt(2)*sqrt(10+2*sqrt(5))/4", "y": "-4+sqrt(5)/20+47*sqrt(10-2*sqrt(5))/40+31*sqrt(10+2*sqrt(5))/40-sqrt(2)/2-11*sqrt(10)/20+11*sqrt(2)*sqrt(10-2*sqrt(5))/40+19*sqrt(2)*sqrt(10+2*sqrt(5))/40"},
+        {"x": "-5/4+sqrt(5)/5-3*sqrt(10-2*sqrt(5))/40+29*sqrt(10+2*sqrt(5))/40+19*sqrt(2)/20+sqrt(10)/2-3*sqrt(2)*sqrt(10-2*sqrt(5))/40-7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "quarter": 1},
+        {"x": "-3/2-sqrt(5)/4+3*sqrt(10-2*sqrt(5))/40+29*sqrt(10+2*sqrt(5))/40+3*sqrt(2)/8+9*sqrt(10)/40+sqrt(2)*sqrt(10-2*sqrt(5))/20+sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-3/4+9*sqrt(5)/20-sqrt(10-2*sqrt(5))/10+9*sqrt(10+2*sqrt(5))/20+3*sqrt(2)/8+7*sqrt(10)/40-sqrt(2)*sqrt(10-2*sqrt(5))/8-3*sqrt(2)*sqrt(10+2*sqrt(5))/20", "quarter": 3},
+        {"x": "-5/4-sqrt(5)/4+sqrt(10-2*sqrt(5))/4+3*sqrt(10+2*sqrt(5))/4-sqrt(2)/2-sqrt(10)/4+9*sqrt(2)*sqrt(10-2*sqrt(5))/40+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-15/4-sqrt(5)/5+47*sqrt(10-2*sqrt(5))/40+61*sqrt(10+2*sqrt(5))/40-3*sqrt(2)/4-11*sqrt(10)/20+sqrt(2)*sqrt(10-2*sqrt(5))/4+2*sqrt(2)*sqrt(10+2*sqrt(5))/5", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "y": "-21/4-7*sqrt(5)/10+57*sqrt(10-2*sqrt(5))/40+81*sqrt(10+2*sqrt(5))/40-5*sqrt(2)/4-4*sqrt(10)/5+21*sqrt(2)*sqrt(10-2*sqrt(5))/40+29*sqrt(2)*sqrt(10+2*sqrt(5))/40"},
+        {"x": "-2-sqrt(5)/2+sqrt(10-2*sqrt(5))/4+7*sqrt(10+2*sqrt(5))/4-3*sqrt(2)/4-sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))/4+sqrt(2)*sqrt(10+2*sqrt(5))/4", "y": "-7/2+sqrt(5)/20+9*sqrt(10-2*sqrt(5))/8+3*sqrt(10+2*sqrt(5))/8-sqrt(2)/2-11*sqrt(10)/20+11*sqrt(2)*sqrt(10-2*sqrt(5))/40+19*sqrt(2)*sqrt(10+2*sqrt(5))/40", "quarter": 3},
+        {"x": "-7/4-7*sqrt(5)/10+9*sqrt(10-2*sqrt(5))/40+29*sqrt(10+2*sqrt(5))/40-sqrt(2)/5-sqrt(10)/20+7*sqrt(2)*sqrt(10-2*sqrt(5))/40+9*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "quarter": 1},
+        {"x": "551/100", "y": "3/4", "quarter": 1},
+        {"x": "1/4+sqrt(5)/4", "y": "-5/2+sqrt(5)/20+7*sqrt(10-2*sqrt(5))/8+7*sqrt(10+2*sqrt(5))/8-sqrt(2)/4-3*sqrt(10)/10-sqrt(2)*sqrt(10-2*sqrt(5))/40+3*sqrt(2)*sqrt(10+2*sqrt(5))/40", "quarter": 3},
+        {"x": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "y": "-9/4+3*sqrt(5)/10+37*sqrt(10-2*sqrt(5))/40+41*sqrt(10+2*sqrt(5))/40-sqrt(2)/4-3*sqrt(10)/10-sqrt(2)*sqrt(10-2*sqrt(5))/40+3*sqrt(2)*sqrt(10+2*sqrt(5))/40"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

@@ -6,19 +6,19 @@
     "n": 3
   },
   "best": {
-    "value": "3.97792691592",
+    "value": "-2*sqrt(2)-sqrt(10)/2+sqrt(2)*sqrt(10-2*sqrt(5))/2+5*sqrt(2)*sqrt(10+2*sqrt(5))/4",
     "published": "3.97792+",
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "3.97792691592",
+      "field": "Q(sqrt2,sin72)",
+      "side": "-2*sqrt(2)-sqrt(10)/2+sqrt(2)*sqrt(10-2*sqrt(5))/2+5*sqrt(2)*sqrt(10+2*sqrt(5))/4",
       "placements": [
-        {"x": "2.24674250640355", "y": "0.75793542004779", "turn": "0.078701706824618"},
-        {"x": "0.75793542004779", "y": "2.24674250640355", "turn": "0.078701706824619"},
-        {"x": "0.84017788532716", "y": "0.84017788532716", "turn": "0.078701706824618", "quarter": 2}
+        {"x": "-17*sqrt(2)/8-5*sqrt(10)/8+19*sqrt(2)*sqrt(10-2*sqrt(5))/40+21*sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "-17*sqrt(2)/8-5*sqrt(10)/8+19*sqrt(2)*sqrt(10-2*sqrt(5))/40+21*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "sqrt(2)/4+sqrt(2)*sqrt(10-2*sqrt(5))/40+3*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "sqrt(2)/4+sqrt(2)*sqrt(10-2*sqrt(5))/40+3*sqrt(2)*sqrt(10+2*sqrt(5))/40", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

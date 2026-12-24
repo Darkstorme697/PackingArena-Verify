@@ -6,7 +6,7 @@
     "n": 1
   },
   "best": {
-    "value": "0.781388711128",
+    "value": "1/2-sqrt(15-6*sqrt(5))/5+sqrt(15+6*sqrt(5))/10",
     "published": "0.781+",
     "trivial": true,
     "sources": [
@@ -14,9 +14,9 @@
     ],
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "0.781388711128",
+      "side": "1/2+3*sqrt(3)*sqrt(10-2*sqrt(5))/20-sqrt(3)*sqrt(10+2*sqrt(5))/20",
       "placements": [
-        {"x": "-0.08306401081743", "y": "0.02698913316269", "turn": "0.105104235265677", "quarter": 3}
+        {"x": "-1/8-sqrt(5)/8+sqrt(3)*sqrt(10-2*sqrt(5))/40+sqrt(3)*sqrt(10+2*sqrt(5))/30", "y": "-sqrt(10-2*sqrt(5))/40+sqrt(10+2*sqrt(5))/20-sqrt(3)/24-sqrt(15)/120", "turn": "sqrt(10-2*sqrt(5))/2+sqrt(3)/2-sqrt(15)/2", "quarter": 3}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

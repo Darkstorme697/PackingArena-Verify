@@ -6,7 +6,7 @@
     "n": 9
   },
   "best": {
-    "value": "4.600329525283",
+    "value": "103*sqrt(2)/8-31*sqrt(10)/8-17*sqrt(2)*sqrt(10-2*sqrt(5))/4+19*sqrt(2)*sqrt(10+2*sqrt(5))/8",
     "published": "4.60032+",
     "found": {
       "name": "Timo Berthold et al.",
@@ -20,18 +20,18 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninsqu/", "accessed": "2026-12-21"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "4.600329525283",
+      "field": "Q(sqrt2,sin72)",
+      "side": "103*sqrt(2)/8-31*sqrt(10)/8-17*sqrt(2)*sqrt(10-2*sqrt(5))/4+19*sqrt(2)*sqrt(10+2*sqrt(5))/8",
       "placements": [
-        {"x": "3.76015163995582", "y": "0.75793542004783", "turn": "0.078701706824565"},
-        {"x": "2.34458959148721", "y": "0.84017788532714", "turn": "0.078701706824565", "quarter": 2},
-        {"x": "2.34458959148721", "y": "3.84239410523516", "turn": "0.078701706824565", "quarter": 2},
-        {"x": "0.75793542004775", "y": "0.75793542004783", "turn": "0.078701706824565"},
-        {"x": "3.84239410523524", "y": "2.34458959148716", "turn": "0.078701706824565", "quarter": 2},
-        {"x": "0.84017788532717", "y": "2.34458959148716", "turn": "0.078701706824565", "quarter": 2},
-        {"x": "0.75793542004775", "y": "3.76015163995585", "turn": "0.078701706824565"},
-        {"x": "3.76005091122837", "y": "3.76005236660647", "turn": "0.078648646199842"},
-        {"x": "2.24887610634508", "y": "2.24887610634513", "turn": "0.078701706824565"}
+        {"x": "101*sqrt(2)/8-31*sqrt(10)/8-171*sqrt(2)*sqrt(10-2*sqrt(5))/40+23*sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "3*sqrt(10)/4+11*sqrt(2)*sqrt(10-2*sqrt(5))/40-7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "sqrt(2)/4+sqrt(2)*sqrt(10-2*sqrt(5))/40+3*sqrt(2)*sqrt(10+2*sqrt(5))/40", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "3*sqrt(10)/4+11*sqrt(2)*sqrt(10-2*sqrt(5))/40-7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "51*sqrt(2)/4-4*sqrt(10)-169*sqrt(2)*sqrt(10-2*sqrt(5))/40+93*sqrt(2)*sqrt(10+2*sqrt(5))/40", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "51*sqrt(2)/4-4*sqrt(10)-169*sqrt(2)*sqrt(10-2*sqrt(5))/40+93*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "3*sqrt(10)/4+11*sqrt(2)*sqrt(10-2*sqrt(5))/40-7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "sqrt(2)/4+sqrt(2)*sqrt(10-2*sqrt(5))/40+3*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "3*sqrt(10)/4+11*sqrt(2)*sqrt(10-2*sqrt(5))/40-7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "101*sqrt(2)/8-31*sqrt(10)/8-171*sqrt(2)*sqrt(10-2*sqrt(5))/40+23*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "1879/500", "y": "1879/500", "turn": "79/1000"},
+        {"x": "11*sqrt(2)/8-sqrt(10)/8-11*sqrt(2)*sqrt(10-2*sqrt(5))/40+3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "11*sqrt(2)/8-sqrt(10)/8-11*sqrt(2)*sqrt(10-2*sqrt(5))/40+3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

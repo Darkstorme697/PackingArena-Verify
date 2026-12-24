@@ -218,12 +218,14 @@ and no `xn--` name).
 }
 ```
 
+The site first tightens the packing until its pieces touch, and looks for its exact form. This
+version takes the place of the file when the verifier accepts it.
+
 The server runs this verifier on it. A valid packing is then compared with the
-record of its case. Two sides that differ by at most 10⁻⁶ are the same value: rounding
-explains the difference. When only the first digits of a value are known from its source
-(`published` beside a decimal value, or a value `"D+"`), every side with these digits is the
-same value: the person who found the packing may have had it, and keeps the credit. If the
-two cannot be told apart, a person decides:
+record of its case. A side larger than an exact value by at most 10⁻⁶ is the same value: rounding
+explains the difference. When only the first digits `"D+"` of a value are known, every side with
+these digits is the same value: the person who found the packing may have had it, and keeps the
+credit. If the two cannot be told apart, a person decides:
 
 | outcome       | when                                                                               | effect                                       |
 |---------------|------------------------------------------------------------------------------------|----------------------------------------------|

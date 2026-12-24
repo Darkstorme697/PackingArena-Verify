@@ -6,7 +6,7 @@
     "n": 5
   },
   "best": {
-    "value": "5.16518399224",
+    "value": "-1/2+9*sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/5+sqrt(10)/2-sqrt(2)*sqrt(10-2*sqrt(5))/10+sqrt(2)*sqrt(10+2*sqrt(5))/5",
     "published": "5.16518+",
     "found": {
       "name": "Jonathan Viquerat",
@@ -16,14 +16,14 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintan/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "5.16518399224",
+      "field": "Q(sqrt2,sin72)",
+      "side": "-1/2+9*sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/5+sqrt(10)/2-sqrt(2)*sqrt(10-2*sqrt(5))/10+sqrt(2)*sqrt(10+2*sqrt(5))/5",
       "placements": [
-        {"x": "0.6881909602356", "y": "1.36179864034656"},
-        {"x": "1.90576003239721", "y": "2.28617497037453", "turn": "0.078701706824619"},
-        {"x": "3.43399958272394", "y": "0.75793542004779", "turn": "0.078701706824619"},
-        {"x": "1.98787320244055", "y": "0.80901699437496", "quarter": 2},
-        {"x": "0.76813018571312", "y": "3.37642324491017", "turn": "0.043432351964312"}
+        {"x": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "y": "sqrt(5)/5+sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20+sqrt(2)/4+3*sqrt(10)/20-sqrt(2)*sqrt(10-2*sqrt(5))/10-sqrt(2)*sqrt(10+2*sqrt(5))/20"},
+        {"x": "-3/8-sqrt(5)/8+3*sqrt(10-2*sqrt(5))/10+11*sqrt(10+2*sqrt(5))/40-sqrt(2)/4+sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/20+sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "-1/8+sqrt(5)/8+3*sqrt(10-2*sqrt(5))/20+13*sqrt(10+2*sqrt(5))/40+sqrt(2)/4+sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/10-sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-1/2+9*sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/5-sqrt(2)/8+3*sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/8", "y": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-1/2+2*sqrt(10-2*sqrt(5))/5+9*sqrt(10+2*sqrt(5))/20-sqrt(2)/4+sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/10-sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "1/4+sqrt(5)/4", "quarter": 2},
+        {"x": "3/4", "y": "169/50", "turn": "1/25"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

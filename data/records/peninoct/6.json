@@ -6,7 +6,7 @@
     "n": 6
   },
   "best": {
-    "value": "1.780038089775",
+    "value": "215/2+97*sqrt(5)/2+39*sqrt(10-2*sqrt(5))/2+32*sqrt(10+2*sqrt(5))-60*sqrt(2)-27*sqrt(10)-35*sqrt(2)*sqrt(10-2*sqrt(5))/2-57*sqrt(2)*sqrt(10+2*sqrt(5))/2",
     "published": "1.78003+",
     "found": {
       "name": "Nicolas Campailla",
@@ -17,14 +17,14 @@
     ],
     "certificate": {
       "field": "Q(sqrt2,sin72)",
-      "side": "1.780038089775",
+      "side": "215/2+97*sqrt(5)/2+39*sqrt(10-2*sqrt(5))/2+32*sqrt(10+2*sqrt(5))-60*sqrt(2)-27*sqrt(10)-35*sqrt(2)*sqrt(10-2*sqrt(5))/2-57*sqrt(2)*sqrt(10+2*sqrt(5))/2",
       "placements": [
-        {"x": "0.14504834352482", "y": "1.46050508870179", "turn": "-0.324919696232906", "quarter": 1},
-        {"x": "1.21760411174678", "y": "-0.74922843164342", "turn": "-0.324919696232906", "quarter": 1},
-        {"x": "-1.33967905456243", "y": "-0.62715348882778", "turn": "-0.324919696232906", "quarter": 1},
-        {"x": "-1.21760411174678", "y": "0.74922843164342", "turn": "0.158384440324537"},
-        {"x": "1.33967905456243", "y": "0.62715348882778", "turn": "0.158384440324536"},
-        {"x": "-0.14504834352482", "y": "-1.46050508870179", "turn": "0.158384440324536"}
+        {"x": "13/100", "y": "-25/4-11*sqrt(5)/4-39*sqrt(10-2*sqrt(5))/5-253*sqrt(10+2*sqrt(5))/20+95*sqrt(2)/4+43*sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))+7*sqrt(2)*sqrt(10+2*sqrt(5))/4", "turn": "-3*sqrt(10-2*sqrt(5))/10+sqrt(10+2*sqrt(5))/10", "quarter": 1},
+        {"x": "189/4+4263*sqrt(5)/200+787*sqrt(10-2*sqrt(5))/400+1287*sqrt(10+2*sqrt(5))/400-25*sqrt(2)/4-11*sqrt(10)/4-31*sqrt(2)*sqrt(10-2*sqrt(5))/4-25*sqrt(2)*sqrt(10+2*sqrt(5))/2", "y": "13*sqrt(5)/200-33*sqrt(10-2*sqrt(5))/400-73*sqrt(10+2*sqrt(5))/400", "turn": "-3*sqrt(10-2*sqrt(5))/10+sqrt(10+2*sqrt(5))/10", "quarter": 1},
+        {"x": "-189/4-4237*sqrt(5)/200-813*sqrt(10-2*sqrt(5))/400-1313*sqrt(10+2*sqrt(5))/400+25*sqrt(2)/4+11*sqrt(10)/4+31*sqrt(2)*sqrt(10-2*sqrt(5))/4+25*sqrt(2)*sqrt(10+2*sqrt(5))/2", "y": "-13*sqrt(5)/200-7*sqrt(10-2*sqrt(5))/400-47*sqrt(10+2*sqrt(5))/400", "turn": "-3*sqrt(10-2*sqrt(5))/10+sqrt(10+2*sqrt(5))/10", "quarter": 1},
+        {"x": "-189/4-4263*sqrt(5)/200-787*sqrt(10-2*sqrt(5))/400-1287*sqrt(10+2*sqrt(5))/400+25*sqrt(2)/4+11*sqrt(10)/4+31*sqrt(2)*sqrt(10-2*sqrt(5))/4+25*sqrt(2)*sqrt(10+2*sqrt(5))/2", "y": "-13*sqrt(5)/200+33*sqrt(10-2*sqrt(5))/400+73*sqrt(10+2*sqrt(5))/400", "turn": "1+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2"},
+        {"x": "189/4+4237*sqrt(5)/200+813*sqrt(10-2*sqrt(5))/400+1313*sqrt(10+2*sqrt(5))/400-25*sqrt(2)/4-11*sqrt(10)/4-31*sqrt(2)*sqrt(10-2*sqrt(5))/4-25*sqrt(2)*sqrt(10+2*sqrt(5))/2", "y": "13*sqrt(5)/200+7*sqrt(10-2*sqrt(5))/400+47*sqrt(10+2*sqrt(5))/400", "turn": "1+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2"},
+        {"x": "-13/100", "y": "25/4+11*sqrt(5)/4+39*sqrt(10-2*sqrt(5))/5+253*sqrt(10+2*sqrt(5))/20-95*sqrt(2)/4-43*sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))-7*sqrt(2)*sqrt(10+2*sqrt(5))/4", "turn": "1+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2"}
       ],
       "credit": {"name": "Packing Arena"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."

@@ -6,7 +6,7 @@
     "n": 8
   },
   "best": {
-    "value": "6.270890266672",
+    "value": "-7+8*cos(pi/7)+40*cos(pi/7)*cos(pi/7)+12*sin(pi/7)-16*sin(pi/7)*cos(pi/7)-72*sin(pi/7)*cos(pi/7)*cos(pi/7)",
     "found": {
       "name": "Timo Berthold et al.",
       "date": "2026-04-16",
@@ -19,16 +19,16 @@
     ],
     "certificate": {
       "field": "Q(sin(pi/7))",
-      "side": "6.270890266672",
+      "side": "-7+8*cos(pi/7)+40*cos(pi/7)*cos(pi/7)+12*sin(pi/7)-16*sin(pi/7)*cos(pi/7)-72*sin(pi/7)*cos(pi/7)*cos(pi/7)",
       "placements": [
-        {"x": "1.12348980185876", "y": "1.03826069828619", "turn": "0.349915133946972"},
-        {"x": "3.13544513333587", "y": "1.55511088315413", "turn": "-0.22824347439015", "quarter": 1},
-        {"x": "4.62094726628047", "y": "3.13544513333587"},
-        {"x": "5.14740046481298", "y": "5.23262956838555", "turn": "0.349915133946973", "quarter": 2},
-        {"x": "1.12348980185876", "y": "5.23262956838555", "turn": "-0.22824347439015", "quarter": 1},
-        {"x": "3.13544513333587", "y": "4.71577938351761", "turn": "-0.112672939900111"},
-        {"x": "1.64994300039127", "y": "3.13544513333587", "turn": "-0.349915133946972", "quarter": 3},
-        {"x": "5.14740046481298", "y": "1.03826069828619", "turn": "0.112672939900111", "quarter": 2}
+        {"x": "-1/2+2*cos(pi/7)*cos(pi/7)", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "-7/2+4*cos(pi/7)+20*cos(pi/7)*cos(pi/7)+6*sin(pi/7)-8*sin(pi/7)*cos(pi/7)-36*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "-21/2+20*cos(pi/7)+62*cos(pi/7)*cos(pi/7)+128*sin(pi/7)/7-332*sin(pi/7)*cos(pi/7)/7-908*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "9/2-16*cos(pi/7)-32*cos(pi/7)*cos(pi/7)-72*sin(pi/7)/7+290*sin(pi/7)*cos(pi/7)/7+572*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-7/2+4*cos(pi/7)+20*cos(pi/7)*cos(pi/7)+6*sin(pi/7)-8*sin(pi/7)*cos(pi/7)-36*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "-13/2+8*cos(pi/7)+38*cos(pi/7)*cos(pi/7)+12*sin(pi/7)-16*sin(pi/7)*cos(pi/7)-72*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "-7+8*cos(pi/7)+40*cos(pi/7)*cos(pi/7)+86*sin(pi/7)/7-122*sin(pi/7)*cos(pi/7)/7-516*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "-1/2+2*cos(pi/7)*cos(pi/7)", "y": "-7+8*cos(pi/7)+40*cos(pi/7)*cos(pi/7)+86*sin(pi/7)/7-122*sin(pi/7)*cos(pi/7)/7-516*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "-7/2+4*cos(pi/7)+20*cos(pi/7)*cos(pi/7)+6*sin(pi/7)-8*sin(pi/7)*cos(pi/7)-36*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "7/2-12*cos(pi/7)-22*cos(pi/7)*cos(pi/7)-44*sin(pi/7)/7+220*sin(pi/7)*cos(pi/7)/7+404*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-8*cos(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "-23/2+24*cos(pi/7)+72*cos(pi/7)*cos(pi/7)+156*sin(pi/7)/7-402*sin(pi/7)*cos(pi/7)/7-1076*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-7/2+4*cos(pi/7)+20*cos(pi/7)*cos(pi/7)+6*sin(pi/7)-8*sin(pi/7)*cos(pi/7)-36*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 3},
+        {"x": "-13/2+8*cos(pi/7)+38*cos(pi/7)*cos(pi/7)+12*sin(pi/7)-16*sin(pi/7)*cos(pi/7)-72*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

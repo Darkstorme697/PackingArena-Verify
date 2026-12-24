@@ -16,12 +16,12 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinsqu/", "accessed": "2026-12-21"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "1.478397839481",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "sqrt(3)/2+sqrt(6)/4",
       "placements": [
-        {"x": "0.6123724356958", "y": "1.18972270488544", "turn": "0.267949192431123"},
-        {"x": "1.18972270488544", "y": "0.6123724356958", "turn": "-0.267949192431123", "quarter": 1},
-        {"x": "0.40824828999244", "y": "0.40824829093531", "turn": "-0.131652497"}
+        {"x": "sqrt(6)/4", "y": "sqrt(3)/3+sqrt(6)/4", "turn": "2-sqrt(3)"},
+        {"x": "sqrt(3)/3+sqrt(6)/4", "y": "sqrt(6)/4", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "sqrt(6)/6", "y": "sqrt(6)/6", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"}
       ],
       "credit": {
         "name": "MinMax Arena",

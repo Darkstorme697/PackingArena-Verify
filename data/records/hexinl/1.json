@@ -6,17 +6,17 @@
     "n": 1
   },
   "best": {
-    "value": "1.578298261985",
+    "value": "sqrt(2)/4+sqrt(6)/2",
     "published": "1.57829+",
     "trivial": true,
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinL/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "1.578298261985",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "sqrt(2)/4+sqrt(6)/2",
       "placements": [
-        {"x": "0.96592585217099", "y": "0.96592580040719", "turn": "0.131652446720781"}
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

@@ -6,7 +6,7 @@
     "n": 4
   },
   "best": {
-    "value": "1.976689304746",
+    "value": "-137/124-59*sqrt(5)/124+17*sqrt(3)*sqrt(10-2*sqrt(5))/62+57*sqrt(3)*sqrt(10+2*sqrt(5))/124",
     "found": {
       "name": "Timo Berthold et al.",
       "date": "2026-04-16",
@@ -21,12 +21,12 @@
     "note": "Published as 1.97666+; no packing checked here has these digits.",
     "certificate": {
       "field": "Q(sqrt3,sin72)",
-      "side": "1.976689304746",
+      "side": "-137/124-59*sqrt(5)/124+17*sqrt(3)*sqrt(10-2*sqrt(5))/62+57*sqrt(3)*sqrt(10+2*sqrt(5))/124",
       "placements": [
-        {"x": "-0.9710914275197", "y": "0.36536469486725", "turn": "0.052407779283041", "quarter": 2},
-        {"x": "0.48834465237273", "y": "1.02367219306298", "quarter": 3},
-        {"x": "0.9710914275197", "y": "-0.36536469486725", "turn": "0.052407779283041"},
-        {"x": "-0.48834465237273", "y": "-1.02367219306298", "quarter": 1}
+        {"x": "63/62+13*sqrt(5)/31-28*sqrt(3)*sqrt(10-2*sqrt(5))/155-103*sqrt(3)*sqrt(10+2*sqrt(5))/310", "y": "28*sqrt(10-2*sqrt(5))/155+51*sqrt(10+2*sqrt(5))/620-11*sqrt(3)/124-7*sqrt(15)/124", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-261/248-59*sqrt(5)/248+17*sqrt(3)*sqrt(10-2*sqrt(5))/124+57*sqrt(3)*sqrt(10+2*sqrt(5))/248", "y": "56*sqrt(10-2*sqrt(5))/155+669*sqrt(10+2*sqrt(5))/1240-137*sqrt(3)/248-59*sqrt(15)/248", "quarter": 3},
+        {"x": "-63/62-13*sqrt(5)/31+28*sqrt(3)*sqrt(10-2*sqrt(5))/155+103*sqrt(3)*sqrt(10+2*sqrt(5))/310", "y": "-28*sqrt(10-2*sqrt(5))/155-51*sqrt(10+2*sqrt(5))/620+11*sqrt(3)/124+7*sqrt(15)/124", "turn": "2+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))-3*sqrt(3)/2-sqrt(15)/2+sqrt(3)*sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "261/248+59*sqrt(5)/248-17*sqrt(3)*sqrt(10-2*sqrt(5))/124-57*sqrt(3)*sqrt(10+2*sqrt(5))/248", "y": "-56*sqrt(10-2*sqrt(5))/155-669*sqrt(10+2*sqrt(5))/1240+137*sqrt(3)/248+59*sqrt(15)/248", "quarter": 1}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

@@ -21,13 +21,13 @@
       {"name": "Packomania", "url": "https://www.packomania.com/chx/chx.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "2.666558430417",
+      "field": "Q(sqrt3,sin(pi/7))",
+      "side": "-16*sin(pi/7)/7+16*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7+2*sqrt(3)/3",
       "placements": [
-        {"x": "-0.75592894601847", "y": "1.30930734141598"},
-        {"x": "1.1338934190277", "y": "0.65465367070799"},
-        {"x": "0.75592894601847", "y": "-1.30930734141598"},
-        {"x": "-1.1338934190277", "y": "-0.65465367070799"}
+        {"x": "8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"}
       ],
       "credit": {
         "name": "MinMax Arena",

@@ -6,7 +6,7 @@
     "n": 15
   },
   "best": {
-    "value": "7.364313691142",
+    "value": "-4+sqrt(5)-sqrt(10-2*sqrt(5))+2*sqrt(10+2*sqrt(5))+sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10-2*sqrt(5))+3*sqrt(2)*sqrt(10+2*sqrt(5))/2",
     "published": "7.36431+",
     "found": {
       "name": "Jonathan Viquerat",
@@ -17,23 +17,23 @@
     ],
     "certificate": {
       "field": "Q(sqrt2,sin72)",
-      "side": "7.364313691142",
+      "side": "-4+sqrt(5)-sqrt(10-2*sqrt(5))+2*sqrt(10+2*sqrt(5))+sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10-2*sqrt(5))+3*sqrt(2)*sqrt(10+2*sqrt(5))/2",
       "placements": [
-        {"x": "3.54926792739885", "y": "-1.5707645462927", "turn": "-0.158384440324536"},
-        {"x": "0.26599582805528", "y": "2.13482903721855", "turn": "0.078701706824618"},
-        {"x": "0.26599582805528", "y": "4.57913607532578", "turn": "0.078701706824618"},
-        {"x": "-1.94814583572089", "y": "3.35698255627216", "turn": "-0.078701706824618"},
-        {"x": "2.47635350798737", "y": "-3.86094732939617"},
-        {"x": "2.59066996447326", "y": "2.89016145146398", "turn": "0.078701706824618"},
-        {"x": "4.43721443474271", "y": "1.16205380125177", "turn": "-0.158384440324536"},
-        {"x": "1.03962587891325", "y": "-1.88346139609713"},
-        {"x": "-1.94814583572089", "y": "0.91267551816494", "turn": "-0.078701706824618"},
-        {"x": "-2.90674379864648", "y": "-3.54825047959174", "turn": "0.158384440324536"},
-        {"x": "2.11254029832473", "y": "0.40672138700634", "turn": "-0.158384440324537"},
-        {"x": "-4.27281997213888", "y": "1.66800793241036", "turn": "-0.078701706824619"},
-        {"x": "-1.47001616957236", "y": "-1.5707645462927", "turn": "0.158384440324537"},
-        {"x": "-0.39710175016088", "y": "-3.86094732939617"},
-        {"x": "-3.79469030599034", "y": "-0.81543213204727", "turn": "0.158384440324537"}
+        {"x": "-1/8-3*sqrt(5)/8+3*sqrt(10-2*sqrt(5))/10+21*sqrt(10+2*sqrt(5))/40+sqrt(2)/4-sqrt(10)/4+3*sqrt(2)*sqrt(10-2*sqrt(5))/20+13*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-3/8-5*sqrt(5)/8+9*sqrt(10-2*sqrt(5))/20-sqrt(10+2*sqrt(5))/40-sqrt(2)/8-3*sqrt(10)/8+sqrt(2)*sqrt(10-2*sqrt(5))/10+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2"},
+        {"x": "17/8+sqrt(5)/8-3*sqrt(10-2*sqrt(5))/40-3*sqrt(10+2*sqrt(5))/5+3*sqrt(2)/4+sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))/40-3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "1/8+sqrt(5)/8+3*sqrt(10-2*sqrt(5))/40+sqrt(10+2*sqrt(5))/10+sqrt(2)/8+sqrt(10)/8+sqrt(2)*sqrt(10-2*sqrt(5))/10+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "17/8+sqrt(5)/8-3*sqrt(10-2*sqrt(5))/40-3*sqrt(10+2*sqrt(5))/5+3*sqrt(2)/4+sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))/40-3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "25/8+9*sqrt(5)/8+3*sqrt(10-2*sqrt(5))/40-9*sqrt(10+2*sqrt(5))/10+13*sqrt(2)/8+5*sqrt(10)/8+sqrt(2)*sqrt(10-2*sqrt(5))/10-9*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-5/8+3*sqrt(5)/8-13*sqrt(10-2*sqrt(5))/40-sqrt(10+2*sqrt(5))/10-9*sqrt(2)*sqrt(10-2*sqrt(5))/40-sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "13/8+5*sqrt(5)/8+3*sqrt(10-2*sqrt(5))/40-2*sqrt(10+2*sqrt(5))/5+7*sqrt(2)/8+3*sqrt(10)/8+sqrt(2)*sqrt(10-2*sqrt(5))/10-sqrt(2)*sqrt(10+2*sqrt(5))/5", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-1/2-3*sqrt(5)/2+4*sqrt(10-2*sqrt(5))/5+9*sqrt(10+2*sqrt(5))/10-sqrt(2)/4-3*sqrt(10)/4+2*sqrt(2)*sqrt(10-2*sqrt(5))/5+9*sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "-2-sqrt(5)/2-sqrt(10-2*sqrt(5))/20+7*sqrt(10+2*sqrt(5))/20-5*sqrt(2)/4-sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))/10+sqrt(2)*sqrt(10+2*sqrt(5))/20"},
+        {"x": "-3/8-3*sqrt(5)/8+17*sqrt(10-2*sqrt(5))/40+2*sqrt(10+2*sqrt(5))/5-sqrt(2)/2+11*sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/5", "y": "5/8+5*sqrt(5)/8-17*sqrt(10-2*sqrt(5))/40+sqrt(10+2*sqrt(5))/10+3*sqrt(2)/8+3*sqrt(10)/8-3*sqrt(2)*sqrt(10-2*sqrt(5))/20+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-21/8+sqrt(5)/8+3*sqrt(10-2*sqrt(5))/10+41*sqrt(10+2*sqrt(5))/40-sqrt(2)+3*sqrt(2)*sqrt(10-2*sqrt(5))/20+23*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "17/8+7*sqrt(5)/8-11*sqrt(10-2*sqrt(5))/20-21*sqrt(10+2*sqrt(5))/40+9*sqrt(2)/8+3*sqrt(10)/8-2*sqrt(2)*sqrt(10-2*sqrt(5))/5-sqrt(2)*sqrt(10+2*sqrt(5))/5", "turn": "-1-sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2"},
+        {"x": "-1/2-sqrt(5)/2+3*sqrt(10-2*sqrt(5))/10+2*sqrt(10+2*sqrt(5))/5-sqrt(2)/4-sqrt(10)/4+3*sqrt(2)*sqrt(10-2*sqrt(5))/20+sqrt(2)*sqrt(10+2*sqrt(5))/5", "y": "sqrt(5)/2-11*sqrt(10-2*sqrt(5))/20-3*sqrt(10+2*sqrt(5))/20-sqrt(2)/4+sqrt(10)/4-3*sqrt(2)*sqrt(10-2*sqrt(5))/20-sqrt(2)*sqrt(10+2*sqrt(5))/5"},
+        {"x": "-5/8+3*sqrt(5)/8-13*sqrt(10-2*sqrt(5))/40-sqrt(10+2*sqrt(5))/10-9*sqrt(2)*sqrt(10-2*sqrt(5))/40-sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "-11/8-3*sqrt(5)/8+3*sqrt(10-2*sqrt(5))/40+3*sqrt(10+2*sqrt(5))/5-5*sqrt(2)/8-sqrt(10)/8+sqrt(2)*sqrt(10-2*sqrt(5))/10+3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-7/8+3*sqrt(5)/8-sqrt(10-2*sqrt(5))/5-9*sqrt(10+2*sqrt(5))/40-3*sqrt(2)/4+sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/10-7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-19/8-13*sqrt(5)/8+19*sqrt(10-2*sqrt(5))/20+19*sqrt(10+2*sqrt(5))/40-9*sqrt(2)/8-7*sqrt(10)/8+7*sqrt(2)*sqrt(10-2*sqrt(5))/20+3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "1+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2"},
+        {"x": "-1/8+5*sqrt(5)/8-sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/40+sqrt(2)/4+sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/10+3*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "13/8+3*sqrt(5)/8-sqrt(10-2*sqrt(5))/20-21*sqrt(10+2*sqrt(5))/40+7*sqrt(2)/8+sqrt(10)/8-3*sqrt(2)*sqrt(10-2*sqrt(5))/20-sqrt(2)*sqrt(10+2*sqrt(5))/5", "turn": "-1-sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2"},
+        {"x": "15/8+7*sqrt(5)/8-33*sqrt(10-2*sqrt(5))/40-11*sqrt(10+2*sqrt(5))/10+5*sqrt(2)/4+sqrt(10)/4-19*sqrt(2)*sqrt(10-2*sqrt(5))/40-11*sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "-7/8+sqrt(5)/8-17*sqrt(10-2*sqrt(5))/40+3*sqrt(10+2*sqrt(5))/5-3*sqrt(2)/8+sqrt(10)/8-3*sqrt(2)*sqrt(10-2*sqrt(5))/20+3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-7/8-5*sqrt(5)/8+3*sqrt(10-2*sqrt(5))/10+11*sqrt(10+2*sqrt(5))/40-3*sqrt(2)/4-sqrt(10)/4+3*sqrt(2)*sqrt(10-2*sqrt(5))/20+3*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-3/8-5*sqrt(5)/8+9*sqrt(10-2*sqrt(5))/20-sqrt(10+2*sqrt(5))/40-sqrt(2)/8-3*sqrt(10)/8+sqrt(2)*sqrt(10-2*sqrt(5))/10+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2"},
+        {"x": "-1/2+sqrt(5)/2-sqrt(10-2*sqrt(5))/5-sqrt(10+2*sqrt(5))/10-sqrt(2)/4+sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/10-sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "-2-sqrt(5)/2-sqrt(10-2*sqrt(5))/20+7*sqrt(10+2*sqrt(5))/20-5*sqrt(2)/4-sqrt(10)/4+sqrt(2)*sqrt(10-2*sqrt(5))/10+sqrt(2)*sqrt(10+2*sqrt(5))/20"},
+        {"x": "13/8-sqrt(5)/8-sqrt(10-2*sqrt(5))/5-29*sqrt(10+2*sqrt(5))/40+sqrt(2)/2-sqrt(2)*sqrt(10-2*sqrt(5))/10-17*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "1/8-sqrt(5)/8-sqrt(10-2*sqrt(5))/20-sqrt(10+2*sqrt(5))/40+sqrt(2)/8-sqrt(10)/8-3*sqrt(2)*sqrt(10-2*sqrt(5))/20+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

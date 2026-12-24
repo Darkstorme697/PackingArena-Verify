@@ -6,7 +6,7 @@
     "n": 4
   },
   "best": {
-    "value": "2.969156140998",
+    "value": "44+24*cos(pi/7)-80*cos(pi/7)*cos(pi/7)+356*sin(pi/7)/7+208*sin(pi/7)*cos(pi/7)/7-624*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
     "found": {
       "name": "Yanis Gomes",
       "date": "2026-12-22"
@@ -16,12 +16,12 @@
     ],
     "certificate": {
       "field": "Q(sin(pi/7))",
-      "side": "2.969156140998",
+      "side": "44+24*cos(pi/7)-80*cos(pi/7)*cos(pi/7)+356*sin(pi/7)/7+208*sin(pi/7)*cos(pi/7)/7-624*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
       "placements": [
-        {"x": "0.27888015193363", "y": "1.62242738596441", "turn": "-0.22824347439015", "quarter": 2},
-        {"x": "-0.12180219751663", "y": "-1.51436295686047", "turn": "-0.22824347439015", "quarter": 3},
-        {"x": "-1.48985619420394", "y": "0.25437338927711", "turn": "-0.22824347439015", "quarter": 1},
-        {"x": "1.67582000939771", "y": "-0.16021965756566", "turn": "-0.228243474390149", "quarter": 3}
+        {"x": "7/25", "y": "136/7+62*cos(pi/7)/7-228*cos(pi/7)*cos(pi/7)/7+3804*sin(pi/7)/175+2204*sin(pi/7)*cos(pi/7)/175-6808*sin(pi/7)*cos(pi/7)*cos(pi/7)/175", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 2},
+        {"x": "6+7*cos(pi/7)/2-8*cos(pi/7)*cos(pi/7)+33*sin(pi/7)/14+40*sin(pi/7)*cos(pi/7)/7-120*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-39/7-23*cos(pi/7)/14+52*cos(pi/7)*cos(pi/7)/7-65*sin(pi/7)/14-16*sin(pi/7)*cos(pi/7)/7+48*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "6+3*cos(pi/7)/2-8*cos(pi/7)*cos(pi/7)+47*sin(pi/7)/14+40*sin(pi/7)*cos(pi/7)/7-120*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-39/7-9*cos(pi/7)/14+52*cos(pi/7)*cos(pi/7)/7-37*sin(pi/7)/14-16*sin(pi/7)*cos(pi/7)/7+48*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "167/100", "y": "108/7+34*cos(pi/7)/7-172*cos(pi/7)*cos(pi/7)/7+2831*sin(pi/7)/175+1231*sin(pi/7)*cos(pi/7)/175-4862*sin(pi/7)*cos(pi/7)*cos(pi/7)/175", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3}
       ]
     }
   },

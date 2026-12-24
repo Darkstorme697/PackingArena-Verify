@@ -6,7 +6,7 @@
     "n": 6
   },
   "best": {
-    "value": "3.686725042114",
+    "value": "54/29+20*sqrt(7)/29",
     "published": "3.68672+",
     "found": {
       "name": "Eckard Specht"
@@ -15,15 +15,15 @@
       {"name": "Packomania", "url": "https://www.packomania.com/crc_500/crc.html", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "3.686725042114",
+      "field": "Q(sin(pi/7))",
+      "side": "54/29-80*sin(pi/7)/29+80*sin(pi/7)*cos(pi/7)/29+160*sin(pi/7)*cos(pi/7)*cos(pi/7)/29",
       "placements": [
-        {"x": "3.14938003369087", "y": "2.68672504211356"},
-        {"x": "6.37345008422715", "y": "1.00000000000002"},
-        {"x": "4.2240700505363", "y": "1.00000000000002"},
-        {"x": "1.00000000000002", "y": "2.68672504211356"},
-        {"x": "5.29876006738172", "y": "2.68672504211356"},
-        {"x": "2.07469001684545", "y": "1.00000000000002"}
+        {"x": "49/29-64*sin(pi/7)/29+64*sin(pi/7)*cos(pi/7)/29+128*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "y": "25/29-80*sin(pi/7)/29+80*sin(pi/7)*cos(pi/7)/29+160*sin(pi/7)*cos(pi/7)*cos(pi/7)/29"},
+        {"x": "79/29-160*sin(pi/7)/29+160*sin(pi/7)*cos(pi/7)/29+320*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "y": "1"},
+        {"x": "59/29-96*sin(pi/7)/29+96*sin(pi/7)*cos(pi/7)/29+192*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "y": "1"},
+        {"x": "1", "y": "25/29-80*sin(pi/7)/29+80*sin(pi/7)*cos(pi/7)/29+160*sin(pi/7)*cos(pi/7)*cos(pi/7)/29"},
+        {"x": "69/29-128*sin(pi/7)/29+128*sin(pi/7)*cos(pi/7)/29+256*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "y": "25/29-80*sin(pi/7)/29+80*sin(pi/7)*cos(pi/7)/29+160*sin(pi/7)*cos(pi/7)*cos(pi/7)/29"},
+        {"x": "39/29-32*sin(pi/7)/29+32*sin(pi/7)*cos(pi/7)/29+64*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "y": "1"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

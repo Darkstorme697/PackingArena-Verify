@@ -6,7 +6,7 @@
     "n": 1
   },
   "best": {
-    "value": "1.879813386717",
+    "value": "-1/2+sqrt(5)/2+3*sqrt(10-2*sqrt(5))/10-sqrt(10+2*sqrt(5))/10+sqrt(2)/2+3*sqrt(2)*sqrt(10-2*sqrt(5))/20-sqrt(2)*sqrt(10+2*sqrt(5))/20",
     "published": "1.87981+",
     "trivial": true,
     "sources": [
@@ -14,9 +14,9 @@
     ],
     "certificate": {
       "field": "Q(sqrt2,sin72)",
-      "side": "1.879813386717",
+      "side": "-1/2+sqrt(5)/2+3*sqrt(10-2*sqrt(5))/10-sqrt(10+2*sqrt(5))/10+sqrt(2)/2+3*sqrt(2)*sqrt(10-2*sqrt(5))/20-sqrt(2)*sqrt(10+2*sqrt(5))/20",
       "placements": [
-        {"x": "0.02728270318328", "y": "0.00886468763072", "turn": "0.158384440324536"}
+        {"x": "-1/8+sqrt(5)/8-sqrt(10-2*sqrt(5))/20-sqrt(10+2*sqrt(5))/40+sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40-3*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-1/8+sqrt(5)/40-sqrt(10-2*sqrt(5))/10+3*sqrt(10+2*sqrt(5))/40-sqrt(10)/20-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

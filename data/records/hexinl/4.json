@@ -6,7 +6,7 @@
     "n": 4
   },
   "best": {
-    "value": "2.410717831228",
+    "value": "27*sqrt(2)/26+5*sqrt(6)/13",
     "published": "2.41071+",
     "found": {
       "name": "Aapo Lipponen",
@@ -16,13 +16,13 @@
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinL/", "accessed": "2026-12-22"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "2.410717831228",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "27*sqrt(2)/26+5*sqrt(6)/13",
       "placements": [
-        {"x": "1.44479203081999", "y": "3.85550981028336", "turn": "-0.131652548454018"},
-        {"x": "0.96592580040718", "y": "2.19067068894626", "turn": "-0.131652548454018"},
-        {"x": "2.19067070641515", "y": "0.96592585217099", "turn": "-0.131652548454018"},
-        {"x": "3.85550986204717", "y": "1.44479197905618", "turn": "-0.131652548454018"}
+        {"x": "41*sqrt(2)/52+7*sqrt(6)/52", "y": "95*sqrt(2)/52+27*sqrt(6)/52", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"},
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "sqrt(2)/4+3*sqrt(6)/4", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"},
+        {"x": "sqrt(2)/4+3*sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"},
+        {"x": "95*sqrt(2)/52+27*sqrt(6)/52", "y": "41*sqrt(2)/52+7*sqrt(6)/52", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"}
       ],
       "credit": {"name": "Yanis Gomes"}
     }

@@ -6,7 +6,7 @@
     "n": 3
   },
   "best": {
-    "value": "1.289544386257",
+    "value": "1+sqrt(10-2*sqrt(5))+2*sqrt(10+2*sqrt(5))-9*sqrt(2)/4-sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/2-3*sqrt(2)*sqrt(10+2*sqrt(5))/4",
     "published": "1.28954+",
     "found": {
       "name": "Nicolas Campailla",
@@ -17,11 +17,11 @@
     ],
     "certificate": {
       "field": "Q(sqrt2,sin72)",
-      "side": "1.289544386257",
+      "side": "1+sqrt(10-2*sqrt(5))+2*sqrt(10+2*sqrt(5))-9*sqrt(2)/4-sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/2-3*sqrt(2)*sqrt(10+2*sqrt(5))/4",
       "placements": [
-        {"x": "-0.34082727281978", "y": "0.71643988796354", "turn": "0.078701706824618"},
-        {"x": "-0.59060271415499", "y": "-0.63753826279597", "turn": "0.078701706824618", "quarter": 2},
-        {"x": "0.8684268130551", "y": "-0.07946179971693", "quarter": 2}
+        {"x": "-1/2-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))+9*sqrt(2)/8+3*sqrt(10)/8+9*sqrt(2)*sqrt(10-2*sqrt(5))/40+3*sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "-7/4-sqrt(5)/4+sqrt(10+2*sqrt(5))/4-7*sqrt(2)/8-sqrt(10)/8+9*sqrt(2)*sqrt(10-2*sqrt(5))/40+11*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "1/2-sqrt(10-2*sqrt(5))/5-3*sqrt(10+2*sqrt(5))/5+3*sqrt(2)/4+sqrt(2)*sqrt(10-2*sqrt(5))/10+sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "3/4+sqrt(5)/4-3*sqrt(10-2*sqrt(5))/10-13*sqrt(10+2*sqrt(5))/20+sqrt(2)+sqrt(10)/4-sqrt(2)*sqrt(10-2*sqrt(5))/20-3*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-7/4-sqrt(5)/4-sqrt(10-2*sqrt(5))/20+sqrt(10+2*sqrt(5))/10-5*sqrt(2)/8-sqrt(10)/8+sqrt(2)*sqrt(10-2*sqrt(5))/4+5*sqrt(2)*sqrt(10+2*sqrt(5))/8", "y": "3/2+sqrt(5)-sqrt(10-2*sqrt(5))/4-sqrt(10+2*sqrt(5))/4+sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/4-3*sqrt(2)*sqrt(10+2*sqrt(5))/8", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
     }
