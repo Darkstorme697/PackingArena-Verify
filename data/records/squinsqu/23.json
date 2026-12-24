@@ -9,12 +9,12 @@
     "value": "5",
     "published": "5",
     "proved": {
-      "name": "Andrey Vlasenko",
-      "date": "2026-09-04",
+      "name": "Wolfram Bentz",
+      "date": "2018-10",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/23.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md"}
-      ]
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 22}
     },
     "sources": [
       {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
@@ -63,7 +63,14 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "Andrey Vlasenko",
+      "date": "2026-09-04",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/23.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md"}
+      ]
+    },
     "lower_bound": null
   }
 }

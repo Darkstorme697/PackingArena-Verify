@@ -28,6 +28,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1309"},
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/75.html", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "l-tromino", "container": "square", "n": 25},
+      "through": [
+        {"piece": "l-tromino", "container": "square", "n": 5}
+      ],
+      "value": "2.25"
+    }
   }
 }

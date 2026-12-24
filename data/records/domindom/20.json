@@ -46,6 +46,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Ben Greff",
+      "date": "2026-10-14",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/bengreff/s76-certificate/tree/1cb924fa2fb7e8e30d8ddeb9b5e0dfcfae4f9f1f"},
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/76.html", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "domino", "container": "square", "n": 38},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2}
+      ],
+      "value": "4.5"
+    }
   }
 }

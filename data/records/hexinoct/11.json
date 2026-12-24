@@ -37,6 +37,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-23",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/octagon-ten-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "octagon", "n": 10},
+      "through": [
+        {"piece": "circle", "container": "hexagon", "n": 1}
+      ],
+      "value": "2.630967856189"
+    }
   }
 }

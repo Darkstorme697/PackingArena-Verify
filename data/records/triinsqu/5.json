@@ -43,6 +43,14 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Omer Zalman",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinsqu/", "accessed": "2026-12-21"}
+      ],
+      "from": {"piece": "triangle", "container": "square", "n": 3},
+      "value": "sqrt(3)/2+sqrt(6)/4"
+    }
   }
 }

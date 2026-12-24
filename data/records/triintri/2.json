@@ -25,6 +25,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Nicolas Campailla",
+      "date": "2026-05",
+      "sources": [
+        {"name": "Berthold et al.", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m5/n2", "accessed": "2026-12-23"},
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintri/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "pentagon", "container": "triangle", "n": 2},
+      "through": [
+        {"piece": "pentagon", "container": "triangle", "n": 1}
+      ],
+      "value": "1.476602289756"
+    }
   }
 }

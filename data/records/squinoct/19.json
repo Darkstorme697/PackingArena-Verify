@@ -45,6 +45,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Oscar Fitzharding",
+      "date": "2026-10-16",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/19.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/ofitzharding/sq19/tree/34fb2b7bc39465db368c45cb48d4db58829d3051"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 19},
+      "through": [
+        {"piece": "octagon", "container": "square", "n": 1}
+      ],
+      "value": "2.023689270621"
+    }
   }
 }

@@ -21,6 +21,17 @@
         {"x": "1/2", "y": "3/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Michael Kearney and Peter Shiu",
+      "date": "2001-06",
+      "sources": [
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 6},
+      "through": [
+        {"piece": "tan", "container": "square", "n": 2}
+      ]
     }
   },
   "credits": {

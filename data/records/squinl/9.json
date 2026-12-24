@@ -33,6 +33,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-20",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/l-nine-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "l-tromino", "n": 9},
+      "through": [
+        {"piece": "circle", "container": "square", "n": 1}
+      ],
+      "value": "1.832050294337"
+    }
   }
 }

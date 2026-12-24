@@ -9,14 +9,6 @@
     "value": "2+4/sqrt(3)",
     "published": "4.30940+",
     "trivial": true,
-    "proved": {
-      "name": "Hiroaki Hosono",
-      "date": "2026-10",
-      "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
-      ],
-      "from": {"piece": "square", "container": "triangle", "n": 6}
-    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/domintri/", "accessed": "2026-12-22"}
     ],
@@ -30,6 +22,17 @@
         {"x": "1/2+5*sqrt(3)/12", "y": "1/4+sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+      ],
+      "from": {"piece": "square", "container": "triangle", "n": 6},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2}
+      ]
     }
   },
   "credits": {

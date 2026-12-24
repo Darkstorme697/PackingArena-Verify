@@ -21,7 +21,7 @@ FAMILIES_FORMAT = "packing-arena-families-1"
 MAX_FILE_BYTES = 2_000_000
 
 CREDIT_SLOTS = ("first_lean_proof", "best_proof", "lower_bound")
-SLOT_KEYS = {"first_lean_proof": ("lean", "from"), "best_proof": ("lean", "from"), "lower_bound": ("value", "lean", "from")}  # besides those of any credit
+SLOT_KEYS = {"first_lean_proof": ("lean", "from", "through"), "best_proof": ("lean", "from", "through"), "lower_bound": ("value", "lean", "from", "through")}  # besides those of any credit
 SHA256 = re.compile(r"[0-9a-f]{64}")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 
@@ -144,11 +144,8 @@ def _in_one_field(a, b):
 def compare_values(a, b):
     """-1, 0 or 1 when a < b, a == b, a > b; None if unknown: b lies within the
     published digits of a (or a of b), or no field holds two values that seem equal."""
-    if not is_truncated(a) and not is_truncated(b):
-        pair = _in_one_field(a, b)
-        if pair:
-            return (pair[0] - pair[1]).sign()
-
+    if a == b and not is_truncated(a):
+        return 0  # the same text, even with roots that no field holds
     def test(bits):
         try:
             al, ah = value_interval(a, bits)
@@ -161,7 +158,12 @@ def compare_values(a, b):
             return 1
         return None
 
-    return _prove(test)
+    apart = test(64)  # much faster than a common field, which only equal values need
+    if apart is None and not is_truncated(a) and not is_truncated(b):
+        pair = _in_one_field(a, b)
+        if pair:
+            return (pair[0] - pair[1]).sign()
+    return apart or _prove(test)
 
 
 # Areas of the unit shapes. Two shapes can only fill each other when their areas have a rational ratio.
@@ -179,11 +181,6 @@ def fills(case, value):
 # The pieces that are made of smaller ones, all of side 1: a domino is two squares, or four tans.
 CUTS = {"square": {"tan": 2}, "domino": {"square": 2, "tan": 4}, "l-tromino": {"square": 3, "tan": 6}, "t-tetromino": {"square": 4, "tan": 8},
         "cross": {"square": 5, "tan": 10}, "hexagon": {"triangle": 6}}
-
-
-def cut_cases(case):
-    """The same case, once its pieces are cut into smaller ones."""
-    return [{"piece": part, "container": case["container"], "n": k * case["n"]} for part, k in CUTS.get(case["piece"], {}).items()]
 
 
 MAX_SPACE = 10  # times the area of the pieces: the loosest record that a source has takes 3.5
@@ -332,8 +329,14 @@ def check_lower_bound(rep, where, bound, best=None):
 
 
 def _check_from(rep, where, credit, case):
-    if "from" in credit and credit["from"] not in cut_cases(case):
-        rep.error(where, "from is the case of smaller pieces that this proof is about")
+    through = credit.get("through", [])
+    if "through" in credit and not ("from" in credit and isinstance(through, list) and through):
+        rep.error(where, "through goes with from: the packings that lead from that case to this one")
+    elif "from" in credit:
+        for other in [credit["from"], *through]:
+            check_case(rep, other)
+        if credit["from"] == case:
+            rep.error(where, "from is another case, the one that this proof is about")
 
 
 def _check_entry(rep, where, entry, case, with_certificate=True):
@@ -366,7 +369,7 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
             else:
                 if ok is not True:
                     rep.error(where, "value %s does not match the published %s" % (value, published))
-    for key, more_keys in (("found", ()), ("proved", ("lean", "from"))):
+    for key, more_keys in (("found", ()), ("proved", ("lean", "from", "through"))):
         if key in entry:
             _check_credit(rep, "%s %s" % (where, key), entry[key], *more_keys)
     if isinstance(entry.get("proved"), dict):

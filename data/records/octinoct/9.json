@@ -30,6 +30,17 @@
         {"x": "3/2+sqrt(2)", "y": "1/2+sqrt(2)/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "59.27%",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/nine-disks-regular-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "octagon", "n": 9},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1}
+      ]
     }
   },
   "credits": {

@@ -60,6 +60,14 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/hexagonal-rings", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "hexagon", "n": 19},
+      "value": "4+2/sqrt(3)"
+    }
   }
 }

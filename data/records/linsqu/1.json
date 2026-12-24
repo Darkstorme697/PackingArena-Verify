@@ -9,14 +9,6 @@
     "value": "2",
     "published": "2",
     "trivial": true,
-    "proved": {
-      "name": "Frits Göbel",
-      "date": "1979",
-      "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "square", "container": "square", "n": 3}
-    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
     ],
@@ -40,7 +32,18 @@
         ]
       }
     },
-    "note": "Two points of the L are 2*sqrt(2) apart."
+    "note": "Two points of the L are 2*sqrt(2) apart.",
+    "proved": {
+      "name": "Frits Göbel",
+      "date": "1979",
+      "sources": [
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 3},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

@@ -32,6 +32,16 @@
         ]
       },
       "note": "Coordinates of the source, tightened by Packing Arena."
+    },
+    "proved": {
+      "name": "59.27%",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/six-circles-in-a-regular-pentagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "pentagon", "n": 6},
+      "through": [
+        {"piece": "pentagon", "container": "pentagon", "n": 6}
+      ]
     }
   },
   "credits": {

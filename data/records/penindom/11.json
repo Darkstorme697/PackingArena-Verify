@@ -37,6 +37,19 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Nurmela and Östergård",
+      "date": "1999",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 22},
+      "through": [
+        {"piece": "circle", "container": "pentagon", "n": 1},
+        {"piece": "domino", "container": "square", "n": 2}
+      ],
+      "value": "3.256175528354"
+    }
   }
 }

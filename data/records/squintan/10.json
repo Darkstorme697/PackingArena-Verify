@@ -28,6 +28,18 @@
         {"x": "7/2", "y": "1/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Joost de Winter",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/20.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1227"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 20},
+      "through": [
+        {"piece": "tan", "container": "square", "n": 2}
+      ]
     }
   },
   "credits": {

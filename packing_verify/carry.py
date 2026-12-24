@@ -1,119 +1,196 @@
-"""What a proof says of other pieces.
+"""What a proof says of other cases.
 
-A domino is two squares: where n dominoes fit, 2n squares fit. So a container that is too small
-for 2n squares is too small for n dominoes. A lower bound for the squares is one for the dominoes,
-and proves them optimal when they reach it. The record of the dominoes then has the credit of the
-proof, with "from": the case that it is about. Such a credit is never written by hand: carry()
-computes it, tools/add_deposit.py at each deposit, and the check of the data refuses any other.
+If k pieces P fit in the container Q, and n pieces Q in the container C, then k·n pieces P fit in C:
+
+    v(P, C, k·n) <= v(P, Q, k) · v(Q, C, n)
+
+where v is the smallest size. So a lower bound of the left side, divided by the size of a packing
+for one factor, is a lower bound of the other factor. 16 circles in a square are 8 circles in each
+half of it: what is proved of them is one more proof about 8 circles in a domino. And 9 octagons in
+a square have a circle each. A lower bound also holds for more pieces.
+
+The record of the other case then has the credit of the proof, with "from": the case that it is
+about, and "through": the packings that lead there. Such a credit is never written by hand: carry()
+computes them all from the other ones, tools/add_deposit.py at each deposit, and the check of the
+data refuses any other. For the same thing, the credit goes to the first proof published, whatever
+its author said of these pieces.
 """
 
 from __future__ import annotations
 
 import copy
 import json
+from collections import defaultdict
+from functools import cache
+from typing import NamedTuple
 
-from .records import CUTS, beats_area, compare_values, cut_cases, is_exact, known_digits, record_path
+from .records import CUTS, area_side, beats_area, compare_values, is_exact, known_digits, value_interval
 
 GAP = "0.000001"  # as for a deposit, one more digit of the same bound is not another one
+SAME = 1e-11  # floating point: the exact comparison comes after
+DIGITS = 12
 
 
 class Contradiction(ValueError):
     """A proof says that a packing on file does not exist: one of the two is wrong."""
 
 
+class Bound(NamedTuple):
+    size: float
+    date: str
+    steps: tuple  # cases of the packings that lead here
+    origin: tuple  # case of the proof
+
+
+def key_of(case):
+    return case["piece"], case["container"], case["n"]
+
+
+def case_of(key):
+    return dict(zip(("piece", "container", "n"), key))
+
+
 def name_of(case):
     return "%s in %s, n = %d" % (case["piece"], case["container"], case["n"])
 
 
-def cases_made_of(case):
-    """The cases that a proof about this one says something of."""
-    return [{"piece": piece, "container": case["container"], "n": case["n"] // parts[case["piece"]]}
-            for piece, parts in CUTS.items() if case["piece"] in parts and case["n"] % parts[case["piece"]] == 0]
+def _rank(bound):
+    """Of two bounds with the same size, the one of the first proof published: "2026-10" is after "2026-10-03".
+    Then the closest case: 15 squares for 5 L's, and not 14."""
+    return (bound.date + "-99-99")[:10] if bound.date else "9999", len(bound.steps), -bound.origin[2], bound.origin, bound.steps
+
+
+def _better(new, old):
+    if old is None or new.size > old.size * (1 + SAME):
+        return True
+    return new.size > old.size * (1 - SAME) and _rank(new) < _rank(old)
 
 
 def _proof(record):
     """(value, credit): what is proved about the case of the record itself, or None."""
     best, bound = record["best"], record["credits"].get("lower_bound")
     proved = best.get("proved")
-    if proved and "from" not in proved:
+    if proved:
         # The optimum is a little below a decimal value, but not below the digits that a source gives.
         value = best["value"] if is_exact(best["value"]) else (known_digits(best) or "")[:-1]
         return (value, proved) if value else None
-    return (bound["value"], bound) if bound and "from" not in bound else None
+    return (bound["value"], bound) if bound else None
 
 
-def _strongest(case, read):
-    found = None
-    for smaller in cut_cases(case):
-        record = read(smaller)
-        proof = record and _proof(record)
-        if proof and (found is None or compare_values(proof[0], found[0]) == 1):
-            found = (*proof, record, smaller)
-    return found
+def _own(record):
+    """The record without the credits that come from other cases."""
+    best, credits = record["best"], record["credits"]
+    if "from" in best.get("proved", {}):
+        best = {k: v for k, v in best.items() if k != "proved"}
+    return dict(record, best=best, credits={slot: None if "from" in (credit or {}) else credit for slot, credit in credits.items()})
+
+
+def _spread(proofs, sizes):
+    """{key: Bound}: the best bound that comes to each case, on file or not, from the proofs about the
+    other ones, if it says more than the areas. sizes: of the packings on file."""
+
+    @cache
+    def area(key):
+        return area_side(case_of(key)) + float(GAP)
+
+    into, holds = defaultdict(list), defaultdict(list)  # (Q, k, size) by P, (D, n, size) by C
+    for (p, q, k), size in sizes.items():
+        into[p].append((q, k, size))
+        holds[q].append((p, k, size))
+    best, came = dict(proofs), {}
+    waiting = list(proofs)
+    while waiting:
+        key = waiting.pop()
+        bound = best[key]
+        p, c, m = key
+        others = [((p, c, m + 1), 1.0, None)]
+        others += [((q, c, -(-m // k)), size, (p, q, k)) for q, k, size in into[p] if k <= m]
+        others += [((p, d, -(-m // n)), size, (d, c, n)) for d, n, size in holds[c] if n <= m]
+        for other, size, step in others:
+            if bound.origin == other or bound.size / size <= area(other):
+                continue
+            new = Bound(bound.size / size, bound.date, bound.steps + (step,) if step else bound.steps, bound.origin)
+            if _better(new, came.get(other)):
+                came[other] = new
+                if _better(new, best.get(other)):
+                    best[other] = new
+                    waiting.append(other)
+    return came
 
 
 def _takes(proof, own):
-    """Does the credit go to this proof, rather than to the one that the record has? It goes to the first
-    one published, whatever its author said of these pieces. "2026-10" is not before "2026-10-03"."""
+    """Does the credit go to this proof, rather than to the one that the record has? Only if it was published before."""
     date, other = proof.get("date") or "", own.get("date") or ""
     size = min(len(date), len(other))
-    return "lean" not in own and (own["name"] == proof["name"] or date[:size] < other[:size])
+    return "lean" not in own and date[:size] < other[:size]
 
 
-def carry(record, read):
-    """The record with what the proofs about the parts of its pieces say; read(case) gives the record
-    of a case, or None. For the same thing, the credit goes to the first one published."""
-    new = copy.deepcopy(record)
-    best, credits = new["best"], new["credits"]
-    if "from" in best.get("proved", {}):
-        del best["proved"]
-    for slot, credit in credits.items():
-        if "from" in (credit or {}):
-            credits[slot] = None
-    found = None if "fills" in best else _strongest(new["case"], read)
-    if found:
-        value, proof, source, case = found
-
-        def carried(credit):
-            new = {k: copy.deepcopy(credit[k]) for k in ("name", "date", "sources") if k in credit}
-            new.setdefault("sources", copy.deepcopy(source["best"]["sources"]))
-            return dict(new, **{"from": case})
-
-        side, bound = compare_values(value, best["value"]), credits["lower_bound"]
-        if side == 1:
-            raise Contradiction("%s needs %s, and %s has a packing on file with %s" % (name_of(case), value, name_of(new["case"]), best["value"]))
-        if side == 0:
-            if "proved" not in best or _takes(proof, best["proved"]):
-                best["proved"] = carried(proof)
-                for slot in ("first_lean_proof", "best_proof"):
-                    if source["credits"].get(slot) and not credits[slot]:
-                        credits[slot] = carried(source["credits"][slot])
-        elif "proved" not in best and beats_area(new["case"], value):
-            more = bound and compare_values(value, "%s+%s" % (bound["value"], GAP)) == 1
-            as_good = bound and compare_values(value, bound["value"]) in (0, 1)
-            if not bound or more or (as_good and _takes(proof, bound)):
-                credits["lower_bound"] = dict(carried(proof), value=value)
-    return record if new == record else new
+def _written(value):
+    """A decimal just below this expression."""
+    low = value_interval(value, 96)[0]
+    digits = str(int(low * 10 ** DIGITS)).rjust(DIGITS + 1, "0")
+    return (digits[:-DIGITS] + "." + digits[-DIGITS:]).rstrip("0").rstrip(".")
 
 
-def reader(data, changed=()):
-    """read(case) for the folder data (a Path), with these records in place of the files."""
-    changed = {json.dumps(r["case"], sort_keys=True): r for r in changed}
+def carry(records):
+    """The records that change, {key: record}, once each one has what the proofs about the other ones
+    say. records: {key: record}, all those of the data."""
+    values = {(part, piece, k): "1" for piece, parts in CUTS.items() for part, k in parts.items()}
+    values.update((key, r["best"]["value"]) for key, r in records.items() if "certificate" in r["best"])
+    sizes = {key: float(value_interval(value)[1]) for key, value in values.items()}
+    own = {key: _own(r) for key, r in records.items()}
+    proofs = {key: proof for key, r in own.items() if (proof := _proof(r))}
+    start = {key: Bound(float(value_interval(value)[0]), credit.get("date") or "", (), key) for key, (value, credit) in proofs.items()}
+    new = {key: _with(own[key], bound, own[bound.origin], proofs[bound.origin], [values[s] for s in bound.steps])
+           for key, bound in _spread(start, sizes).items() if key in own}
+    return {key: r for key, old in records.items() if (r := new.get(key, own[key])) != old}
 
-    def read(case):
-        key = json.dumps(case, sort_keys=True)
-        if key not in changed:
-            path = record_path(data, case)
-            changed[key] = json.loads(path.read_text(encoding="utf-8")) if path and path.is_file() else None
-        return changed[key]
 
-    return read
+def _with(record, bound, source, proof, sizes):
+    """The record with what this bound says of it."""
+    value, credit = proof
+    best, credits = dict(record["best"]), dict(record["credits"])
+    sizes = [s for s in sizes if s != "1"]
+    exact = "(%s)/(%s)" % (value, "*".join("(%s)" % s for s in sizes)) if sizes else value
+
+    def carried(credit):
+        new = {k: copy.deepcopy(credit[k]) for k in ("name", "date", "sources") if k in credit}
+        new.setdefault("sources", copy.deepcopy(source["best"]["sources"]))
+        new["from"] = source["case"]
+        if bound.steps:
+            new["through"] = [case_of(s) for s in bound.steps]
+        return new
+
+    side = compare_values(exact, best["value"])
+    if side == 1:
+        raise Contradiction("%s needs %s, and %s has a packing on file with %s" % (name_of(source["case"]), value, name_of(record["case"]), best["value"]))
+    if side == 0:
+        if "proved" not in best or _takes(credit, best["proved"]):
+            best["proved"] = carried(credit)
+            for slot in ("first_lean_proof", "best_proof"):
+                if source["credits"].get(slot) and not credits[slot]:
+                    credits[slot] = carried(source["credits"][slot])
+    elif "proved" not in best:
+        value, old = _written(exact) if sizes else value, credits["lower_bound"]
+        if beats_area(record["case"], value):
+            more = old and compare_values(value, "%s+%s" % (old["value"], GAP)) == 1
+            as_good = old and compare_values(value, old["value"]) in (0, 1)
+            if not old or more or (as_good and _takes(credit, old)):
+                credits["lower_bound"] = dict(carried(credit), value=value)
+    return dict(record, best=best, credits=credits)
 
 
-def check_carried(rep, record, data):
-    """Does the record have what the other proofs say of it, and nothing else?"""
+def problems(data):
+    """What is wrong with the credits of the folder data that come from other cases."""
     try:
-        if carry(record, reader(data, [record])) != record:
-            rep.error("", "the credits with \"from\" are not those that the other records give: run tools/carry_proofs.py")
+        changed = carry(load(data))
     except Contradiction as e:
-        rep.error("", str(e))
+        return [str(e)]
+    names = ", ".join(sorted(name_of(case_of(key)) for key in changed)[:5])
+    return ["the credits with \"from\" are not those that the other records give (%s): run tools/carry_proofs.py" % names] if changed else []
+
+
+def load(data):
+    """{key: record}: all the records of the folder data (a Path)."""
+    records = (json.loads(path.read_text(encoding="utf-8")) for path in sorted(data.glob("records/*/*.json")))
+    return {key_of(r["case"]): r for r in records}

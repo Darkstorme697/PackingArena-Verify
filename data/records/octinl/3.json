@@ -21,6 +21,18 @@
         {"x": "3/2+3*sqrt(2)/2", "y": "1/2+sqrt(2)/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "59.27%",
+      "date": "2026-12-20",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/l-twelve-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "l-tromino", "n": 12},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "l-tromino", "container": "l-tromino", "n": 4}
+      ]
     }
   },
   "credits": {

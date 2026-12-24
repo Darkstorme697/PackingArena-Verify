@@ -39,6 +39,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Schaer",
+      "date": "1964",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 9},
+      "through": [
+        {"piece": "circle", "container": "pentagon", "n": 1}
+      ],
+      "value": "4.129145761413"
+    }
   }
 }

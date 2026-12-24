@@ -43,6 +43,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Marc Leonard Overbeck",
+      "date": "2026-10-12",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/17.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/Kleddamag/the-seventeenth-square-candidate/tree/653b9589d0f8a152f01adc56b1d48ba53d49abc3"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 17},
+      "through": [
+        {"piece": "circle", "container": "square", "n": 1}
+      ],
+      "value": "2.337765"
+    }
   }
 }

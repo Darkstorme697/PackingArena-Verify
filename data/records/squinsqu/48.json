@@ -9,12 +9,12 @@
     "value": "7",
     "published": "7",
     "proved": {
-      "name": "Hakan Karakuş",
-      "date": "2026-09-29",
+      "name": "Wolfram Bentz",
+      "date": "2009-08",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/48.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "arXiv", "url": "https://arxiv.org/abs/2609.37410"}
-      ]
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 46}
     },
     "sources": [
       {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
@@ -22,7 +22,14 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "Hakan Karakuş",
+      "date": "2026-09-29",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/48.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "arXiv", "url": "https://arxiv.org/abs/2609.37410"}
+      ]
+    },
     "lower_bound": null
   }
 }

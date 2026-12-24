@@ -38,6 +38,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+      ],
+      "from": {"piece": "square", "container": "triangle", "n": 22},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "7+2/sqrt(3)"
+    }
   }
 }

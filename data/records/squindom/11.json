@@ -18,6 +18,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Wolfram Bentz",
+      "date": "2018-10",
+      "sources": [
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 22},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2}
+      ],
+      "value": "2.5"
+    }
   }
 }

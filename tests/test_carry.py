@@ -17,8 +17,9 @@ import carry_proofs  # noqa: E402
 from certified import bundle_of, claim_of  # noqa: E402
 from packing_verify import certificates  # noqa: E402
 from packing_verify.__main__ import check_file  # noqa: E402
-from packing_verify.carry import Contradiction, carry, cases_made_of  # noqa: E402
-from packing_verify.records import CUTS, check_record, check_submission, cut_cases, dumps, fills  # noqa: E402
+from packing_verify.__main__ import main as verify  # noqa: E402
+from packing_verify.carry import Contradiction, carry, key_of, load, name_of, problems  # noqa: E402
+from packing_verify.records import CUTS, area_side, check_record, check_submission, compare_values, dumps, fills, is_exact, known_digits, value_interval  # noqa: E402
 
 
 def case(piece, n, container="square"):
@@ -35,7 +36,7 @@ def record(shapes, value, proved=None, bound=None, dates=("1999", "2003"), **bes
 
 
 def carried(target, *others):
-    return carry(target, lambda c: next((r for r in others if r["case"] == c), None))
+    return carry({key_of(r["case"]): r for r in (target, *others)}).get(key_of(target["case"]), target)
 
 
 class Cuts(unittest.TestCase):
@@ -54,17 +55,12 @@ class Cuts(unittest.TestCase):
                 self.assertEqual((rep.errors, side), ([], 1), (part, piece))
                 self.assertIs(fills(case(part, k, piece), "1"), True)
 
-    def test_both_ways(self):
-        self.assertEqual(cut_cases(case("domino", 6)), [case("square", 12), case("tan", 24)])
-        self.assertEqual(cases_made_of(case("square", 12)), [case("domino", 6), case("l-tromino", 4), case("t-tetromino", 3)])
-        self.assertEqual((cut_cases(case("circle", 6)), cases_made_of(case("square", 7))), ([], []))
-
 
 class Carry(unittest.TestCase):
     def test_a_bound(self):
         six, twelve = record(case("domino", 6), "4"), record(case("square", 12), "4", bound=("9929/2500", "Ada"))
         new = carried(six, twelve)
-        self.assertEqual(new["credits"]["lower_bound"], {"name": "Ada", "date": "2003", "sources": [{"name": "Somewhere"}], "value": "9929/2500", "from": case("square", 12)})
+        self.assertEqual(new["credits"]["lower_bound"], {"name": "Ada", "date": "2003", "sources": [{"name": "Somewhere"}], "value": "9929/2500", "from": case("square", 12), "through": [case("square", 2, "domino")]})
         self.assertNotIn("proved", new["best"])
         self.assertTrue(check_record(new).ok, check_record(new).errors)
         self.assertIs(carried(new, twelve), new)
@@ -79,13 +75,13 @@ class Carry(unittest.TestCase):
     def test_a_proof(self):
         seven, fourteen = record(case("domino", 7), "4"), record(case("square", 14), "4", proved="Ada")
         new = carried(seven, fourteen)
-        self.assertEqual(new["best"]["proved"], {"name": "Ada", "date": "1999", "sources": [{"name": "Somewhere"}], "from": case("square", 14)})
+        self.assertEqual(new["best"]["proved"], {"name": "Ada", "date": "1999", "sources": [{"name": "Somewhere"}], "from": case("square", 14), "through": [case("square", 2, "domino")]})
         self.assertIsNone(new["credits"]["lower_bound"])
         self.assertTrue(check_record(new).ok)
         # The best proof is the best one of both.
         fourteen["credits"]["best_proof"] = {"name": "Eve", "sources": [{"name": "Elsewhere"}], "lean": {"sha256": "0" * 64, "bytes": 1}}
         new = carried(new, fourteen)
-        self.assertEqual(new["credits"]["best_proof"], {"name": "Eve", "sources": [{"name": "Elsewhere"}], "from": case("square", 14)})
+        self.assertEqual(new["credits"]["best_proof"], {"name": "Eve", "sources": [{"name": "Elsewhere"}], "from": case("square", 14), "through": [case("square", 2, "domino")]})
         self.assertTrue(check_record(new).ok)
         self.assertEqual(carried(new), seven)
         # Larger than what is proved of the squares: a bound only.
@@ -102,13 +98,13 @@ class Carry(unittest.TestCase):
 
     def test_who_was_there_first_stays(self):
         twelve = record(case("square", 12), "4", bound=("3.9", "Ada"))
-        for own, stays in ((("3.9", "Eve"), True), (("3.95", "Eve"), True), (("3.9000005", "Eve"), True), (("3.8", "Eve"), False), (("3.9", "Ada"), False), (("3.9000005", "Ada"), True)):
+        for own, stays in ((("3.9", "Eve"), True), (("3.95", "Eve"), True), (("3.9000005", "Eve"), True), (("3.8", "Eve"), False), (("3.9", "Ada"), True)):
             six = record(case("domino", 6), "4", bound=own)
             self.assertEqual(carried(six, twelve) is six, stays, own)
         fourteen = record(case("square", 14), "4", proved="Ada")
-        for own, stays in (("Eve", True), ("Ada", False)):
+        for own in ("Eve", "Ada"):  # of the same day
             seven = record(case("domino", 7), "4", proved=own)
-            self.assertEqual(carried(seven, fourteen) is seven, stays, own)
+            self.assertIs(carried(seven, fourteen), seven, own)
         # The first one published has the credit, whatever its author said of these pieces.
         for date, theirs, stays in (("1999-01", "1999", True), ("2026-12-04", "1999", False), ("1999-02-03", "1999-02", True), ("1999-02-03", "1999-01", False), (None, "1999", True), ("2026", None, True)):
             seven = record(case("domino", 7), "4", proved="Eve", dates=(date, None))
@@ -118,12 +114,12 @@ class Carry(unittest.TestCase):
         # A bound says nothing more of a record that somebody has proved.
         self.assertIsNone(carried(record(case("domino", 6), "4", proved="Eve"), twelve)["credits"]["lower_bound"])
         # Its own certificate is worth more than the one of another case.
-        six = record(case("domino", 6), "4", bound=("3.9", "Ada"))
+        six = record(case("domino", 6), "4", bound=("3.9", "Ada"), dates=(None, "2026"))
         six["credits"]["lower_bound"]["lean"] = {"sha256": "0" * 64, "bytes": 1}
         self.assertIs(carried(six, twelve), six)
 
     def test_what_is_not_carried(self):
-        # From one record to the next one only: the proof itself is the one that is read.
+        # A credit that comes from elsewhere says nothing without the proof itself.
         twelve = record(case("square", 12), "4", bound=("3.9", "Ada"))
         twelve["credits"]["lower_bound"]["from"] = case("tan", 24)
         six = record(case("domino", 6), "4")
@@ -142,6 +138,52 @@ class Carry(unittest.TestCase):
         self.assertIs(carried(nine, record(case("square", 18), "4.8", bound=("sqrt(18)", "Ada"))), nine)
         eight = record(case("domino", 8), "4", fills=True)
         self.assertIs(carried(eight, record(case("square", 16), "4", proved="Ada")), eight)
+
+    def test_from_a_container_to_another(self):
+        # Two dominoes make a square: 16 circles in it are 8 in each half.
+        halves = record(case("domino", 2), "2", certificate={})
+        sixteen = record(case("circle", 16), "8", proved="Ada")
+        new = carried(record(case("circle", 8, "domino"), "4"), sixteen, halves)
+        self.assertEqual((new["best"]["proved"]["from"], new["best"]["proved"]["through"]), (case("circle", 16), [case("domino", 2)]))
+        self.assertTrue(check_record(new).ok, check_record(new).errors)
+        # Without coordinates, nothing says that two dominoes make a square.
+        del halves["best"]["certificate"]
+        eight = record(case("circle", 8, "domino"), "4")
+        self.assertIs(carried(eight, sixteen, halves), eight)
+
+    def test_from_a_piece_to_one_that_holds_it(self):
+        inside = record(case("circle", 1, "octagon"), "2*sqrt(2)-2", certificate={})
+        nine = record(case("circle", 9), "6", proved="Ada")
+        new = carried(record(case("octagon", 9), "3+3*sqrt(2)"), nine, inside)
+        self.assertEqual((new["best"]["proved"]["from"], new["best"]["proved"]["through"]), (case("circle", 9), [case("circle", 1, "octagon")]))
+        # The bound of a larger packing is written just below 6/(2*sqrt(2)-2) = 7.24264068711928...
+        bound = carried(record(case("octagon", 9), "7.3+"), nine, inside)["credits"]["lower_bound"]
+        self.assertEqual(bound["value"], "7.242640687119")
+        # Both at once, whatever the order.
+        halves = record(case("domino", 2), "2", certificate={})
+        new = carried(record(case("octagon", 8, "domino"), "2+2*sqrt(2)"), record(case("circle", 16), "8", proved="Ada"), halves, inside)
+        self.assertCountEqual(new["best"]["proved"]["through"], [case("circle", 1, "octagon"), case("domino", 2)])
+
+    def test_to_more_pieces(self):
+        # 23 squares are not in a smaller square than 22.
+        old, new = (record(case("square", n), "5", proved=who, dates=(date, None)) for n, who, date in ((22, "Ada", "2018-10"), (23, "Eve", "2026-09-04")))
+        credit = carried(new, old)["best"]["proved"]
+        self.assertEqual((credit["name"], credit["from"], "through" in credit), ("Ada", case("square", 22), False))
+        self.assertTrue(check_record(carried(new, old)).ok)
+        self.assertIs(carried(old, new), old)
+        twelve = carried(record(case("domino", 12), "5"), old)
+        self.assertEqual(twelve["best"]["proved"]["from"], case("square", 22))
+
+    def test_the_first_one_of_several(self):
+        seven = record(case("domino", 7), "4")
+        others = [record(case("square", 14), "4", proved="Ada", dates=("2001-06", None)), record(case("tan", 28), "4", proved="Eve", dates=("2001", None))]
+        for order in (others, others[::-1]):
+            self.assertEqual(carried(seven, *order)["best"]["proved"]["name"], "Ada")
+        # On the same day, the closest case.
+        fewer = record(case("square", 13), "4", proved="Bob", dates=("2001-06", None))
+        self.assertEqual(carried(seven, fewer, others[0])["best"]["proved"]["from"], case("square", 14))
+        others[1]["best"]["proved"]["date"] = "1999"
+        self.assertEqual(carried(seven, *others)["best"]["proved"]["name"], "Eve")
 
     def test_one_of_the_two_is_wrong(self):
         with self.assertRaisesRegex(Contradiction, "square in square, n = 14 needs 4, and domino in square, n = 7 has a packing on file with 3.9"):
@@ -185,7 +227,7 @@ class Files(unittest.TestCase):
     def test_a_deposit_goes_to_the_other_records(self):
         code, said = self.send("squinsqu", 12, "lower_bound", "3.99")
         self.assertEqual(code, 0, said)
-        self.assertIn("; also for dominsqu/6, linsqu/4", said)
+        self.assertIn("; also changes 2 other record(s), such as ", said)
         for name in ("dominsqu/6", "linsqu/4"):
             bound = self.read(name)["credits"]["lower_bound"]
             self.assertEqual((bound["value"], bound["from"], "lean" in bound), ("3.99", case("square", 12), False))
@@ -209,23 +251,79 @@ class Files(unittest.TestCase):
         self.assertEqual({p: p.read_bytes() for p in self.data.glob("records/*/*.json")}, before)
 
     def test_the_check_of_the_data(self):
-        self.assertEqual(self.errors("dominsqu/6"), [])
+        with contextlib.redirect_stdout(io.StringIO()):
+            carry_proofs.main(["--data", str(self.data)])  # these few records alone
+        self.assertEqual(problems(self.data), [])
         six = self.read("dominsqu/6")
         for change in ({"name": "Eve"}, {"value": "3.99"}):
             wrong = copy.deepcopy(six)
             wrong["credits"]["lower_bound"].update(change)
             self.write("dominsqu/6", wrong)
-            self.assertEqual(self.errors("dominsqu/6"), ['the credits with "from" are not those that the other records give: run tools/carry_proofs.py'])
+            self.assertEqual(self.errors("dominsqu/6"), [])  # by itself
+            told = ['the credits with "from" are not those that the other records give (domino in square, n = 6): run tools/carry_proofs.py']
+            self.assertEqual(problems(self.data), told)
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                self.assertEqual(verify([str(self.data), "--quiet"]), 1)
+            self.assertIn(told[0], said.getvalue())
         with contextlib.redirect_stdout(io.StringIO()):
             carry_proofs.main(["--data", str(self.data)])
         self.assertEqual(self.read("dominsqu/6"), six)
-        for change in ({"from": case("square", 13)}, {"from": case("square", 12, "circle")}, {"from": 12}, {"lean": {"sha256": "0" * 64, "bytes": 1}}):
+        for change in ({"from": case("domino", 6)}, {"from": case("blob", 12)}, {"from": 12}, {"through": []}, {"through": 3}, {"through": [12]}, {"lean": {"sha256": "0" * 64, "bytes": 1}}):
             wrong = copy.deepcopy(six)
             wrong["credits"]["lower_bound"].update(change)
             self.assertFalse(check_record(wrong).ok, change)
-        # A file alone, away from the others, is only checked by itself.
-        (self.data / "families.json").unlink()
-        self.assertEqual(self.errors("dominsqu/6"), [])
+        wrong = copy.deepcopy(six)
+        del wrong["credits"]["lower_bound"]["from"]
+        self.assertFalse(check_record(wrong).ok)
+        six["best"].update(value="3.95+", found={"name": "Bob"})
+        del six["best"]["certificate"], six["best"]["trivial"], six["credits"]["lower_bound"]
+        self.write("dominsqu/6", dict(six, credits=dict(six["credits"], lower_bound=None)))
+        self.assertIn("domino in square, n = 6 has a packing on file with 3.95+", problems(self.data)[0])
+
+
+class Published(unittest.TestCase):
+    """The records of the site, checked in another way than they are computed."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.records = load(ROOT / "data")
+
+    def test_nothing_is_missing_nor_added(self):
+        self.assertEqual([name_of(r["case"]) for r in carry(self.records).values()], [])
+
+    def test_each_one_follows_from_its_proof(self):
+        ones = {(part, piece, k): "1" for piece, parts in CUTS.items() for part, k in parts.items()}
+
+        def leads(at, through, to):
+            """Do m pieces P in C, cut or put together by these packings, become the case "to"?"""
+            if not through:
+                return at[:2] == to[:2] and at[2] <= to[2]
+            (p, c, m), (inside, around, k), rest = at, through[0], through[1:]
+            fewer = -(-m // k)
+            return (inside == p and leads((around, c, fewer), rest, to)) or (around == c and leads((p, inside, fewer), rest, to))
+
+        seen = 0
+        for key, r in self.records.items():
+            proved, bound = r["best"].get("proved") or {}, r["credits"]["lower_bound"] or {}
+            for credit, value in ((proved, r["best"]["value"]), (bound, bound.get("value"))):
+                if "from" not in credit:
+                    continue
+                seen += 1
+                origin, through = self.records[key_of(credit["from"])], [key_of(c) for c in credit.get("through", [])]
+                self.assertTrue(leads(key_of(credit["from"]), through, key), key)
+                own, below = origin["best"].get("proved") or {}, origin["credits"]["lower_bound"] or {}
+                known = below["value"] if below else origin["best"]["value"]
+                if not (below or is_exact(known)):  # the optimum may be below a decimal value
+                    known = known_digits(origin["best"])[:-1]
+                self.assertEqual((credit["name"], "from" in (own or below)), ((own or below)["name"], False), key)
+                sizes = [self.records[s]["best"]["value"] if s in self.records else ones[s] for s in through]
+                product = "*".join([value] + ["(%s)" % s for s in sizes if s != "1"]) if set(sizes) <= {"1"} else "*".join("(%s)" % s for s in [value] + sizes)
+                self.assertIn(compare_values(product, known), (0,) if credit is proved else (-1, 0), key)
+                if credit is bound:
+                    self.assertEqual(compare_values(value, r["best"]["value"]), -1, key)
+                    self.assertGreater(float(value_interval(value)[0]), area_side(r["case"]) + 1e-6, key)
+        self.assertGreater(seen, 800)
 
 
 if __name__ == "__main__":

@@ -50,8 +50,11 @@
       "sources": [
         {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
       ],
-      "value": "3+sqrt(2)/2",
-      "from": {"piece": "square", "container": "square", "n": 10}
+      "from": {"piece": "square", "container": "square", "n": 10},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "3+sqrt(2)/2"
     }
   }
 }

@@ -20,6 +20,19 @@
         {"x": "3/2+3*sqrt(2)/2", "y": "1/2+sqrt(2)/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Wengerodt",
+      "date": "1983",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 16},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "domino", "container": "square", "n": 8}
+      ]
     }
   },
   "credits": {

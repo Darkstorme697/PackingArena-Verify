@@ -18,6 +18,17 @@
         {"x": "1/2", "y": "1/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "😰",
+      "date": "2026-09-22",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/square-container-diameter", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "tan", "container": "square", "n": 1},
+      "through": [
+        {"piece": "l-tromino", "container": "square", "n": 1}
+      ]
     }
   },
   "credits": {

@@ -194,15 +194,26 @@ expression (§ 2) of at most 200 characters, never above the best value nor abov
 the side of its certificate. It exceeds by more than 10⁻⁶ the side at which the container
 has the area of the pieces: that bound is obvious.
 
-A proof about some pieces is also one about the pieces made of them: where n dominoes fit, 2n
-squares fit. A domino is 2 squares, an L 3, a T 4, a cross 5, a square 2 tans and a hexagon 6 triangles.
-So a lower bound for 2n squares is one for n dominoes in the same container, and proves their
-record when it reaches it. `proved` (and the slots of the other proofs) or `lower_bound` is then a copy of
-the credit of that proof, without `lean`, with `"from": {"piece": "square", "container": "square", "n": 14}`,
-the case that it is about. A credit with
-`from` is computed (`tools/carry_proofs.py`), and the verifier refuses one that does not follow
-from the other records. Of two proofs of the same thing, the first one published has the credit, even
-if its author said nothing of these pieces.
+A proof about one case may be one about others. If k pieces P fit in Q, and n pieces Q in C, then k·n
+pieces P fit in C. So the sizes v satisfy
+
+    v(P, C, k·n) <= v(P, Q, k) · v(Q, C, n)
+
+and a lower bound of the left side, divided by the size of a packing for one factor, is one of the other
+factor. Two halves of a square are dominoes: 14 squares give 7 dominoes, and 16 circles in a square give
+8 in a domino. An octagon holds a circle: 9 circles give 9 octagons. A lower bound also holds for more pieces.
+
+When this gives a record a greater bound, or proves it, `proved` (and the slots of the other proofs) or
+`lower_bound` is a copy of the credit of the proof, without `lean`, with
+
+* `"from": {"piece": "circle", "container": "square", "n": 16}`: the case that the proof is about;
+* `"through": [{"piece": "domino", "container": "square", "n": 2}]`: the packings of the other factors, whose
+  coordinates are on file (or a piece cut into squares, tans or triangles); left out when there is none.
+
+A bound with `through` is written with 12 decimals, rounded down. A credit with `from` is computed
+(`tools/carry_proofs.py`), and the verifier refuses one that does not follow from the other records. Of
+two proofs of the same thing, the first one published has the credit, even if its author said nothing of
+this case.
 
 The people of `found` and `proved` have a name; `date` (`YYYY`, `YYYY-MM` or
 `YYYY-MM-DD`, as precise as the source) and `sources` are optional: they are where
@@ -283,14 +294,14 @@ A Lean proof about the best value of one case, with the certificate made by `cer
 * `bound`: for `lower_bound` only, the value proved, with the rules of § 4. It must be greater
   by more than 10⁻⁶ than the bound on file and than the one that the areas give. It is refused
   when the best value is already proved optimal.
-* Neither is accepted for what already follows from a proof about smaller pieces (`from`, § 4): a
-  shorter proof is sent for the case of these pieces.
+* Neither is accepted for what already follows from a proof about another case (`from`, § 4): a
+  shorter proof is sent for that case.
 * `certificate`: the content of the certificate, as it is; the case, the kind and the value or
   the bound must be those that it names.
 * `paper`: optional, the same proof on paper, a link as in § 4. It is shown beside the Lean
   proof and is not checked.
 
-What the proof says of larger pieces goes to their records at the same time.
+What the proof says of other cases goes to their records at the same time.
 
 The credit goes to the GitHub account whose repository has the proof, whoever sends it: it is
 the only name that the certificate proves.

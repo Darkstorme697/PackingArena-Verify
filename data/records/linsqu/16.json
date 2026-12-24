@@ -9,15 +9,6 @@
     "value": "7",
     "published": "7",
     "trivial": true,
-    "proved": {
-      "name": "Hakan Karakuş",
-      "date": "2026-09-29",
-      "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/48.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "arXiv", "url": "https://arxiv.org/abs/2609.37410"}
-      ],
-      "from": {"piece": "square", "container": "square", "n": 48}
-    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
     ],
@@ -44,7 +35,18 @@
       ],
       "credit": {"name": "Yanis Gomes"}
     },
-    "note": "16 L-trominoes are 48 unit squares."
+    "note": "16 L-trominoes are 48 unit squares.",
+    "proved": {
+      "name": "Wolfram Bentz",
+      "date": "2009-08",
+      "sources": [
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 46},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

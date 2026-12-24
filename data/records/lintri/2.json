@@ -32,8 +32,11 @@
       "sources": [
         {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
       ],
-      "value": "2+4/sqrt(3)",
-      "from": {"piece": "square", "container": "triangle", "n": 6}
+      "from": {"piece": "square", "container": "triangle", "n": 6},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "2+4/sqrt(3)"
     }
   }
 }

@@ -35,6 +35,17 @@
         {"x": "5.5", "y": "1.5"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Wolfram Bentz",
+      "date": "2018-10",
+      "sources": [
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 33},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2}
+      ]
     }
   },
   "credits": {

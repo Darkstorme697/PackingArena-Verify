@@ -39,6 +39,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Michael Lingzhi Li",
+      "date": "2026-11-27",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/26.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/MichaelLLi/packing-26-unit-squares/tree/00d2fe1a"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 26},
+      "through": [
+        {"piece": "tan", "container": "square", "n": 2}
+      ],
+      "value": "1113/200"
+    }
   }
 }

@@ -41,8 +41,11 @@
         {"name": "The Squares Project", "url": "https://squaremath.org/cases/45.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
         {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/6aa82ba457e9eaeaaa3af0833600f27f91a2fce3/s12/certificates/s45"}
       ],
-      "value": "7",
-      "from": {"piece": "square", "container": "square", "n": 45}
+      "from": {"piece": "square", "container": "square", "n": 45},
+      "through": [
+        {"piece": "square", "container": "cross", "n": 5}
+      ],
+      "value": "7"
     }
   }
 }

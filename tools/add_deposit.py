@@ -20,11 +20,11 @@ A contribution (a Lean proof), credited to the account of GitHub that has it, as
   * optimality: says who proved the best entry optimal, if the record still has the
     value that the proof is about. When somebody did already, it fills best_proof if it
     is shorter, or the first one with a certificate;
-    Refused when it follows from the proof about smaller pieces: the shortest one is sent there;
+    Refused when it follows from the proof about another case: the shortest one is sent there;
   * lower_bound: fills lower_bound, if the best entry is not proved optimal and the bound is
     greater than the one on file, and than the one that the areas give, by more than
     ROUNDED_CERTIFICATE_GAP: one more digit of the same bound is not another one.
-What it proves of larger pieces goes to their records too (packing_verify/carry.py).
+What the proofs say of other cases, now, goes to their records too (packing_verify/carry.py).
 A name that the records already have is not published on the word of the depositor: the site
 owner asks who it is, and adds the name to confirmed_names.
 The certificate goes to data/certificates; one that the record no longer uses is deleted.
@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from packing_verify import certificates  # noqa: E402
-from packing_verify.carry import Contradiction, carry, cases_made_of, name_of, reader  # noqa: E402
+from packing_verify.carry import Contradiction, carry, key_of, load, name_of  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
 from packing_verify.numbers import parse  # noqa: E402
@@ -253,14 +253,12 @@ def merge(record, deposit):
 
 
 def with_others(new, data):
-    """{path: record}: the new record, and those whose pieces are made of its pieces, with what the proofs say."""
+    """{path: record}: the new record, and the other ones of which the proofs say something else now."""
+    key = key_of(new["case"])
     try:
-        new = carry(new, reader(data, [new]))
-        read = reader(data, [new])
-        others = [(r, carry(r, read)) for r in map(read, cases_made_of(new["case"])) if r]
+        changed = {key: new, **carry({**load(data), key: new})}.values()
     except Contradiction as e:
         raise Unclear("%s: one of the two is wrong" % e) from None
-    changed = [new] + [after for before, after in others if after is not before]
     for record in changed:
         rep = check_record(record)
         if not rep.ok:
@@ -308,7 +306,7 @@ def main(argv=None):
     for name in before - after:
         (folder / name).unlink(missing_ok=True)
     others = ["%s/%s" % (p.parent.name, p.stem) for p in contents if p != path]
-    print("%s: %s%s" % (path.relative_to(args.data).as_posix(), what, "; also for " + ", ".join(others) if others else ""))
+    print("%s: %s%s" % (path.relative_to(args.data).as_posix(), what, "; also changes %d other record(s), such as %s" % (len(others), others[0]) if others else ""))
     return 0
 
 

@@ -36,6 +36,19 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/20.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1227"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 20},
+      "through": [
+        {"piece": "octagon", "container": "square", "n": 1},
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "2.071067811865"
+    }
   }
 }

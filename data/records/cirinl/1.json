@@ -24,6 +24,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "MinMax Arena",
+      "date": "2026-08-31",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-an-l-n4", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "l-tromino", "n": 4},
+      "through": [
+        {"piece": "l-tromino", "container": "l-tromino", "n": 4}
+      ],
+      "value": "1.326203223227"
+    }
   }
 }

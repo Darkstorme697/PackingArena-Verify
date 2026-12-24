@@ -53,8 +53,11 @@
         {"name": "The Squares Project", "url": "https://squaremath.org/cases/38.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
         {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19"}
       ],
-      "value": "6.580066127955",
-      "from": {"piece": "square", "container": "square", "n": 38}
+      "from": {"piece": "square", "container": "square", "n": 38},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "6.580066127955"
     }
   }
 }

@@ -33,6 +33,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Oler/Groemer",
+      "date": "1961",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintri/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "triangle", "n": 10},
+      "through": [
+        {"piece": "circle", "container": "hexagon", "n": 1}
+      ],
+      "value": "8.196152422706"
+    }
   }
 }

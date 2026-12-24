@@ -9,14 +9,6 @@
     "value": "4",
     "published": "4",
     "trivial": true,
-    "proved": {
-      "name": "Erich Friedman",
-      "date": "1999",
-      "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "square", "container": "square", "n": 15}
-    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
     ],
@@ -44,7 +36,18 @@
         ]
       }
     },
-    "note": "5 L-trominoes are 15 unit squares."
+    "note": "5 L-trominoes are 15 unit squares.",
+    "proved": {
+      "name": "Erich Friedman",
+      "date": "1999",
+      "sources": [
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 15},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
@@ -55,7 +58,10 @@
         {"name": "The Squares Project", "url": "https://squaremath.org/cases/15.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
         {"name": "arXiv", "url": "https://arxiv.org/abs/2609.37410"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 15}
+      "from": {"piece": "square", "container": "square", "n": 15},
+      "through": [
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ]
     },
     "lower_bound": null
   }

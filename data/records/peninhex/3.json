@@ -26,6 +26,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "NUE_13 and MinMax Arena",
+      "date": "2026-10-03",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-hexagon-n3", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+      ],
+      "from": {"piece": "circle", "container": "hexagon", "n": 3},
+      "through": [
+        {"piece": "circle", "container": "pentagon", "n": 1}
+      ],
+      "value": "1.589308944583"
+    }
   }
 }

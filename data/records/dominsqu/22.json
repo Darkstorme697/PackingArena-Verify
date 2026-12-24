@@ -9,15 +9,6 @@
     "value": "7",
     "published": "7",
     "trivial": true,
-    "proved": {
-      "name": "Mohsen Khalili and Sara Gharabaghi",
-      "date": "2026-10-26",
-      "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/44.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/moh63-dev/s44-equals-7/tree/b5b1bc9d7354a8f62efcb6b7abeb30d1eb576aaf"}
-      ],
-      "from": {"piece": "square", "container": "square", "n": 44}
-    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
     ],
@@ -50,7 +41,19 @@
       ],
       "credit": {"name": "Yanis Gomes"}
     },
-    "note": "22 dominoes are 44 unit squares."
+    "note": "22 dominoes are 44 unit squares.",
+    "proved": {
+      "name": "Mohsen Khalili and Sara Gharabaghi",
+      "date": "2026-10-26",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/44.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/moh63-dev/s44-equals-7/tree/b5b1bc9d7354a8f62efcb6b7abeb30d1eb576aaf"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 44},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

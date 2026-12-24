@@ -42,6 +42,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Evan Daniel",
+      "date": "2026-09-26",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/32.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/167d842cd27ba1451cb2833773ea930c80b9e65b/s12/certificates/s32"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 32},
+      "through": [
+        {"piece": "tan", "container": "square", "n": 2}
+      ],
+      "value": "6"
+    }
   }
 }

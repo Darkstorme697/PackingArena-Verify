@@ -39,6 +39,19 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "F. Fodor",
+      "date": "2003",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
+        {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 13},
+      "through": [
+        {"piece": "circle", "container": "pentagon", "n": 1},
+        {"piece": "octagon", "container": "circle", "n": 1}
+      ],
+      "value": "2.231215614882"
+    }
   }
 }

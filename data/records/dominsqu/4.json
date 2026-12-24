@@ -9,14 +9,6 @@
     "value": "3",
     "published": "3",
     "trivial": true,
-    "proved": {
-      "name": "Erich Friedman",
-      "date": "1999",
-      "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "square", "container": "square", "n": 8}
-    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominsqu/", "accessed": "2026-12-21"}
     ],
@@ -43,6 +35,17 @@
         ]
       },
       "note": "Coordinates of the source, tightened by Packing Arena."
+    },
+    "proved": {
+      "name": "Erich Friedman",
+      "date": "1999",
+      "sources": [
+        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 8},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2}
+      ]
     }
   },
   "credits": {
@@ -54,7 +57,10 @@
         {"name": "The Squares Project", "url": "https://squaremath.org/cases/8.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
         {"name": "arXiv", "url": "https://arxiv.org/abs/2609.37410"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 8}
+      "from": {"piece": "square", "container": "square", "n": 8},
+      "through": [
+        {"piece": "square", "container": "domino", "n": 2}
+      ]
     },
     "lower_bound": null
   }
