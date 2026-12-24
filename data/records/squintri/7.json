@@ -34,6 +34,15 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "CreadevOrg",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/7a77b6e0b089ac8581cbd29de3b5ee90978734fa/threads/packing-arena/squintri-7-lower-bound/Proof.lean"},
+        {"name": "github.com", "url": "https://github.com/CreadevOrg/theorums/tree/main/threads/packing-arena/squintri-7-lower-bound", "note": "paper proof"}
+      ],
+      "lean": {"sha256": "4295cb2f397f343d8f9a63131c27d3c7fa113ce474c742980a2f589b9e16f30d", "bytes": 16033},
+      "value": "sqrt(28/sqrt(3))"
+    }
   }
 }
