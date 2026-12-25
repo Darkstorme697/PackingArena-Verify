@@ -3,10 +3,11 @@
     python tools/change_name.py change.json [--data data]
 
 change.json is written by the site, which runs this by itself:
-{"name": "...", "confirmed_names": ["..."], "deposits": [{"id": 12, "case": {...}, "ai": true}, ...]}
+{"name": "...", "confirmed_names": ["..."], "deposits": [{"id": 12, "ai": true}, ...]}
 with all the packings of that user that were published. "ai" is true for those that they found with
 the help of an AI. The records say which deposit a packing,
-or its coordinates, came from: nothing else changes, not even the same name on another record.
+or its coordinates, came from, also a packing of more pieces that serves for fewer: nothing else
+changes, not even the same name on another record.
 A record that a better packing has replaced since no longer names anybody for the first one.
 
 As in tools/add_deposit.py, a name that the records already have, for something else, waits for
@@ -19,6 +20,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,7 +29,7 @@ sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 
 from add_deposit import Refused, Unclear, deposit_source, public_name, taken  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
-from packing_verify.records import dumps, record_path  # noqa: E402
+from packing_verify.records import dumps  # noqa: E402
 
 
 def named(record, deposits, name):
@@ -35,7 +37,8 @@ def named(record, deposits, name):
     record = copy.deepcopy(record)
     best = record.get("best", {})
     credit = best.get("certificate", {}).get("credit", {})
-    for person, sources in ((best.get("found"), best.get("sources", [])), (credit, credit.get("sources", []))):
+    found = best.get("found") or {}
+    for person, sources in ((found, best.get("sources", []) + found.get("sources", [])), (credit, credit.get("sources", []))):
         for ai in [deposits[s["id"]] for s in sources if s.get("id") in deposits] if person else []:
             person["name"] = name
             person.pop("ai", None)
@@ -49,10 +52,10 @@ def changes(change, data):
     name = public_name({"display_name": change["name"]})
     deposits = {deposit_source(d)["id"]: bool(d.get("ai")) for d in change["deposits"]}
     records = {}
-    for deposit in change["deposits"]:
-        path = record_path(data, deposit["case"])
-        if path and path.is_file():
-            records[path] = json.loads(path.read_text(encoding="utf-8"))
+    for path in Path(data, "records").glob("*/*.json"):
+        text = path.read_text(encoding="utf-8")
+        if not deposits.keys().isdisjoint(re.findall(r'"id": "(deposit-\d+)"', text)):
+            records[path] = json.loads(text)
     # The names of this user do not count: "ada" may become "Ada".
     others = Credited(data, {path: dumps(named(record, deposits, "")) for path, record in records.items()})
     if name not in change.get("confirmed_names", []) and others.has(name):
