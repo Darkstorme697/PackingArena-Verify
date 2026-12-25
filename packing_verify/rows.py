@@ -15,6 +15,7 @@ from .fillings import AUTHOR
 from .records import CREDIT_SLOTS, RECORD_FORMAT, record_path, value_interval
 
 ROWS_FORMAT = "packing-arena-rows-1"
+MAX_BYTES = 10_000_000  # of a file: it has all the cases of a family
 
 
 def certificate(packing):
@@ -108,6 +109,8 @@ def problems(data):
     families = json.loads((data / "families.json").read_text(encoding="utf-8"))
     known, out = {f["id"]: f for f in families["families"]}, []
     for path in sorted(data.glob("rows/*.json")):
+        if path.stat().st_size > MAX_BYTES:
+            out.append("%s: larger than %d bytes" % (path.name, MAX_BYTES))
         doc, family = json.loads(path.read_text(encoding="utf-8")), known.get(path.stem)
         packings = doc.get("packings", [])
         ns = [p["n"] for p in packings]

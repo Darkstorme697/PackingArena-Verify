@@ -25,11 +25,15 @@ def record_on_file(case):
     return rows.on_file(DATA, case)
 
 
+def _in_rows(path):
+    return os.path.basename(os.path.dirname(path)) == "rows"
+
+
 def check_file(path):
-    rep = Report(path)
+    rep, most = Report(path), rows.MAX_BYTES if _in_rows(path) else MAX_FILE_BYTES
     try:
-        if os.path.getsize(path) > MAX_FILE_BYTES:
-            rep.error("", "file larger than %d bytes" % MAX_FILE_BYTES)
+        if os.path.getsize(path) > most:
+            rep.error("", "file larger than %d bytes" % most)
             return rep
         with open(path, encoding="utf-8") as f:
             doc = json.load(f)
@@ -96,7 +100,7 @@ def files_under(paths):
 def check_files(paths):
     """The report of each file, in the same order; many of them are shared between the processors."""
     few = len(paths) < 100
-    if len(paths) < 2 or few and not any(os.path.basename(os.path.dirname(p)) == "rows" for p in paths):
+    if len(paths) < 2 or few and not any(map(_in_rows, paths)):
         return [check_file(p) for p in paths]
     with multiprocessing.Pool() as pool:
         return pool.map(check_file, paths, chunksize=1 if few else 8)

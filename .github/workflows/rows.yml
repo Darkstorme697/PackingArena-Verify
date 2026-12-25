@@ -20,6 +20,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         container: [cir, tri, pen, hex, hep, oct]
     steps:

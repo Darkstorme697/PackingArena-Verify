@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
@@ -16,7 +17,7 @@ import obvious_packings  # noqa: E402
 from packing_verify import row_search, rows  # noqa: E402
 from packing_verify.files import check_file, files_under  # noqa: E402
 from packing_verify.numbers import FIELDS  # noqa: E402
-from packing_verify.records import SUBMISSION_FORMAT, check_record, value_interval, write  # noqa: E402
+from packing_verify.records import MAX_FILE_BYTES, SUBMISSION_FORMAT, check_record, value_interval, write  # noqa: E402
 from packing_verify.row_search import descend, frames, knows, least, search, settle, written  # noqa: E402
 from packing_verify.verify import check_certificate  # noqa: E402
 
@@ -149,6 +150,14 @@ class Files(unittest.TestCase):
         wrong["packings"][4]["side"] = "1"
         rows.write(file, wrong)
         self.assertFalse(check_file(str(file)).ok)
+
+    def test_a_file_may_be_larger_than_a_record(self):
+        file = self.folder() / "rows/domincir.json"
+        file.write_text(file.read_text(encoding="utf-8") + " " * MAX_FILE_BYTES, encoding="utf-8")
+        self.assertTrue(check_file(str(file)).ok)
+        with mock.patch.object(rows, "MAX_BYTES", MAX_FILE_BYTES):
+            self.assertIn("larger than", check_file(str(file)).errors[0])
+            self.assertIn("larger than", rows.problems(file.parents[1])[0])
 
 
 if __name__ == "__main__":
