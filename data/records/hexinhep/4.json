@@ -30,18 +30,18 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Kunda Shi",
-      "date": "2026-12",
+      "name": "CreadevOrg",
+      "date": "2026-12-25",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinhex/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/chx/chx.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/d69e806d8632b71babfbbbd82a875c77f7a048ff/threads/packing-arena/cirincir-4-optimal/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirincir-4.html", "note": "paper proof"}
       ],
-      "from": {"piece": "circle", "container": "hexagon", "n": 4},
+      "from": {"piece": "circle", "container": "circle", "n": 4},
       "through": [
         {"piece": "circle", "container": "hexagon", "n": 1},
-        {"piece": "heptagon", "container": "hexagon", "n": 1}
+        {"piece": "heptagon", "container": "circle", "n": 1}
       ],
-      "value": "1.785086681566"
+      "value": "1.814302449258"
     }
   }
 }
