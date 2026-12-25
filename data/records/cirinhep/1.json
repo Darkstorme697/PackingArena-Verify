@@ -10,15 +10,15 @@
     "best_proof": null,
     "lower_bound": {
       "name": "59.27%",
-      "date": "2026-12-18",
+      "date": "2026-12-23",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/three-disks-pentagon-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/octagon-ten-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
       ],
-      "from": {"piece": "circle", "container": "octagon", "n": 3},
+      "from": {"piece": "circle", "container": "octagon", "n": 10},
       "through": [
-        {"piece": "heptagon", "container": "octagon", "n": 3}
+        {"piece": "heptagon", "container": "octagon", "n": 10}
       ],
-      "value": "0.939654550456"
+      "value": "0.949636833025"
     }
   },
   "best": {

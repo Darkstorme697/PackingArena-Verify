@@ -1,9 +1,48 @@
 {
   "format": "packing-arena-record-1",
   "case": {
+    "n": 22,
     "piece": "heptagon",
-    "container": "circle",
-    "n": 22
+    "container": "circle"
+  },
+  "best": {
+    "value": "sqrt(-4+12*cos(pi/7)+32*cos(pi/7)*cos(pi/7))",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-3912", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "sqrt(-4+12*cos(pi/7)+32*cos(pi/7)*cos(pi/7))",
+      "field": "Q(sin(pi/7))",
+      "placements": [
+        {"x": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "1/2-2*cos(pi/7)-4*cos(pi/7)*cos(pi/7)"},
+        {"x": "2*sin(pi/7)/7-10*sin(pi/7)*cos(pi/7)/7-12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "1/2-2*cos(pi/7)-4*cos(pi/7)*cos(pi/7)", "turn": "2-8*cos(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 1},
+        {"x": "-201/100", "y": "33/20", "turn": "17/100", "quarter": 3},
+        {"x": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1/2+2*cos(pi/7)+4*cos(pi/7)*cos(pi/7)", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 3},
+        {"x": "1/10", "y": "251/100", "turn": "-11/100"},
+        {"x": "1/100", "y": "-7/50", "turn": "-9/100", "quarter": 1},
+        {"x": "-12*sin(pi/7)/7+32*sin(pi/7)*cos(pi/7)/7+72*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "0", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "5*sin(pi/7)/7-18*sin(pi/7)*cos(pi/7)/7-44*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1/2+cos(pi/7)+4*cos(pi/7)*cos(pi/7)"},
+        {"x": "9*sin(pi/7)/7-24*sin(pi/7)*cos(pi/7)/7-68*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "1/2-cos(pi/7)-2*cos(pi/7)*cos(pi/7)", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "97/100", "y": "-12/5", "turn": "-9/100", "quarter": 1},
+        {"x": "2*sin(pi/7)/7-10*sin(pi/7)*cos(pi/7)/7-12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1/2+2*cos(pi/7)+4*cos(pi/7)*cos(pi/7)", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-129/100", "y": "-109/50", "turn": "7/25", "quarter": 3},
+        {"x": "-63/25", "y": "-12/25", "turn": "2/5", "quarter": 2},
+        {"x": "5*sin(pi/7)/7-18*sin(pi/7)*cos(pi/7)/7-44*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "1/2-cos(pi/7)-4*cos(pi/7)*cos(pi/7)"},
+        {"x": "-9*sin(pi/7)/7+24*sin(pi/7)*cos(pi/7)/7+68*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1/2+cos(pi/7)+2*cos(pi/7)*cos(pi/7)", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 3},
+        {"x": "117/50", "y": "-81/100", "turn": "-21/100", "quarter": 2},
+        {"x": "12*sin(pi/7)/7-32*sin(pi/7)*cos(pi/7)/7-72*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "0", "turn": "2-8*cos(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 3},
+        {"x": "-5*sin(pi/7)/7+18*sin(pi/7)*cos(pi/7)/7+44*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "1/2-cos(pi/7)-4*cos(pi/7)*cos(pi/7)", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "2", "y": "69/50", "turn": "3/20", "quarter": 3},
+        {"x": "-5*sin(pi/7)/7+18*sin(pi/7)*cos(pi/7)/7+44*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1/2+cos(pi/7)+4*cos(pi/7)*cos(pi/7)", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "9*sin(pi/7)/7-24*sin(pi/7)*cos(pi/7)/7-68*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1/2+cos(pi/7)+2*cos(pi/7)*cos(pi/7)", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 1},
+        {"x": "-9*sin(pi/7)/7+24*sin(pi/7)*cos(pi/7)/7+68*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "1/2-cos(pi/7)-2*cos(pi/7)*cos(pi/7)", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 3}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

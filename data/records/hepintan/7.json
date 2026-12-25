@@ -1,9 +1,33 @@
 {
   "format": "packing-arena-record-1",
   "case": {
+    "n": 7,
     "piece": "heptagon",
-    "container": "tan",
-    "n": 7
+    "container": "tan"
+  },
+  "best": {
+    "value": "-5/2+9*cos(pi/7)-12*cos(pi/7)*cos(pi/7)-5*sin(pi/7)+24*sin(pi/7)*cos(pi/7)+16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-3779", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "-5/2+9*cos(pi/7)-12*cos(pi/7)*cos(pi/7)-5*sin(pi/7)+24*sin(pi/7)*cos(pi/7)+16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "field": "Q(sin(pi/7))",
+      "placements": [
+        {"x": "-1/2+2*cos(pi/7)*cos(pi/7)", "y": "2*sin(pi/7)/7+4*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "149/25", "y": "117/100", "turn": "-23/100", "quarter": 1},
+        {"x": "-3+9*cos(pi/7)-9*cos(pi/7)*cos(pi/7)-12*sin(pi/7)/7+39*sin(pi/7)*cos(pi/7)/7+72*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-3*cos(pi/7)*cos(pi/7)-3*sin(pi/7)+17*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 1},
+        {"x": "27/25", "y": "591/100", "turn": "-1/4", "quarter": 2},
+        {"x": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-1/2+2*cos(pi/7)*cos(pi/7)+2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 1},
+        {"x": "-2+4*cos(pi/7)+2*cos(pi/7)*cos(pi/7)", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "-5/2+9*cos(pi/7)-9*cos(pi/7)*cos(pi/7)-2*sin(pi/7)+7*sin(pi/7)*cos(pi/7)+12*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "-1/2-3*cos(pi/7)*cos(pi/7)-19*sin(pi/7)/7+109*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)"}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

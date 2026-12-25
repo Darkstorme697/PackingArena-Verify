@@ -1,9 +1,32 @@
 {
   "format": "packing-arena-record-1",
   "case": {
+    "n": 6,
     "piece": "heptagon",
-    "container": "l-tromino",
-    "n": 6
+    "container": "l-tromino"
+  },
+  "best": {
+    "value": "318/139-1020*cos(pi/7)/139-2416*cos(pi/7)*cos(pi/7)/139-884*sin(pi/7)/139+2526*sin(pi/7)*cos(pi/7)/139+6912*sin(pi/7)*cos(pi/7)*cos(pi/7)/139",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-3773", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "318/139-1020*cos(pi/7)/139-2416*cos(pi/7)*cos(pi/7)/139-884*sin(pi/7)/139+2526*sin(pi/7)*cos(pi/7)/139+6912*sin(pi/7)*cos(pi/7)*cos(pi/7)/139",
+      "field": "Q(sin(pi/7))",
+      "placements": [
+        {"x": "-1/2+2*cos(pi/7)*cos(pi/7)", "y": "490/139-1236*cos(pi/7)/139-3742*cos(pi/7)*cos(pi/7)/139-6998*sin(pi/7)/973+24854*sin(pi/7)*cos(pi/7)/973+65060*sin(pi/7)*cos(pi/7)*cos(pi/7)/973", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "847/278-548*cos(pi/7)/139-1866*cos(pi/7)*cos(pi/7)/139-512*sin(pi/7)/139+1658*sin(pi/7)*cos(pi/7)/139+4348*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "409/278-732*cos(pi/7)/139-926*cos(pi/7)*cos(pi/7)/139-2606*sin(pi/7)/973+11826*sin(pi/7)*cos(pi/7)/973+21516*sin(pi/7)*cos(pi/7)*cos(pi/7)/973", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "636/139-2040*cos(pi/7)/139-4832*cos(pi/7)*cos(pi/7)/139-12098*sin(pi/7)/973+33974*sin(pi/7)*cos(pi/7)/973+95100*sin(pi/7)*cos(pi/7)*cos(pi/7)/973", "y": "775/278-1020*cos(pi/7)/139-2694*cos(pi/7)*cos(pi/7)/139-884*sin(pi/7)/139+2526*sin(pi/7)*cos(pi/7)/139+6912*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "775/278-1020*cos(pi/7)/139-2694*cos(pi/7)*cos(pi/7)/139-884*sin(pi/7)/139+2526*sin(pi/7)*cos(pi/7)/139+6912*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "636/139-2040*cos(pi/7)/139-4832*cos(pi/7)*cos(pi/7)/139-12098*sin(pi/7)/973+33974*sin(pi/7)*cos(pi/7)/973+95100*sin(pi/7)*cos(pi/7)*cos(pi/7)/973", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "57/50", "y": "107/100", "turn": "9/25"},
+        {"x": "1397/278-1236*cos(pi/7)/139-4298*cos(pi/7)*cos(pi/7)/139-1238*sin(pi/7)/139+3630*sin(pi/7)*cos(pi/7)/139+10168*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

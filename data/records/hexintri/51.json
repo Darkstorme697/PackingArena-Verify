@@ -1,0 +1,81 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 51,
+    "piece": "hexagon",
+    "container": "triangle"
+  },
+  "best": {
+    "value": "19",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-3953", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "19",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "14", "y": "4*sqrt(3)"},
+        {"x": "1409/100", "y": "3*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "14", "y": "2*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "14", "y": "sqrt(3)"},
+        {"x": "25/2", "y": "sqrt(3)/2", "quarter": 2},
+        {"x": "25/2", "y": "3*sqrt(3)/2", "quarter": 2},
+        {"x": "25/2", "y": "5*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "25/2", "y": "7*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "11", "y": "4*sqrt(3)", "quarter": 2},
+        {"x": "25/2", "y": "9*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "11", "y": "sqrt(3)", "quarter": 2},
+        {"x": "11", "y": "2*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "11", "y": "3*sqrt(3)"},
+        {"x": "19/2", "y": "9*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "11", "y": "5*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "25/2", "y": "11*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "11", "y": "7*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "19/2", "y": "sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "8", "y": "sqrt(3)", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "19/2", "y": "5*sqrt(3)/2", "quarter": 2},
+        {"x": "19/2", "y": "7*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "19/2", "y": "11*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "11", "y": "6*sqrt(3)", "quarter": 2},
+        {"x": "19/2", "y": "13*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "19/2", "y": "15*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "8", "y": "2*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "19/2", "y": "3*sqrt(3)/2"},
+        {"x": "8", "y": "3*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "8", "y": "4*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "8", "y": "5*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "8", "y": "6*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "8", "y": "7*sqrt(3)"},
+        {"x": "18-141*sqrt(3)/100", "y": "423/100", "quarter": 2},
+        {"x": "1637/100", "y": "127/50", "turn": "-3/50", "quarter": 1},
+        {"x": "31/2", "y": "sqrt(3)/2"},
+        {"x": "13/2", "y": "sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "13/2", "y": "3*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "13/2", "y": "5*sqrt(3)/2"},
+        {"x": "13/2", "y": "7*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "13/2", "y": "9*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "13/2", "y": "11*sqrt(3)/2"},
+        {"x": "5", "y": "sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "1+106*sqrt(3)/75", "y": "106/25", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "5", "y": "2*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "5", "y": "4*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "4-22*sqrt(3)/75", "y": "22/25", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "131/50", "y": "253/100", "turn": "-1/25", "quarter": 3},
+        {"x": "123/25", "y": "3*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "3/2", "y": "sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "18-29*sqrt(3)/100", "y": "87/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "19/2", "y": "17*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

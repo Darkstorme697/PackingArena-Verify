@@ -1,9 +1,37 @@
 {
   "format": "packing-arena-record-1",
   "case": {
+    "n": 11,
     "piece": "heptagon",
-    "container": "domino",
-    "n": 11
+    "container": "domino"
+  },
+  "best": {
+    "value": "635/278-702*cos(pi/7)/139-1156*cos(pi/7)*cos(pi/7)/139-212*sin(pi/7)/139+2156*sin(pi/7)*cos(pi/7)/139+3544*sin(pi/7)*cos(pi/7)*cos(pi/7)/139",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-3820", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "635/278-702*cos(pi/7)/139-1156*cos(pi/7)*cos(pi/7)/139-212*sin(pi/7)/139+2156*sin(pi/7)*cos(pi/7)/139+3544*sin(pi/7)*cos(pi/7)*cos(pi/7)/139",
+      "field": "Q(sin(pi/7))",
+      "placements": [
+        {"x": "1409/278-1404*cos(pi/7)/139-2590*cos(pi/7)*cos(pi/7)/139-424*sin(pi/7)/139+4312*sin(pi/7)*cos(pi/7)/139+7088*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "2*sin(pi/7)/7+4*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "957/100", "y": "107/25", "turn": "6/25", "quarter": 1},
+        {"x": "1161/278-914*cos(pi/7)/139-2012*cos(pi/7)*cos(pi/7)/139-318*sin(pi/7)/139+3234*sin(pi/7)*cos(pi/7)/139+5316*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "635/278-702*cos(pi/7)/139-1156*cos(pi/7)*cos(pi/7)/139-3708*sin(pi/7)/973+12590*sin(pi/7)*cos(pi/7)/973+22584*sin(pi/7)*cos(pi/7)*cos(pi/7)/973", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "-1/2+2*cos(pi/7)*cos(pi/7)", "y": "2*sin(pi/7)/7+4*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "109/278-490*cos(pi/7)/139-300*cos(pi/7)*cos(pi/7)/139-106*sin(pi/7)/139+1078*sin(pi/7)*cos(pi/7)/139+1772*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "635/278-702*cos(pi/7)/139-1156*cos(pi/7)*cos(pi/7)/139-3708*sin(pi/7)/973+12590*sin(pi/7)*cos(pi/7)/973+22584*sin(pi/7)*cos(pi/7)*cos(pi/7)/973", "turn": "2-8*cos(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "27/25", "y": "211/50", "turn": "-1/10", "quarter": 3},
+        {"x": "650/139-914*cos(pi/7)/139-2290*cos(pi/7)*cos(pi/7)/139-318*sin(pi/7)/139+3234*sin(pi/7)*cos(pi/7)/139+5316*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "635/278-702*cos(pi/7)/139-1156*cos(pi/7)*cos(pi/7)/139-1206*sin(pi/7)/973+13702*sin(pi/7)*cos(pi/7)/973+23140*sin(pi/7)*cos(pi/7)*cos(pi/7)/973", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "-15/139-490*cos(pi/7)/139-22*cos(pi/7)*cos(pi/7)/139-106*sin(pi/7)/139+1078*sin(pi/7)*cos(pi/7)/139+1772*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "635/278-702*cos(pi/7)/139-1156*cos(pi/7)*cos(pi/7)/139-1206*sin(pi/7)/973+13702*sin(pi/7)*cos(pi/7)/973+23140*sin(pi/7)*cos(pi/7)*cos(pi/7)/973", "quarter": 3},
+        {"x": "248/139-702*cos(pi/7)/139-878*cos(pi/7)*cos(pi/7)/139-212*sin(pi/7)/139+2156*sin(pi/7)*cos(pi/7)/139+3544*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "387/139-702*cos(pi/7)/139-1434*cos(pi/7)*cos(pi/7)/139-212*sin(pi/7)/139+2156*sin(pi/7)*cos(pi/7)/139+3544*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "635/278-702*cos(pi/7)/139-1156*cos(pi/7)*cos(pi/7)/139-212*sin(pi/7)/139+2156*sin(pi/7)*cos(pi/7)/139+3544*sin(pi/7)*cos(pi/7)*cos(pi/7)/139", "y": "16*sin(pi/7)/7+18*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
