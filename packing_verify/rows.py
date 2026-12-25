@@ -80,8 +80,11 @@ def on_file(data, case):
     path = record_path(Path(data), case)
     if path is None:
         return None
-    if path.is_file():
-        return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else in_rows(path, case)
+
+
+def in_rows(path, case):
+    """The record that data/rows has for a case, or None. path: the one that its own file would have."""
     packing = _packing(path, case["n"])
     return packing and record_of(case, packing)
 

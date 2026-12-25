@@ -1,10 +1,12 @@
-"""Turn a valid deposit into a change of its record file.
+"""Turn valid deposits into changes of their record files.
 
     python tools/add_deposit.py deposit.json [--data data]
 
 deposit.json is written by the site, which publishes the deposits by itself, or by its review job:
 {"id": 12, "created_at": "2026-12-21T...", "display_name": "...", "confirmed_names": ["..."],
  "payload": <submission or contribution file>}
+or a list of them, each with its "user", added one after the other: the records are read once, and written
+if they hold together. It then prints [[exit status, what is said], ...], in the same order.
 
 A packing for a case without a record opens it, credited to display_name. The
 others, by their outcome (packing_verify.deposits.outcome):
@@ -34,7 +36,7 @@ The credit and the note that a deposited certificate may hold are not published.
 
 The new record file is checked as a whole before it is written. Exit status: 0 when the
 deposit is in the record, 1 when it brings nothing, 3 when a person must look, 4 when it
-could not be checked now.
+could not be checked now. For a list, 0 or 3: when 3, one of them is wrong with the others, and nothing is changed.
 """
 
 from __future__ import annotations
@@ -42,6 +44,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +57,7 @@ from packing_verify.names import Credited  # noqa: E402
 from packing_verify.numbers import parse  # noqa: E402
 from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, ROUNDED_CERTIFICATE_GAP, _tree, area_side, beats_area, certificate_side,  # noqa: E402
                                     check_record, check_submission, compare_values, dumps, fills, is_exact, is_name, known_digits, link_host,
-                                    proved_value, record_path, side_against, write)
+                                    proved_value, record_path, side_against)
 
 
 class Refused(Exception):
@@ -84,13 +87,12 @@ def is_proof(deposit):
     return deposit["payload"].get("format") == CONTRIBUTION_FORMAT
 
 
-def check_name(deposit, data):
-    """Would this deposit be credited to the name of somebody else?"""
+def check_name(deposit, credited, own=()):
+    """Would this deposit be credited to the name of somebody else? own: names of its depositor, but not of who has a proof."""
     proof = is_proof(deposit)
     name = certificates.author(certificates.read(deposit["payload"]["certificate"])) if proof else public_name(deposit)
-    if name in deposit.get("confirmed_names", []):
+    if name in deposit.get("confirmed_names", []) or not proof and name in own:
         return
-    credited = Credited(data)
     if credited.has(name) and not (proof and credited.has_account(name)):
         raise taken(name, "withdraw it." if proof else "change the name of your account: this submission is then published under the new one.")
 
@@ -251,61 +253,117 @@ def merge(record, deposit):
     return new, what
 
 
-def with_others(new, data):
-    """{path: record}: the new record, and the other ones of which the proofs say something else now, None when nothing is left."""
-    key = key_of(new["case"])
-    try:
-        changed = {key: new, **carry({**load(data), key: new}, n_max(data))}
-    except Contradiction as e:
-        raise Unclear("%s: one of the two is wrong" % e) from None
-    changed = {k: rows.completed(data, r) for k, r in changed.items()}
-    for record in filter(None, changed.values()):
-        rep = check_record(record)
-        if not rep.ok:
-            raise Unclear("; ".join(rep.errors))
-    return {record_path(data, case_of(k)): r for k, r in changed.items()}
+class Batch:
+    """Deposits added one after the other to the records of a folder, which are read once. Only write() changes the files."""
+
+    def __init__(self, data):
+        self.data, self.records, self.credited = data, load(data), Credited(data)
+        self.files, self.certificates = {}, {}  # what to write, by path and by name: None for a file to delete
+        self.late = set()  # cases that have changed since the last look at what the proofs say of the other ones
+        self.held, self.names = [], defaultdict(set)  # cases to try again, names of each user
+
+    def add(self, deposit):
+        """(exit status, what is said of this deposit)"""
+        case = deposit["payload"]["case"]
+        path = record_path(self.data, case)
+        if path and self.late and (is_proof(deposit) or key_of(case) in self.late):
+            self.carry()  # what it refuses is not this deposit
+        try:
+            if path is None:
+                raise Refused("the site does not cover this case")
+            if case in self.held:
+                raise certificates.Unavailable("an earlier deposit about this case waits")
+            return 0, self._add(deposit, case, path)
+        except (Refused, certificates.Invalid, certificates.Unavailable) as e:
+            if isinstance(e, certificates.Unavailable):
+                self.held.append(case)
+            return 3 if isinstance(e, Unclear) else 4 if isinstance(e, certificates.Unavailable) else 1, "nothing changed: %s" % e
+
+    def _add(self, deposit, case, path):
+        key, proof = key_of(case), is_proof(deposit)
+        record = self.records.get(key) or rows.in_rows(path, case)
+        new, what = merge(record, deposit)
+        if proof:
+            certificates.check_signature(deposit["payload"]["certificate"])
+        text = self._text(new)
+        if new is not record:
+            check_name(deposit, self.credited, self.names[deposit.get("user")])
+            if not proof:
+                self.names[deposit.get("user")].add(public_name(deposit))
+            self.credited.add(text)
+        self.records[key], self.files[path] = new, text
+        self.late.add(key)
+        if proof:
+            self._keep(deposit["payload"]["certificate"], new is not record)
+        before, after = ({certificates.file_name(case, kind, credit["lean"]["sha256"]) for _where, credit, kind, _value in certificates.lean_credits(r)}
+                         if r else set() for r in (record, new))
+        self.certificates.update(dict.fromkeys(before - after))
+        return "%s: %s" % (path.relative_to(self.data).as_posix(), what)
+
+    def _keep(self, signed, new):
+        claim = certificates.read(signed)
+        name = certificates.file_name(claim["case"], claim["kind"], claim["proof"]["sha256"])
+        kept = self.certificates[name] is not None if name in self.certificates else (self.data / "certificates" / name).exists()
+        if new or not kept:  # sent again, it may name another run than the record
+            self.certificates[name] = dumps(signed)
+
+    def _text(self, record):
+        text = dumps(record)
+        size = len(text.encode("utf-8"))
+        if size > MAX_FILE_BYTES:
+            raise Refused("the record file would have %d bytes, more than %d" % (size, MAX_FILE_BYTES))
+        return text
+
+    def carry(self):
+        """The other records of which the proofs say something else now. Returns their names."""
+        try:
+            changed = carry(self.records, n_max(self.data))
+        except Contradiction as e:
+            raise Unclear("%s: one of the two is wrong" % e) from None
+        for key, record in changed.items():
+            path, record = record_path(self.data, case_of(key)), rows.completed(self.data, record)
+            if record is None:
+                del self.records[key]
+            else:
+                rep = check_record(record)
+                if not rep.ok:
+                    raise Unclear("; ".join(rep.errors))
+                self.records[key] = record
+            self.files[path] = record and self._text(record)
+        others = sorted("%s/%d" % (record_path(self.data, case_of(k)).parent.name, k[2]) for k in changed.keys() - self.late)
+        self.late.clear()
+        return others
+
+    def write(self):
+        folder = self.data / "certificates"
+        for path, text in [*self.files.items(), *((folder / name, text) for name, text in self.certificates.items())]:
+            if text is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Turn a valid deposit into a change of its record file.")
+    ap = argparse.ArgumentParser(description="Turn valid deposits into changes of their record files.")
     ap.add_argument("deposit", type=Path)
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     args = ap.parse_args(argv)
     deposit = json.loads(args.deposit.read_text(encoding="utf-8"))
+    batch, many = Batch(args.data), isinstance(deposit, list)
+    said = [batch.add(d) for d in (deposit if many else [deposit])]
     try:
-        path = record_path(args.data, deposit["payload"]["case"])
-        if path is None:
-            raise Refused("the site does not cover this case")
-        record = rows.on_file(args.data, deposit["payload"]["case"])
-        new, what = merge(record, deposit)
-        signed = deposit["payload"]["certificate"] if is_proof(deposit) else None
-        if signed:
-            certificates.check_signature(signed)
-        changed = with_others(new, args.data)
-        size = max(len(dumps(r).encode("utf-8")) for r in changed.values() if r)
-        if size > MAX_FILE_BYTES:
-            raise Refused("the record file would have %d bytes, more than %d" % (size, MAX_FILE_BYTES))
-        if new is not record:
-            check_name(deposit, args.data)
-    except (Refused, certificates.Invalid, certificates.Unavailable) as e:
+        others = batch.carry() if batch.late else []
+    except Refused as e:  # of many deposits, nobody knows which one
         print("nothing changed: %s" % e)
-        return 3 if isinstance(e, Unclear) else 4 if isinstance(e, certificates.Unavailable) else 1
-    for p, r in changed.items():
-        write(p, r)
-    folder = args.data / "certificates"
-    if signed:
-        claim = certificates.read(signed)
-        folder.mkdir(exist_ok=True)
-        kept = folder / certificates.file_name(claim["case"], claim["kind"], claim["proof"]["sha256"])
-        if new is not record or not kept.exists():  # sent again, it may name another run than the record
-            kept.write_text(dumps(signed), encoding="utf-8", newline="\n")
-    before, after = ({certificates.file_name(new["case"], kind, credit["lean"]["sha256"]) for _where, credit, kind, _value in certificates.lean_credits(r)}
-                     if r else set() for r in (record, new))
-    for name in before - after:
-        (folder / name).unlink(missing_ok=True)
-    others = ["%s/%s" % (p.parent.name, p.stem) for p in changed if p != path]
-    print("%s: %s%s" % (path.relative_to(args.data).as_posix(), what, "; also changes %d other record(s), such as %s" % (len(others), others[0]) if others else ""))
-    return 0
+        return 3 if many or isinstance(e, Unclear) else 1
+    batch.write()
+    if many:
+        print(json.dumps(said))
+        return 0
+    [(status, what)] = said
+    print(what + ("; also changes %d other record(s), such as %s" % (len(others), others[0]) if others else ""))
+    return status
 
 
 if __name__ == "__main__":

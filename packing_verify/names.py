@@ -55,19 +55,22 @@ class Credited:
     def __init__(self, data, instead=None):
         """instead: the texts to read in place of some of the files, by path."""
         self.whole, self.words, self.accounts = set(), set(), set()
+        self.seen = set()
         for path in Path(data, "records").glob("*/*.json"):
-            text = (instead or {}).get(path) or path.read_text(encoding="utf-8")
-            for name in names_in(text):
-                self._add(words(name))
-            if '"lean"' in text:
-                record = json.loads(text)
-                credits = [record.get("best", {}).get("proved"), *(record.get("credits") or {}).values()]
-                self.accounts.update(c["name"].casefold() for c in credits if c and "lean" in c)
+            self.add((instead or {}).get(path) or path.read_text(encoding="utf-8"))
 
-    def _add(self, parts):
-        self.whole.update(("".join(parts), "".join(sorted(parts))))
-        if len(parts) > 1:
-            self.words.add(frozenset(parts))
+    def add(self, text):
+        """The names of one more record file."""
+        for name in {*names_in(text)} - self.seen:
+            self.seen.add(name)
+            parts = words(name)
+            self.whole.update(("".join(parts), "".join(sorted(parts))))
+            if len(parts) > 1:
+                self.words.add(frozenset(parts))
+        if '"lean"' in text:
+            record = json.loads(text)
+            credits = [record.get("best", {}).get("proved"), *(record.get("credits") or {}).values()]
+            self.accounts.update(c["name"].casefold() for c in credits if c and "lean" in c)
 
     def has(self, name):
         """Also "Ada Lovelace (official)", when Ada Lovelace is credited."""

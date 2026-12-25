@@ -341,6 +341,56 @@ class Names(unittest.TestCase):
         self.assertEqual(self.publish("David Ellsworth ", "Li Wei", "David Ellsworth")[0], 0)
         self.assertEqual(self.publish("David Ellsworth", "Li Wei")[0], 3)
 
+    def many(self, *deposits):
+        """The exit status of a list, and what is said of each one."""
+        file, said = self.data / "deposits.json", io.StringIO()
+        file.write_text(json.dumps(deposits), encoding="utf-8")
+        with redirect_stdout(said), mock.patch.object(certificates, "check_signature"):
+            status = add_deposit.main([str(file), "--data", str(self.data)])
+        return status, said.getvalue() if status else json.loads(said.getvalue())
+
+    def folder(self):
+        return {path.relative_to(self.data).as_posix(): path.read_bytes() for path in self.data.glob("*/**/*.json")}
+
+    def test_many_at_once_as_one_by_one(self):
+        """The same files, the same words: names, a better packing, a proof about the one before it, a deposit twice."""
+        better = [dict(scaled(side), id=i, display_name=name, user=user) for i, side, name, user in (
+            (11, "2.2", "Ada", "u"), (12, "2.3", "Ada", "u"), (13, "2.1", "ada", "v"), (14, "2.1", "Ada", "u"), (15, "2.05", "Li Wei", "u"))]
+        deposits = [*better, dict(proof("lower_bound", bound="2.05"), id=16), dict(deposit(id=17), user="u"), dict(proof(), id=18), dict(proof(), id=18),
+                    dict(proof("lower_bound", bound="2.01"), id=19), dict(deposit(id=20, payload=dict(deposit()["payload"], case=dict(TANS["case"], n=1001))), user="u")]
+        before, apart, named = self.folder(), [], set()
+        for d in deposits:
+            file, said = self.data / "deposit.json", io.StringIO()
+            file.write_text(json.dumps(dict(d, confirmed_names=[name for user, name in named if user == d.get("user")])), encoding="utf-8")
+            with redirect_stdout(said), mock.patch.object(certificates, "check_signature"):
+                apart.append([add_deposit.main([str(file), "--data", str(self.data)]), said.getvalue().strip().split("; also changes")[0]])
+            if apart[-1][0] == 0 and "user" in d:
+                named.add((d["user"], d["display_name"]))
+        after = self.folder()
+        self.assertEqual([status for status, _said in apart], [0, 1, 3, 0, 3, 0, 3, 1, 1, 1, 1], apart)
+        for path in after.keys() - before.keys():
+            (self.data / path).unlink()
+        for path, content in before.items():
+            (self.data / path).write_bytes(content)
+        self.assertEqual(self.many(*deposits), (0, apart))
+        self.assertEqual(self.folder(), after)
+
+    def test_many_that_do_not_hold_together(self):
+        """Nothing is written: the site finds out which one it is."""
+        before = self.folder()
+        with mock.patch.object(add_deposit, "carry", side_effect=add_deposit.Contradiction("two proofs")):
+            self.assertEqual(self.many(deposit()), (3, "nothing changed: two proofs: one of the two is wrong\n"))
+        self.assertEqual(self.folder(), before)
+
+    def test_after_one_that_has_to_wait(self):
+        self.path(8).write_text(json.dumps(record("2.1+")), encoding="utf-8")
+        file, said = self.data / "deposits.json", io.StringIO()
+        file.write_text(json.dumps([proof("lower_bound", bound="2.05"), proof("lower_bound", bound="2.06"), deposit(id=8)]), encoding="utf-8")
+        with redirect_stdout(said), mock.patch.object(certificates, "check_signature", side_effect=certificates.Unavailable("no network")) as asked:
+            self.assertEqual(add_deposit.main([str(file), "--data", str(self.data)]), 0)
+        self.assertEqual([status for status, _said in json.loads(said.getvalue())], [4, 4, 4])
+        self.assertEqual(asked.call_count, 1)
+
     def test_what_brings_nothing_is_refused_all_the_same(self):
         self.path(8).write_text(json.dumps(TANS), encoding="utf-8")
         file = self.data / "deposit.json"
