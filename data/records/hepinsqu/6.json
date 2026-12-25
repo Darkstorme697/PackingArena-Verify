@@ -9,7 +9,8 @@
     "value": "1489/1483-64*cos(pi/7)/1483-3552*cos(pi/7)*cos(pi/7)/1483-3928*sin(pi/7)/1483+8284*sin(pi/7)*cos(pi/7)/1483+23760*sin(pi/7)*cos(pi/7)*cos(pi/7)/1483",
     "found": {
       "name": "Dmitry Kamenetsky",
-      "date": "2026-12-25"
+      "date": "2026-12-25",
+      "ai": true
     },
     "sources": [
       {"name": "Packing Arena", "id": "deposit-1528", "license": "CC BY 4.0"}

@@ -26,17 +26,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Graham",
-      "date": "1968",
+      "name": "CreadevOrg",
+      "date": "2026-12-25",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/83f1a97e503413c33d293992535a974850fd2557/threads/packing-arena/cirincir-2-lower-bound/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirincir-2.html", "note": "paper proof"}
       ],
-      "from": {"piece": "circle", "container": "circle", "n": 6},
+      "from": {"piece": "circle", "container": "circle", "n": 2},
       "through": [
-        {"piece": "circle", "container": "triangle", "n": 3}
+        {"piece": "circle", "container": "triangle", "n": 1}
       ],
-      "value": "0.549038105676"
+      "value": "0.577350269189"
     }
   }
 }
