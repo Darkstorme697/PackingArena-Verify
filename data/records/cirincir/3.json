@@ -28,16 +28,14 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-18",
+      "name": "CreadevOrg",
+      "date": "2026-12-25",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/three-disks-pentagon-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/83f1a97e503413c33d293992535a974850fd2557/threads/packing-arena/cirincir-3-lower-bound/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirincir-3.html", "note": "paper proof"}
       ],
-      "from": {"piece": "circle", "container": "octagon", "n": 3},
-      "through": [
-        {"piece": "circle", "container": "octagon", "n": 1}
-      ],
-      "value": "2.12196093958"
+      "lean": {"sha256": "2fe2cf7ab3c9df615242c9cc8379b524b45217e44921d278d62e60f576dc70af", "bytes": 7652},
+      "value": "1+2/sqrt(3)"
     }
   }
 }
