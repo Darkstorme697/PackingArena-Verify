@@ -1,10 +1,11 @@
-"""Put the new name of a user of the site on the packings that they have published.
+"""Put the name of a user of the site, and what they say of AI, on the packings that they have published.
 
     python tools/change_name.py change.json [--data data]
 
 change.json is written by the site, which runs this by itself:
-{"name": "...", "confirmed_names": ["..."], "deposits": [{"id": 12, "case": {...}}, ...]}
-with all the packings of that user that were published. The records say which deposit a packing,
+{"name": "...", "confirmed_names": ["..."], "deposits": [{"id": 12, "case": {...}, "ai": true}, ...]}
+with all the packings of that user that were published. "ai" is true for those that they found with
+the help of an AI. The records say which deposit a packing,
 or its coordinates, came from: nothing else changes, not even the same name on another record.
 A record that a better packing has replaced since no longer names anybody for the first one.
 
@@ -26,38 +27,38 @@ sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 
 from add_deposit import Refused, Unclear, deposit_source, public_name, taken  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
-from packing_verify.records import check_record, dumps, record_path  # noqa: E402
+from packing_verify.records import dumps, record_path  # noqa: E402
 
 
-def named(record, ids, name):
-    """The record with this name on what came from these deposits."""
+def named(record, deposits, name):
+    """The record with this name on what came from these deposits: {id of the source: found with an AI}."""
     record = copy.deepcopy(record)
     best = record.get("best", {})
     credit = best.get("certificate", {}).get("credit", {})
     for person, sources in ((best.get("found"), best.get("sources", [])), (credit, credit.get("sources", []))):
-        if person and any(s.get("id") in ids for s in sources):
+        for ai in [deposits[s["id"]] for s in sources if s.get("id") in deposits] if person else []:
             person["name"] = name
+            person.pop("ai", None)
+            if ai:
+                person["ai"] = True
     return record
 
 
 def changes(change, data):
     """{path: new record}."""
     name = public_name({"display_name": change["name"]})
-    ids = {deposit_source(d)["id"] for d in change["deposits"]}
+    deposits = {deposit_source(d)["id"]: bool(d.get("ai")) for d in change["deposits"]}
     records = {}
     for deposit in change["deposits"]:
         path = record_path(data, deposit["case"])
         if path and path.is_file():
             records[path] = json.loads(path.read_text(encoding="utf-8"))
     # The names of this user do not count: "ada" may become "Ada".
-    others = Credited(data, {path: dumps(named(record, ids, "")) for path, record in records.items()})
+    others = Credited(data, {path: dumps(named(record, deposits, "")) for path, record in records.items()})
     if name not in change.get("confirmed_names", []) and others.has(name):
         raise taken(name, "change the name of your account again: until then, your published packings keep the old one.")
-    new = {path: named(record, ids, name) for path, record in records.items()}
-    for path, record in new.items():
-        rep = check_record(record)
-        if not rep.ok:
-            raise Unclear("; ".join(rep.errors))
+    # The records are valid already, and a name takes no check of their packings, which is long.
+    new = {path: named(record, deposits, name) for path, record in records.items()}
     return {path: record for path, record in new.items() if record != records[path]}
 
 

@@ -105,11 +105,16 @@ def certificate_of(deposit):
     return {k: v for k, v in deposit["payload"]["certificate"].items() if k not in ("credit", "note")}
 
 
+def credit_to(deposit, name, **more):
+    """A credit, with "ai" when the depositor says that an AI helped them."""
+    return {"name": name, **more, **({"ai": True} if deposit.get("ai") else {})}
+
+
 def best_entry(deposit, name):
     """The packing as the best entry of its case."""
     certificate = certificate_of(deposit)
     value = proved_value(certificate)
-    return {"value": value, "found": {"name": name, "date": deposit["created_at"][:10]},
+    return {"value": value, "found": credit_to(deposit, name, date=deposit["created_at"][:10]),
             **({"fills": True} if fills(deposit["payload"]["case"], value) else {}),
             "sources": [deposit_source(deposit)], "certificate": certificate}
 
@@ -135,7 +140,7 @@ def merge_packing(record, deposit):
     except ArithmeticError as e:  # the side cannot be told from the value
         raise Unclear(str(e)) from None
     name = public_name(deposit)
-    credit = {"name": name, "sources": [deposit_source(deposit)]}
+    credit = credit_to(deposit, name, sources=[deposit_source(deposit)])
 
     if result == "record":
         if "proved" in best:

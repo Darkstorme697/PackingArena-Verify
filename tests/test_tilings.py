@@ -78,12 +78,12 @@ class Records(unittest.TestCase):
             self.assertEqual(list(better(data / "records" / "domintan", piece, container)), [])
 
     def test_a_packing_of_more_pieces_is_one_of_fewer(self):
-        found, where = {"name": "B", "date": "2020"}, [{"name": "C"}]
+        found, where = {"name": "B", "date": "2020", "ai": True}, [{"name": "C"}]
         packing = coordinates("domino", "tan", 55, layouts("domino", "tan", 55)[55][1])
         data = self.folder(record("domino", "tan", 40), record("domino", "tan", 50, value="20", trivial=True, sources=where), record("domino", "tan", 55, value="11*sqrt(2)", found=found, sources=where, certificate=packing))
         new = {path.stem: r["best"] for path, r in better(data / "records" / "domintan", "circle", "tan")}  # no tiling of its own
-        self.assertEqual({(n, b["value"], b["found"]["date"], b["found"]["sources"][0]["name"], len(b["certificate"]["placements"])) for n, b in new.items()},
-                         {("50", "11*sqrt(2)", "2020", "C", 50)})  # 40 has none: this one would be too loose
+        self.assertEqual({(n, b["value"], b["found"]["date"], b["found"]["ai"], b["found"]["sources"][0]["name"], len(b["certificate"]["placements"])) for n, b in new.items()},
+                         {("50", "11*sqrt(2)", "2020", True, "C", 50)})  # 40 has none: this one would be too loose
 
     def test_the_tool_writes_them_once(self):
         data = self.folder(record("domino", "tan", 53))

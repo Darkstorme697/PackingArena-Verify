@@ -72,6 +72,14 @@ class AddDeposit(unittest.TestCase):
         self.assertEqual((new["best"]["value"], new["best"]["found"]), ("2", {"name": "Ada", "date": "2026-12-21"}))
         self.assertTrue(check_record(new).ok)
 
+    def test_what_the_depositor_says_of_ai_is_in_the_credit(self):
+        for ai, more in ((True, {"ai": True}), (False, {}), (None, {})):
+            new, _ = add_deposit.merge(record("2.1+"), deposit(ai=ai))
+            self.assertEqual(new["best"]["found"], {"name": "Ada", "date": "2026-12-21", **more})
+            new, _ = add_deposit.merge(record("2"), deposit(ai=ai))
+            self.assertEqual((new["best"]["found"]["name"], new["best"]["certificate"]["credit"]), ("Bob", {"name": "Ada", "sources": [SOURCE], **more}))
+            self.assertTrue(check_record(new).ok)
+
     def test_credit_and_note_of_the_file_are_not_published(self):
         dep = deposit()
         dep["payload"]["certificate"].update(credit={"name": "Mallory"}, note="See https://example.org")

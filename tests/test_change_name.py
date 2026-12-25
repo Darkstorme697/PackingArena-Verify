@@ -52,7 +52,7 @@ class ChangeName(unittest.TestCase):
         """9 was replaced by a packing of Bob, and there is no record for 10."""
         file = self.data / "change.json"
         file.write_text(json.dumps({"name": name, "confirmed_names": confirmed, "deposits": [
-            {"id": i, "case": {"piece": "square", "container": "square", "n": n}} for i, n in deposits]}), encoding="utf-8")
+            {"id": i, "case": {"piece": "square", "container": "square", "n": n}, **({"ai": ai[0]} if ai else {})} for i, n, *ai in deposits]}), encoding="utf-8")
         said = io.StringIO()
         with redirect_stdout(said):
             status = change_name.main([str(file), "--data", str(self.data)])
@@ -70,6 +70,18 @@ class ChangeName(unittest.TestCase):
             self.assertEqual(text, dumps(json.loads(text)))
         # Again, as after a run that stopped halfway.
         self.assertEqual(self.change("Ada Lovelace"), (0, "0 record(s) changed\n"))
+
+    def test_what_they_say_of_ai(self):
+        def said():
+            two, three, five = (json.loads(self.path(n).read_text(encoding="utf-8"))["best"] for n in (2, 3, 5))
+            return [p.get("ai") for p in (two["found"], three["found"], three["certificate"]["credit"], five["found"])]
+
+        for ais, expected, changed in (((True, False), [True, None, None, None], 1), ((True, True), [True, None, True, None], 1),
+                                       ((True, True), [True, None, True, None], 0), ((False, False), [None] * 4, 2)):
+            self.assertEqual(self.change("Ada", "Ada", deposits=((5, 2, ais[0]), (6, 3, ais[1]), (9, 5, True))), (0, "%d record(s) changed\n" % changed))
+            self.assertEqual((said(), self.names_of_two()), (expected, ["Ada", "Ada"]))
+            for n in (2, 3):
+                self.assertTrue(check_record(json.loads(self.path(n).read_text(encoding="utf-8"))).ok)
 
     def test_the_name_of_somebody_else(self):
         before = self.names()

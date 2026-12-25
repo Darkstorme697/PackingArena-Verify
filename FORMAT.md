@@ -126,7 +126,7 @@ rigorous rational intervals.
   `side` and `unit` have at most 200 characters each.
 * `placements`: exactly n placements (§ 1).
 * `credit`: who wrote these coordinates, when it is not who found the packing
-  (optional).
+  (optional): `{name, date, sources, ai}`, as in § 4.
 * `note`: a text (optional).
 
 ## 4. Record file
@@ -152,7 +152,7 @@ An **entry**:
 |---------------|---------------------------------------------------------------------------------------------------|
 | `value`       | an exact value, a decimal value, or published digits: see below                                   |
 | `published`   | the decimal shown by the source, when it shows one (`"3.76776+"`): the value v satisfies 3.76776 ≤ v < 3.76777; checked against `value` |
-| `found`       | who found the packing: `{name, date, sources}`; left out when the source names nobody             |
+| `found`       | who found the packing: `{name, date, sources, ai}`; left out when the source names nobody             |
 | `proved`      | who proved it optimal: `{name, date, sources}`; left out when no proof is listed                  |
 | `trivial`     | `true` for an obvious construction, such as rows or a piece of a regular tiling, for which nobody is credited; it says nothing about a proof; left out otherwise |
 | `fills`       | `true` when the pieces fill the container exactly: the areas alone prove that the value is optimal; left out otherwise. The verifier computes it and refuses a file that says something else |
@@ -220,7 +220,8 @@ this case.
 The people of `found` and `proved` have a name; `date` (`YYYY`, `YYYY-MM` or
 `YYYY-MM-DD`, as precise as the source) and `sources` are optional: they are where
 that person's work is, when the sources of the entry do not say it. An entry has at
-least one of `found`, `proved` and `trivial`, and never `found` with `trivial`.
+least one of `found`, `proved` and `trivial`, and never `found` with `trivial`. `ai` is `true` when
+that person says that an AI helped them, and left out otherwise: the site then writes "Ada & AI".
 
 Names (`name` of a person or of a credit) are on one line, without hidden characters,
 direction marks or more than four accents on one letter.
@@ -292,7 +293,8 @@ the last, unless that one is already checked.
 The `credit` and `note` of a deposited certificate and the `comment` are not published.
 
 When the depositor takes another name on the site, it replaces the old one on the packings
-and the coordinates that they have published (`tools/change_name.py`).
+and the coordinates that they have published (`tools/change_name.py`). They also say there, for each
+packing, whether an AI helped them (`ai`), and may change it later.
 
 The container may have at most 10 times the area of the pieces.
 

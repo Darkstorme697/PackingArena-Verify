@@ -79,6 +79,7 @@ class Mutations(unittest.TestCase):
     def test_entry_fields(self):
         rec = load("taninsqu", 5)
         for key, value in (("found", None), ("found", "Ada"), ("found", {"date": "2026"}), ("found", {"name": "Ada", "date": "2026-13"}),
+                           ("found", {"name": "Ada", "ai": False}), ("found", {"name": "Ada", "ai": "Claude"}), ("proved", {"name": "Ada", "ai": True}),
                            ("proved", {"name": ""}), ("trivial", False), ("trivial", True), ("status", "found"), ("sources", [])):
             bad = copy.deepcopy(rec)
             bad["best"][key] = value
@@ -124,7 +125,7 @@ class Mutations(unittest.TestCase):
         ada, eve = {"name": "Ada", "date": "2026-12"}, {"name": "Eve", "sources": [{"name": "arxiv.org", "url": "https://arxiv.org/abs/2601.00001"}]}
         rec = load("taninsqu", 5)
         del rec["best"]["found"]
-        for people, ok in (({"found": ada}, True), ({"found": ada, "proved": eve}, True), ({"proved": eve}, True), ({"trivial": True}, True),
+        for people, ok in (({"found": ada}, True), ({"found": {**ada, "ai": True}}, True), ({"found": ada, "proved": eve}, True), ({"proved": eve}, True), ({"trivial": True}, True),
                            ({"trivial": True, "proved": eve}, True), ({"trivial": True, "found": ada}, False), ({}, False)):
             self.assertEqual(check_record(dict(rec, best=dict(rec["best"], **people))).ok, ok, people)
 

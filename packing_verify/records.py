@@ -306,6 +306,8 @@ def _check_credit(rep, where, credit, *more_keys):
     date = credit.get("date")
     if date is not None and not (isinstance(date, str) and DATE.match(date)):
         rep.error(where, "date must be YYYY, YYYY-MM or YYYY-MM-DD")
+    if credit.get("ai", True) is not True:
+        rep.error(where, "ai is true or left out")
 
 
 def check_lower_bound(rep, where, bound, best=None):
@@ -369,7 +371,7 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
             else:
                 if ok is not True:
                     rep.error(where, "value %s does not match the published %s" % (value, published))
-    for key, more_keys in (("found", ()), ("proved", ("lean", "from", "through"))):
+    for key, more_keys in (("found", ("ai",)), ("proved", ("lean", "from", "through"))):
         if key in entry:
             _check_credit(rep, "%s %s" % (where, key), entry[key], *more_keys)
     if isinstance(entry.get("proved"), dict):
@@ -408,7 +410,7 @@ def _check_entry_certificate(rep, where, cert, case, value):
     if not res.valid:
         return
     if cert.get("credit") is not None:
-        _check_credit(rep, where + " certificate credit", cert["credit"])
+        _check_credit(rep, where + " certificate credit", cert["credit"], "ai")
     shown = "certificate side %.12g" % res.side
     if is_truncated(value):
         rep.error(where, "the value of a packing with coordinates is their side: write %s in published" % value)
@@ -500,7 +502,7 @@ def check_submission(sub, name="submission"):
             if key in holder and not isinstance(holder[key], str):
                 rep.error(where, "%s must be a text" % key)
         if "credit" in cert:
-            _check_credit(rep, "certificate credit", cert["credit"])
+            _check_credit(rep, "certificate credit", cert["credit"], "ai")
         # For a case without a record: anything would be the first one.
         case = sub["case"]
         if res.side > area_side(case, MAX_SPACE):

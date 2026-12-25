@@ -258,7 +258,7 @@ def better(folder, piece, container, rowed=None):
                 size, new = mine, {"trivial": True, "certificate": write()}
             elif (best or tiled or rowed) and least < size - 1e-9:
                 who = {} if more.get("trivial") else more.get("found") or more["proved"]
-                who = {k: who[k] for k in ("name", "date", "sources") if k in who}
+                who = {k: who[k] for k in ("name", "date", "sources", "ai") if k in who}
                 if who and more["sources"] != [AUTHOR]:
                     who.setdefault("sources", more["sources"])
                 cut = {k: v for k, v in more["certificate"].items() if k != "note"}
