@@ -9,17 +9,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Kunda Shi",
-      "date": "2026-12",
+      "name": "CreadevOrg",
+      "date": "2026-12-24",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinl/", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/ed80355c5e90ae8eb5712f8fd2c7614a65c3e9e5/threads/packing-arena/cirinsqu-2-optimal/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirinsqu-2.html", "note": "paper proof"}
       ],
-      "from": {"piece": "circle", "container": "l-tromino", "n": 6},
+      "from": {"piece": "circle", "container": "square", "n": 2},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 1},
-        {"piece": "square", "container": "l-tromino", "n": 3}
+        {"piece": "circle", "container": "heptagon", "n": 1}
       ],
-      "value": "3.330740320102"
+      "value": "3.544843757367"
     }
   },
   "best": {

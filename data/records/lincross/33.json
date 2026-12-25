@@ -1,0 +1,63 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 33,
+    "piece": "l-tromino",
+    "container": "cross"
+  },
+  "best": {
+    "value": "7*sqrt(2)/2",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-3552", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "7*sqrt(2)/2",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "-17*sqrt(2)/4", "y": "3*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "-sqrt(2)/4", "y": "19*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "-5*sqrt(2)/4", "y": "15*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-17*sqrt(2)/4", "y": "-sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "-11*sqrt(2)/4", "y": "5*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "-17*sqrt(2)/4", "y": "-5*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "-13*sqrt(2)/4", "y": "-sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "-3*sqrt(2)/4", "y": "9*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "5*sqrt(2)/4", "y": "17*sqrt(2)/4", "turn": "1-sqrt(2)"},
+        {"x": "sqrt(2)/4", "y": "13*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)/4", "y": "9*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "-7*sqrt(2)/4", "y": "sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "-5*sqrt(2)/4", "y": "3*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "-9*sqrt(2)/4", "y": "-5*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "-44/25+3*sqrt(2)/2", "y": "44/25", "turn": "-1+sqrt(2)"},
+        {"x": "5*sqrt(2)/4", "y": "9*sqrt(2)/4", "turn": "1-sqrt(2)"},
+        {"x": "-3*sqrt(2)/4", "y": "-3*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "-sqrt(2)/4", "y": "-sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-5*sqrt(2)/4", "y": "-9*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "-1233/500+2*sqrt(2)", "y": "-1233/500", "turn": "1-sqrt(2)"},
+        {"x": "537/500", "y": "537/500-2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "9/5", "y": "71/200", "turn": "207/500", "quarter": 3},
+        {"x": "2519/1000", "y": "1059/1000", "turn": "207/500", "quarter": 1},
+        {"x": "1977/500", "y": "1059/1000", "turn": "207/500", "quarter": 1},
+        {"x": "-5*sqrt(2)/4", "y": "-17*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "-sqrt(2)/4", "y": "-13*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "647/200", "y": "-1059/1000", "turn": "-207/500"},
+        {"x": "4671/1000", "y": "-529/500", "turn": "413/1000", "quarter": 3},
+        {"x": "5397/1000", "y": "529/500", "turn": "413/1000", "quarter": 1},
+        {"x": "-sqrt(2)/4", "y": "-17*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "3*sqrt(2)/4", "y": "-17*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "5*sqrt(2)/4", "y": "-11*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "1529/250", "y": "-1057/1000", "turn": "409/1000", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

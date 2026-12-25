@@ -36,7 +36,19 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "CreadevOrg",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/8e3c9d7fd2ace4af1f64c20e3d980ae22e80f5d2/threads/packing-arena/cirintan-2-optimal/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirintan-2.html", "note": "paper proof"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "tan", "container": "tan", "n": 2}
+      ]
+    },
     "lower_bound": null
   }
 }

@@ -26,17 +26,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Graham",
-      "date": "1963",
+      "name": "CreadevOrg",
+      "date": "2026-12-24",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/ed80355c5e90ae8eb5712f8fd2c7614a65c3e9e5/threads/packing-arena/cirinsqu-2-optimal/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirinsqu-2.html", "note": "paper proof"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 6},
+      "from": {"piece": "circle", "container": "square", "n": 2},
       "through": [
-        {"piece": "circle", "container": "triangle", "n": 3}
+        {"piece": "circle", "container": "triangle", "n": 1}
       ],
-      "value": "0.975128493692"
+      "value": "0.985598559653"
     }
   }
 }

@@ -28,7 +28,15 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "CreadevOrg",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/8e3c9d7fd2ace4af1f64c20e3d980ae22e80f5d2/threads/packing-arena/cirintan-2-optimal/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirintan-2.html", "note": "paper proof"}
+      ],
+      "lean": {"sha256": "62027685644992882d38cb813c075185ff4f9308098f42dfbbee0817048c5a78", "bytes": 11041}
+    },
     "lower_bound": null
   }
 }
