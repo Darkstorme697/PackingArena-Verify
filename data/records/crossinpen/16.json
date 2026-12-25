@@ -1,0 +1,45 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 16,
+    "piece": "cross",
+    "container": "pentagon"
+  },
+  "best": {
+    "value": "-20+10*sqrt(5)+27*sqrt(10-2*sqrt(5))/5-9*sqrt(10+2*sqrt(5))/5",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1165", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "-20+10*sqrt(5)+27*sqrt(10-2*sqrt(5))/5-9*sqrt(10+2*sqrt(5))/5",
+      "field": "Q(sin72)",
+      "placements": [
+        {"x": "387/100", "y": "9/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-5/2", "y": "13/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2"},
+        {"x": "5/2", "y": "13/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "-171/100", "y": "387/100", "quarter": 3},
+        {"x": "279/100", "y": "3/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2", "quarter": 3},
+        {"x": "-3/2", "y": "9/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2", "quarter": 3},
+        {"x": "-357/100", "y": "7/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "173/100", "y": "7/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2"},
+        {"x": "1/2", "y": "11/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2", "quarter": 3},
+        {"x": "-39/100", "y": "5/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2"},
+        {"x": "3/2", "y": "289/100", "quarter": 1},
+        {"x": "-1/2", "y": "187/100"},
+        {"x": "-9/2", "y": "15/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2"},
+        {"x": "9/2", "y": "15/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "3/10", "y": "49/10", "quarter": 3},
+        {"x": "-127/50", "y": "3/2-9*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

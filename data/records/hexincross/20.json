@@ -1,0 +1,49 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 20,
+    "piece": "hexagon",
+    "container": "cross"
+  },
+  "best": {
+    "value": "-5+5*sqrt(3)",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1271", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "-5+5*sqrt(3)",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "161/200", "y": "15/2-5*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "7/2-5*sqrt(3)/2", "y": "-15/2+7*sqrt(3)"},
+        {"x": "-203/250", "y": "-15/2+5*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-66/25", "y": "89/100", "turn": "-71/200", "quarter": 1},
+        {"x": "-7/2+5*sqrt(3)/2", "y": "15/2-3*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "4517/1000", "y": "867/1000", "turn": "-71/500", "quarter": 1},
+        {"x": "2637/1000", "y": "24/25", "turn": "-27/100", "quarter": 3},
+        {"x": "7/2-5*sqrt(3)/2", "y": "-15/2+6*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "171/200", "y": "15/2-4*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "-2673/1000", "y": "-22/25", "turn": "169/1000", "quarter": 1},
+        {"x": "-7/2+5*sqrt(3)/2", "y": "15/2-2*sqrt(3)"},
+        {"x": "7/2-5*sqrt(3)/2", "y": "-15/2+2*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "2589/1000", "y": "-777/1000", "turn": "-1/1000", "quarter": 2},
+        {"x": "7/2-5*sqrt(3)/2", "y": "-15/2+3*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-43/50", "y": "-15/2+4*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-7/2+5*sqrt(3)/2", "y": "15/2-7*sqrt(3)"},
+        {"x": "4489/1000", "y": "-961/1000", "turn": "67/250", "quarter": 3},
+        {"x": "-7/2+5*sqrt(3)/2", "y": "15/2-6*sqrt(3)"},
+        {"x": "-1127/250", "y": "-883/1000", "turn": "-3/8", "quarter": 3},
+        {"x": "-4491/1000", "y": "441/500", "turn": "-3/8", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

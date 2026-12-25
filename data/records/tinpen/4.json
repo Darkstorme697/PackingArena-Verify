@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 4,
+    "piece": "t-tetromino",
+    "container": "pentagon"
+  },
+  "best": {
+    "value": "-1819/562+3231*sqrt(5)/2810-8926*sqrt(10-2*sqrt(5))/1405+7112*sqrt(10+2*sqrt(5))/1405",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-832", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "-1819/562+3231*sqrt(5)/2810-8926*sqrt(10-2*sqrt(5))/1405+7112*sqrt(10+2*sqrt(5))/1405",
+      "field": "Q(sin72)",
+      "placements": [
+        {"x": "-2047/281+15851*sqrt(5)/5620-3097*sqrt(10-2*sqrt(5))/2810+1627*sqrt(10+2*sqrt(5))/2810", "y": "2769/562-10413*sqrt(5)/2810+29541*sqrt(10-2*sqrt(5))/11240-997*sqrt(10+2*sqrt(5))/2248", "turn": "-2-2*sqrt(5)+sqrt(10-2*sqrt(5))/2+3*sqrt(10+2*sqrt(5))/2"},
+        {"x": "-6783/1124+7223*sqrt(5)/2810-3097*sqrt(10-2*sqrt(5))/2810+1627*sqrt(10+2*sqrt(5))/2810", "y": "2769/562-10413*sqrt(5)/2810+23921*sqrt(10-2*sqrt(5))/11240-1559*sqrt(10+2*sqrt(5))/2248", "turn": "-2-2*sqrt(5)+sqrt(10-2*sqrt(5))/2+3*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-4481/2248+1461*sqrt(5)/2248-18133*sqrt(10-2*sqrt(5))/5620+25919*sqrt(10+2*sqrt(5))/11240", "y": "-10209/2248+7537*sqrt(5)/11240+1261*sqrt(10-2*sqrt(5))/5620+4193*sqrt(10+2*sqrt(5))/11240", "turn": "-2-2*sqrt(5)+sqrt(10-2*sqrt(5))/2+3*sqrt(10+2*sqrt(5))/2"},
+        {"x": "3379/2248-2915*sqrt(5)/2248+6831*sqrt(10-2*sqrt(5))/2810-8661*sqrt(10+2*sqrt(5))/11240", "y": "18801/2248-32613*sqrt(5)/11240+1404*sqrt(10-2*sqrt(5))/1405-8977*sqrt(10+2*sqrt(5))/11240", "turn": "-2-2*sqrt(5)+sqrt(10-2*sqrt(5))/2+3*sqrt(10+2*sqrt(5))/2", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 1,
+    "piece": "square",
+    "container": "cross"
+  },
+  "best": {
+    "value": "sqrt(2)/2",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-946", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "sqrt(2)/2",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "0", "y": "0", "turn": "1-sqrt(2)", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Roy Sadaka",
+      "date": "2026-12",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-24"}
+      ],
+      "from": {"piece": "square", "container": "circle", "n": 9},
+      "through": [
+        {"piece": "cross", "container": "circle", "n": 9}
+      ],
+      "value": "0.458864252736"
+    }
+  }
+}

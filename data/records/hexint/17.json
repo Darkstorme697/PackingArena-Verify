@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 17,
+    "piece": "hexagon",
+    "container": "t-tetromino"
+  },
+  "best": {
+    "value": "129/11-50*sqrt(3)/11",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1258", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "129/11-50*sqrt(3)/11",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "-387/22+183*sqrt(3)/22", "y": "-114/125", "turn": "2-sqrt(3)"},
+        {"x": "1981/1000", "y": "132/125", "turn": "269/1000", "quarter": 1},
+        {"x": "-93/100", "y": "-29/10", "turn": "89/250", "quarter": 1},
+        {"x": "419/1000", "y": "57/200", "turn": "269/1000", "quarter": 1},
+        {"x": "-365/22+97*sqrt(3)/11", "y": "129/22-83*sqrt(3)/22", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-1139/1000", "y": "129/22-61*sqrt(3)/22", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-3/2+sqrt(3)", "y": "-387/22+205*sqrt(3)/22", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-3011/1000", "y": "19/20", "turn": "139/1000", "quarter": 3},
+        {"x": "130/11-80327*sqrt(3)/16500", "y": "7/500", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-602/125", "y": "119/125", "turn": "-143/1000"},
+        {"x": "227/250", "y": "-387/22+183*sqrt(3)/22", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "4777/1000", "y": "-1051/1000", "turn": "267/1000", "quarter": 1},
+        {"x": "108/11-150413*sqrt(3)/33000", "y": "-917/1000", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-949/1000", "y": "-2371/500", "turn": "-41/100", "quarter": 2},
+        {"x": "457/500", "y": "-387/22+161*sqrt(3)/22", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-387/22+161*sqrt(3)/22", "y": "-231/250", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "365/22-75*sqrt(3)/11", "y": "129/22-61*sqrt(3)/22", "turn": "2-sqrt(3)", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

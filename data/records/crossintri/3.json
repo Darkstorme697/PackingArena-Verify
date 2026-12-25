@@ -16,7 +16,7 @@
       ],
       "from": {"piece": "square", "container": "triangle", "n": 11},
       "through": [
-        {"piece": "square", "container": "cross", "n": 5}
+        {"piece": "square", "container": "cross", "n": 4}
       ],
       "value": "5+2/sqrt(3)"
     }

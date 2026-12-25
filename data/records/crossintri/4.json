@@ -16,33 +16,29 @@
       ],
       "from": {"piece": "square", "container": "triangle", "n": 16},
       "through": [
-        {"piece": "square", "container": "cross", "n": 5}
+        {"piece": "square", "container": "cross", "n": 4}
       ],
       "value": "6+2/sqrt(3)"
     }
   },
   "best": {
-    "value": "9.558503687193",
+    "value": "5*sqrt(2)+sqrt(6)",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12-24",
-      "sources": [
-        {"name": "Packing Arena"}
-      ]
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
     },
     "sources": [
-      {"name": "Packing Arena"}
+      {"name": "Packing Arena", "id": "deposit-1400", "license": "CC BY 4.0"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "9.558503687193",
+      "side": "5*sqrt(2)+sqrt(6)",
+      "field": "Q(sqrt2,sqrt3)",
       "placements": [
-        {"x": "5.31869651736383", "y": "3.08930745076601", "turn": "-0.13374221127432", "quarter": 2},
-        {"x": "7.00152938448437", "y": "1.582481312789", "turn": "-0.13076029553066", "quarter": 1},
-        {"x": "4.87398618908693", "y": "5.2853951909177", "turn": "-0.1316524975874", "quarter": 3},
-        {"x": "3.25422752025027", "y": "1.57868525255981", "turn": "-0.13374248052276"}
-      ],
-      "credit": {"name": "Packing Arena"}
+        {"x": "5*sqrt(2)/2+sqrt(6)/2", "y": "3*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)+sqrt(6)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "119/25", "y": "253/50", "turn": "-41/100", "quarter": 2},
+        {"x": "4*sqrt(2)+sqrt(6)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)", "quarter": 3}
+      ]
     }
   }
 }

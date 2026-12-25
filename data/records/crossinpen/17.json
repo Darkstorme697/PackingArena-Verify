@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 17,
+    "piece": "cross",
+    "container": "pentagon"
+  },
+  "best": {
+    "value": "-10+5*sqrt(5)+33*sqrt(10-2*sqrt(5))/5-11*sqrt(10+2*sqrt(5))/5",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1166", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "-10+5*sqrt(5)+33*sqrt(10-2*sqrt(5))/5-11*sqrt(10+2*sqrt(5))/5",
+      "field": "Q(sin72)",
+      "placements": [
+        {"x": "-8217/2500", "y": "7/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "13733/5000", "y": "13/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "7367/10000", "y": "11/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "-sqrt(10-2*sqrt(5))/10-3*sqrt(10+2*sqrt(5))/10", "y": "19/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "-6377/5000", "y": "9/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "-22809/10000", "y": "13/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "-1349/5000", "y": "15/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "17431/10000", "y": "7/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "-673/2500", "y": "5/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "1089/625", "y": "17/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "-2-sqrt(10-2*sqrt(5))/10-3*sqrt(10+2*sqrt(5))/10", "y": "17/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "2373/625", "y": "9/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "47507/10000", "y": "3537/2000", "turn": "-9/10000"},
+        {"x": "-8577/2000", "y": "11/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "2-sqrt(10-2*sqrt(5))/10-3*sqrt(10+2*sqrt(5))/10", "y": "21/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "-22827/10000", "y": "3/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"},
+        {"x": "277/100", "y": "3/2-11*sqrt(5)/5-3*sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

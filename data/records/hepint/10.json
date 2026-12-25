@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 10,
+    "piece": "heptagon",
+    "container": "t-tetromino"
+  },
+  "best": {
+    "value": "1767/9182-4260*cos(pi/7)/4591-4944*cos(pi/7)*cos(pi/7)/4591-6910*sin(pi/7)/4591+19210*sin(pi/7)*cos(pi/7)/4591+55660*sin(pi/7)*cos(pi/7)*cos(pi/7)/4591",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-901", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "1767/9182-4260*cos(pi/7)/4591-4944*cos(pi/7)*cos(pi/7)/4591-6910*sin(pi/7)/4591+19210*sin(pi/7)*cos(pi/7)/4591+55660*sin(pi/7)*cos(pi/7)*cos(pi/7)/4591",
+      "field": "Q(sin(pi/7))",
+      "placements": [
+        {"x": "-14/25", "y": "-261/100", "turn": "1/10"},
+        {"x": "-4449/18364-1278*cos(pi/7)/4591+4026*cos(pi/7)*cos(pi/7)/4591-2073*sin(pi/7)/4591+5763*sin(pi/7)*cos(pi/7)/4591+16698*sin(pi/7)*cos(pi/7)*cos(pi/7)/4591", "y": "1767/18364-2130*cos(pi/7)/4591-2472*cos(pi/7)*cos(pi/7)/4591-15003*sin(pi/7)/32137+21325*sin(pi/7)*cos(pi/7)/32137+139718*sin(pi/7)*cos(pi/7)*cos(pi/7)/32137", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "47/50", "y": "-111/100", "turn": "21/100", "quarter": 3},
+        {"x": "5017/18364-3834*cos(pi/7)/4591-6286*cos(pi/7)*cos(pi/7)/4591-6219*sin(pi/7)/4591+17289*sin(pi/7)*cos(pi/7)/4591+50094*sin(pi/7)*cos(pi/7)*cos(pi/7)/4591", "y": "-1767/18364+2130*cos(pi/7)/4591+2472*cos(pi/7)*cos(pi/7)/4591+15003*sin(pi/7)/32137-21325*sin(pi/7)*cos(pi/7)/32137-139718*sin(pi/7)*cos(pi/7)*cos(pi/7)/32137", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "14483/18364-6390*cos(pi/7)/4591-16598*cos(pi/7)*cos(pi/7)/4591-10365*sin(pi/7)/4591+28815*sin(pi/7)*cos(pi/7)/4591+83490*sin(pi/7)*cos(pi/7)*cos(pi/7)/4591", "y": "1767/18364-2130*cos(pi/7)/4591-2472*cos(pi/7)*cos(pi/7)/4591-15003*sin(pi/7)/32137+21325*sin(pi/7)*cos(pi/7)/32137+139718*sin(pi/7)*cos(pi/7)*cos(pi/7)/32137", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "-14483/18364+6390*cos(pi/7)/4591+16598*cos(pi/7)*cos(pi/7)/4591+10365*sin(pi/7)/4591-28815*sin(pi/7)*cos(pi/7)/4591-83490*sin(pi/7)*cos(pi/7)*cos(pi/7)/4591", "y": "-1767/18364+2130*cos(pi/7)/4591+2472*cos(pi/7)*cos(pi/7)/4591+15003*sin(pi/7)/32137-21325*sin(pi/7)*cos(pi/7)/32137-139718*sin(pi/7)*cos(pi/7)*cos(pi/7)/32137", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "-5017/18364+3834*cos(pi/7)/4591+6286*cos(pi/7)*cos(pi/7)/4591+6219*sin(pi/7)/4591-17289*sin(pi/7)*cos(pi/7)/4591-50094*sin(pi/7)*cos(pi/7)*cos(pi/7)/4591", "y": "1767/18364-2130*cos(pi/7)/4591-2472*cos(pi/7)*cos(pi/7)/4591-15003*sin(pi/7)/32137+21325*sin(pi/7)*cos(pi/7)/32137+139718*sin(pi/7)*cos(pi/7)*cos(pi/7)/32137", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "4449/18364+1278*cos(pi/7)/4591-4026*cos(pi/7)*cos(pi/7)/4591+2073*sin(pi/7)/4591-5763*sin(pi/7)*cos(pi/7)/4591-16698*sin(pi/7)*cos(pi/7)*cos(pi/7)/4591", "y": "-1767/18364+2130*cos(pi/7)/4591+2472*cos(pi/7)*cos(pi/7)/4591+15003*sin(pi/7)/32137-21325*sin(pi/7)*cos(pi/7)/32137-139718*sin(pi/7)*cos(pi/7)*cos(pi/7)/32137", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "13915/18364-1278*cos(pi/7)/4591-14338*cos(pi/7)*cos(pi/7)/4591-2073*sin(pi/7)/4591+5763*sin(pi/7)*cos(pi/7)/4591+16698*sin(pi/7)*cos(pi/7)*cos(pi/7)/4591", "y": "1767/18364-2130*cos(pi/7)/4591-2472*cos(pi/7)*cos(pi/7)/4591-15003*sin(pi/7)/32137+21325*sin(pi/7)*cos(pi/7)/32137+139718*sin(pi/7)*cos(pi/7)*cos(pi/7)/32137", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "23/100", "y": "-227/50", "turn": "-1/100", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

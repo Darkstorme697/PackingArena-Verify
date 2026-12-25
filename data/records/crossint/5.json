@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 5,
+    "piece": "cross",
+    "container": "t-tetromino"
+  },
+  "best": {
+    "value": "3.254756579913",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-845", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "3.254756579913",
+      "placements": [
+        {"x": "0.07215139700487", "y": "-3.32706801661512", "turn": "0.018731179337"},
+        {"x": "-0.76508177986159", "y": "0.09793404759069", "turn": "-0.03267954550689", "quarter": 1},
+        {"x": "1.16536160152478", "y": "-1.03051105575363", "turn": "-0.03267954550689", "quarter": 3},
+        {"x": "3.32458472888722", "y": "-0.0711224484428", "turn": "-0.019331148703", "quarter": 3},
+        {"x": "-3.46792130749498", "y": "0.16322341265113", "turn": "-0.41421356237309", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

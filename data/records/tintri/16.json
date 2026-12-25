@@ -1,0 +1,45 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 16,
+    "piece": "t-tetromino",
+    "container": "triangle"
+  },
+  "best": {
+    "value": "7+23*sqrt(3)/6",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1079", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "7+23*sqrt(3)/6",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "11/4+10*sqrt(3)/3", "y": "1+11*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "3/2+7*sqrt(3)/3", "y": "1/2", "quarter": 2},
+        {"x": "107069*sqrt(3)/30000", "y": "97069/10000", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "71783/10000", "y": "13/3+18217*sqrt(3)/30000", "turn": "-2+sqrt(3)"},
+        {"x": "95111/10000", "y": "2529/2000", "turn": "563/2000", "quarter": 2},
+        {"x": "42143/5000", "y": "13/3-2381*sqrt(3)/5000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "53023/10000", "y": "13/3-3023*sqrt(3)/30000", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "65551/10000", "y": "13/3-35551*sqrt(3)/30000", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "63601*sqrt(3)/15000", "y": "38601/5000", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "103649*sqrt(3)/30000", "y": "73649/10000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "4919/1250", "y": "38149/10000", "turn": "-537/2000", "quarter": 3},
+        {"x": "14447/1250", "y": "2531/5000", "turn": "-1/10000", "quarter": 2},
+        {"x": "11819*sqrt(3)/5000", "y": "30457/5000", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "27111/2500", "y": "361/100", "turn": "7/25", "quarter": 3},
+        {"x": "4097*sqrt(3)/1875", "y": "972/625", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "4373*sqrt(3)/5000", "y": "8119/5000", "turn": "-2+sqrt(3)", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

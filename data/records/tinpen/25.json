@@ -1,0 +1,54 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 25,
+    "piece": "t-tetromino",
+    "container": "pentagon"
+  },
+  "best": {
+    "value": "-8+4*sqrt(5)+69*sqrt(10-2*sqrt(5))/10-23*sqrt(10+2*sqrt(5))/10",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1923", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "-8+4*sqrt(5)+69*sqrt(10-2*sqrt(5))/10-23*sqrt(10+2*sqrt(5))/10",
+      "field": "Q(sin72)",
+      "placements": [
+        {"x": "-4927/1000", "y": "429/250", "quarter": 2},
+        {"x": "-4657/1000", "y": "713/1000"},
+        {"x": "-4007/1000", "y": "9/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5"},
+        {"x": "-839/250", "y": "5/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5"},
+        {"x": "-2649/1000", "y": "11/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "-1459/500", "y": "11/4", "quarter": 3},
+        {"x": "-587/250", "y": "1/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "-2003/1000", "y": "7/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "-1913/1000", "y": "17/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 1},
+        {"x": "-3/2+sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "y": "21/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 3},
+        {"x": "12/125", "y": "15/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "-637/1000", "y": "13/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5"},
+        {"x": "-167/500", "y": "3/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5"},
+        {"x": "0", "y": "5/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "373/1000", "y": "9/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "-1/2+sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "y": "594/125", "quarter": 1},
+        {"x": "839/500", "y": "1/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "401/200", "y": "7/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5"},
+        {"x": "2107/1000", "y": "17/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5"},
+        {"x": "3/2+sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "y": "19/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "1191/500", "y": "11/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "4007/1000", "y": "9/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5"},
+        {"x": "3693/1000", "y": "3/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 3},
+        {"x": "4397/1000", "y": "13/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5"},
+        {"x": "103/25", "y": "15/2-23*sqrt(5)/10-3*sqrt(10-2*sqrt(5))/5+sqrt(10+2*sqrt(5))/5", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

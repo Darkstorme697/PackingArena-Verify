@@ -1,0 +1,53 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 25,
+    "piece": "t-tetromino",
+    "container": "l-tromino"
+  },
+  "best": {
+    "value": "6",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1918", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "6",
+      "placements": [
+        {"x": "1/2", "y": "17/2", "quarter": 1},
+        {"x": "3/2", "y": "21/2", "quarter": 2},
+        {"x": "1/2", "y": "9/2", "quarter": 1},
+        {"x": "3/2", "y": "13/2", "quarter": 3},
+        {"x": "3/2", "y": "5/2", "quarter": 2},
+        {"x": "757/100", "y": "9/2", "quarter": 2},
+        {"x": "7/2", "y": "23/2"},
+        {"x": "5/2", "y": "19/2"},
+        {"x": "231/100", "y": "3/2"},
+        {"x": "5/2", "y": "11/2", "quarter": 1},
+        {"x": "9/2", "y": "17/2", "quarter": 2},
+        {"x": "7/2", "y": "15/2"},
+        {"x": "7/2", "y": "7/2", "quarter": 3},
+        {"x": "11/2", "y": "21/2", "quarter": 3},
+        {"x": "443/100", "y": "1/2", "quarter": 2},
+        {"x": "9/2", "y": "9/2", "quarter": 1},
+        {"x": "11/2", "y": "5/2", "quarter": 2},
+        {"x": "11/2", "y": "13/2", "quarter": 3},
+        {"x": "129/20", "y": "3/2"},
+        {"x": "15/2", "y": "7/2"},
+        {"x": "212/25", "y": "1/2", "quarter": 2},
+        {"x": "19/2", "y": "5/2", "quarter": 2},
+        {"x": "1041/100", "y": "11/2"},
+        {"x": "1049/100", "y": "3/2"},
+        {"x": "23/2", "y": "7/2", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

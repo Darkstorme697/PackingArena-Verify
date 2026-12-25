@@ -1,0 +1,44 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 15,
+    "piece": "t-tetromino",
+    "container": "pentagon"
+  },
+  "best": {
+    "value": "31*sqrt(2)/4+17*sqrt(10)/4-43*sqrt(2)*sqrt(10-2*sqrt(5))/10-13*sqrt(2)*sqrt(10+2*sqrt(5))/20",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1071", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "31*sqrt(2)/4+17*sqrt(10)/4-43*sqrt(2)*sqrt(10-2*sqrt(5))/10-13*sqrt(2)*sqrt(10+2*sqrt(5))/20",
+      "field": "Q(sqrt2,sin72)",
+      "placements": [
+        {"x": "5*sqrt(2)/4-9*sqrt(10)/4+3*sqrt(2)*sqrt(10-2*sqrt(5))/5+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-9*sqrt(2)/8-31*sqrt(10)/40+4*sqrt(2)*sqrt(10-2*sqrt(5))/5+13*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "-7*sqrt(2)-11*sqrt(10)/4+3*sqrt(2)*sqrt(10-2*sqrt(5))/5+97*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "7*sqrt(2)/8-91*sqrt(10)/40+37*sqrt(2)*sqrt(10-2*sqrt(5))/40+31*sqrt(2)*sqrt(10+2*sqrt(5))/40", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 3},
+        {"x": "-357/125", "y": "357/125+357*sqrt(5)/125-357*sqrt(10-2*sqrt(5))/250-357*sqrt(10+2*sqrt(5))/250-39*sqrt(2)/2-22*sqrt(10)/5+33*sqrt(2)*sqrt(10-2*sqrt(5))/20+129*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "9*sqrt(2)/8-19*sqrt(10)/8+39*sqrt(2)*sqrt(10-2*sqrt(5))/40+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-3*sqrt(2)/2-23*sqrt(10)/20+27*sqrt(2)*sqrt(10-2*sqrt(5))/40+13*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "-13*sqrt(2)/4-2*sqrt(10)+47*sqrt(2)*sqrt(10-2*sqrt(5))/20+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "27*sqrt(2)/8+109*sqrt(10)/40-53*sqrt(2)*sqrt(10-2*sqrt(5))/40-89*sqrt(2)*sqrt(10+2*sqrt(5))/40", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 3},
+        {"x": "-sqrt(2)/4-sqrt(10)/4+9*sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "-73*sqrt(2)/8-41*sqrt(10)/40+13*sqrt(2)*sqrt(10-2*sqrt(5))/10+29*sqrt(2)*sqrt(10+2*sqrt(5))/10", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "13*sqrt(2)/8-15*sqrt(10)/8+29*sqrt(2)*sqrt(10-2*sqrt(5))/40+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-5*sqrt(2)/4-9*sqrt(10)/10+47*sqrt(2)*sqrt(10-2*sqrt(5))/40+13*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2"},
+        {"x": "3*sqrt(2)/2-2*sqrt(10)+11*sqrt(2)*sqrt(10-2*sqrt(5))/10+7*sqrt(2)*sqrt(10+2*sqrt(5))/40", "y": "-13*sqrt(2)/8-51*sqrt(10)/40+21*sqrt(2)*sqrt(10-2*sqrt(5))/20+13*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 3},
+        {"x": "-1039/1000", "y": "-129/50", "turn": "-3/50", "quarter": 1},
+        {"x": "1147/1000", "y": "-1629/1000", "turn": "-41/500", "quarter": 2},
+        {"x": "213/250", "y": "-3861/1000", "turn": "-59/1000", "quarter": 2},
+        {"x": "329/125", "y": "111/500", "turn": "-81/1000"},
+        {"x": "2451/1000+2451*sqrt(5)/1000-2451*sqrt(10-2*sqrt(5))/2000-2451*sqrt(10+2*sqrt(5))/2000+39*sqrt(2)/2+22*sqrt(10)/5-33*sqrt(2)*sqrt(10-2*sqrt(5))/20-129*sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "2451/1000", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 1},
+        {"x": "29*sqrt(2)/4+11*sqrt(10)/4-11*sqrt(2)*sqrt(10-2*sqrt(5))/40-27*sqrt(2)*sqrt(10+2*sqrt(5))/10", "y": "17*sqrt(2)/8-91*sqrt(10)/40+11*sqrt(2)*sqrt(10-2*sqrt(5))/20+13*sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)+sqrt(10-2*sqrt(5))/2+sqrt(10+2*sqrt(5))/2-3*sqrt(2)/2-sqrt(10)/2-sqrt(2)*sqrt(10+2*sqrt(5))/2", "quarter": 2},
+        {"x": "1513/500", "y": "-1481/500", "turn": "-71/1000", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 23,
+    "piece": "t-tetromino",
+    "container": "hexagon"
+  },
+  "best": {
+    "value": "8/3+20*sqrt(3)/9",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1825", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "8/3+20*sqrt(3)/9",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "-463/100", "y": "-13/6+4*sqrt(3)/3", "quarter": 3},
+        {"x": "-1801/500", "y": "-25/6+4*sqrt(3)/3", "quarter": 3},
+        {"x": "-3487/1000", "y": "-1/6+4*sqrt(3)/3", "quarter": 3},
+        {"x": "-2477/1000", "y": "-13/6+4*sqrt(3)/3", "quarter": 2},
+        {"x": "-287/200", "y": "-1/6+4*sqrt(3)/3"},
+        {"x": "-1167/500", "y": "11/6+4*sqrt(3)/3", "quarter": 3},
+        {"x": "-1289/500", "y": "-25/6+4*sqrt(3)/3", "quarter": 1},
+        {"x": "-5/2", "y": "-37/6+4*sqrt(3)/3"},
+        {"x": "-1/2", "y": "-197/40", "quarter": 2},
+        {"x": "-263/500", "y": "-31/6+4*sqrt(3)/3", "quarter": 2},
+        {"x": "-463/1000", "y": "-19/6+4*sqrt(3)/3", "quarter": 2},
+        {"x": "291/500", "y": "-7/6+4*sqrt(3)/3"},
+        {"x": "-1331/1000", "y": "11/6+4*sqrt(3)/3", "quarter": 1},
+        {"x": "677/1000", "y": "17/6+4*sqrt(3)/3"},
+        {"x": "27/40", "y": "5/6+4*sqrt(3)/3"},
+        {"x": "389/250", "y": "-25/6+4*sqrt(3)/3", "quarter": 2},
+        {"x": "3/2", "y": "-3893/1000", "quarter": 3},
+        {"x": "1301/500", "y": "-13/6+4*sqrt(3)/3", "quarter": 3},
+        {"x": "461/125", "y": "-1/6+4*sqrt(3)/3", "quarter": 3},
+        {"x": "537/200", "y": "11/6+4*sqrt(3)/3", "quarter": 3},
+        {"x": "5/2", "y": "-37/6+4*sqrt(3)/3", "quarter": 1},
+        {"x": "359/100", "y": "-46/25", "turn": "-19/1000", "quarter": 1},
+        {"x": "467/100", "y": "123/1000", "turn": "-19/1000", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

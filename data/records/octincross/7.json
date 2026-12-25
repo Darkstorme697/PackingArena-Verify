@@ -1,0 +1,36 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 7,
+    "piece": "octagon",
+    "container": "cross"
+  },
+  "best": {
+    "value": "11/7+9*sqrt(2)/7",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-931", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "11/7+9*sqrt(2)/7",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "2/7+sqrt(2)/7", "y": "-6/7-3*sqrt(2)/7", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "-13/7-10*sqrt(2)/7", "y": "-21/50", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "-6/7-3*sqrt(2)/7", "y": "0", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "2/7+sqrt(2)/7", "y": "6/7+3*sqrt(2)/7", "turn": "1-sqrt(2)"},
+        {"x": "77/20", "y": "-43/100", "quarter": 1},
+        {"x": "-9/20", "y": "13/7+10*sqrt(2)/7", "turn": "1-sqrt(2)"},
+        {"x": "9/20", "y": "-13/7-10*sqrt(2)/7", "turn": "1-sqrt(2)", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

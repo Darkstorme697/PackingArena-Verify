@@ -17,8 +17,7 @@
       ],
       "from": {"piece": "circle", "container": "circle", "n": 15},
       "through": [
-        {"piece": "circle", "container": "square", "n": 1},
-        {"piece": "square", "container": "cross", "n": 5}
+        {"piece": "circle", "container": "cross", "n": 5}
       ],
       "value": "2.260678482353"
     }

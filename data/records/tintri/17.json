@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 17,
+    "piece": "t-tetromino",
+    "container": "triangle"
+  },
+  "best": {
+    "value": "6+14*sqrt(3)/3",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1080", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "6+14*sqrt(3)/3",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "6+6431*sqrt(3)/3000", "y": "6569/1000", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "6+2167*sqrt(3)/1500", "y": "2333/500", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "6+107*sqrt(3)/375", "y": "1018/125", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "6+241*sqrt(3)/250", "y": "2527/250", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "6+527*sqrt(3)/500", "y": "3919/500", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "6+3379*sqrt(3)/3000", "y": "1621/1000", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "6-1103*sqrt(3)/3000", "y": "6103/1000", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "6-421*sqrt(3)/1500", "y": "1921/500", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "15/4+sqrt(3)/4", "y": "1/4+9*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "6+73*sqrt(3)/200", "y": "1181/200", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "6+381*sqrt(3)/250", "y": "607/250", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "6+521*sqrt(3)/200", "y": "237/200", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "919/500", "y": "178/125", "turn": "207/500"},
+        {"x": "4303/1000", "y": "1101*sqrt(3)/1000", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "6+1673*sqrt(3)/750", "y": "1077/250", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "6+663*sqrt(3)/200", "y": "611/200", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "21/4+sqrt(3)/4", "y": "1/4+3*sqrt(3)/4", "turn": "2-sqrt(3)"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

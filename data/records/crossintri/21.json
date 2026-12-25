@@ -1,0 +1,50 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 21,
+    "piece": "cross",
+    "container": "triangle"
+  },
+  "best": {
+    "value": "10+5*sqrt(3)",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1746", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "10+5*sqrt(3)",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "125527*sqrt(3)/30000", "y": "15527/10000", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "3/4+61*sqrt(3)/12", "y": "1/4+3*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "11/4+49*sqrt(3)/12", "y": "5/4+11*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "7/4+55*sqrt(3)/12", "y": "3/4+7*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "7997*sqrt(3)/1875", "y": "2372/625", "turn": "-2+sqrt(3)"},
+        {"x": "15/4+43*sqrt(3)/12", "y": "7/4+15*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "42917*sqrt(3)/15000", "y": "7917/5000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "35029*sqrt(3)/6000", "y": "21029/2000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "44303*sqrt(3)/10000", "y": "82909/10000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "44371*sqrt(3)/15000", "y": "19371/5000", "turn": "-2+sqrt(3)"},
+        {"x": "43491*sqrt(3)/10000", "y": "60473/10000", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "9161*sqrt(3)/6000", "y": "3161/2000", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "29249/2000", "y": "20773/5000", "turn": "-1291/10000", "quarter": 2},
+        {"x": "159221/10000", "y": "16321/10000", "turn": "-1461/10000", "quarter": 2},
+        {"x": "17/4+55*sqrt(3)/12", "y": "3/4+17*sqrt(3)/4", "turn": "-2+sqrt(3)"},
+        {"x": "130521/10000", "y": "898/625", "turn": "-99/250", "quarter": 3},
+        {"x": "11781/1250", "y": "32903/2500", "turn": "-83/625", "quarter": 1},
+        {"x": "120597/10000", "y": "16/3+9403*sqrt(3)/30000", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "59643/5000", "y": "16/3-4881*sqrt(3)/5000", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "67667*sqrt(3)/15000", "y": "52667/5000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "18341*sqrt(3)/6000", "y": "12341/2000", "turn": "-2+sqrt(3)"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

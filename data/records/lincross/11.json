@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 11,
+    "piece": "l-tromino",
+    "container": "cross"
+  },
+  "best": {
+    "value": "3",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-998", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "3",
+      "placements": [
+        {"x": "-7/2", "y": "1/2", "quarter": 3},
+        {"x": "-249543/500000", "y": "-374997/250000", "turn": "1/1000000"},
+        {"x": "1/2", "y": "874999/250000", "quarter": 2},
+        {"x": "63193/250000", "y": "-3499991/1000000", "turn": "1/1000000"},
+        {"x": "500859/1000000", "y": "-474263/1000000", "turn": "13033/1000000"},
+        {"x": "-5/2", "y": "-1/2"},
+        {"x": "7/2", "y": "1/2", "quarter": 3},
+        {"x": "-3/2", "y": "1499987/1000000", "quarter": 1},
+        {"x": "7/2", "y": "-1/2", "quarter": 1},
+        {"x": "-1/2", "y": "2499991/1000000", "quarter": 2},
+        {"x": "3/2", "y": "570829/1000000"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 22,
+    "piece": "heptagon",
+    "container": "domino"
+  },
+  "best": {
+    "value": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-8395*sin(pi/7)/2351+9980*sin(pi/7)*cos(pi/7)/2351+86630*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1798", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-8395*sin(pi/7)/2351+9980*sin(pi/7)*cos(pi/7)/2351+86630*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351",
+      "field": "Q(sin(pi/7))",
+      "placements": [
+        {"x": "-609/9404+209*cos(pi/7)/2351-803*cos(pi/7)*cos(pi/7)/2351-1679*sin(pi/7)/2351+1996*sin(pi/7)*cos(pi/7)/2351+17326*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-8395*sin(pi/7)/2351+9980*sin(pi/7)*cos(pi/7)/2351+86630*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "2773/4702+4671*cos(pi/7)/2351-20050*cos(pi/7)*cos(pi/7)/2351-33353*sin(pi/7)/16457+17658*sin(pi/7)*cos(pi/7)/16457+445664*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "32135/9404+1881*cos(pi/7)/2351-44843*cos(pi/7)*cos(pi/7)/2351-15111*sin(pi/7)/2351+17964*sin(pi/7)*cos(pi/7)/2351+155934*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "2773/4702+4671*cos(pi/7)/2351-20050*cos(pi/7)*cos(pi/7)/2351-33353*sin(pi/7)/16457+17658*sin(pi/7)*cos(pi/7)/16457+445664*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "9057/2351+2090*cos(pi/7)/2351-50348*cos(pi/7)*cos(pi/7)/2351-16790*sin(pi/7)/2351+19960*sin(pi/7)*cos(pi/7)/2351+173260*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-54063*sin(pi/7)/16457+46350*sin(pi/7)*cos(pi/7)/16457+578198*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "14021/4702+1672*cos(pi/7)/2351-39338*cos(pi/7)*cos(pi/7)/2351-13432*sin(pi/7)/2351+15968*sin(pi/7)*cos(pi/7)/2351+138608*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-54063*sin(pi/7)/16457+46350*sin(pi/7)*cos(pi/7)/16457+578198*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "871/2351+418*cos(pi/7)/2351-6308*cos(pi/7)*cos(pi/7)/2351-3358*sin(pi/7)/2351+3992*sin(pi/7)*cos(pi/7)/2351+34652*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "10217/9404-3626*cos(pi/7)/2351-2773*cos(pi/7)*cos(pi/7)/2351-25412*sin(pi/7)/16457+52202*sin(pi/7)*cos(pi/7)/16457+160746*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "7577/9404+627*cos(pi/7)/2351-11813*cos(pi/7)*cos(pi/7)/2351-5037*sin(pi/7)/2351+5988*sin(pi/7)*cos(pi/7)/2351+51978*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "2773/4702+4671*cos(pi/7)/2351-20050*cos(pi/7)*cos(pi/7)/2351-33353*sin(pi/7)/16457+17658*sin(pi/7)*cos(pi/7)/16457+445664*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "23949/9404+1463*cos(pi/7)/2351-33833*cos(pi/7)*cos(pi/7)/2351-11753*sin(pi/7)/2351+13972*sin(pi/7)*cos(pi/7)/2351+121282*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "2773/4702+4671*cos(pi/7)/2351-20050*cos(pi/7)*cos(pi/7)/2351-33353*sin(pi/7)/16457+17658*sin(pi/7)*cos(pi/7)/16457+445664*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "quarter": 1},
+        {"x": "14021/4702+1672*cos(pi/7)/2351-39338*cos(pi/7)*cos(pi/7)/2351-13432*sin(pi/7)/2351+15968*sin(pi/7)*cos(pi/7)/2351+138608*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "10217/9404-3626*cos(pi/7)/2351-2773*cos(pi/7)*cos(pi/7)/2351-25412*sin(pi/7)/16457+52202*sin(pi/7)*cos(pi/7)/16457+160746*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "5835/4702+836*cos(pi/7)/2351-17318*cos(pi/7)*cos(pi/7)/2351-6716*sin(pi/7)/2351+7984*sin(pi/7)*cos(pi/7)/2351+69304*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-54063*sin(pi/7)/16457+46350*sin(pi/7)*cos(pi/7)/16457+578198*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "4964/2351+1254*cos(pi/7)/2351-28328*cos(pi/7)*cos(pi/7)/2351-10074*sin(pi/7)/2351+11976*sin(pi/7)*cos(pi/7)/2351+103956*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "10217/9404-3626*cos(pi/7)/2351-2773*cos(pi/7)*cos(pi/7)/2351-25412*sin(pi/7)/16457+52202*sin(pi/7)*cos(pi/7)/16457+160746*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "4964/2351+1254*cos(pi/7)/2351-28328*cos(pi/7)*cos(pi/7)/2351-10074*sin(pi/7)/2351+11976*sin(pi/7)*cos(pi/7)/2351+103956*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-54063*sin(pi/7)/16457+46350*sin(pi/7)*cos(pi/7)/16457+578198*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "-1/2+2*cos(pi/7)*cos(pi/7)", "y": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-54063*sin(pi/7)/16457+46350*sin(pi/7)*cos(pi/7)/16457+578198*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-8395*sin(pi/7)/2351+9980*sin(pi/7)*cos(pi/7)/2351+86630*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "5835/4702+836*cos(pi/7)/2351-17318*cos(pi/7)*cos(pi/7)/2351-6716*sin(pi/7)/2351+7984*sin(pi/7)*cos(pi/7)/2351+69304*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "10217/9404-3626*cos(pi/7)/2351-2773*cos(pi/7)*cos(pi/7)/2351-25412*sin(pi/7)/16457+52202*sin(pi/7)*cos(pi/7)/16457+160746*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "2-8*cos(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "-609/9404+209*cos(pi/7)/2351-803*cos(pi/7)*cos(pi/7)/2351-1679*sin(pi/7)/2351+1996*sin(pi/7)*cos(pi/7)/2351+17326*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "2773/4702+4671*cos(pi/7)/2351-20050*cos(pi/7)*cos(pi/7)/2351-33353*sin(pi/7)/16457+17658*sin(pi/7)*cos(pi/7)/16457+445664*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "7577/9404+627*cos(pi/7)/2351-11813*cos(pi/7)*cos(pi/7)/2351-5037*sin(pi/7)/2351+5988*sin(pi/7)*cos(pi/7)/2351+51978*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "871/2351+418*cos(pi/7)/2351-6308*cos(pi/7)*cos(pi/7)/2351-3358*sin(pi/7)/2351+3992*sin(pi/7)*cos(pi/7)/2351+34652*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "15763/9404+1045*cos(pi/7)/2351-22823*cos(pi/7)*cos(pi/7)/2351-54063*sin(pi/7)/16457+46350*sin(pi/7)*cos(pi/7)/16457+578198*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "9057/2351+2090*cos(pi/7)/2351-50348*cos(pi/7)*cos(pi/7)/2351-16790*sin(pi/7)/2351+19960*sin(pi/7)*cos(pi/7)/2351+173260*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "10217/9404-3626*cos(pi/7)/2351-2773*cos(pi/7)*cos(pi/7)/2351-25412*sin(pi/7)/16457+52202*sin(pi/7)*cos(pi/7)/16457+160746*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "quarter": 3},
+        {"x": "-1/2+2*cos(pi/7)*cos(pi/7)", "y": "10217/9404-3626*cos(pi/7)/2351-2773*cos(pi/7)*cos(pi/7)/2351-25412*sin(pi/7)/16457+52202*sin(pi/7)*cos(pi/7)/16457+160746*sin(pi/7)*cos(pi/7)*cos(pi/7)/16457", "quarter": 3},
+        {"x": "32135/9404+1881*cos(pi/7)/2351-44843*cos(pi/7)*cos(pi/7)/2351-15111*sin(pi/7)/2351+17964*sin(pi/7)*cos(pi/7)/2351+155934*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "23949/9404+1463*cos(pi/7)/2351-33833*cos(pi/7)*cos(pi/7)/2351-11753*sin(pi/7)/2351+13972*sin(pi/7)*cos(pi/7)/2351+121282*sin(pi/7)*cos(pi/7)*cos(pi/7)/2351", "y": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

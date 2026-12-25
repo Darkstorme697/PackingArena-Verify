@@ -1,0 +1,51 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 22,
+    "piece": "t-tetromino",
+    "container": "triangle"
+  },
+  "best": {
+    "value": "3+22*sqrt(3)/3",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1782", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "3+22*sqrt(3)/3",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "87*sqrt(3)/100", "y": "161/100", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "323*sqrt(3)/150", "y": "273/50", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "3+1253*sqrt(3)/300", "y": "647/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "3+537*sqrt(3)/100", "y": "289/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "3/4+29*sqrt(3)/12", "y": "9/4+3*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "3+203*sqrt(3)/50", "y": "141/50", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "3+72*sqrt(3)/25", "y": "159/25", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "3+79*sqrt(3)/30", "y": "51/10", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "3+817*sqrt(3)/300", "y": "283/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "727/100", "y": "947/100", "turn": "27/100", "quarter": 2},
+        {"x": "3+263*sqrt(3)/50", "y": "261/50", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "3+119*sqrt(3)/30", "y": "51/10", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "277/50", "y": "129/20", "turn": "27/100", "quarter": 1},
+        {"x": "3+286*sqrt(3)/75", "y": "39/25", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "1/4+23*sqrt(3)/12", "y": "11/4+sqrt(3)/4", "turn": "-2+sqrt(3)"},
+        {"x": "3+409*sqrt(3)/100", "y": "873/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "3+1943*sqrt(3)/300", "y": "157/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "3+419*sqrt(3)/150", "y": "431/50", "turn": "2-sqrt(3)"},
+        {"x": "9/4+35*sqrt(3)/12", "y": "1/4+3*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "3/2+5*sqrt(3)/3", "y": "1/2", "quarter": 2},
+        {"x": "3+386*sqrt(3)/75", "y": "39/25", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "169/20", "y": "23/2", "turn": "27/100", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
