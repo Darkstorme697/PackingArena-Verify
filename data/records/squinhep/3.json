@@ -22,20 +22,22 @@
     }
   },
   "best": {
-    "value": "1.132806425931",
-    "trivial": true,
-    "certificate": {
-      "field": "Q(sin(pi/7))",
-      "side": "1.132806425931",
-      "placements": [
-        {"x": "0", "y": "-0.676148390805"},
-        {"x": "-1/2", "y": "0.323851609195"},
-        {"x": "1/2", "y": "0.323851609195"}
-      ],
-      "credit": {"name": "Packing Arena"}
+    "value": "1.132383696813",
+    "found": {
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-25"
     },
     "sources": [
-      {"name": "Packing Arena"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-1469", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "1.132383696813",
+      "field": "Q(sin(pi/7))",
+      "placements": [
+        {"x": "-0.60059102734177", "y": "-0.06921464607594", "turn": "-0.23799173957698", "quarter": 1},
+        {"x": "0.35281615383825", "y": "0.58007364555078", "turn": "-0.22824347439015", "quarter": 3},
+        {"x": "0.30804752710487", "y": "-0.50828318427034", "turn": "-0.22824347439015", "quarter": 3}
+      ]
+    }
   }
 }

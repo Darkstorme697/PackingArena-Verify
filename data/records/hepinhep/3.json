@@ -1,9 +1,28 @@
 {
   "format": "packing-arena-record-1",
   "case": {
+    "n": 3,
     "piece": "heptagon",
-    "container": "heptagon",
-    "n": 3
+    "container": "heptagon"
+  },
+  "best": {
+    "value": "13+6*cos(pi/7)-20*cos(pi/7)*cos(pi/7)",
+    "found": {
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1491", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "13+6*cos(pi/7)-20*cos(pi/7)*cos(pi/7)",
+      "field": "Q(sin(pi/7))",
+      "placements": [
+        {"x": "-1-cos(pi/7)+2*cos(pi/7)*cos(pi/7)", "y": "sin(pi/7)+2*sin(pi/7)*cos(pi/7)", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "-3/2-cos(pi/7)+2*cos(pi/7)*cos(pi/7)", "y": "sin(pi/7)-4*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)"},
+        {"x": "-5-2*cos(pi/7)+10*cos(pi/7)*cos(pi/7)", "y": "4*sin(pi/7)+2*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
@@ -17,10 +36,9 @@
       "from": {"piece": "circle", "container": "octagon", "n": 3},
       "through": [
         {"piece": "circle", "container": "heptagon", "n": 1},
-        {"piece": "circle", "container": "octagon", "n": 1},
-        {"piece": "heptagon", "container": "circle", "n": 1}
+        {"piece": "heptagon", "container": "octagon", "n": 1}
       ],
-      "value": "1.911820745466"
+      "value": "1.964076634041"
     }
   }
 }

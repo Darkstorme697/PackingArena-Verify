@@ -1,9 +1,26 @@
 {
   "format": "packing-arena-record-1",
   "case": {
+    "n": 1,
     "piece": "heptagon",
-    "container": "octagon",
-    "n": 1
+    "container": "octagon"
+  },
+  "best": {
+    "value": "0.929265216681",
+    "found": {
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1467", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "0.929265216681",
+      "field": "Q(sqrt2,sin(pi/7))",
+      "placements": [
+        {"x": "-0.01437810081561", "y": "-0.0347118059902", "turn": "-0.19891236737966", "quarter": 3}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
@@ -19,7 +36,7 @@
         {"piece": "octagon", "container": "circle", "n": 1},
         {"piece": "square", "container": "heptagon", "n": 3}
       ],
-      "value": "0.870539405882"
+      "value": "0.870864386148"
     }
   }
 }

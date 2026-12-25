@@ -16,10 +16,9 @@
       ],
       "from": {"piece": "pentagon", "container": "pentagon", "n": 2},
       "through": [
-        {"piece": "pentagon", "container": "circle", "n": 1},
-        {"piece": "circle", "container": "heptagon", "n": 1}
+        {"piece": "pentagon", "container": "heptagon", "n": 1}
       ],
-      "value": "2.441097305949"
+      "value": "2.471860784837"
     }
   },
   "best": {

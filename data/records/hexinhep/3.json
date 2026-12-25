@@ -1,9 +1,28 @@
 {
   "format": "packing-arena-record-1",
   "case": {
+    "n": 3,
     "piece": "hexagon",
-    "container": "heptagon",
-    "n": 3
+    "container": "heptagon"
+  },
+  "best": {
+    "value": "54*sin(pi/7)/7+24*sin(pi/7)*cos(pi/7)/7-72*sin(pi/7)*cos(pi/7)*cos(pi/7)/7-sqrt(3)-2*sqrt(3)*cos(pi/7)+4*sqrt(3)*cos(pi/7)*cos(pi/7)",
+    "found": {
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1470", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "54*sin(pi/7)/7+24*sin(pi/7)*cos(pi/7)/7-72*sin(pi/7)*cos(pi/7)*cos(pi/7)/7-sqrt(3)-2*sqrt(3)*cos(pi/7)+4*sqrt(3)*cos(pi/7)*cos(pi/7)",
+      "field": "Q(sqrt3,sin(pi/7))",
+      "placements": [
+        {"x": "0", "y": "20/7+12*cos(pi/7)/7-36*cos(pi/7)*cos(pi/7)/7-4*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+24*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
+        {"x": "sqrt(3)/2", "y": "19/14+12*cos(pi/7)/7-36*cos(pi/7)*cos(pi/7)/7-4*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+24*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "-sqrt(3)/2", "y": "19/14+12*cos(pi/7)/7-36*cos(pi/7)*cos(pi/7)/7-4*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+24*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-sqrt(3)", "quarter": 2}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
@@ -17,10 +36,9 @@
       "from": {"piece": "circle", "container": "octagon", "n": 3},
       "through": [
         {"piece": "circle", "container": "hexagon", "n": 1},
-        {"piece": "circle", "container": "octagon", "n": 1},
-        {"piece": "heptagon", "container": "circle", "n": 1}
+        {"piece": "heptagon", "container": "octagon", "n": 1}
       ],
-      "value": "1.594672066263"
+      "value": "1.638259314704"
     }
   }
 }

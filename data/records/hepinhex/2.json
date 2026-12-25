@@ -9,17 +9,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Kunda Shi",
-      "date": "2026-12",
+      "name": "Ethan Brewer",
+      "date": "2026-10",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinl/", "accessed": "2026-12-22"}
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninpen/", "accessed": "2026-12-22"}
       ],
-      "from": {"piece": "circle", "container": "l-tromino", "n": 6},
+      "from": {"piece": "pentagon", "container": "pentagon", "n": 2},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 1},
-        {"piece": "hexagon", "container": "l-tromino", "n": 3}
+        {"piece": "hexagon", "container": "pentagon", "n": 1},
+        {"piece": "pentagon", "container": "heptagon", "n": 1}
       ],
-      "value": "1.765581172413"
+      "value": "1.771453093165"
     }
   },
   "best": {

@@ -1,9 +1,31 @@
 {
   "format": "packing-arena-record-1",
   "case": {
+    "n": 6,
     "piece": "heptagon",
-    "container": "heptagon",
-    "n": 6
+    "container": "heptagon"
+  },
+  "best": {
+    "value": "-74/29+36*cos(pi/7)/29+156*cos(pi/7)*cos(pi/7)/29",
+    "found": {
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-25"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1520", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "-74/29+36*cos(pi/7)/29+156*cos(pi/7)*cos(pi/7)/29",
+      "field": "Q(sin(pi/7))",
+      "placements": [
+        {"x": "62/29-9*cos(pi/7)/29-126*cos(pi/7)*cos(pi/7)/29", "y": "223*sin(pi/7)/203-422*sin(pi/7)*cos(pi/7)/203-456*sin(pi/7)*cos(pi/7)*cos(pi/7)/203", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "49/58-37*cos(pi/7)/29-54*cos(pi/7)*cos(pi/7)/29", "y": "223*sin(pi/7)/203-16*sin(pi/7)*cos(pi/7)/203+356*sin(pi/7)*cos(pi/7)*cos(pi/7)/203", "quarter": 1},
+        {"x": "137/58+38*cos(pi/7)/29-106*cos(pi/7)*cos(pi/7)/29", "y": "160*sin(pi/7)/203-128*sin(pi/7)*cos(pi/7)/203-1212*sin(pi/7)*cos(pi/7)*cos(pi/7)/203", "turn": "-8*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7-8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 3},
+        {"x": "59/29+34*cos(pi/7)/29-104*cos(pi/7)*cos(pi/7)/29", "y": "-18*sin(pi/7)/203-148*sin(pi/7)*cos(pi/7)/203+248*sin(pi/7)*cos(pi/7)*cos(pi/7)/203", "turn": "-2+4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
+        {"x": "-6/29-30*cos(pi/7)/29+44*cos(pi/7)*cos(pi/7)/29", "y": "-134*sin(pi/7)/203+432*sin(pi/7)*cos(pi/7)/203+944*sin(pi/7)*cos(pi/7)*cos(pi/7)/203", "quarter": 1},
+        {"x": "23/29+57*cos(pi/7)/29-14*cos(pi/7)*cos(pi/7)/29", "y": "-113*sin(pi/7)/203-478*sin(pi/7)*cos(pi/7)/203+384*sin(pi/7)*cos(pi/7)*cos(pi/7)/203", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
