@@ -9,7 +9,8 @@
     "value": "27+36*cos(pi/7)-72*cos(pi/7)*cos(pi/7)+304*sin(pi/7)/7-456*sin(pi/7)*cos(pi/7)/7+304*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
     "found": {
       "name": "Chris Swenson",
-      "date": "2026-12-25"
+      "date": "2026-12-25",
+      "ai": true
     },
     "sources": [
       {"name": "Packing Arena", "id": "deposit-381", "license": "CC BY 4.0"}

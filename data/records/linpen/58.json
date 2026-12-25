@@ -9,7 +9,8 @@
     "value": "-8+4*sqrt(5)+9*sqrt(10-2*sqrt(5))-3*sqrt(10+2*sqrt(5))",
     "found": {
       "name": "Chris Swenson",
-      "date": "2026-12-25"
+      "date": "2026-12-25",
+      "ai": true
     },
     "sources": [
       {"name": "Packing Arena", "id": "deposit-104", "license": "CC BY 4.0"}
