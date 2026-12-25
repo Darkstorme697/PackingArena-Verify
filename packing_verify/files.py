@@ -10,10 +10,10 @@ import multiprocessing
 import os
 from pathlib import Path
 
-from . import certificates
+from . import certificates, rows
 from .deposits import CONTRIBUTION_FORMAT, check_contribution
 from .records import (FAMILIES_FORMAT, MAX_FILE_BYTES, RECORD_FORMAT, SUBMISSION_FORMAT, Report, check_case, check_families, check_record,
-                      check_submission, record_path)
+                      check_submission)
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
@@ -22,8 +22,7 @@ def record_on_file(case):
     """The record of a case in the data that come with this program, or None."""
     if not check_case(Report(""), case) or not (DATA / "families.json").is_file():
         return None
-    path = record_path(DATA, case)
-    return json.loads(path.read_text(encoding="utf-8")) if path and path.is_file() else None
+    return rows.on_file(DATA, case)
 
 
 def check_file(path):
@@ -48,6 +47,8 @@ def check_file(path):
         if rep.ok and certificates.lean_credits(doc):
             certificates.check_record_certificates(rep, doc, os.path.join(os.path.dirname(path), "..", "..", "certificates"))
         return rep
+    if fmt == rows.ROWS_FORMAT:
+        return check_rows(doc, path)
     if fmt == SUBMISSION_FORMAT:
         rep, _side = check_submission(doc, path)
         return rep
@@ -69,11 +70,22 @@ def check_file(path):
     return rep
 
 
+def check_rows(doc, name="rows"):
+    """Every packing of a file of data/rows, as if it were a record. That takes a few minutes."""
+    rep = Report(name)
+    for packing in doc["packings"]:
+        case = {"piece": doc["piece"], "container": doc["container"], "n": packing["n"]}
+        for e in check_record(rows.record_of(case, packing)).errors:
+            rep.error("n = %d" % packing["n"], e)
+    return rep
+
+
 def files_under(paths):
+    """The files of a folder. Those of data/rows are left out of data: they have to be asked for."""
     for p in paths:
         if os.path.isdir(p):
             for root, dirs, names in os.walk(p):
-                dirs.sort()
+                dirs[:] = sorted(d for d in dirs if d != "rows" or "families.json" not in names)
                 for n in sorted(names):
                     if n.endswith(".json"):
                         yield os.path.join(root, n)
@@ -83,7 +95,8 @@ def files_under(paths):
 
 def check_files(paths):
     """The report of each file, in the same order; many of them are shared between the processors."""
-    if len(paths) < 100:
+    few = len(paths) < 100
+    if len(paths) < 2 or few and not any(os.path.basename(os.path.dirname(p)) == "rows" for p in paths):
         return [check_file(p) for p in paths]
     with multiprocessing.Pool() as pool:
-        return pool.map(check_file, paths, chunksize=8)
+        return pool.map(check_file, paths, chunksize=1 if few else 8)

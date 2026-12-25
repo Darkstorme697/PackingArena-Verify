@@ -27,6 +27,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
+from . import rows
 from .numbers import ParseError, enclose_expression, parse
 from .records import is_exact, is_truncated
 
@@ -192,9 +193,10 @@ def families():
 
 
 def best_on_file(family_id, n):
-    """The packing of a record of data/, or {}."""
-    path = ROOT / "data" / "records" / family_id / ("%d.json" % n)
-    return json.loads(path.read_text(encoding="utf-8")).get("best", {}) if path.is_file() else {}
+    """The packing of a case in data/, or {}."""
+    family = families()[family_id]
+    record = rows.on_file(ROOT / "data", {"piece": family["piece"], "container": family["container"], "n": n})
+    return (record or {}).get("best", {})
 
 
 def record_value(family_id, n):

@@ -1,10 +1,11 @@
-"""Write the obvious packings (packing_verify/tilings.py) of the records that they improve, or that have
-no packing, then give the other records what they say of them, until nothing changes.
+"""Write the obvious packings (packing_verify/tilings.py and row_search.py) of the records that they improve, or that
+have no packing, and data/rows for the cases that have no record. Then give the other records what they say of them,
+until nothing changes.
 
-    python tools/obvious_packings.py [--data data] [family ...]
+    python tools/obvious_packings.py [--data data] [--jobs 7] [family ...]
 
-This is for a new family in families.json, once its cases have a record, or a larger n_max. All the families
-take about a minute.
+This is for a new family in families.json, once its cases have a record, or a larger n_max. A family takes up to ten
+minutes of one processor. Then python -m packing_verify data/rows checks the packings in rows.
 """
 
 from __future__ import annotations
@@ -20,30 +21,63 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import carry_proofs  # noqa: E402
+from packing_verify import row_search, rows  # noqa: E402
 from packing_verify.records import write  # noqa: E402
 from packing_verify.tilings import better  # noqa: E402
 
 
-def _better(family):
-    return list(better(*family))
+def _descend(pool, piece, container, n_max):
+    return [pool.submit(row_search.descend, piece, container, n_max, frame, k)
+            for frame in row_search.frames(container) for k in range(row_search.STARTS)]
+
+
+def _search(pool, families, n_max):
+    """The packings in rows of each family, None if it has none: every part of the search on its own processor."""
+    known = [family for family in families if row_search.knows(*family[1:])]
+    parts = [_descend(pool, *family[1:], n_max) for family in known]
+    first = [pool.submit(row_search.settle, *family[1:], row_search.least([part.result() for part in some])) for family, some in zip(known, parts)]
+    parts = []
+    for (_folder, piece, container), some in zip(known, first):
+        sizes = [0] + [size for size, *_how in some.result()[1:]]
+        parts.append([pool.submit(row_search.finer, piece, container, sizes, frame, k)
+                      for frame in row_search.frames(container) for k in range(row_search.PLACES)])
+    found = {family: row_search.finish(one.result(), [part.result() for part in some]) for family, one, some in zip(known, first, parts)}
+    return [found.get(family) for family in families]
+
+
+def _better(family, rowed):
+    return list(better(*family, rowed))
+
+
+def _rows(folder, piece, container, rowed):
+    """The file of data/rows of a family: the cases that have no record."""
+    left = [n for n in range(1, len(rowed)) if not (folder / ("%d.json" % n)).is_file()]
+    return {"format": rows.ROWS_FORMAT, "piece": piece, "container": container,
+            "packings": [{"n": n, **row_search.written(piece, container, n, rowed[n])} for n in left]}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Write the obvious packings that improve a record.")
     ap.add_argument("--data", type=Path, default=ROOT / "data")
+    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("family", nargs="*", help="all of them by default")
     args = ap.parse_args(argv)
-    families = json.loads((args.data / "families.json").read_text(encoding="utf-8"))["families"]
-    families = [(args.data / "records" / f["id"], f["piece"], f["container"]) for f in families if not args.family or f["id"] in args.family]
-    while True:  # what the records say of each other makes new ones, that may have an obvious packing too
-        with ProcessPoolExecutor(min(len(families) or 1, max(1, (os.cpu_count() or 2) - 1))) as pool:
-            new = [one for some in pool.map(_better, families) for one in some]
-        for path, record in new:
-            write(path, record)
-            print(path.relative_to(args.data).as_posix(), record["best"]["value"])
-        status = carry_proofs.main(["--data", str(args.data)])
-        if status or not new:
-            return status
+    doc = json.loads((args.data / "families.json").read_text(encoding="utf-8"))
+    families = [(args.data / "records" / f["id"], f["piece"], f["container"]) for f in doc["families"] if not args.family or f["id"] in args.family]
+    with ProcessPoolExecutor(args.jobs) as pool:
+        rowed = _search(pool, families, doc["n_max"])
+        while True:  # what the records say of each other makes new ones, that may have an obvious packing too
+            new = [one for some in pool.map(_better, families, rowed) for one in some]
+            for path, record in new:
+                write(path, record)
+                print(path.relative_to(args.data).as_posix(), record["best"]["value"])
+            status = carry_proofs.main(["--data", str(args.data)])
+            if status or not new:
+                break
+        filled = [(*family, some) for family, some in zip(families, rowed) if some and row_search.fills_in(*family[1:])]
+        for (folder, *_rest), packings in zip(filled, pool.map(_rows, *zip(*filled)) if filled else ()):
+            rows.write(args.data / "rows" / ("%s.json" % folder.name), packings)
+    return status
 
 
 if __name__ == "__main__":

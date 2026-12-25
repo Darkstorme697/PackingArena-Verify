@@ -21,5 +21,21 @@
       ],
       "value": "1.717112252907"
     }
+  },
+  "best": {
+    "value": "1.935864059316",
+    "trivial": true,
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "1.935864059316",
+      "placements": [
+        {"x": "0", "y": "-0.509931570008"},
+        {"x": "0", "y": "0.490068429992", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
   }
 }

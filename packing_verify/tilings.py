@@ -6,7 +6,8 @@ numbers. A packing can always slide until it touches the left and the bottom of 
 few places where the tiling can start: each one is tried, and gives the size that n pieces need, for every
 n at once.
 
-This is for pieces and containers made of unit squares, and for the tan as a container.
+This is for pieces and containers made of unit squares, and for the tan as a container. row_search.py has other ones, for
+the convex containers.
 tools/obvious_packings.py writes the records.
 """
 
@@ -14,13 +15,15 @@ from __future__ import annotations
 
 import json
 from fractions import Fraction as F
-from functools import cache
+from functools import cache, partial
 from heapq import nsmallest
 from itertools import product
 from math import sqrt
 
+from . import row_search
 from .fillings import AUTHOR, _cells, _turned
-from .records import value_interval
+from .records import CREDIT_SLOTS, RECORD_FORMAT, value_interval
+from .rows import certificate
 
 H = F(1, 2)
 SLOPES = ((1, 0), (1, 1), (2, 1), (3, 1))
@@ -223,22 +226,37 @@ def _size(best):
     return float(sum(value_interval(best["value"]))) / 2
 
 
-def better(folder, piece, container):
-    """(path, record) of each record of the folder of a family that one of these packings improves, or that has none.
-    A smaller packing of more pieces takes the place of the one of a record, with the same author."""
+def better(folder, piece, container, rowed=None):
+    """(path, record) of each record of the folder of a family that an obvious packing improves, or that has none.
+    A smaller packing of more pieces takes the place of the one of a record, with the same author.
+    rowed: what row_search.search gives, when it is known, for at least as many pieces."""
     records = [(path, json.loads(path.read_text(encoding="utf-8"))) for path in folder.glob("*.json")]
     records = {r["case"]["n"]: (path, r) for path, r in records}
     still = [n for n, (_path, r) in records.items() if not {"proved", "fills"} & set(r.get("best", ()))]
-    found = layouts(piece, container, max(still, default=0)) if container in CONTAINERS and _cells(piece) else {}
+    tiled = layouts(piece, container, max(still, default=0)) if container in CONTAINERS and _cells(piece) else None
+    if rowed is None and row_search.knows(piece, container) and still:
+        rowed = row_search.search(piece, container, max(still))
+    in_rows = rowed and row_search.fills_in(piece, container)
+    if in_rows:  # each other case has its packing in rows
+        for n in range(1, len(rowed)):
+            case = {"piece": piece, "container": container, "n": n}
+            if n not in records:
+                records[n] = folder / ("%d.json" % n), {"format": RECORD_FORMAT, "case": case, "credits": dict.fromkeys(CREDIT_SLOTS)}
     more, least = None, float("inf")
     for n, (path, record) in sorted(records.items(), reverse=True):
         best = record.get("best")
-        size, new = _size(best) if best else float("inf"), None
-        if n in still:
-            if found and found[n][0] < min(size, least + 2e-9) - 1e-9:
-                certificate = coordinates(piece, container, n, found[n][1])
-                size, new = found[n][0], {"trivial": True, "certificate": certificate}
-            elif (best or found) and least < size - 1e-9:
+        size, new, mine = _size(best) if best else float("inf"), None, float("inf")
+        if not {"proved", "fills"} & set(best or ()):
+            if tiled:
+                mine, write = tiled[n][0], partial(coordinates, piece, container, n, tiled[n][1])
+            if rowed:
+                if rowed[n][0] < mine - 1e-9:
+                    mine, write = rowed[n][0], partial(_in_rows, piece, container, n, rowed[n])
+            if mine < min(size, least + 2e-9) - 1e-9:
+                if best is None and not any(record["credits"].values()) and in_rows:
+                    continue  # rows.py has it
+                size, new = mine, {"trivial": True, "certificate": write()}
+            elif (best or tiled or rowed) and least < size - 1e-9:
                 who = {} if more.get("trivial") else more.get("found") or more["proved"]
                 who = {k: who[k] for k in ("name", "date", "sources") if k in who}
                 if who and more["sources"] != [AUTHOR]:
@@ -250,3 +268,7 @@ def better(folder, piece, container):
             yield path, dict(record, best=best)
         if best and "certificate" in best and size < least:
             more, least = best, size
+
+
+def _in_rows(piece, container, n, packing):
+    return dict(certificate(row_search.written(piece, container, n, packing)), credit=dict(AUTHOR))

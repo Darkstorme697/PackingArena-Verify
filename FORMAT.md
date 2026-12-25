@@ -1,7 +1,7 @@
 # Packing Arena data format
 
 Version 1 (`packing-arena-record-1`, `packing-arena-submission-1`,
-`packing-arena-contribution-1`, `packing-arena-families-1`).
+`packing-arena-contribution-1`, `packing-arena-families-1`, `packing-arena-rows-1`).
 
 A **case** is a piece, a container and a number n: pack n identical pieces in
 a container as small as possible. A **record file** holds the best known value of one
@@ -229,6 +229,26 @@ The `url` of a source is an `https://` link of at most 500 characters, without
 spaces or `user:password@`, to a host name such as `arxiv.org` (not an address,
 and no `xn--` name).
 
+### Packings in rows
+
+`data/rows/<family>.json` has the obvious packings of thousands of cases that have no record: rows of
+pieces, one on the other. They stand for records with `trivial`, written in short; as soon as a case has a
+record file, only that one counts.
+
+```json
+{"format": "packing-arena-rows-1", "piece": "domino", "container": "circle", "packings": [
+{"n": 4, "side": "sqrt(5)", "rows": [["0", "-3/2", 0, 1, 2], ["-1", "0", 1, 1, 1], ["0", "0", 1, 1, 1], ["1", "0", 1, 1, 1]]}
+]}
+```
+
+`side` and `field` are those of the certificate (§ 3). Each row is `[x, y, quarter, count, step]`: `count`
+pieces with the same `quarter`, the first one at (x, y) and the k-th one `k * step` further, along the
+direction `along` of the packing (`["1", "0"]` when it is left out). `turn`, if there is one, is the same for
+all the pieces. `packing_verify/rows.py` writes the record that such a packing stands for.
+
+`python -m packing_verify data` only counts the pieces of these packings; `python -m packing_verify data/rows`
+checks each one like any other certificate, which takes longer.
+
 ## 5. Deposits
 
 ### A packing (submission file)
@@ -330,7 +350,8 @@ of a case is `data/records/<id>/<n>.json`; a covered case may have none.
 
 After a new family or a larger `n_max`, `python tools/fill_containers.py` writes the records of the
 cases whose pieces fill the container, with their coordinates. The check of the data fails if one is missing.
-Then `python tools/obvious_packings.py` gives an obvious packing to the records that have none, or a larger one.
+Then `python tools/obvious_packings.py` gives an obvious packing to the records that have none, or a larger one,
+and writes `data/rows`.
 
 ## 7. MinMax Arena certificates
 

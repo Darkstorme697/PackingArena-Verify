@@ -47,7 +47,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from packing_verify import certificates  # noqa: E402
+from packing_verify import certificates, rows  # noqa: E402
 from packing_verify.carry import Contradiction, carry, case_of, key_of, load, n_max, name_of  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
@@ -258,6 +258,7 @@ def with_others(new, data):
         changed = {key: new, **carry({**load(data), key: new}, n_max(data))}
     except Contradiction as e:
         raise Unclear("%s: one of the two is wrong" % e) from None
+    changed = {k: rows.completed(data, r) for k, r in changed.items()}
     for record in filter(None, changed.values()):
         rep = check_record(record)
         if not rep.ok:
@@ -275,7 +276,7 @@ def main(argv=None):
         path = record_path(args.data, deposit["payload"]["case"])
         if path is None:
             raise Refused("the site does not cover this case")
-        record = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        record = rows.on_file(args.data, deposit["payload"]["case"])
         new, what = merge(record, deposit)
         signed = deposit["payload"]["certificate"] if is_proof(deposit) else None
         if signed:

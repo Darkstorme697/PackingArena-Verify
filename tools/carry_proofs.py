@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from packing_verify.carry import carry, case_of, load, n_max  # noqa: E402
 from packing_verify.records import record_path, write  # noqa: E402
+from packing_verify.rows import completed  # noqa: E402
 
 
 def main(argv=None):
@@ -24,7 +25,7 @@ def main(argv=None):
     data = ap.parse_args(argv).data
     for key, record in carry(load(data), n_max(data)).items():
         path = record_path(data, case_of(key))
-        write(path, record)
+        write(path, completed(data, record))
         print(path.relative_to(data).as_posix())
     return 0
 

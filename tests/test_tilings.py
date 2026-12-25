@@ -72,9 +72,9 @@ class Records(unittest.TestCase):
             self.assertNotIn("found", r["best"])
         self.assertEqual(new["53"]["credits"]["lower_bound"], BOUND)
 
-    def test_shapes_that_no_square_tiling_makes_are_left_alone(self):
+    def test_shapes_without_an_obvious_packing_are_left_alone(self):
         data = self.folder(record("domino", "tan", 53))
-        for piece, container in (("circle", "square"), ("domino", "circle"), ("tan", "tan")):
+        for piece, container in (("circle", "square"), ("cross", "circle"), ("tan", "tan")):
             self.assertEqual(list(better(data / "records" / "domintan", piece, container)), [])
 
     def test_a_packing_of_more_pieces_is_one_of_fewer(self):
