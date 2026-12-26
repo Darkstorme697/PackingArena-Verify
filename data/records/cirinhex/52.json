@@ -1,0 +1,82 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 52,
+    "piece": "circle",
+    "container": "hexagon"
+  },
+  "best": {
+    "value": "6-16*sin(pi/7)/7+16*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7+2*sqrt(3)/3",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-26",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-6836", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "6-16*sin(pi/7)/7+16*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7+2*sqrt(3)/3",
+      "field": "Q(sqrt3,sin(pi/7))",
+      "placements": [
+        {"x": "-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "1-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "2-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-1-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-2+12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-2+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-1+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-1+12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-sqrt(3)+4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "1+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-2*sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "3-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "sqrt(3)-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "3-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "2-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "4-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-2-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-2*sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "1-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "sqrt(3)-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-4+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-3+12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-sqrt(3)+4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "5-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "sqrt(3)-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "6-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-4+12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-3+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-2+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "2*sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "2*sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-2+12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-2*sqrt(3)+4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "2+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "2*sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-3+12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-3*sqrt(3)+4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "3-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "3*sqrt(3)-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-1-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-3*sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "2-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "2*sqrt(3)-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "2-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-2*sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "4-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-2*sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "4-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "6-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-4+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "2*sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "5-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-6+12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-6+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-5+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-3+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "3*sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-5+12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-sqrt(3)+4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-1+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "3*sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-4+12*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-2*sqrt(3)+4*sqrt(3)*sin(pi/7)/7-4*sqrt(3)*sin(pi/7)*cos(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "1+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "3*sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "3+8*sin(pi/7)/7-8*sin(pi/7)*cos(pi/7)/7-16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "3*sqrt(3)-8*sqrt(3)*sin(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)/7+16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "-3-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-3*sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "1-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-3*sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "4-12*sin(pi/7)/7+12*sin(pi/7)*cos(pi/7)/7+24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "2*sqrt(3)-4*sqrt(3)*sin(pi/7)/7+4*sqrt(3)*sin(pi/7)*cos(pi/7)/7+8*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
+        {"x": "3-8*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-3*sqrt(3)+8*sqrt(3)*sin(pi/7)/7-8*sqrt(3)*sin(pi/7)*cos(pi/7)/7-16*sqrt(3)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
