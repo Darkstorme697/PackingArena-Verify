@@ -22,11 +22,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        container: [cir, tri, pen, hex, hep, oct]
+        # Each file of data/rows is in one of them (tests/test_rows.py): bash expands them.
+        files:
+          - "*incir"
+          - "*intri"
+          - "*inpen"
+          - "*inhex"
+          - "*inhep"
+          - "*inoct"
+          - "squin{dom,tan,l,t,cross}"
+          - "domin{squ,dom,tan,l,t,cross}"
+          - "lin{squ,dom,tan,l,t,cross}"
+          - "tin{squ,dom,tan}"
+          - "tin{l,t,cross}"
+          - "triin{squ,dom,tan}"
+          - "crossin{squ,dom,tan}"
+          - "crossin{l,t}"
+          - "crossincross"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Every packing in rows is valid
-        run: python -m packing_verify --quiet data/rows/*in${{ matrix.container }}.json
+        run: python -m packing_verify --quiet data/rows/${{ matrix.files }}.json

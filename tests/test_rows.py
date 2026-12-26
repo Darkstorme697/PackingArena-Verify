@@ -2,10 +2,12 @@
 
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from fnmatch import fnmatch
 from pathlib import Path
 from unittest import mock
 
@@ -158,6 +160,17 @@ class Files(unittest.TestCase):
         with mock.patch.object(rows, "MAX_BYTES", MAX_FILE_BYTES):
             self.assertIn("larger than", check_file(str(file)).errors[0])
             self.assertIn("larger than", rows.problems(file.parents[1])[0])
+
+    def test_github_checks_all_of_them(self):
+        workflow = (ROOT / ".github/workflows/rows.yml").read_text(encoding="utf-8")
+        patterns = []
+        for start, choices, end in re.findall(r'- "([^"{]*)(?:\{(.*)\})?([^"]*)"', workflow.split(" files:\n")[1].split(" steps:\n")[0]):
+            patterns += [start + choice + end for choice in choices.split(",")]
+        names = [path.stem for path in (ROOT / "data" / "rows").glob("*.json")]
+        for name in names:
+            self.assertEqual(sum(fnmatch(name, pattern) for pattern in patterns), 1, name)
+        # The command stops at a file that is not there.
+        self.assertEqual([pattern for pattern in patterns if not any(fnmatch(name, pattern) for name in names)], [])
 
 
 if __name__ == "__main__":
