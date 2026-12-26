@@ -225,6 +225,15 @@ class Submissions(unittest.TestCase):
             self.assertEqual((rep.ok, found is None), (ok, not ok), side)
             self.assertEqual([] if ok else ["certificate: the container has more than 10 times the area of the pieces: send a tighter packing"], rep.errors)
 
+    def test_tightened_changes_nothing_to_the_check(self):
+        one = {"format": "packing-arena-submission-1", "case": {"piece": "square", "container": "square", "n": 1},
+               "certificate": {"side": "1", "placements": [{"x": "1/2", "y": "1/2"}]}}
+        self.assertTrue(check_submission(dict(one, tightened=True))[0].ok)
+        for value in (False, None, 1, "yes"):
+            self.assertEqual(["tightened is true or left out"], [e.split(": ")[-1] for e in check_submission(dict(one, tightened=value))[0].errors], value)
+        outside = dict(one, tightened=True, certificate={"side": "1", "placements": [{"x": "0.500001", "y": "1/2"}]})
+        self.assertFalse(check_submission(outside)[0].ok)
+
     def test_texts_of_a_submission(self):
         one = {"side": "1", "placements": [{"x": "1/2", "y": "1/2"}]}
         base = {"format": "packing-arena-submission-1", "case": {"piece": "square", "container": "square", "n": 1}}

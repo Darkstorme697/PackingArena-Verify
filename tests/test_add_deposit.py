@@ -383,6 +383,21 @@ class Names(unittest.TestCase):
         self.assertEqual(self.many(*deposits), (0, apart))
         self.assertEqual(self.folder(), after)
 
+    def test_many_are_checked_by_several_processors(self):
+        """Each one with its own errors, whatever is between them; a few are checked one by one."""
+        overlap = deposit(id=99)
+        overlap["payload"].update(certificate={"side": "2", "placements": [{"x": "1/2", "y": "1/2"}] * 8}, tightened=True)
+        deposits = [dict(scaled("2.%d" % (i + 10)), id=i) for i in range(20)]
+        deposits[3:3], deposits[15:15] = [proof()], [overlap]
+        same, errors = add_deposit.known(deposits)
+        self.assertIs(same, deposits)
+        self.assertEqual([i for i, e in enumerate(errors) if e is None], [3])
+        self.assertEqual([i for i, e in enumerate(errors) if e], [15])
+        self.assertEqual(errors[15], add_deposit.errors_of(overlap["payload"]))
+        with self.assertRaisesRegex(add_deposit.Refused, "invalid submission"):
+            add_deposit.merge(record("2.1+"), overlap, errors[15])
+        self.assertEqual(add_deposit.known(deposits[:9])[1], [None] * 9)
+
     def test_a_record_takes_the_place_of_larger_ones_of_fewer_pieces(self):
         bound = {"name": "Eve", "value": "19/10"}
         for n, value, credits in ((8, "2.1+", {}), (7, "2.05+", {}), (6, "2.01+", {"lower_bound": bound}), (5, "1.9+", {}), (4, "2.5+", {})):
