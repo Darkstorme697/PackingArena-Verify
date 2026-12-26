@@ -28,11 +28,10 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "CreadevOrg",
-      "date": "2026-12-25",
+      "name": "Graham",
+      "date": "1968",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/d69e806d8632b71babfbbbd82a875c77f7a048ff/threads/packing-arena/cirincir-4-optimal/Proof.lean"},
-        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirincir-4.html", "note": "paper proof"}
+        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
       ],
       "from": {"piece": "circle", "container": "circle", "n": 4},
       "through": [

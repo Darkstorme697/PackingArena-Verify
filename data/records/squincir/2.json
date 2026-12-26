@@ -26,12 +26,12 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Frits Göbel",
-      "date": "1979",
+      "name": "Graham",
+      "date": "1968",
       "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 2},
+      "from": {"piece": "circle", "container": "circle", "n": 2},
       "through": [
         {"piece": "circle", "container": "square", "n": 1}
       ],

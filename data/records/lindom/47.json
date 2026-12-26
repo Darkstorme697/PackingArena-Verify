@@ -6,15 +6,69 @@
     "n": 47
   },
   "best": {
-    "value": "5+11*sqrt(2)/4",
-    "published": "8.88908+",
+    "value": "7+4*sqrt(2)/3",
     "found": {
-      "name": "Maurizio Morandi",
-      "date": "2026-11"
+      "name": "Jaeseok Park",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lindom/", "accessed": "2026-12-22"}
-    ]
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lindom/", "accessed": "2026-12-26"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "7+4*sqrt(2)/3",
+      "placements": [
+        {"x": "16769/1000", "y": "1971/250", "quarter": 2},
+        {"x": "12", "y": "6+4*sqrt(2)/3", "quarter": 3},
+        {"x": "10", "y": "6+4*sqrt(2)/3", "quarter": 3},
+        {"x": "8", "y": "6+4*sqrt(2)/3", "quarter": 2},
+        {"x": "6", "y": "6+4*sqrt(2)/3", "quarter": 3},
+        {"x": "4", "y": "4924/625", "quarter": 3},
+        {"x": "2", "y": "78689/10000", "quarter": 1},
+        {"x": "1", "y": "78781/10000", "quarter": 3},
+        {"x": "5659/400+2*sqrt(2)/3", "y": "2859/400", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "136719/10000", "y": "66719/10000+sqrt(2)/3", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "10", "y": "5+4*sqrt(2)/3", "quarter": 1},
+        {"x": "7", "y": "5+4*sqrt(2)/3", "quarter": 2},
+        {"x": "5", "y": "68673/10000"},
+        {"x": "16799/1250+5*sqrt(2)/3", "y": "8049/1250", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "127239/10000-sqrt(2)/3", "y": "57239/10000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "9", "y": "4+4*sqrt(2)/3"},
+        {"x": "6", "y": "29291/5000", "quarter": 1},
+        {"x": "4", "y": "14619/2500"},
+        {"x": "2", "y": "58529/10000", "quarter": 1},
+        {"x": "1", "y": "3662/625", "quarter": 3},
+        {"x": "7508/625-sqrt(2)/3", "y": "3133/625", "turn": "1-sqrt(2)"},
+        {"x": "120213/10000+5*sqrt(2)/3", "y": "50213/10000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "13+8*sqrt(2)/3", "y": "5", "quarter": 1},
+        {"x": "8", "y": "3+4*sqrt(2)/3"},
+        {"x": "56551/5000+5*sqrt(2)/3", "y": "21551/5000", "turn": "1-sqrt(2)"},
+        {"x": "6622/625-sqrt(2)/3", "y": "2247/625", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "7", "y": "38369/10000"},
+        {"x": "5", "y": "2402/625", "quarter": 2},
+        {"x": "4", "y": "2396/625"},
+        {"x": "49453/5000+5*sqrt(2)/3", "y": "14453/5000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "13+8*sqrt(2)/3", "y": "3", "quarter": 2},
+        {"x": "11+8*sqrt(2)/3", "y": "3", "quarter": 1},
+        {"x": "2", "y": "30701/10000", "quarter": 2},
+        {"x": "1", "y": "3053/1000"},
+        {"x": "91727/10000+5*sqrt(2)/3", "y": "21727/10000", "turn": "1-sqrt(2)"},
+        {"x": "98861/10000-sqrt(2)/3", "y": "28861/10000", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "12+8*sqrt(2)/3", "y": "2", "quarter": 1},
+        {"x": "51651/10000", "y": "14187/10000", "turn": "-4117/10000", "quarter": 2},
+        {"x": "40133/5000", "y": "7131/5000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "65947/10000", "y": "14201/10000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "1493/400", "y": "7087/5000", "turn": "2053/5000", "quarter": 1},
+        {"x": "12689/1250", "y": "1777/2500", "turn": "-4139/10000", "quarter": 3},
+        {"x": "13+8*sqrt(2)/3", "y": "1", "quarter": 1},
+        {"x": "11+8*sqrt(2)/3", "y": "1"},
+        {"x": "9+8*sqrt(2)/3", "y": "1", "quarter": 1},
+        {"x": "10093/5000", "y": "10121/10000", "turn": "-1/2500", "quarter": 1},
+        {"x": "10083/10000", "y": "10253/10000", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates read from the picture of the source, then tightened by Packing Arena."
+    }
   },
   "credits": {
     "first_lean_proof": null,

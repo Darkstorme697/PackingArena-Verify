@@ -39,12 +39,12 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Ethan Brewer",
-      "date": "2026-10",
+      "name": "Graham",
+      "date": "1968",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/peninpen/", "accessed": "2026-12-22"}
+        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
       ],
-      "from": {"piece": "pentagon", "container": "pentagon", "n": 2},
+      "from": {"piece": "circle", "container": "circle", "n": 2},
       "through": [
         {"piece": "pentagon", "container": "circle", "n": 1}
       ],

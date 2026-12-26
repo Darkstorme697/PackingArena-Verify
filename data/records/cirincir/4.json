@@ -37,6 +37,16 @@
       "note": "Coordinates of the source, tightened by Packing Arena."
     },
     "proved": {
+      "name": "Graham",
+      "date": "1968",
+      "sources": [
+        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": {
       "name": "CreadevOrg",
       "date": "2026-12-25",
       "sources": [
@@ -44,11 +54,7 @@
         {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirincir-4.html", "note": "paper proof"}
       ],
       "lean": {"sha256": "6b7c2e1820ad36108551750207d7ef9e9cb10345338abc7f9fdab818c42803b8", "bytes": 11558}
-    }
-  },
-  "credits": {
-    "first_lean_proof": null,
-    "best_proof": null,
+    },
     "lower_bound": null
   }
 }
