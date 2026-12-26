@@ -7,12 +7,13 @@
   },
   "best": {
     "value": "2/5+11*sqrt(2)/5",
+    "published": "3.51126+",
     "found": {
-      "name": "Joshua Wolk",
-      "date": "2026-09"
+      "name": "Yanis Gomes",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-21"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "field": "Q(sqrt2)",
@@ -42,8 +43,7 @@
         {"x": "-1/10+11*sqrt(2)/5", "y": "1/2", "quarter": 1},
         {"x": "sqrt(2)/2", "y": "0", "turn": "1-sqrt(2)", "quarter": 3},
         {"x": "1/2", "y": "-1/10+11*sqrt(2)/5", "quarter": 3}
-      ],
-      "credit": {"name": "Yanis Gomes"}
+      ]
     }
   },
   "credits": {

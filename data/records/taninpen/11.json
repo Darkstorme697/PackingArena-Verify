@@ -7,14 +7,14 @@
   },
   "best": {
     "value": "1.956399973157",
+    "published": "1.95639+",
     "found": {
-      "name": "Jake Loyd",
-      "date": "2026-06"
+      "name": "Yanis Gomes",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninpen/", "accessed": "2026-12-22"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninpen/", "accessed": "2026-12-26"}
     ],
-    "note": "Published as 1.95640+; no packing checked here has these digits.",
     "certificate": {
       "field": "Q(sin72)",
       "side": "1.956399973157",
@@ -30,8 +30,7 @@
         {"x": "-0.89351274494381", "y": "0.34586426172694", "turn": "0.324919696232906", "quarter": 1},
         {"x": "-0.0637861215338", "y": "0.95998929777363", "turn": "0.36223651674159", "quarter": 3},
         {"x": "-0.50043610133531", "y": "-0.8250128640447", "turn": "0.02808357909179", "quarter": 2}
-      ],
-      "credit": {"name": "Yanis Gomes"}
+      ]
     }
   },
   "credits": {
