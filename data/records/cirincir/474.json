@@ -1,0 +1,22 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "circle",
+    "n": 474
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "23.56558248+",
+    "found": {
+      "name": "Eckard Specht"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cci/cci474.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

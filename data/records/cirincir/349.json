@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "circle",
+    "n": 349
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "20.24140866+",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2008-11-14"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cci/cci349.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

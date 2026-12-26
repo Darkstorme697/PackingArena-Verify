@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "circle",
+    "n": 317
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "19.36759567+",
+    "found": {
+      "name": "Xiangjing Lai et al.",
+      "date": "2021-09-20"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cci/cci317.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

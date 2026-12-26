@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "circle",
+    "n": 519
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "24.60892369+",
+    "found": {
+      "name": "Eduardo Basurto et al.",
+      "date": "2024-05-23",
+      "sources": [
+        {"name": "The Journal of Chemical Physics", "url": "https://doi.org/10.1063/5.0219006"}
+      ]
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cci/cci519.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

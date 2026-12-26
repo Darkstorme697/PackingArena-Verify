@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "circle",
+    "n": 944
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "32.96801946+",
+    "found": {
+      "name": "Eduardo Basurto et al.",
+      "date": "2026-11-30"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cci/cci944.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

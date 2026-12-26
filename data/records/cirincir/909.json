@@ -1,0 +1,22 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "circle",
+    "n": 909
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "32.35023637+",
+    "found": {
+      "name": "Karl Desfontaines"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cci/cci909.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

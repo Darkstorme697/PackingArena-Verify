@@ -8,12 +8,14 @@
   "best": {
     "value": "8.211102550929",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-26",
-      "ai": true
+      "name": "R. L. Graham et al.",
+      "date": "1998",
+      "sources": [
+        {"name": "Discrete Mathematics", "url": "https://doi.org/10.1016/S0012-365X(97)00050-2"}
+      ]
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-6854", "license": "CC BY 4.0"}
+      {"name": "Packomania", "url": "https://www.packomania.com/cci/cci55.html", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "side": "8.211102550929",
@@ -73,8 +75,16 @@
         {"x": "6.99999999999839", "y": "1.73205080757638"},
         {"x": "5.00000000000569", "y": "-5.19615242270148"},
         {"x": "7.00000000000207", "y": "-1.73205080756149"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-6854", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "8.21110255+"
   },
   "credits": {
     "first_lean_proof": null,

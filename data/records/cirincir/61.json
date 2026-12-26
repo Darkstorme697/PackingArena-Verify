@@ -8,12 +8,14 @@
   "best": {
     "value": "8.661297575542",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-26",
-      "ai": true
+      "name": "B. D. Lubachevsky and R. L. Graham",
+      "date": "1997",
+      "sources": [
+        {"name": "Discrete & Computational Geometry", "url": "https://doi.org/10.1007/PL00009314"}
+      ]
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-7256", "license": "CC BY 4.0"}
+      {"name": "Packomania", "url": "https://www.packomania.com/cci/cci61.html", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "side": "8.661297575542",
@@ -79,8 +81,16 @@
         {"x": "-3.73577636631317", "y": "-6.68875589940918"},
         {"x": "3.73577636631317", "y": "6.68875589940918"},
         {"x": "7.66052071175796", "y": "0.10910071361986"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-7256", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "8.66129757+"
   },
   "credits": {
     "first_lean_proof": null,

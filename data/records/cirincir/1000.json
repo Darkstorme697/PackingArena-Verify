@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "circle",
+    "n": 1000
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "33.94244481+",
+    "found": {
+      "name": "Jianrong Zhou et al.",
+      "date": "2023-03-13",
+      "sources": [
+        {"name": "arXiv", "url": "https://arxiv.org/abs/2303.02650"}
+      ]
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cci/cci1000.html", "accessed": "2026-12-26"}
+    ]
+  }
+}
