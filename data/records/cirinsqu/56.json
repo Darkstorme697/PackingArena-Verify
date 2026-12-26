@@ -1,0 +1,86 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 56,
+    "piece": "circle",
+    "container": "square"
+  },
+  "best": {
+    "value": "344/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-26",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-7232", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "344/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25",
+      "field": "Q(sqrt2,sin(pi/7))",
+      "placements": [
+        {"x": "7", "y": "151/25-12*sqrt(2)*sin(pi/7)/25+12*sqrt(2)*sin(pi/7)*cos(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "169/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "193/25-16*sqrt(2)*sin(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)/25+32*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "119/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "193/25-16*sqrt(2)*sin(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)/25+32*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "9", "y": "151/25-12*sqrt(2)*sin(pi/7)/25+12*sqrt(2)*sin(pi/7)*cos(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "5", "y": "151/25-12*sqrt(2)*sin(pi/7)/25+12*sqrt(2)*sin(pi/7)*cos(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "219/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "193/25-16*sqrt(2)*sin(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)/25+32*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "5", "y": "47/5-4*sqrt(2)*sin(pi/7)/5+4*sqrt(2)*sin(pi/7)*cos(pi/7)/5+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/5"},
+        {"x": "7", "y": "47/5-4*sqrt(2)*sin(pi/7)/5+4*sqrt(2)*sin(pi/7)*cos(pi/7)/5+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/5"},
+        {"x": "119/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "109/25-8*sqrt(2)*sin(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "9", "y": "47/5-4*sqrt(2)*sin(pi/7)/5+4*sqrt(2)*sin(pi/7)*cos(pi/7)/5+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/5"},
+        {"x": "169/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "109/25-8*sqrt(2)*sin(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "219/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "109/25-8*sqrt(2)*sin(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "69/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "193/25-16*sqrt(2)*sin(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)/25+32*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "69/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "109/25-8*sqrt(2)*sin(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "11", "y": "47/5-4*sqrt(2)*sin(pi/7)/5+4*sqrt(2)*sin(pi/7)*cos(pi/7)/5+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/5"},
+        {"x": "11", "y": "151/25-12*sqrt(2)*sin(pi/7)/25+12*sqrt(2)*sin(pi/7)*cos(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "69/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "277/25-24*sqrt(2)*sin(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)/25+48*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "119/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "277/25-24*sqrt(2)*sin(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)/25+48*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "169/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "277/25-24*sqrt(2)*sin(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)/25+48*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "219/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "277/25-24*sqrt(2)*sin(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)/25+48*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "5", "y": "67/25-4*sqrt(2)*sin(pi/7)/25+4*sqrt(2)*sin(pi/7)*cos(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "7", "y": "67/25-4*sqrt(2)*sin(pi/7)/25+4*sqrt(2)*sin(pi/7)*cos(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "9", "y": "67/25-4*sqrt(2)*sin(pi/7)/25+4*sqrt(2)*sin(pi/7)*cos(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "11", "y": "67/25-4*sqrt(2)*sin(pi/7)/25+4*sqrt(2)*sin(pi/7)*cos(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "3", "y": "47/5-4*sqrt(2)*sin(pi/7)/5+4*sqrt(2)*sin(pi/7)*cos(pi/7)/5+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/5"},
+        {"x": "3", "y": "151/25-12*sqrt(2)*sin(pi/7)/25+12*sqrt(2)*sin(pi/7)*cos(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "269/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "277/25-24*sqrt(2)*sin(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)/25+48*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "269/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "193/25-16*sqrt(2)*sin(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)/25+32*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "269/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "109/25-8*sqrt(2)*sin(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "3", "y": "67/25-4*sqrt(2)*sin(pi/7)/25+4*sqrt(2)*sin(pi/7)*cos(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "13", "y": "67/25-4*sqrt(2)*sin(pi/7)/25+4*sqrt(2)*sin(pi/7)*cos(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "19/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "277/25-24*sqrt(2)*sin(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)/25+48*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "19/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "193/25-16*sqrt(2)*sin(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)/25+32*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "19/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "109/25-8*sqrt(2)*sin(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "13", "y": "47/5-4*sqrt(2)*sin(pi/7)/5+4*sqrt(2)*sin(pi/7)*cos(pi/7)/5+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/5"},
+        {"x": "13", "y": "151/25-12*sqrt(2)*sin(pi/7)/25+12*sqrt(2)*sin(pi/7)*cos(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "3", "y": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "5", "y": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "7", "y": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "19/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "1"},
+        {"x": "9", "y": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "69/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "1"},
+        {"x": "11", "y": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "119/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "1"},
+        {"x": "13", "y": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "169/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "1"},
+        {"x": "219/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "1"},
+        {"x": "269/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "1"},
+        {"x": "1", "y": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "1"},
+        {"x": "1", "y": "47/5-4*sqrt(2)*sin(pi/7)/5+4*sqrt(2)*sin(pi/7)*cos(pi/7)/5+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/5"},
+        {"x": "1", "y": "151/25-12*sqrt(2)*sin(pi/7)/25+12*sqrt(2)*sin(pi/7)*cos(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "277/25-24*sqrt(2)*sin(pi/7)/25+24*sqrt(2)*sin(pi/7)*cos(pi/7)/25+48*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "193/25-16*sqrt(2)*sin(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)/25+32*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "109/25-8*sqrt(2)*sin(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
+        {"x": "1", "y": "67/25-4*sqrt(2)*sin(pi/7)/25+4*sqrt(2)*sin(pi/7)*cos(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
