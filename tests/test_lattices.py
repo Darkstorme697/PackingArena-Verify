@@ -48,6 +48,11 @@ class Lattices(unittest.TestCase):
             self.assertAlmostEqual(found[n][0], side, 8, (piece, container, n))
             self.check(piece, container, n, found)
 
+    def test_nothing_sticks_out_when_the_size_is_rounded_by_next_to_nothing(self):
+        found = search("pentagon", "pentagon", 111)
+        for n in (108, 111):
+            self.check("pentagon", "pentagon", n, found)
+
     def test_the_arrangements_are_the_densest_ones(self):
         for piece, area, density in (("circle", math.pi, math.pi / math.sqrt(12)), ("pentagon", 1.720477, 0.92131), ("hexagon", 2.598076, 1), ("heptagon", 3.633912, 0.89269),
                                      ("octagon", 4.828427, 0.90616), ("cross", 5, 1)):

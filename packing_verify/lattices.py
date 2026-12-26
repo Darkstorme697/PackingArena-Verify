@@ -659,8 +659,6 @@ def _write(piece, container, n, way):
             return tuple(i * first[t] + j * second[t] + cell[k][t] for t in (0, 1))
 
         size, x, y = _around(laid, order, place) if laid.round else _between(laid, order, place)
-        if not laid.round and not numbers.exact:
-            size = Decimal(numbers.write(size, True))
         shown = size
         if not laid.round:
             x, y = x + size * laid.centre[0], y + size * laid.centre[1]
@@ -688,8 +686,9 @@ def _between(laid, order, place):
     asked = {}
     for i, limit in enumerate(laid.limits):
         if who[i]:
-            u, v = place(who[i])
-            asked[i] = limit.a * u + limit.b * v + limit.reach[who[i][2]]
+            # With decimals, several pieces that ask the same are not quite in line.
+            some = [who[i]] if laid.numbers.exact else [p for _s, p, (asks, held) in order if (i < laid.sides or i in held) and asks[i] > most[i] - EPS]
+            asked[i] = max((limit.a * u + limit.b * v + limit.reach[p[2]] for p in some for u, v in [place(p)]), key=float if laid.numbers.exact else None)
     some = [laid.limits[i] for i in basis]
     if len(basis) == 2:  # opposite sides: the second one is the first, turned over and times something
         a, b = some
@@ -699,8 +698,6 @@ def _between(laid, order, place):
         a, b, c = some
         w = b.a * c.b - b.b * c.a, c.a * a.b - c.b * a.a, a.a * b.b - a.b * b.a
         size = sum(x * asked[i] for x, i in zip(w, basis)) / sum(x * limit.room for x, limit in zip(w, some))
-    if not laid.numbers.exact:
-        size = Decimal(laid.numbers.write(size, True))
     spots = []
     for i, j in pairs:
         a, b = laid.limits[i], laid.limits[j]
@@ -711,6 +708,9 @@ def _between(laid, order, place):
         x, y = min(spots, key=lambda spot: (len(text(spot[0]) + text(spot[1])), float(spot[0]), float(spot[1])))
     else:
         x, y = (sum(spot[t] for spot in spots) / len(spots) for t in (0, 1))
+        # Every side then holds, with room for the last digits of the places, which are rounded too.
+        size = max((limit.a * x + limit.b * y + asked[i]) / limit.room for i, limit in enumerate(laid.limits) if i in asked)
+        size = Decimal(laid.numbers.write(size + Decimal("1e-14"), True))
     return size, x, y
 
 
