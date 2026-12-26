@@ -72,7 +72,7 @@ def side_of(text):
 class Files(unittest.TestCase):
     def test_a_piece_further_along_is_written_in_short(self):
         for x, k, along, text in (("-1", 2, "1", "1"), ("-1/2", 3, "1", "5/2"), ("-3+sqrt(3)/2", 3, "1", "sqrt(3)/2"), ("-0.375000000001", 2, "1", "1.624999999999"),
-                                  ("sqrt(3)/6", 2, "1", "2+sqrt(3)/6"), ("-sqrt(3)/6", 2, "1", "2-sqrt(3)/6"), ("1", 2, "-sqrt(2)/2", "1-2*sqrt(2)/2"), ("1", 2, "0", "1"),
+                                  ("sqrt(3)/6", 2, "1", "2+sqrt(3)/6"), ("-sqrt(3)/6", 2, "1", "2-sqrt(3)/6"), ("1", 2, "-sqrt(2)/2", "1-2*sqrt(2)/2"), ("1", 2, "0", "1"), ("1", 2, "(-1/2-sqrt(2)/2)", "1+2*(-1/2-sqrt(2)/2)"),
                                   ("-0.5", 1, "1", "0.5"), ("7", 0, "1", "7")):
             self.assertEqual(rows._moved(x, k, along), text)
 
