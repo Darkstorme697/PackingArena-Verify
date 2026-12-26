@@ -7,12 +7,13 @@
   },
   "best": {
     "value": "3.307419916997",
+    "published": "3.30741+",
     "found": {
-      "name": "Joshua Wolk",
-      "date": "2026-09"
+      "name": "Yanis Gomes",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanintan/", "accessed": "2026-12-22"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanintan/", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "side": "3.307419916997",
@@ -27,8 +28,7 @@
         {"x": "0.55079672761615", "y": "1.44442361395327", "turn": "0.0489443988698"},
         {"x": "0.50000000000004", "y": "0.50000000000004"},
         {"x": "0.00000000000004", "y": "2.60031313580907", "turn": "-0.4142135623731", "quarter": 2}
-      ],
-      "credit": {"name": "Yanis Gomes"}
+      ]
     }
   },
   "credits": {

@@ -7,12 +7,13 @@
   },
   "best": {
     "value": "19.987279306269",
+    "published": "19.98727+",
     "found": {
-      "name": "Joshua Wolk",
-      "date": "2026-09"
+      "name": "Yanis Gomes",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octintan/", "accessed": "2026-12-22"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/octintan/", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "field": "Q(sqrt2)",
@@ -50,8 +51,7 @@
         {"x": "1.20710678118671", "y": "12.24463861914754", "quarter": 1},
         {"x": "1.20710678118671", "y": "14.65885218152079", "quarter": 1},
         {"x": "1.20710678118671", "y": "17.07306574389405", "quarter": 1}
-      ],
-      "credit": {"name": "Yanis Gomes"}
+      ]
     }
   },
   "credits": {
