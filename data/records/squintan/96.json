@@ -5,38 +5,30 @@
     "container": "tan",
     "n": 96
   },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Poojan Vachharajani",
+      "date": "2026-12-15",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/190.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1261"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 190},
+      "through": [
+        {"piece": "tan", "container": "square", "n": 2}
+      ],
+      "value": "14"
+    }
+  },
   "best": {
     "value": "13+sqrt(2)",
-    "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-26",
-      "ai": true
-    },
-    "sources": [
-      {"name": "Packing Arena", "id": "deposit-5759", "license": "CC BY 4.0"}
-    ],
+    "trivial": true,
     "certificate": {
-      "side": "13+sqrt(2)",
       "field": "Q(sqrt2)",
+      "side": "13+sqrt(2)",
       "placements": [
-        {"x": "12951/1000", "y": "357/500", "turn": "391/1000", "quarter": 1},
-        {"x": "11537/1000+sqrt(2)/2", "y": "1463/1000", "turn": "-1+sqrt(2)", "quarter": 1},
-        {"x": "10817/1000+sqrt(2)/2", "y": "2183/1000", "turn": "-1+sqrt(2)", "quarter": 1},
-        {"x": "1346/125", "y": "287/100", "turn": "403/1000", "quarter": 1},
-        {"x": "10081/1000", "y": "2919/1000+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "4681/500", "y": "1819/500+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "992/125+sqrt(2)/2", "y": "633/125", "turn": "-1+sqrt(2)", "quarter": 1},
-        {"x": "197/25", "y": "2871/500", "turn": "203/500", "quarter": 1},
-        {"x": "1299/200+sqrt(2)/2", "y": "1301/200", "turn": "-1+sqrt(2)", "quarter": 1},
-        {"x": "5777/1000+sqrt(2)/2", "y": "7223/1000", "turn": "-1+sqrt(2)", "quarter": 1},
-        {"x": "2867/500", "y": "7909/1000", "turn": "411/1000", "quarter": 1},
-        {"x": "5047/1000", "y": "7953/1000+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "3621/1000+sqrt(2)/2", "y": "9379/1000", "turn": "-1+sqrt(2)", "quarter": 1},
-        {"x": "1451/500+sqrt(2)/2", "y": "5049/500", "turn": "-1+sqrt(2)", "quarter": 1},
-        {"x": "1421/500", "y": "5387/500", "turn": "401/1000", "quarter": 1},
-        {"x": "2167/1000", "y": "10833/1000+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "1451/1000", "y": "11549/1000+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
-        {"x": "711/1000", "y": "3241/250", "turn": "393/1000", "quarter": 1},
         {"x": "1/2", "y": "1/2"},
         {"x": "3/2", "y": "1/2"},
         {"x": "5/2", "y": "1/2"},
@@ -114,25 +106,30 @@
         {"x": "5/2", "y": "19/2"},
         {"x": "1/2", "y": "21/2"},
         {"x": "3/2", "y": "21/2"},
-        {"x": "1/2", "y": "23/2"}
-      ]
-    }
-  },
-  "credits": {
-    "first_lean_proof": null,
-    "best_proof": null,
-    "lower_bound": {
-      "name": "Poojan Vachharajani",
-      "date": "2026-12-15",
-      "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/190.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1261"}
+        {"x": "1/2", "y": "23/2"},
+        {"x": "13/2+9*sqrt(2)/2", "y": "13/2-4*sqrt(2)", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-1*sqrt(2)/2", "y": "13/2-4*sqrt(2)+1*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-2*sqrt(2)/2", "y": "13/2-4*sqrt(2)+2*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-3*sqrt(2)/2", "y": "13/2-4*sqrt(2)+3*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-4*sqrt(2)/2", "y": "13/2-4*sqrt(2)+4*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-5*sqrt(2)/2", "y": "13/2-4*sqrt(2)+5*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-6*sqrt(2)/2", "y": "13/2-4*sqrt(2)+6*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-7*sqrt(2)/2", "y": "13/2-4*sqrt(2)+7*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-8*sqrt(2)/2", "y": "13/2-4*sqrt(2)+8*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-9*sqrt(2)/2", "y": "13/2-4*sqrt(2)+9*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-10*sqrt(2)/2", "y": "13/2-4*sqrt(2)+10*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-11*sqrt(2)/2", "y": "13/2-4*sqrt(2)+11*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-12*sqrt(2)/2", "y": "13/2-4*sqrt(2)+12*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-13*sqrt(2)/2", "y": "13/2-4*sqrt(2)+13*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-14*sqrt(2)/2", "y": "13/2-4*sqrt(2)+14*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-15*sqrt(2)/2", "y": "13/2-4*sqrt(2)+15*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-16*sqrt(2)/2", "y": "13/2-4*sqrt(2)+16*sqrt(2)/2", "turn": "sqrt(2)-1"},
+        {"x": "13/2+9*sqrt(2)/2-17*sqrt(2)/2", "y": "13/2-4*sqrt(2)+17*sqrt(2)/2", "turn": "sqrt(2)-1"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 190},
-      "through": [
-        {"piece": "tan", "container": "square", "n": 2}
-      ],
-      "value": "14"
-    }
+      "credit": {"name": "Packing Arena"}
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
   }
 }
