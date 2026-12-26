@@ -26,17 +26,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Nicolas Campailla",
-      "date": "2026-05",
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
       "sources": [
-        {"name": "Berthold et al.", "url": "https://github.com/DominikKamp/Packing/tree/main/polygon/l3/m5/n2", "accessed": "2026-12-23"},
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/penintri/", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/b7f7b6d72d1ad2e03b5e2b77e2f6b523f43be69c/threads/packing-arena/cirintri-2-optimal/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirintri-2.html", "note": "paper proof"}
       ],
-      "from": {"piece": "pentagon", "container": "triangle", "n": 2},
+      "from": {"piece": "circle", "container": "triangle", "n": 2},
       "through": [
-        {"piece": "pentagon", "container": "hexagon", "n": 1}
+        {"piece": "circle", "container": "hexagon", "n": 1}
       ],
-      "value": "4.31704953633"
+      "value": "4.732050807568"
     }
   }
 }

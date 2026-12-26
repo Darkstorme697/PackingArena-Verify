@@ -1,0 +1,73 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 43,
+    "piece": "t-tetromino",
+    "container": "hexagon"
+  },
+  "best": {
+    "value": "5*sqrt(3)",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-26",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-6268", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "5*sqrt(3)",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "-593*sqrt(3)/300", "y": "593/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-231*sqrt(3)/100", "y": "493/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "-97*sqrt(3)/150", "y": "297/50", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-179*sqrt(3)/60", "y": "59/20", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "-53*sqrt(3)/60", "y": "93/20", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "41*sqrt(3)/60", "y": "119/20", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-659*sqrt(3)/300", "y": "259/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-91*sqrt(3)/25", "y": "23/25", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "133*sqrt(3)/300", "y": "467/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "203*sqrt(3)/100", "y": "591/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-29*sqrt(3)/10", "y": "7/10", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-431*sqrt(3)/100", "y": "-107/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-47*sqrt(3)/60", "y": "47/20", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "53*sqrt(3)/30", "y": "47/10", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "-13*sqrt(3)/12", "y": "5/4", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "161*sqrt(3)/300", "y": "239/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "313*sqrt(3)/100", "y": "461/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "-136*sqrt(3)/75", "y": "-14/25", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "-241*sqrt(3)/75", "y": "-59/25", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "-63*sqrt(3)/25", "y": "-61/25", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "33*sqrt(3)/100", "y": "101/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "37*sqrt(3)/20", "y": "49/20", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-59*sqrt(3)/60", "y": "-21/20", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "163*sqrt(3)/100", "y": "111/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "161*sqrt(3)/50", "y": "117/50", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-937*sqrt(3)/300", "y": "-463/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "47*sqrt(3)/100", "y": "-141/100", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "293*sqrt(3)/100", "y": "121/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "-431*sqrt(3)/300", "y": "-369/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "-67*sqrt(3)/75", "y": "-83/25", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "517*sqrt(3)/300", "y": "-117/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "259*sqrt(3)/60", "y": "21/20", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "-607*sqrt(3)/300", "y": "-593/100", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "59*sqrt(3)/75", "y": "-59/25", "turn": "2-sqrt(3)"},
+        {"x": "181*sqrt(3)/60", "y": "-21/20", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "-27*sqrt(3)/20", "y": "-119/20", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "-sqrt(3)/50", "y": "-297/50", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "21*sqrt(3)/100", "y": "-463/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "113*sqrt(3)/60", "y": "-73/20", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "577/100", "y": "-19/10", "turn": "27/100"},
+        {"x": "459/100", "y": "-39/10", "turn": "27/100", "quarter": 1},
+        {"x": "197*sqrt(3)/150", "y": "-297/50", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "593*sqrt(3)/300", "y": "-593/100", "turn": "2-sqrt(3)", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -29,16 +29,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Hiroaki Hosono",
-      "date": "2026-10",
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/b7f7b6d72d1ad2e03b5e2b77e2f6b523f43be69c/threads/packing-arena/cirintri-2-optimal/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirintri-2.html", "note": "paper proof"}
       ],
-      "from": {"piece": "square", "container": "triangle", "n": 2},
+      "from": {"piece": "circle", "container": "triangle", "n": 2},
       "through": [
-        {"piece": "square", "container": "octagon", "n": 1}
+        {"piece": "circle", "container": "octagon", "n": 1}
       ],
-      "value": "5.829126517221"
+      "value": "6.595754112725"
     }
   }
 }
