@@ -4,9 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Once a day, everything: a push only has what it changes checked.
+  schedule:
+    - cron: "23 4 * * *"
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   verify:
@@ -21,7 +25,18 @@ jobs:
         run: python -m pip install --quiet --require-hashes -r requirements-certificates.txt
       - name: Tests
         run: python -m unittest discover -s tests -v
+      # Not a run of a pull request, whose files are those of anybody.
+      - name: Last commit where everything was right
+        id: last
+        if: github.event_name != 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs?branch=main&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty') || sha=
+          if [ -n "$sha" ] && git fetch --quiet --depth=1 origin "$sha"; then echo "since=--since=$sha" >> "$GITHUB_OUTPUT"; fi
       - name: Every record is valid
-        run: python -m packing_verify data --quiet
+        run: python -m packing_verify data --quiet $SINCE
+        env:
+          SINCE: ${{ steps.last.outputs.since }}
       - name: Every certificate is signed
         run: python tools/check_certificates.py data/certificates

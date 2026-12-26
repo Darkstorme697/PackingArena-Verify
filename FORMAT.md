@@ -231,6 +231,19 @@ The `url` of a source is an `https://` link of at most 500 characters, without
 spaces or `user:password@`, to a host name such as `arxiv.org` (not an address,
 and no `xn--` name).
 
+### Coordinates written once
+
+A packing without its last pieces is also a packing of fewer pieces, and often the best one known. In the file
+of such a record, `certificate` has `"first_of": 1000` instead of `placements`: they are the first n placements of
+the record of 1000 pieces of the same family, whose `field`, `unit` and `side` are the same.
+
+```json
+"certificate": {"side": "54.123456789012", "first_of": 1000}
+```
+
+The file named by `first_of` has its own `placements`. `packing_verify/store.py` reads and writes these files; a
+record with all its placements is valid too. A submission file always has them all.
+
 ### Packings in rows
 
 `data/rows/<family>.json` has the obvious packings of thousands of cases that have no record: rows of

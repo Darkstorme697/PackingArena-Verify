@@ -124,7 +124,7 @@ def add(batch, family, n, new):
     rep = check_record(record)
     if not rep.ok:
         sys.exit("%s/%d: %s" % (family["id"], n, "; ".join(rep.errors)))
-    batch.records[key], batch.files[path] = record, batch._text(record)
+    batch.records[key] = batch.files[path] = record
     batch.late.add(key)
     return what
 

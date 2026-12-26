@@ -14,11 +14,11 @@ sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests")]
 
 import add_deposit  # noqa: E402
 from certified import bundle_of, claim_of  # noqa: E402
-from packing_verify import certificates  # noqa: E402
+from packing_verify import certificates, store  # noqa: E402
 from packing_verify.names import credited_names  # noqa: E402
 from packing_verify.records import check_record, check_submission, fills, proved_value  # noqa: E402
 
-TANS = json.loads((ROOT / "data/records/taninsqu/8.json").read_text(encoding="utf-8"))
+TANS = store.read(ROOT / "data/records/taninsqu/8.json")
 SEVEN = dict(TANS, case=dict(TANS["case"], n=7), best={"value": "2", "trivial": True, "sources": [{"name": "Somewhere"}]})
 SOURCE = {"name": "Packing Arena", "id": "deposit-7", "license": "CC BY 4.0"}
 
@@ -326,7 +326,7 @@ class Names(unittest.TestCase):
         with redirect_stdout(said):
             status = add_deposit.main([str(file), "--data", str(self.data)])
         self.assertEqual(self.path(8).is_file(), status == 0, name)
-        self.path(8).unlink(missing_ok=True)
+        store.write({self.path(8): None})
         return status, said.getvalue()
 
     def test_a_new_name(self):
@@ -391,7 +391,7 @@ class Names(unittest.TestCase):
         before = self.folder()
         status, said = self.many(dict(deposit(ai=True), user="u"), dict(deposit(id=8, payload=dict(deposit()["payload"], case=dict(TANS["case"], n=7))), user="u"))
         self.assertEqual((status, [s for s, _what in said]), (0, [0, 1]), said)
-        after = {n: json.loads(self.path(n).read_text(encoding="utf-8")) for n in (7, 6)}
+        after = {n: store.read(self.path(n)) for n in (7, 6)}
         for n, new in after.items():
             self.assertTrue(check_record(new).ok, n)
             best = new["best"]

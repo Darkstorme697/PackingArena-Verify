@@ -20,7 +20,7 @@ import add_deposit  # noqa: E402
 import certify  # noqa: E402
 import check_certificates  # noqa: E402
 from certified import PROOF, SOURCE, bundle_of, claim_of, contribution  # noqa: E402
-from packing_verify import certificates, lean  # noqa: E402
+from packing_verify import certificates, lean, store  # noqa: E402
 from packing_verify.files import check_file  # noqa: E402
 from packing_verify.deposits import check_contribution  # noqa: E402
 from packing_verify.records import dumps  # noqa: E402
@@ -31,7 +31,7 @@ except ImportError:
     sigstore = None
 
 def record_of(family, n):
-    return json.loads((ROOT / "data/records" / family / ("%d.json" % n)).read_text(encoding="utf-8"))
+    return store.read(ROOT / "data/records" / family / ("%d.json" % n))
 
 
 class Reading(unittest.TestCase):

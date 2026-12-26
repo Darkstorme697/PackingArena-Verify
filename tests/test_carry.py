@@ -15,7 +15,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")]
 import add_deposit  # noqa: E402
 import carry_proofs  # noqa: E402
 from certified import bundle_of, claim_of  # noqa: E402
-from packing_verify import certificates  # noqa: E402
+from packing_verify import certificates, store  # noqa: E402
 from packing_verify.files import check_file  # noqa: E402
 from packing_verify.__main__ import main as verify  # noqa: E402
 from packing_verify.carry import Contradiction, carry, case_of, key_of, load, n_max, name_of, problems  # noqa: E402
@@ -200,13 +200,13 @@ class Files(unittest.TestCase):
             source = ROOT / ("data/records/%s.json" % name)
             if source.is_file():
                 (self.data / "records" / name).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy(source, self.data / ("records/%s.json" % name))
+                self.write(name, store.read(source))
         signature = mock.patch.object(certificates, "check_signature")
         signature.start()
         self.addCleanup(signature.stop)
 
     def read(self, name):
-        return json.loads((self.data / ("records/%s.json" % name)).read_text(encoding="utf-8"))
+        return store.read(self.data / ("records/%s.json" % name))
 
     def write(self, name, record):
         (self.data / ("records/%s.json" % name)).write_text(dumps(record), encoding="utf-8")

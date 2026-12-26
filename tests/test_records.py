@@ -4,6 +4,7 @@ import os
 import unittest
 from pathlib import Path
 
+from packing_verify import store
 from packing_verify.records import _area, check_families, check_record, check_submission, compare_values, fills, is_exact, is_name, record_path
 from packing_verify.shapes import SHAPES
 
@@ -12,8 +13,7 @@ DATA = os.path.join(ROOT, "data")
 
 
 def load(family, n):
-    with open(os.path.join(DATA, "records", family, "%d.json" % n), encoding="utf-8") as f:
-        return json.load(f)
+    return store.read(Path(DATA, "records", family, "%d.json" % n))
 
 
 class DataFiles(unittest.TestCase):

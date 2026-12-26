@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import obvious_packings  # noqa: E402
-from packing_verify import layers, obvious, rows  # noqa: E402
-from packing_verify.records import RECORD_FORMAT, check_record, write  # noqa: E402
+from packing_verify import layers, obvious, rows, store  # noqa: E402
+from packing_verify.records import RECORD_FORMAT, check_record  # noqa: E402
 from packing_verify.rows import certificate  # noqa: E402
 from packing_verify.tilings import CONTAINERS, layouts, tilings, written  # noqa: E402
 from packing_verify.verify import check_certificate  # noqa: E402
@@ -85,7 +85,7 @@ class Records(unittest.TestCase):
         (data / "records" / "domintan").mkdir(parents=True)
         (data / "families.json").write_text(json.dumps({"n_max": 60, "families": [{"id": "domintan", "piece": "domino", "container": "tan"}]}), encoding="utf-8")
         for r in records:
-            write(data / "records" / "domintan" / ("%d.json" % r["case"]["n"]), r)
+            store.write({data / "records" / "domintan" / ("%d.json" % r["case"]["n"]): r})
         return data
 
     def test_a_record_with_no_packing_or_a_larger_one_gets_it(self):
@@ -110,7 +110,7 @@ class Records(unittest.TestCase):
         ((path, new),) = obvious.better(self.folder(record("domino", "tan", 55, **old)) / "records" / "domintan", obvious.packings("domino", "tan", 60))
         self.assertEqual(new["best"], {**old, "value": "11*sqrt(2)", "published": "15.55634+", "certificate": new["best"]["certificate"]})
         self.assertTrue(check_record(new).ok)
-        write(path, new)
+        store.write({path: new})
         self.assertEqual(list(obvious.better(path.parent, obvious.packings("domino", "tan", 60))), [])
 
     def test_a_packing_of_more_pieces_is_one_of_fewer(self):

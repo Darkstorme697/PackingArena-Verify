@@ -1,11 +1,12 @@
 """The packing check: valid packings pass, and any overlap or overflow, however
 small, is refused. Coordinates such as "1e-12" are written as exact decimals."""
 
-import json
 import os
 import unittest
 from fractions import Fraction
+from pathlib import Path
 
+from packing_verify import store
 from packing_verify.verify import check_certificate
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,8 +23,7 @@ def cert(placements, side, field="Q", unit="1"):
 
 
 def load_record(family, n):
-    with open(os.path.join(ROOT, "data", "records", family, "%d.json" % n), encoding="utf-8") as f:
-        return json.load(f)
+    return store.read(Path(ROOT, "data", "records", family, "%d.json" % n))
 
 
 class Squares(unittest.TestCase):

@@ -52,7 +52,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from packing_verify import certificates, obvious, rows  # noqa: E402
+from packing_verify import certificates, obvious, rows, store  # noqa: E402
 from packing_verify.carry import Contradiction, carry, case_of, key_of, load, n_max, name_of  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
@@ -265,7 +265,7 @@ class Batch:
 
     def __init__(self, data):
         self.data, self.records, self.credited = data, load(data), Credited(data)
-        self.files, self.certificates = {}, {}  # what to write, by path and by name: None for a file to delete
+        self.files, self.certificates = {}, {}  # the records and the certificates to write, by path and by name: None for a file to delete
         self.late = set()  # cases that have changed since the last look at what the proofs say of the other ones
         self.held, self.names = [], defaultdict(set)  # cases to try again, names of each user
 
@@ -298,7 +298,7 @@ class Batch:
             if not proof:
                 self.names[deposit.get("user")].add(public_name(deposit))
             self.credited.add(text)
-        self.records[key], self.files[path] = new, text
+        self.records[key] = self.files[path] = new
         self.late.add(key)
         if not proof and new is not record:
             self.cut(new)
@@ -320,8 +320,7 @@ class Batch:
             old = self.records.get(key) or rows.in_rows(path, smaller)
             if not old or "best" not in old or not obvious.gives_way(old["best"], best):
                 return case["n"] - 1 - n
-            self.records[key] = dict(old, best=obvious.fewer(best, n))
-            self.files[path] = self._text(self.records[key])  # not in late: a series of deposits would have carry() at each one
+            self.records[key] = self.files[path] = dict(old, best=obvious.fewer(best, n))  # not in late: a series of deposits would have carry() at each one
         return case["n"] - 1
 
     def _keep(self, signed, new):
@@ -353,14 +352,15 @@ class Batch:
                 if not rep.ok:
                     raise Unclear("; ".join(rep.errors))
                 self.records[key] = record
-            self.files[path] = record and self._text(record)
+            self.files[path] = record
         others = sorted("%s/%d" % (record_path(self.data, case_of(k)).parent.name, k[2]) for k in changed.keys() - self.late)
         self.late.clear()
         return others
 
     def write(self):
-        folder = self.data / "certificates"
-        for path, text in [*self.files.items(), *((folder / name, text) for name, text in self.certificates.items())]:
+        store.write(self.files)
+        for name, text in self.certificates.items():
+            path = self.data / "certificates" / name
             if text is None:
                 path.unlink(missing_ok=True)
             else:

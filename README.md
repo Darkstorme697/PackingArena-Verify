@@ -26,6 +26,7 @@ smallest container known for n identical pieces:
 
 ```sh
 python -m packing_verify data                 # check every record
+python -m packing_verify data --since COMMIT  # only what has changed since a commit where all was right
 python -m packing_verify my_packing.json      # check one file (record, submission or contribution)
 python -m packing_verify --json my_packing.json
 python -m unittest discover -s tests          # the tests

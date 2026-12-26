@@ -16,10 +16,10 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import add_deposit  # noqa: E402
 import obvious_packings  # noqa: E402
-from packing_verify import row_search, rows  # noqa: E402
+from packing_verify import row_search, rows, store  # noqa: E402
 from packing_verify.files import check_file, files_under  # noqa: E402
 from packing_verify.numbers import FIELDS  # noqa: E402
-from packing_verify.records import MAX_FILE_BYTES, SUBMISSION_FORMAT, check_record, value_interval, write  # noqa: E402
+from packing_verify.records import MAX_FILE_BYTES, SUBMISSION_FORMAT, check_record, value_interval  # noqa: E402
 from packing_verify.row_search import descend, frames, knows, least, search, settle, written  # noqa: E402
 from packing_verify.verify import check_certificate  # noqa: E402
 
@@ -81,7 +81,7 @@ class Files(unittest.TestCase):
         data = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (data / "records" / "domincir").mkdir(parents=True)
         (data / "families.json").write_text(json.dumps({"n_max": 12, "families": [{"id": "domincir", "piece": "domino", "container": "circle"}]}), encoding="utf-8")
-        write(data / "records/domincir/8.json", {**rows.record_of({**CASE, "n": 8}, packing("domino", "circle", 8)), "credits": {"first_lean_proof": None, "best_proof": None, "lower_bound": None}})
+        store.write({data / "records/domincir/8.json": rows.record_of({**CASE, "n": 8}, packing("domino", "circle", 8))})
         with redirect_stdout(io.StringIO()):
             self.assertEqual(obvious_packings.main(["--data", str(data), "--jobs", "2"]), 0)
         return data
@@ -135,7 +135,7 @@ class Files(unittest.TestCase):
         self.assertEqual(rows.completed(data, bound)["best"], rows.on_file(data, CASE)["best"])
         self.assertEqual(rows.completed(data, bound)["credits"], bound["credits"])
         self.assertIsNone(rows.completed(data, None))
-        write(data / "records/domincir/9.json", bound)
+        store.write({data / "records/domincir/9.json": bound})
         self.assertIn("no packing", rows.problems(data)[0])
 
     def test_a_wrong_file_is_refused(self):

@@ -5,10 +5,9 @@ tools/obvious_packings.py writes them.
 
 from __future__ import annotations
 
-import json
 from functools import partial
 
-from . import lattices, layers, row_search, tilings
+from . import lattices, layers, row_search, store, tilings
 from .fillings import AUTHOR
 from .records import CREDIT_SLOTS, RECORD_FORMAT, check_published, check_record, is_exact, proved_value, value_interval
 from .rows import certificate
@@ -91,8 +90,7 @@ def better(folder, found):
     A smaller packing of more pieces takes the place of the one of a record, with the same author. A record without
     coordinates gets those of an obvious packing of the same size.
     found: what packings gives, or None. The cases without a record have theirs in data/rows."""
-    records = [(path, json.loads(path.read_text(encoding="utf-8"))) for path in folder.glob("*.json")]
-    records = {r["case"]["n"]: (path, r) for path, r in records}
+    records = {n: (folder / ("%d.json" % n), r) for n, r in store.read_folder(folder).items()}
     if found and records:
         any_case = next(iter(records.values()))[1]["case"]
         for n in range(1, len(found)):

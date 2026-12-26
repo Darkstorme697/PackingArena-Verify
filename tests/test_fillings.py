@@ -14,7 +14,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")]
 import certify  # noqa: E402
 import fill_containers  # noqa: E402
 from certified import claim_of, contribution  # noqa: E402
-from packing_verify import lean  # noqa: E402
+from packing_verify import lean, store  # noqa: E402
 from packing_verify.fillings import complete, coordinates, filled, problems  # noqa: E402
 from packing_verify.files import check_file  # noqa: E402
 from packing_verify.records import check_record, dumps, fills  # noqa: E402
@@ -65,7 +65,7 @@ class NewFamily(unittest.TestCase):
         (self.data / "families.json").write_text(json.dumps(doc), encoding="utf-8")
 
     def record(self, name):
-        return json.loads((self.data / "records" / name).read_text(encoding="utf-8"))
+        return store.read(self.data / "records" / name)
 
     def test_its_records_are_written(self):
         self.assertIn("linl, n = 1, linl, n = 4", problems(self.data)[0])
@@ -74,7 +74,7 @@ class NewFamily(unittest.TestCase):
         self.assertEqual(sorted(said.getvalue().split()), sorted("records/%s.json" % name for name in ("linl/1", "linl/4", "linl/9", "linl/16", "squincross/5", "squincross/20")))
         self.assertEqual((problems(self.data), list(complete(self.data))), ([], []))
         for path in self.data.glob("records/*/*.json"):
-            self.assertEqual(check_record(json.loads(path.read_text(encoding="utf-8"))).errors, [])
+            self.assertEqual(check_record(store.read(path)).errors, [])
         five = self.record("squincross/5.json")["best"]
         self.assertEqual((five["value"], five["trivial"], five["fills"], "found" in five), ("1", True, True, False))
 

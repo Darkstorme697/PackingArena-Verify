@@ -8,14 +8,17 @@ from __future__ import annotations
 import json
 import multiprocessing
 import os
+import re
+import subprocess
 from pathlib import Path
 
-from . import certificates, rows
+from . import certificates, rows, store
 from .deposits import CONTRIBUTION_FORMAT, check_contribution
 from .records import (FAMILIES_FORMAT, MAX_FILE_BYTES, RECORD_FORMAT, SUBMISSION_FORMAT, Report, check_case, check_families, check_record,
                       check_submission)
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
 
 
 def record_on_file(case):
@@ -29,7 +32,9 @@ def _in_rows(path):
     return os.path.basename(os.path.dirname(path)) == "rows"
 
 
-def check_file(path):
+def check_file(path, among=()):
+    """among: the files that are checked too. The packing of a record that is the one of another file, without
+    some pieces, is then not looked at twice."""
     rep, most = Report(path), rows.MAX_BYTES if _in_rows(path) else MAX_FILE_BYTES
     try:
         if os.path.getsize(path) > most:
@@ -42,7 +47,13 @@ def check_file(path):
         return rep
     fmt = doc.get("format") if isinstance(doc, dict) else None
     if fmt == RECORD_FORMAT:
-        rep = check_record(doc, path)
+        try:
+            other = store.other_path(path, doc)
+            doc = store.whole(path, doc)
+        except store.Missing as e:
+            rep.error("best certificate", str(e))
+            return rep
+        rep = check_record(doc, path, cut=str(other) in among)
         case = doc.get("case") if isinstance(doc.get("case"), dict) else {}
         if isinstance(case.get("n"), int):
             parts = os.path.normpath(path).split(os.sep)
@@ -97,10 +108,46 @@ def files_under(paths):
             yield p
 
 
+def changed_since(commit, paths):
+    """Those of these files that have to be checked if all of them were right at this commit. All of them
+    when the verifier has changed since, or when git does not know the commit."""
+    git = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", "--no-renames", "-z", "--end-of-options", commit, "--"], capture_output=True)
+    names = [name for name in git.stdout.decode("utf-8", "replace").split("\0") if name]
+    if git.returncode or any(not name.startswith(("data/records/", "data/rows/", "data/certificates/", "tests/", "tools/", "sources/")) and not name.endswith(".md") for name in names):
+        return paths
+    changed = {ROOT / name for name in names}
+    # A record rests on the certificates of its proofs, and on the file that has its coordinates.
+    proofs = (re.fullmatch(r"data/certificates/([a-z]+)-([0-9]+)-.*", name) for name in names)
+    changed |= {DATA / "records" / m[1] / (m[2] + ".json") for m in proofs if m}
+    folders = {path.parent for path in changed}
+
+    def is_new(path):
+        if path in changed:
+            return True
+        if path.parent not in folders or path.parent.parent.name != "records":
+            return False
+        other = re.search(r'"first_of": ([0-9]{1,9})\b', path.read_text(encoding="utf-8"))
+        return bool(other) and path.with_name(other[1] + ".json") in changed
+
+    return [p for p in paths if is_new(Path(p).resolve())]
+
+
+_among = frozenset()
+
+
+def _start(among):
+    global _among
+    _among = among
+
+
+def _check_one(path):
+    return check_file(path, _among)
+
+
 def check_files(paths):
     """The report of each file, in the same order; many of them are shared between the processors."""
-    few = len(paths) < 100
+    few, among = len(paths) < 100, frozenset(str(Path(p)) for p in paths)
     if len(paths) < 2 or few and not any(map(_in_rows, paths)):
-        return [check_file(p) for p in paths]
-    with multiprocessing.Pool() as pool:
-        return pool.map(check_file, paths, chunksize=1 if few else 8)
+        return [check_file(p, among) for p in paths]
+    with multiprocessing.Pool(initializer=_start, initargs=(among,)) as pool:
+        return pool.map(_check_one, paths, chunksize=1 if few else 8)

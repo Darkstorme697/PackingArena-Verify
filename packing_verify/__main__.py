@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from . import __version__, carry, fillings, rows
-from .files import check_files, files_under
+from .files import changed_since, check_files, files_under
 from .records import Report
 
 
@@ -23,10 +23,14 @@ def main(argv=None):
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--json", action="store_true", help="print one JSON report")
     ap.add_argument("--quiet", action="store_true", help="print failures only")
+    ap.add_argument("--since", metavar="COMMIT", help="check only what has changed since this commit of git, where every file was right")
     ap.add_argument("--version", action="version", version=__version__)
     args = ap.parse_args(argv)
 
-    reports = check_files(list(files_under(args.paths)))
+    paths = list(files_under(args.paths))
+    if args.since:
+        paths = changed_since(args.since, paths)
+    reports = check_files(paths)
     for data in map(Path, args.paths):  # the records together, once each one is right
         if (data / "families.json").is_file() and all(r.ok for r in reports):
             together = Report(str(data))

@@ -25,6 +25,7 @@ from functools import cache
 from itertools import takewhile
 from typing import NamedTuple
 
+from . import store
 from .records import CREDIT_SLOTS, CUTS, RECORD_FORMAT, area_side, beats_area, compare_values, is_exact, known_digits, value_interval
 
 GAP = "0.000001"  # as for a deposit, one more digit of the same bound is not another one
@@ -208,5 +209,4 @@ def n_max(data):
 
 def load(data):
     """{key: record}: all the records of the folder data (a Path)."""
-    records = (json.loads(path.read_text(encoding="utf-8")) for path in sorted(data.glob("records/*/*.json")))
-    return {key_of(r["case"]): r for r in records}
+    return {key_of(r["case"]): r for folder in sorted(data.glob("records/*")) for _n, r in sorted(store.read_folder(folder).items())}

@@ -21,8 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import carry_proofs  # noqa: E402
-from packing_verify import lattices, obvious, row_search, rows  # noqa: E402
-from packing_verify.records import write  # noqa: E402
+from packing_verify import lattices, obvious, row_search, rows, store  # noqa: E402
 
 
 def _descend(pool, piece, container, n_max):
@@ -76,8 +75,8 @@ def main(argv=None):
         long = _search(pool, families, doc["n_max"])
         while True:  # what the records say of each other makes new ones, that may have an obvious packing too
             new = [one for some in pool.map(_better, families, long, [doc["n_max"]] * len(families)) for one in some]
+            store.write(dict(new))
             for path, record in new:
-                write(path, record)
                 print(path.relative_to(args.data).as_posix(), record["best"]["value"])
             status = carry_proofs.main(["--data", str(args.data)])
             if status or not new:

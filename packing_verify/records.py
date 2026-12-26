@@ -341,7 +341,7 @@ def _check_from(rep, where, credit, case):
             rep.error(where, "from is another case, the one that this proof is about")
 
 
-def _check_entry(rep, where, entry, case, with_certificate=True):
+def _check_entry(rep, where, entry, case, cut):
     if not isinstance(entry, dict):
         rep.error(where, "an entry is a JSON object")
         return
@@ -400,14 +400,11 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
     if cert is None and not is_exact(value) and not is_truncated(value):
         rep.error(where, "a decimal value is the side of its coordinates, and there are none; digits published without coordinates end in +")
     if cert is not None:
-        if not with_certificate:
-            rep.error(where, "certificate not allowed here")
-            return
-        _check_entry_certificate(rep, where, cert, case, value)
+        _check_entry_certificate(rep, where, cert, case, value, cut)
 
 
-def _check_entry_certificate(rep, where, cert, case, value):
-    res = check_certificate(case, cert)
+def _check_entry_certificate(rep, where, cert, case, value, cut):
+    res = check_certificate(case, cert, cut)
     for e in res.errors:
         rep.error(where + " certificate", e)
     if not res.valid:
@@ -450,7 +447,8 @@ def check_case(rep, case):
     return True
 
 
-def check_record(record, name="record"):
+def check_record(record, name="record", cut=False):
+    """A whole record. cut: see check_certificate."""
     rep = Report(name)
     if not isinstance(record, dict) or record.get("format") != RECORD_FORMAT:
         rep.error("", "format must be %r" % RECORD_FORMAT)
@@ -461,7 +459,7 @@ def check_record(record, name="record"):
         return rep
     best, credits = record.get("best"), record.get("credits", {})
     if "best" in record:
-        _check_entry(rep, "best", best, case)
+        _check_entry(rep, "best", best, case, cut)
     elif not isinstance(credits, dict) or not credits.get("lower_bound"):
         rep.error("best", "a record has a packing, a lower bound, or both")
     if not isinstance(credits, dict) or set(credits) - set(CREDIT_SLOTS):
@@ -548,15 +546,6 @@ def record_path(data, case):
 
 # ----------------------------------------------------------------------------
 # writing JSON the way the data files are written
-
-
-def write(path, record):
-    """None: the case has no record any more."""
-    if record is None:
-        path.unlink(missing_ok=True)
-    else:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(dumps(record).encode("utf-8"))
 
 
 def dumps(obj):

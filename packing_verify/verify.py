@@ -199,11 +199,13 @@ def _read(text, field, what, scale=1.0, squared=False):
     return value
 
 
-def check_certificate(case, cert):
-    """Check a certificate for a case {piece, container, n}. Returns a Result."""
+def check_certificate(case, cert, cut=False):
+    """Check a certificate for a case {piece, container, n}. Returns a Result.
+    cut: its pieces are some of those of another certificate, with the same container, which is checked too:
+    they fit without another look."""
     res = Result()
     try:
-        _check(case, cert, res)
+        _check(case, cert, res, cut)
     except CertificateError as e:
         res.fail(str(e))
     except UndecidedError as e:  # never expected; the certificate is then not proved valid
@@ -212,7 +214,7 @@ def check_certificate(case, cert):
     return res
 
 
-def _check(case, cert, res):
+def _check(case, cert, res, cut):
     if not isinstance(case, dict) or not isinstance(cert, dict):
         raise CertificateError("case and certificate must be JSON objects")
     piece, container, n = case.get("piece"), case.get("container"), case.get("n")
@@ -259,6 +261,8 @@ def _check(case, cert, res):
         raise CertificateError("placements must be a list")
     if len(pls) != n:
         raise CertificateError("%d placements for n = %d" % (len(pls), n))
+    if cut:
+        return
 
     pieces = []  # per piece: list of (part, box)
     for i, pl in enumerate(pls):

@@ -11,6 +11,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from . import store
 from .fillings import AUTHOR
 from .records import CREDIT_SLOTS, RECORD_FORMAT, record_path, value_interval
 
@@ -86,7 +87,7 @@ def on_file(data, case):
     path = record_path(Path(data), case)
     if path is None:
         return None
-    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else in_rows(path, case)
+    return store.read(path) if path.is_file() else in_rows(path, case)
 
 
 def in_rows(path, case):
