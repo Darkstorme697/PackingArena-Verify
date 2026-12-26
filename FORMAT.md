@@ -274,12 +274,17 @@ checks each one like any other certificate, which takes longer.
   "format": "packing-arena-submission-1",
   "case": {"piece": "tan", "container": "square", "n": 8},
   "certificate": { "...": "§ 3" },
-  "comment": "optional"
+  "comment": "optional",
+  "tightened": true
 }
 ```
 
 The site first tightens the packing until its pieces touch, and looks for its exact form. This
 version takes the place of the file when the verifier accepts it.
+
+`tightened` (optional) says that this has been done before: the site then only looks whether the pieces
+touch, and does the rest when they do not. Its Submit page and its tool for AI agents write it. Nothing
+else rests on it: the exact check is the same.
 
 The server runs this verifier on it. A valid packing is then compared with the
 record of its case. A side larger than an exact value by at most 10⁻⁶ is the same value: rounding

@@ -56,7 +56,7 @@ def check_contribution(doc, record=None, name="contribution"):
     return rep
 
 
-def outcome(submission, record):
+def outcome(submission, record, checked=False):
     """What a valid packing would change in the record of its case:
     "record"       its side is smaller than the best value;
     "coordinates"  same value, and the record has no coordinates, or less precise ones;
@@ -65,10 +65,12 @@ def outcome(submission, record):
     Smaller is smaller, by however little: FINER only covers the last decimals of coordinates
     that are written with twelve of them, so that copying a packing never earns its record.
     Without coordinates, only the digits D+ of the source are known: a side below D is smaller
-    than all that they can mean, and one that has these digits is the same value."""
-    rep, _side = check_submission(submission)
-    if not rep.ok:
-        raise ValueError("invalid submission: " + "; ".join(rep.errors))
+    than all that they can mean, and one that has these digits is the same value.
+    checked: with check_submission, just before."""
+    if not checked:
+        rep, _side = check_submission(submission)
+        if not rep.ok:
+            raise ValueError("invalid submission: " + "; ".join(rep.errors))
     if submission["case"] != record["case"]:
         raise ValueError("the record is about another case")
     best = record["best"]

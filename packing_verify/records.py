@@ -341,7 +341,7 @@ def _check_from(rep, where, credit, case):
             rep.error(where, "from is another case, the one that this proof is about")
 
 
-def _check_entry(rep, where, entry, case, cut):
+def _check_entry(rep, where, entry, case, fits):
     if not isinstance(entry, dict):
         rep.error(where, "an entry is a JSON object")
         return
@@ -400,11 +400,11 @@ def _check_entry(rep, where, entry, case, cut):
     if cert is None and not is_exact(value) and not is_truncated(value):
         rep.error(where, "a decimal value is the side of its coordinates, and there are none; digits published without coordinates end in +")
     if cert is not None:
-        _check_entry_certificate(rep, where, cert, case, value, cut)
+        _check_entry_certificate(rep, where, cert, case, value, fits)
 
 
-def _check_entry_certificate(rep, where, cert, case, value, cut):
-    res = check_certificate(case, cert, cut)
+def _check_entry_certificate(rep, where, cert, case, value, fits):
+    res = check_certificate(case, cert, fits)
     for e in res.errors:
         rep.error(where + " certificate", e)
     if not res.valid:
@@ -447,8 +447,8 @@ def check_case(rep, case):
     return True
 
 
-def check_record(record, name="record", cut=False):
-    """A whole record. cut: see check_certificate."""
+def check_record(record, name="record", fits=False):
+    """A whole record. fits: see check_certificate."""
     rep = Report(name)
     if not isinstance(record, dict) or record.get("format") != RECORD_FORMAT:
         rep.error("", "format must be %r" % RECORD_FORMAT)
@@ -459,7 +459,7 @@ def check_record(record, name="record", cut=False):
         return rep
     best, credits = record.get("best"), record.get("credits", {})
     if "best" in record:
-        _check_entry(rep, "best", best, case, cut)
+        _check_entry(rep, "best", best, case, fits)
     elif not isinstance(credits, dict) or not credits.get("lower_bound"):
         rep.error("best", "a record has a packing, a lower bound, or both")
     if not isinstance(credits, dict) or set(credits) - set(CREDIT_SLOTS):
@@ -487,7 +487,9 @@ def check_submission(sub, name="submission"):
     if not isinstance(sub, dict) or sub.get("format") != SUBMISSION_FORMAT:
         rep.error("", "format must be %r" % SUBMISSION_FORMAT)
         return rep, None
-    check_keys(rep, "", sub, ("format", "case", "certificate", "comment"))
+    check_keys(rep, "", sub, ("format", "case", "certificate", "comment", "tightened"))
+    if sub.get("tightened", True) is not True:
+        rep.error("", "tightened is true or left out")
     if not check_case(rep, sub.get("case")):
         return rep, None
     res = check_certificate(sub["case"], sub.get("certificate"))

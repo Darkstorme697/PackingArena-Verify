@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -123,20 +124,16 @@ def best_entry(deposit, name):
 
 def first_record(deposit, credits):
     """credits: those of the case, which may have a lower bound without a packing."""
-    payload = deposit["payload"]
-    rep, _side = check_submission(payload)
-    if not rep.ok:
-        raise Refused("; ".join(rep.errors))
     name = public_name(deposit)
     best = best_entry(deposit, name)
-    record = {"format": RECORD_FORMAT, "case": payload["case"], "best": best, "credits": credits}
+    record = {"format": RECORD_FORMAT, "case": deposit["payload"]["case"], "best": best, "credits": credits}
     return record, "first record %s by %s" % (best["value"], name)
 
 
 def merge_packing(record, deposit):
     case, best, credits = record["case"], record["best"], record["credits"]
     try:
-        result = outcome(deposit["payload"], record)
+        result = outcome(deposit["payload"], record, checked=True)
     except ValueError as e:
         raise Refused(str(e)) from None
     except ArithmeticError as e:  # the side cannot be told from the value
@@ -239,8 +236,13 @@ def already_there(record, deposit):
                for _where, c, kind, value in certificates.lean_credits(record))
 
 
-def merge(record, deposit):
-    """The new record and one line saying what changed. record: None when the case has none yet."""
+def errors_of(payload):
+    """What is wrong with a deposited packing. This is the long part: the pieces are not looked at again after it."""
+    return check_submission(payload)[0].errors
+
+
+def merge(record, deposit, errors=None):
+    """The new record and one line saying what changed. record: None when the case has none yet. errors: those of the packing, if they are known."""
     proof = is_proof(deposit)
     if proof and "certificate" not in deposit["payload"]:
         raise Refused("a proof is written in Lean, and sent with its certificate")
@@ -248,13 +250,15 @@ def merge(record, deposit):
         return record, "already there"
     if proof and record is None:
         raise Refused("there is no record for this case")
+    if not proof and (errors := errors_of(deposit["payload"]) if errors is None else errors):
+        raise Refused("invalid submission: " + "; ".join(errors))
     if proof:
         new, what = merge_contribution(record, deposit)
     elif record is None or "best" not in record:
         new, what = first_record(deposit, record["credits"] if record else dict.fromkeys(CREDIT_SLOTS))
     else:
         new, what = merge_packing(record, deposit)
-    rep = check_record(new)
+    rep = check_record(new, fits=not proof)
     if not rep.ok:
         raise Unclear("; ".join(rep.errors))
     return new, what
@@ -269,8 +273,8 @@ class Batch:
         self.late = set()  # cases that have changed since the last look at what the proofs say of the other ones
         self.held, self.names = [], defaultdict(set)  # cases to try again, names of each user
 
-    def add(self, deposit):
-        """(exit status, what is said of this deposit)"""
+    def add(self, deposit, errors=None):
+        """(exit status, what is said of this deposit). errors: see merge."""
         case = deposit["payload"]["case"]
         path = record_path(self.data, case)
         if path and self.late and (is_proof(deposit) or key_of(case) in self.late):
@@ -280,16 +284,16 @@ class Batch:
                 raise Refused("the site does not cover this case")
             if case in self.held:
                 raise certificates.Unavailable("an earlier deposit about this case waits")
-            return 0, self._add(deposit, case, path)
+            return 0, self._add(deposit, case, path, errors)
         except (Refused, certificates.Invalid, certificates.Unavailable) as e:
             if isinstance(e, certificates.Unavailable):
                 self.held.append(case)
             return 3 if isinstance(e, Unclear) else 4 if isinstance(e, certificates.Unavailable) else 1, "nothing changed: %s" % e
 
-    def _add(self, deposit, case, path):
+    def _add(self, deposit, case, path, errors):
         key, proof = key_of(case), is_proof(deposit)
         record = self.records.get(key) or rows.in_rows(path, case)
-        new, what = merge(record, deposit)
+        new, what = merge(record, deposit, errors)
         if proof:
             certificates.check_signature(deposit["payload"]["certificate"])
         text = self._text(new)
@@ -368,6 +372,17 @@ class Batch:
                 path.write_text(text, encoding="utf-8", newline="\n")
 
 
+def known(deposits):
+    """These deposits, and the errors of each one if there are enough packings to share between the processors."""
+    packings = [i for i, d in enumerate(deposits) if not is_proof(d)]
+    errors = [None] * len(deposits)
+    if len(packings) > 20:
+        with multiprocessing.Pool() as pool:
+            for i, some in zip(packings, pool.imap(errors_of, (deposits[i]["payload"] for i in packings))):
+                errors[i] = some
+    return deposits, errors
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Turn valid deposits into changes of their record files.")
     ap.add_argument("deposit", type=Path)
@@ -375,7 +390,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     deposit = json.loads(args.deposit.read_text(encoding="utf-8"))
     batch, many = Batch(args.data), isinstance(deposit, list)
-    said = [batch.add(d) for d in (deposit if many else [deposit])]
+    said = [batch.add(d, errors) for d, errors in zip(*known(deposit if many else [deposit]))]
     try:
         others = batch.carry() if batch.late else []
     except Refused as e:  # of many deposits, nobody knows which one

@@ -53,7 +53,7 @@ def check_file(path, among=()):
         except store.Missing as e:
             rep.error("best certificate", str(e))
             return rep
-        rep = check_record(doc, path, cut=str(other) in among)
+        rep = check_record(doc, path, fits=str(other) in among)
         case = doc.get("case") if isinstance(doc.get("case"), dict) else {}
         if isinstance(case.get("n"), int):
             parts = os.path.normpath(path).split(os.sep)
