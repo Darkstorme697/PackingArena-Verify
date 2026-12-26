@@ -1,5 +1,6 @@
-"""The least obvious packing of each case: a piece of a regular tiling (tilings.py), rows (row_search.py) or layers
-(layers.py), and what it changes in the records. tools/obvious_packings.py writes them.
+"""The least obvious packing of each case: a piece of a regular tiling (tilings.py) or of the densest regular
+arrangement (lattices.py), rows (row_search.py) or layers (layers.py), and what it changes in the records.
+tools/obvious_packings.py writes them.
 """
 
 from __future__ import annotations
@@ -7,29 +8,31 @@ from __future__ import annotations
 import json
 from functools import partial
 
-from . import layers, row_search, tilings
+from . import lattices, layers, row_search, tilings
 from .fillings import AUTHOR
-from .records import CREDIT_SLOTS, RECORD_FORMAT, proved_value, value_interval
+from .records import CREDIT_SLOTS, RECORD_FORMAT, check_published, check_record, is_exact, proved_value, value_interval
 from .rows import certificate
 
 
 def searched(piece, container):
-    """Does row_search have the least rows? Layers are at least as good where they are known."""
-    return row_search.knows(piece, container) and not layers.knows(piece, container)
+    """The module with a long search for these packings, row_search or lattices, if any. Layers are at least as good as
+    rows where they are known."""
+    if lattices.knows(piece, container):
+        return lattices
+    return row_search if row_search.knows(piece, container) and not layers.knows(piece, container) else None
 
 
 def knows(piece, container):
-    return tilings.knows(piece, container) or layers.knows(piece, container) or row_search.knows(piece, container)
+    return bool(tilings.knows(piece, container) or layers.knows(piece, container) or searched(piece, container))
 
 
-def packings(piece, container, n_max, rowed=None):
+def packings(piece, container, n_max, long=None):
     """[(size, a function that gives it as rows.py reads it)], with n as the index, or None when no obvious packing is known.
-    rowed: what row_search.search gives, when it is known, for at least as many pieces."""
+    long: what the long search gives, when it is known, for at least as many pieces."""
     if n_max < 1 or not knows(piece, container):
         return None
-    if rowed is None and searched(piece, container):
-        rowed = row_search.search(piece, container, n_max)
-    ways = [(rowed, row_search.written)] if rowed else []
+    module = searched(piece, container)
+    ways = [(long or module.search(piece, container, n_max), module.written)] if module else []
     if tilings.knows(piece, container):  # the pieces all lie the same way: the simplest one comes first
         ways.insert(0, (tilings.layouts(piece, container, n_max), tilings.written))
     if layers.knows(piece, container):
@@ -49,9 +52,27 @@ def _size(value):
     return float(value_interval(value)[0])
 
 
+def _is(value, size):
+    """Is it this size? Five decimals tell it, and not less."""
+    low, high = map(float, value_interval(value))
+    return high - low < 2e-5 and low - 1e-9 <= size <= high + 1e-9
+
+
+def _drawn(record, packing):
+    """The record with the coordinates of an obvious packing of the same size, or None. Its credits do not change."""
+    best, placed = record["best"], dict(certificate(packing), credit=dict(AUTHOR))
+    value = best["value"] if is_exact(best["value"]) else proved_value(placed)
+    out = dict(best, value=value, certificate=placed)
+    if value != best["value"] and check_published(value, best["value"]):
+        out["published"] = best["value"]
+    record = dict(record, best=out)
+    return record if check_record(record).ok else None
+
+
 def better(folder, found):
     """(path, record) of each record of the folder of a family that an obvious packing improves, or that has none.
-    A smaller packing of more pieces takes the place of the one of a record, with the same author.
+    A smaller packing of more pieces takes the place of the one of a record, with the same author. A record without
+    coordinates gets those of an obvious packing of the same size.
     found: what packings gives, or None. The cases without a record have theirs in data/rows."""
     records = [(path, json.loads(path.read_text(encoding="utf-8"))) for path in folder.glob("*.json")]
     records = {r["case"]["n"]: (path, r) for path, r in records}
@@ -81,5 +102,10 @@ def better(folder, found):
         if new:
             best = {"value": proved_value(new["certificate"]), **new, "sources": [dict(AUTHOR)]}
             yield path, dict(record, best=best)
+        elif best and "certificate" not in best and found and n < len(found) and _is(best["value"], found[n][0]):
+            drawn = _drawn(record, found[n][1]())
+            if drawn:
+                best = drawn["best"]
+                yield path, drawn
         if best and "certificate" in best and (size := _size(proved_value(best["certificate"]))) < least:
             more, least = best, size

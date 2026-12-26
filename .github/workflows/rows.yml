@@ -24,12 +24,12 @@ jobs:
       matrix:
         # Each file of data/rows is in one of them (tests/test_rows.py): bash expands them.
         files:
-          - "*incir"
-          - "*intri"
-          - "*inpen"
-          - "*inhex"
-          - "*inhep"
-          - "*inoct"
+          - "{squ,dom,l,t,tri}incir"
+          - "{squ,dom,l,t,tri}intri"
+          - "{squ,dom,l,t,tri}inpen"
+          - "{squ,dom,l,t,tri}inhex"
+          - "{squ,dom,l,t,tri}inhep"
+          - "{squ,dom,l,t,tri}inoct"
           - "squin{dom,tan,l,t,cross}"
           - "domin{squ,dom,tan,l,t,cross}"
           - "lin{squ,dom,tan,l,t,cross}"

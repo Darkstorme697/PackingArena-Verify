@@ -4,8 +4,8 @@ until nothing changes.
 
     python tools/obvious_packings.py [--data data] [--jobs 7] [family ...]
 
-This is for a new family in families.json, once its cases have a record, or a larger n_max. A family takes up to ten
-minutes of one processor. Then python -m packing_verify data/rows checks the packings in rows.
+This is for a new family in families.json, once its cases have a record, or a larger n_max. A family takes up to an
+hour of one processor. Then python -m packing_verify data/rows checks the packings in rows.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import carry_proofs  # noqa: E402
-from packing_verify import obvious, row_search, rows  # noqa: E402
+from packing_verify import lattices, obvious, row_search, rows  # noqa: E402
 from packing_verify.records import write  # noqa: E402
 
 
@@ -31,8 +31,11 @@ def _descend(pool, piece, container, n_max):
 
 
 def _search(pool, families, n_max):
-    """The packings in rows of each family, None if it has none: every part of the search on its own processor."""
-    known = [family for family in families if obvious.searched(*family[1:])]
+    """The long search of each family, None if it has none: every part of it on its own processor."""
+    known = [family for family in families if obvious.searched(*family[1:]) is lattices]
+    laid = {(piece, *job) for _folder, piece, container in known for job in lattices.jobs(piece, container)}
+    laid = {job: pool.submit(lattices.explore, *job[:2], n_max, job[2]) for job in sorted(laid, key=str)}
+    known = [family for family in families if obvious.searched(*family[1:]) is row_search]
     parts = [_descend(pool, *family[1:], n_max) for family in known]
     first = [pool.submit(row_search.settle, *family[1:], row_search.least([part.result() for part in some])) for family, some in zip(known, parts)]
     parts = []
@@ -41,16 +44,22 @@ def _search(pool, families, n_max):
         parts.append([pool.submit(row_search.finer, piece, container, sizes, frame, k)
                       for frame in row_search.frames(container) for k in range(row_search.PLACES)])
     found = {family: row_search.finish(one.result(), [part.result() for part in some]) for family, one, some in zip(known, first, parts)}
+    for family in families:
+        if obvious.searched(*family[1:]) is lattices:
+            some = {}
+            for where, frame in lattices.jobs(*family[1:]):
+                some.setdefault(where, []).append(laid[family[1], where, frame].result())
+            found[family] = lattices.finish(family[2], n_max, some)
     return [found.get(family) for family in families]
 
 
-def _better(family, rowed, n_max):
-    return list(obvious.better(family[0], obvious.packings(*family[1:], n_max, rowed)))
+def _better(family, long, n_max):
+    return list(obvious.better(family[0], obvious.packings(*family[1:], n_max, long)))
 
 
-def _rows(folder, piece, container, rowed, n_max):
+def _rows(folder, piece, container, long, n_max):
     """The file of data/rows of a family: the cases that have no record."""
-    found = obvious.packings(piece, container, n_max, rowed)
+    found = obvious.packings(piece, container, n_max, long)
     left = [n for n in range(1, n_max + 1) if not (folder / ("%d.json" % n)).is_file()]
     return {"format": rows.ROWS_FORMAT, "piece": piece, "container": container, "packings": [{"n": n, **found[n][1]()} for n in left]}
 
@@ -64,16 +73,16 @@ def main(argv=None):
     doc = json.loads((args.data / "families.json").read_text(encoding="utf-8"))
     families = [(args.data / "records" / f["id"], f["piece"], f["container"]) for f in doc["families"] if not args.family or f["id"] in args.family]
     with ProcessPoolExecutor(args.jobs) as pool:
-        rowed = _search(pool, families, doc["n_max"])
+        long = _search(pool, families, doc["n_max"])
         while True:  # what the records say of each other makes new ones, that may have an obvious packing too
-            new = [one for some in pool.map(_better, families, rowed, [doc["n_max"]] * len(families)) for one in some]
+            new = [one for some in pool.map(_better, families, long, [doc["n_max"]] * len(families)) for one in some]
             for path, record in new:
                 write(path, record)
                 print(path.relative_to(args.data).as_posix(), record["best"]["value"])
             status = carry_proofs.main(["--data", str(args.data)])
             if status or not new:
                 break
-        filled = [(*family, some, doc["n_max"]) for family, some in zip(families, rowed) if obvious.knows(*family[1:])]
+        filled = [(*family, some, doc["n_max"]) for family, some in zip(families, long) if obvious.knows(*family[1:])]
         for (folder, *_rest), packings in zip(filled, pool.map(_rows, *zip(*filled)) if filled else ()):
             path = args.data / "rows" / ("%s.json" % folder.name)
             if packings["packings"]:

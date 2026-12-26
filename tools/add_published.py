@@ -33,7 +33,9 @@ from packing_verify.carry import key_of  # noqa: E402
 from packing_verify.numbers import enclose_expression, parse_published  # noqa: E402
 from packing_verify.records import CREDIT_SLOTS, RECORD_FORMAT, check_published, check_record, fills, is_exact, is_truncated, proved_value, record_path  # noqa: E402
 
-SITES = {"www.packomania.com": "Packomania", "minmaxarena.com": "MinMax Arena"}
+SITES = {"www.packomania.com": "Packomania", "minmaxarena.com": "MinMax Arena", "zenodo.org": "Zenodo",
+         "www.combinatorics.org": "Electronic Journal of Combinatorics"}
+LICENSES = {"MinMax Arena": "CC BY 4.0", "Zenodo": "CC BY 4.0"}
 # Two sides closer than this are the same packing, tightened by two programs.
 SAME = 1e-9
 NOTE = "Coordinates of the source, tightened by Packing Arena."
@@ -51,8 +53,8 @@ def read_table(path):
 def published_entry(case, value, credit, page, certificate, day):
     """The best entry of a case, as the other site gives it."""
     source = {"name": SITES[page.split("/")[2]], "url": page, "accessed": day}
-    if source["name"] == "MinMax Arena":
-        source.update(id=page.rsplit("/", 1)[1], license="CC BY 4.0")
+    if source["name"] in LICENSES:
+        source.update(id=page.rsplit("/", 1)[1], license=LICENSES[source["name"]])
     entry = {"value": value, **({"found": credit} if credit else {"unnamed": True}), "sources": [source]}
     if certificate:
         own = proved_value(certificate)

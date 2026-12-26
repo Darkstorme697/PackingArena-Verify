@@ -100,17 +100,18 @@ class Records(unittest.TestCase):
             self.assertNotIn("found", r["best"])
         self.assertEqual(new["53"]["credits"]["lower_bound"], BOUND)
 
-    def test_shapes_without_an_obvious_packing_are_left_alone(self):
+    def test_a_family_without_an_obvious_packing_is_left_alone(self):
         data = self.folder(record("domino", "tan", 53))
-        for piece, container in (("circle", "square"), ("cross", "circle"), ("tan", "tan")):
-            self.assertFalse(obvious.knows(piece, container))
-            self.assertIsNone(obvious.packings(piece, container, 60))
         self.assertEqual(list(obvious.better(data / "records" / "domintan", None)), [])
 
     def test_a_value_that_is_cut_is_not_larger(self):
-        """11*sqrt(2) = 15.556349...: the record is as good, whatever its last digits are."""
-        data = self.folder(record("domino", "tan", 55, value="15.55634+", found={"name": "B"}, sources=[{"name": "B"}]))
-        self.assertEqual([path.stem for path, _r in obvious.better(data / "records" / "domintan", obvious.packings("domino", "tan", 60))], [])
+        """11*sqrt(2) = 15.556349...: the record is as good, whatever its last digits are. It only gets coordinates."""
+        old = {"value": "15.55634+", "found": {"name": "B"}, "sources": [{"name": "B"}]}
+        ((path, new),) = obvious.better(self.folder(record("domino", "tan", 55, **old)) / "records" / "domintan", obvious.packings("domino", "tan", 60))
+        self.assertEqual(new["best"], {**old, "value": "11*sqrt(2)", "published": "15.55634+", "certificate": new["best"]["certificate"]})
+        self.assertTrue(check_record(new).ok)
+        write(path, new)
+        self.assertEqual(list(obvious.better(path.parent, obvious.packings("domino", "tan", 60))), [])
 
     def test_a_packing_of_more_pieces_is_one_of_fewer(self):
         found, where = {"name": "B", "date": "2020", "ai": True}, [{"name": "C"}]
