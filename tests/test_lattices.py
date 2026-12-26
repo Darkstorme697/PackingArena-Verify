@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from packing_verify import lattices, obvious, tilings  # noqa: E402
+from packing_verify import lattices, obvious, tan_rows, tilings  # noqa: E402
 from packing_verify.rows import certificate  # noqa: E402
 from packing_verify.shapes import CONTAINERS, PIECES  # noqa: E402
 from packing_verify.verify import check_certificate  # noqa: E402
@@ -42,7 +42,7 @@ class Lattices(unittest.TestCase):
 
     def test_the_size_is_the_one_that_is_known(self):
         for piece, container, n, side in (("circle", "triangle", 10, 6 + 2 * math.sqrt(3)), ("circle", "hexagon", 7, 2 + 2 / math.sqrt(3)), ("circle", "square", 4, 4),
-                                          ("circle", "circle", 7, 3), ("hexagon", "hexagon", 7, 5 / math.sqrt(3)), ("tan", "square", 8, 2), ("tan", "tan", 9, 3),
+                                          ("circle", "circle", 7, 3), ("hexagon", "hexagon", 7, 5 / math.sqrt(3)), ("tan", "square", 8, 2), ("tan", "tan", 9, 3), ("tan", "square", 23, 5 / math.sqrt(2)),
                                           ("tan", "l-tromino", 6, 1), ("octagon", "square", 4, 2 + 2 * math.sqrt(2)), ("cross", "circle", 1, math.sqrt(5 / 2))):
             found = search(piece, container, n)
             self.assertAlmostEqual(found[n][0], side, 8, (piece, container, n))
@@ -52,6 +52,17 @@ class Lattices(unittest.TestCase):
         found = search("pentagon", "pentagon", 111)
         for n in (108, 111):
             self.check("pentagon", "pentagon", n, found)
+
+    def test_rows_of_tans_are_packings(self):
+        frame = lattices.Frame("rows", 0, None)
+        rows = {part: [lattices.explore("tan", part, 60, frame)] for part in tan_rows.CONTAINERS}
+        for container in ("square", "domino", "tan", "l-tromino", "t-tetromino", "cross"):
+            found = lattices.finish(container, 60, {container: [[(math.inf, None)] * 61], **rows})
+            for n in (1, 5, 11, 23, 40, 58):
+                self.check("tan", container, n, found)
+        # Squares of four tilted tans, and two rows; five straight rows and a tilted one along the long side.
+        self.assertAlmostEqual(rows["square"][0][23][0], 5 / math.sqrt(2), 8)
+        self.assertAlmostEqual(rows["tan"][0][58][0], 7 + 1 / math.sqrt(2), 8)
 
     def test_the_arrangements_are_the_densest_ones(self):
         for piece, area, density in (("circle", math.pi, math.pi / math.sqrt(12)), ("pentagon", 1.720477, 0.92131), ("hexagon", 2.598076, 1), ("heptagon", 3.633912, 0.89269),

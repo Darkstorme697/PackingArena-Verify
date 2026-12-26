@@ -1,5 +1,7 @@
 """The obvious packings cut out of a lattice: a container laid on the densest regular arrangement of a piece, one
 row of it along a side. For the circle and the regular polygons, the tan and the cross, in every container.
+The tan has two: with all the long sides parallel, and with four of them around each tilted square. Between walls at
+right angles, rows of both kinds go together (tan_rows.py).
 
 Pentagons and heptagons lie head to tail, as in the densest double lattice (G. and W. Kuperberg, 1990). The L, the T
 and the cross are also cut into rectangles that have an arrangement each.
@@ -19,7 +21,7 @@ from functools import cache
 from itertools import combinations
 from typing import NamedTuple
 
-from . import tilings
+from . import tan_rows, tilings
 from .numbers import FIELDS
 from .row_search import _quarter, text
 from .shapes import Disc, container_shape, piece_parts
@@ -47,11 +49,12 @@ class Frame(NamedTuple):
 
 
 class Way(NamedTuple):
-    """How n pieces are packed: where the origin of the arrangement lies, from the inner point of the container."""
+    """How n pieces are packed: where the origin of the arrangement lies, from the inner point of the container, or what
+    tan_rows needs."""
 
     frame: Frame
-    x: float
-    y: float
+    x: float | tuple
+    y: float | None
 
 
 # ----------------------------------------------------------------------------
@@ -72,7 +75,7 @@ class Numbers:
 
     def __init__(self, piece, container, turned):
         needs = {"circle": 3, "triangle": 3, "hexagon": 3, "octagon": 2, "pentagon": 5, "heptagon": 7}
-        roots = {needs[s] for s in (piece, container) if s in needs and (s != "circle" or s == piece)} | ({2} if turned == "sqrt(2)-1" or (piece, container) == ("circle", "tan") else set())
+        roots = {needs[s] for s in (piece, container) if s in needs and (s != "circle" or s == piece)} | ({2} if turned == "sqrt(2)-1" or (piece, container) == ("circle", "tan") or piece == "tan" and (container in CUTS or container in tan_rows.CONTAINERS) else set())
         names = {2: "sqrt2", 3: "sqrt3", 5: "sin72", 7: "sin(pi/7)"}
         self.field = FIELDS["Q(%s)" % ",".join(names[r] for r in sorted(roots)) if roots else "Q"]
         # A circle around circles has its centre at an irrational point.
@@ -141,6 +144,8 @@ def _lattice(piece, name, numbers):
     if name == "square":
         side = {"circle": 2, "tan": 1}.get(piece) or 1 + numbers.sqrt(2)
         return (side * one, zero), (zero, side * one), [(zero, zero, 0)] + ([(zero, zero, 2)] if piece == "tan" else [])
+    if name == "diamonds":  # their long sides are the sides of tilted squares
+        return (one, one), (one, -one), [(zero, zero, 0), (zero, zero, 2), (one, zero, 1), (one, zero, 3)]
     if piece == "circle":
         return (2 * one, zero), (one, numbers.sqrt(3)), [(zero, zero, 0)]
     if piece == "hexagon":
@@ -172,7 +177,7 @@ def frames(piece, container):
             base = [a for a in base if a % 180 <= 90]
         return [Frame("dense", *_angle(a % 180)) for a in base]
     if container == "circle":
-        return [Frame(name, 0, None) for name in {"tan": ("square",), "circle": ("dense", "square"), "octagon": ("dense", "square")}.get(piece, ("dense",))]
+        return [Frame(name, 0, None) for name in {"tan": ("square", "diamonds"), "circle": ("dense", "square"), "octagon": ("dense", "square")}.get(piece, ("dense",))]
     if piece == "cross":
         rows = [(0, None), *(_angle(math.degrees(math.atan(t)) % 90) for t in (-F(1, 2), F(1, 3)))]
         if container == "tan":
@@ -182,7 +187,9 @@ def frames(piece, container):
     if piece == "tan":
         if container == "octagon":
             turns += [(0, slanted), (1, slanted)]
-        return [Frame("square", *a) for a in turns]
+        # Between walls at right angles, the diamonds are only worth something when they are tilted.
+        tilted = {"octagon": (None,), **dict.fromkeys(("triangle", "pentagon", "hexagon", "heptagon"), (None, slanted))}.get(container, (slanted,))
+        return [Frame("square", *a) for a in turns] + [Frame("diamonds", 0, t) for t in tilted] + ([Frame("rows", 0, None)] if container in tan_rows.CONTAINERS else [])
     out = [Frame("dense", *a) for a in turns]
     if piece in ("circle", "octagon"):
         out += [Frame("square", q, t) for q, t in turns if q == 0]
@@ -246,7 +253,7 @@ class Laid:
             (self.first, self.second), places = _turned([first, second], c, s), _turned([p[:2] for p in cell], c, s)
             self.cell = [(x, y, k) for (x, y), (_x, _y, k) in zip(places, cell)]
             outline = _outline(piece, numbers)
-            self.outlines = [outline and _turned(outline, *((c, s) if k == 0 else (-c, -s))) for _x, _y, k in cell]
+            self.outlines = [outline and _turned(outline, *((c, s), (-s, c), (-c, -s), (s, -c))[k]) for _x, _y, k in cell]
             if self.round:
                 self.centre, self.limits, self.notches = (numbers(0), numbers(0)), [], []
             elif container in _NOTCHED:
@@ -514,6 +521,8 @@ def _far(laid, size):
 
 def explore(piece, container, n_max, frame, part=0, parts=1):
     """[(size, way)], with n as the index: the least sizes from a grid of places, one part of it."""
+    if frame.lattice == "rows":
+        return [(size, how and Way(frame, how, None)) for size, how in tan_rows.search(container, n_max)]
     laid = _laid(piece, container, frame)
     values, best = _around_it(piece, container, frame, n_max.bit_length()), [(math.inf, None)] * (n_max + 1)
     (a, b), (c, d) = laid.steps
@@ -631,8 +640,9 @@ def _document(numbers, size, parts):
         out.append({"along": [_factor(numbers.write(a)) if numbers.exact else _factor("%.17f" % a) for a in along],
                     **({"turn": frame.turn} if frame.turn else {}), "rows": rows})
     side = size if isinstance(size, str) else numbers.write(size, True)
+    found = {"side": side, **(out[0] if len(out) == 1 else {"parts": out})}
     name = numbers.field.name
-    return {"side": side, **({} if name == "Q" else {"field": name}), **(out[0] if len(out) == 1 else {"parts": out})}
+    return found if name == "Q" or name == "Q(sqrt2)" and "sqrt" not in str(found) else {"field": name, **found}
 
 
 def _factor(word):
@@ -642,6 +652,11 @@ def _factor(word):
 
 def _write(piece, container, n, way):
     """(size, numbers, [(frame, step along the rows, [(x, y, quarter, count)])]), in the place of the container."""
+    if way.frame.lattice == "rows":
+        numbers = Numbers(piece, container, None)
+        size, parts = tan_rows.written(container, n, way.x, numbers)
+        return size, numbers, [(way.frame._replace(turn="sqrt(2)-1" if tilted else None), tan_rows.step(tilted, stands, numbers), lines)
+                               for (tilted, stands), lines in parts.items()]
     laid = _laid(piece, container, way.frame)
     numbers = laid.numbers
     order = laid.order(_around_it(piece, container, way.frame, n.bit_length()), way.x, way.y, n)
@@ -651,8 +666,8 @@ def _write(piece, container, n, way):
         first, second = (tuple(wide * x for x in step) for step in (laid.first, laid.second))
         cell = [(wide * x, wide * y) for x, y, _k in laid.cell]
         if piece == "tan" and not numbers.exact:  # the middle of each one of a pair moves, not that of their square
-            (gap,) = _turned([((wide - 1) / 6,) * 2], *laid.turning)
-            cell = [tuple(p + (-1, 1)[t] * d for p, d in zip(place, gap)) for t, place in enumerate(cell)]
+            gaps = _turned([(x * (wide - 1) / 6, y * (wide - 1) / 6) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], *laid.turning)
+            cell = [tuple(p + d for p, d in zip(place, gaps[laid.cell[k][2]])) for k, place in enumerate(cell)]
 
         def place(p):
             i, j, k = p[:3]
