@@ -83,6 +83,10 @@ it along a side of the container. Every case that nobody has worked on has one o
   up to 1000 when it has them, from [Packomania](https://www.packomania.com/) (Eckard Specht),
   which also gives the same values as Erich's page for the first ones (`sources/packomania`).
   Only facts are taken (values, names, dates); no picture.
+* For circles in a triangle and in regular polygons of 5 to 8 sides, the
+  [coordinates](https://zenodo.org/records/7574070) of Paolo Amore (*Circle packing in regular polygons*, 2023), under
+  CC BY 4.0; in a triangle, the values of R. L. Graham and B. D. Lubachevsky
+  ([1995](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1)), who published many of them first (`sources/amore`).
 * For regular polygons of 3 to 7 sides in one another, the
   [public data](https://github.com/DominikKamp/Packing) of T. Berthold, D. Kamp, G. Mexi, S. Pokutta
   and I. Pólik, online since 2026-04-16; for one value, [Math Magic](https://erich-friedman.github.io/mathmagic/).
