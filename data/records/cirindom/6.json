@@ -26,23 +26,19 @@
         {"x": "39/29-32*sin(pi/7)/29+32*sin(pi/7)*cos(pi/7)/29+64*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "y": "1"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/859320dc8851c6e36692805be3023266e240f763/threads/packing-arena/cirindom-6-optimal/Proof.lean"}
+      ],
+      "lean": {"sha256": "b36a7bb33c41a9cfa83eff651446d6079c5299e2e4636e44f7b19548f8fe503a", "bytes": 17554}
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Peikert",
-      "date": "1991",
-      "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "circle", "container": "square", "n": 12},
-      "through": [
-        {"piece": "domino", "container": "square", "n": 2}
-      ],
-      "value": "3.572478777137"
-    }
+    "lower_bound": null
   }
 }

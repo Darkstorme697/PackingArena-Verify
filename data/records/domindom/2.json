@@ -29,17 +29,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Erich Friedman",
-      "date": "1999",
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
       "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/859320dc8851c6e36692805be3023266e240f763/threads/packing-arena/cirindom-4-optimal/Proof.lean"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 8},
+      "from": {"piece": "circle", "container": "domino", "n": 4},
       "through": [
-        {"piece": "domino", "container": "square", "n": 2},
-        {"piece": "square", "container": "domino", "n": 2}
+        {"piece": "circle", "container": "domino", "n": 2}
       ],
-      "value": "1.5"
+      "value": "1.645561911185"
     }
   }
 }

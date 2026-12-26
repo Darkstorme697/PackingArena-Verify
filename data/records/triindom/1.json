@@ -24,16 +24,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Erich Friedman",
-      "date": "1997",
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triintri/", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/1f96b84e0b08378e87772cadf27449b9f78a7dcd/threads/packing-arena/cirindom-1-optimal/Proof.lean"}
       ],
-      "from": {"piece": "triangle", "container": "triangle", "n": 5},
+      "from": {"piece": "circle", "container": "domino", "n": 1},
       "through": [
-        {"piece": "domino", "container": "triangle", "n": 5}
+        {"piece": "circle", "container": "triangle", "n": 1}
       ],
-      "value": "0.499999999999"
+      "value": "0.577350269189"
     }
   }
 }

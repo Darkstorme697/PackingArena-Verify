@@ -31,7 +31,14 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/8b1da141dcf94b18350b3771ac535192cb2c3d59/threads/packing-arena/cirintri-6-optimal/Proof.lean"}
+      ],
+      "lean": {"sha256": "fbb64af6d59a0f6721176dc461e4bd7cfa1bbf42eb79cbece69c2590a48fbd28", "bytes": 24507}
+    },
     "lower_bound": null
   }
 }

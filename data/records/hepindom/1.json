@@ -10,17 +10,15 @@
     "best_proof": null,
     "lower_bound": {
       "name": "CreadevOrg",
-      "date": "2026-12-24",
+      "date": "2026-12-26",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/ed80355c5e90ae8eb5712f8fd2c7614a65c3e9e5/threads/packing-arena/cirinsqu-2-optimal/Proof.lean"},
-        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirinsqu-2.html", "note": "paper proof"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/1f96b84e0b08378e87772cadf27449b9f78a7dcd/threads/packing-arena/cirindom-1-optimal/Proof.lean"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 2},
+      "from": {"piece": "circle", "container": "domino", "n": 1},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 1},
-        {"piece": "domino", "container": "square", "n": 2}
+        {"piece": "circle", "container": "heptagon", "n": 1}
       ],
-      "value": "1.772421878683"
+      "value": "2.076521396572"
     }
   },
   "best": {

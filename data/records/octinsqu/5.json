@@ -26,24 +26,22 @@
         {"x": "5/2+3*sqrt(2)/2", "y": "5/2+3*sqrt(2)/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/3f9201fcb2b767772604e489b747704cad528fbc/threads/packing-arena/cirinsqu-5-optimal/Proof.lean"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 5},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Peikert",
-      "date": "1991",
-      "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "circle", "container": "square", "n": 20},
-      "through": [
-        {"piece": "circle", "container": "octagon", "n": 1},
-        {"piece": "square", "container": "square", "n": 4}
-      ],
-      "value": "5.418752648624"
-    }
+    "lower_bound": null
   }
 }

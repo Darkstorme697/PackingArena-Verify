@@ -19,23 +19,19 @@
         {"x": "1.9832211474546", "y": "1"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/1f96b84e0b08378e87772cadf27449b9f78a7dcd/threads/packing-arena/cirindom-1-optimal/Proof.lean"}
+      ],
+      "lean": {"sha256": "d33221bcdc6baacb020b06e3dfb42d1e7998a59ebebb101af7b64b2f1ee48844", "bytes": 13079}
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "CreadevOrg",
-      "date": "2026-12-24",
-      "sources": [
-        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/ed80355c5e90ae8eb5712f8fd2c7614a65c3e9e5/threads/packing-arena/cirinsqu-2-optimal/Proof.lean"},
-        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirinsqu-2.html", "note": "paper proof"}
-      ],
-      "from": {"piece": "circle", "container": "square", "n": 2},
-      "through": [
-        {"piece": "domino", "container": "square", "n": 2}
-      ],
-      "value": "1.707106781186"
-    }
+    "lower_bound": null
   }
 }

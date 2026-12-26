@@ -9,18 +9,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Peikert",
-      "date": "1991",
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/3f9201fcb2b767772604e489b747704cad528fbc/threads/packing-arena/cirinsqu-5-optimal/Proof.lean"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 20},
+      "from": {"piece": "circle", "container": "square", "n": 5},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 1},
-        {"piece": "square", "container": "square", "n": 4}
+        {"piece": "circle", "container": "heptagon", "n": 1}
       ],
-      "value": "4.660795545586"
+      "value": "5.013166118162"
     }
   },
   "best": {

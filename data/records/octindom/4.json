@@ -31,18 +31,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Schaer/Meir",
-      "date": "1964",
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/859320dc8851c6e36692805be3023266e240f763/threads/packing-arena/cirindom-4-optimal/Proof.lean"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 8},
+      "from": {"piece": "circle", "container": "domino", "n": 4},
       "through": [
-        {"piece": "circle", "container": "octagon", "n": 1},
-        {"piece": "domino", "container": "square", "n": 2}
+        {"piece": "circle", "container": "octagon", "n": 1}
       ],
-      "value": "3.53905801126"
+      "value": "3.972737883708"
     }
   }
 }

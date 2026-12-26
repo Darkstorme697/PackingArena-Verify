@@ -22,6 +22,14 @@
         {"x": "0", "y": "2*sqrt(3)/3"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/1f96b84e0b08378e87772cadf27449b9f78a7dcd/threads/packing-arena/cirincir-3-optimal/Proof.lean"}
+      ],
+      "lean": {"sha256": "21d27161ef4117a8413426d912d97fce9b4c2c5e1ddac7292328b550d0cf87a3", "bytes": 12778}
     }
   },
   "credits": {
