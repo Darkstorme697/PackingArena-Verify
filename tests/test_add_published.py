@@ -73,6 +73,17 @@ class Published(unittest.TestCase):
             self.assertEqual((best["value"], best["published"], best["found"]["name"]), ("2.000000000003", "2.00000000+", "Bob"))
             self.assertEqual(best["certificate"]["credit"], {"name": "Ada", "ai": True, "sources": [{"name": "Packing Arena", "id": "deposit-1"}]})
 
+    def test_a_table_that_was_put_right(self):
+        self.add("33.94244481+", 900)
+        best, said = self.add("33.9424448+", 900)
+        self.assertEqual(best["value"], "33.9424448+")
+        self.assertIn("'same': 1", said)
+        self.sent(LOOSE)
+        self.add()
+        self.assertEqual(self.add("2.0000000+", name="Bob Hope")[0]["found"]["name"], "Bob Hope")
+        best, _ = self.add("2.0000000+", name="Bob Hope")
+        self.assertEqual((best["published"], best["certificate"]["credit"]["name"]), ("2.0000000+", "Ada"))
+
     def test_a_smaller_record_stays(self):
         self.sent(TWO)
         best, said = self.add("2.00000001+")

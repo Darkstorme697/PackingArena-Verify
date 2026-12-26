@@ -1,0 +1,976 @@
+# Circles in a square: Packomania (https://www.packomania.com/csq/csq.html, Eckard Specht) and MinMax Arena
+# (https://minmaxarena.com, CC BY 4.0). For tools/add_published.py.
+# Facts only: the value, in the units of FORMAT.md, cut to the digits that are sure; who found the packing; the day of the
+# history of the page that names them, or the year of the paper; no date when the history does not tell.
+# Left out: 222 and 241, by an unknown author.
+# No value: the one of the coordinates that MinMax Arena publishes, smaller than the value of Packomania.
+# The page is the one of a larger number of circles when that packing is smaller, or when this number has no page.
+# family	n	value	found by	date	paper	link of the paper	page
+cirinsqu	31	11.19340335+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq31.html
+cirinsqu	32	11.38198242+	David W. Boll et al.	2000	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1524	https://www.packomania.com/csq/csq32.html
+cirinsqu	33	11.46394403+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq33.html
+cirinsqu	34	11.72740661+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq34.html
+cirinsqu	35	11.86370330+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq35.html
+cirinsqu	36	12	Kerstin Kirchner and Gerhard Wengerodt	1987			https://www.packomania.com/csq/csq36.html
+cirinsqu	37	12.18178639+	David W. Boll et al.	2000	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1524	https://www.packomania.com/csq/csq37.html
+cirinsqu	38	12.23843764+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq38.html
+cirinsqu	39	12.28991510+	Michael Goldberg	1970			https://www.packomania.com/csq/csq39.html
+cirinsqu	40	12.62837492+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq40.html
+cirinsqu	41	12.74693845+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq41.html
+cirinsqu	42	12.85322214+	Michael Goldberg	1970			https://www.packomania.com/csq/csq42.html
+cirinsqu	43	13.09932514+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq43.html
+cirinsqu	44	13.19574812+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq44.html
+cirinsqu	45	13.38198242+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq45.html
+cirinsqu	46	13.46398788+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq46.html
+cirinsqu	47	13.67742988+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq47.html
+cirinsqu	48	13.80599705+	David W. Boll et al.	2000	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1524	https://www.packomania.com/csq/csq48.html
+cirinsqu	49	13.94842508+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq49.html
+cirinsqu	50	14.01009491+	David W. Boll et al.	2000	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1524	https://www.packomania.com/csq/csq50.html
+cirinsqu	51	14.07595478+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq51.html
+cirinsqu	52	14.09290461+	Michael Goldberg	1970			https://www.packomania.com/csq/csq52.html
+cirinsqu	53	14.29648718+	Bernardetta Addis et al.	2005-03-02			https://www.packomania.com/csq/csq53.html
+cirinsqu	54	14.56758878+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq54.html
+cirinsqu	55	14.69391965+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq55.html
+cirinsqu	56	14.80766406+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq56.html
+cirinsqu	57	14.92428764+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq57.html
+cirinsqu	58	15.09821758+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq58.html
+cirinsqu	59	15.19583705+	Bernardetta Addis et al.	2005-03-02			https://www.packomania.com/csq/csq59.html
+cirinsqu	60	15.37742049+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq60.html
+cirinsqu	61	15.46401264+	Ronald L. Graham and Boris D. Lubachevsky	1996	The Electronic Journal of Combinatorics	https://doi.org/10.37236/1240	https://www.packomania.com/csq/csq61.html
+cirinsqu	62	15.56367346+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq62.html
+cirinsqu	63	15.62218600+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq63.html
+cirinsqu	64	15.75820936+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq64.html
+cirinsqu	65	15.82179417+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq65.html
+cirinsqu	66	15.90779665+	Bernardetta Addis et al.	2005-03-02			https://www.packomania.com/csq/csq66.html
+cirinsqu	67	15.97764930+	Milos Tatarevic and David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq67.html
+cirinsqu	68	15.99486168+	Bernardetta Addis et al.	2005-03-02			https://www.packomania.com/csq/csq68.html
+cirinsqu	69	16.29100380+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq69.html
+cirinsqu	70	16.50255055+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq70.html
+cirinsqu	71	16.63989547+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq71.html
+cirinsqu	72	16.72212779+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq72.html
+cirinsqu	73	16.84464420+	Bernardetta Addis et al.	2005-03-02			https://www.packomania.com/csq/csq73.html
+cirinsqu	74	16.92552097+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq74.html
+cirinsqu	75	17.09561406+	David W. Cantrell	2010-02-10			https://www.packomania.com/csq/csq75.html
+cirinsqu	76	17.18256607+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq76.html
+cirinsqu	77	17.28531443+	Bernardetta Addis et al.	2005-03-02			https://www.packomania.com/csq/csq77.html
+cirinsqu	78	17.33027863+	Bernardetta Addis et al.	2005-06-23			https://www.packomania.com/csq/csq78.html
+cirinsqu	79	17.38873450+	David W. Cantrell				https://www.packomania.com/csq/csq79.html
+cirinsqu	80	17.43050505+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq80.html
+cirinsqu	81	17.58398781+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq81.html
+cirinsqu	82	17.69527167+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq82.html
+cirinsqu	83	17.81598379+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq83.html
+cirinsqu	84	17.90296617+	David W. Cantrell	2011-03-31			https://www.packomania.com/csq/csq84.html
+cirinsqu	85	17.95971148+	David W. Cantrell	2011-03-31			https://www.packomania.com/csq/csq85.html
+cirinsqu	86	17.99434996+	David W. Cantrell	2010-02-10			https://www.packomania.com/csq/csq86.html
+cirinsqu	87	18.28312005+	Péter Gábor Szabó et al.	2007			https://www.packomania.com/csq/csq87.html
+cirinsqu	88	18.38011052+	Bernardetta Addis et al.	2005-08-31			https://www.packomania.com/csq/csq88.html
+cirinsqu	89	18.53669791+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq89.html
+cirinsqu	90	18.60466905+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq90.html
+cirinsqu	91	18.69273484+	David W. Cantrell	2010-02-10			https://www.packomania.com/csq/csq91.html
+cirinsqu	92	18.75571398+	Milos Tatarevic and David W. Cantrell	2010-12-08			https://www.packomania.com/csq/csq92.html
+cirinsqu	93	18.89415054+	David W. Cantrell	2010-02-10			https://www.packomania.com/csq/csq93.html
+cirinsqu	94	18.94105747+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq94.html
+cirinsqu	95	19.07655491+	Bernardetta Addis et al.	2005-08-31			https://www.packomania.com/csq/csq95.html
+cirinsqu	96	19.12944736+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq96.html
+cirinsqu	97	19.18840878+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq97.html
+cirinsqu	98	19.21857737+	Bernardetta Addis et al.	2005-08-31			https://www.packomania.com/csq/csq98.html
+cirinsqu	99	19.23868430+	Michael Goldberg	1970			https://www.packomania.com/csq/csq99.html
+cirinsqu	100	19.45484725+	Bernardetta Addis et al.	2005-06-23			https://www.packomania.com/csq/csq100.html
+cirinsqu	101	19.57776388+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq101.html
+cirinsqu	102	19.69495623+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq102.html
+cirinsqu	103	19.78846228+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq103.html
+cirinsqu	104	19.86144938+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq104.html
+cirinsqu	105	19.90329056+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq105.html
+cirinsqu	106	19.99392167+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq106.html
+cirinsqu	107	20.19950368+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq107.html
+cirinsqu	108	20.307240+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq108.html
+cirinsqu	109	20.38318078+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq109.html
+cirinsqu	110	20.50042802+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq110.html
+cirinsqu	111	20.55754684+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq111.html
+cirinsqu	112	20.64179216+	Eckard Specht				https://www.packomania.com/csq/csq112.html
+cirinsqu	113	20.72212953+	Bernardetta Addis et al.	2005-06-23			https://www.packomania.com/csq/csq113.html
+cirinsqu	114	20.76077635+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq114.html
+cirinsqu	115	20.87061889+	Bernardetta Addis et al.	2005-08-31			https://www.packomania.com/csq/csq115.html
+cirinsqu	116	20.93102847+	Bernardetta Addis et al.	2005-06-23			https://www.packomania.com/csq/csq116.html
+cirinsqu	117	20.98921031+	Bernardetta Addis et al.	2005-08-31			https://www.packomania.com/csq/csq117.html
+cirinsqu	118	21.02060826+	Bernardetta Addis et al.	2005-08-31			https://www.packomania.com/csq/csq118.html
+cirinsqu	119	21.03286236+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq119.html
+cirinsqu	120	21.03937828+	Michael Goldberg	1970			https://www.packomania.com/csq/csq120.html
+cirinsqu	121	21.3255994+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq121.html
+cirinsqu	122	21.44694327+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq122.html
+cirinsqu	123	21.57553383+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq123.html
+cirinsqu	124	21.69209059+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq124.html
+cirinsqu	125	21.74937318+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq125.html
+cirinsqu	126	21.8203805+	David W. Cantrell	2010-03-08			https://www.packomania.com/csq/csq126.html
+cirinsqu	127	21.89915149+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq127.html
+cirinsqu	128	21.99094009+	Eckard Specht	2000-07-09			https://www.packomania.com/csq/csq128.html
+cirinsqu	129	22.12372197+	Wenqi Huang et al.	2010-03-01			https://www.packomania.com/csq/csq129.html
+cirinsqu	130	22.20092806+	David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq130.html
+cirinsqu	131	22.27804984+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq131.html
+cirinsqu	132	22.34818107+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq132.html
+cirinsqu	133	22.4166786+	Wenqi Huang and Tao Ye	2010-02-25	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq133.html
+cirinsqu	134	22.43951440+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq134.html
+cirinsqu	135	22.50670793+	Wenqi Huang et al.	2010-05-07			https://www.packomania.com/csq/csq135.html
+cirinsqu	136	22.54623538+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq136.html
+cirinsqu	137	22.5769188+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq137.html
+cirinsqu	138	22.71068556+	Wenqi Huang and Tao Ye	2010-02-25	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq138.html
+cirinsqu	139	22.75533295+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq139.html
+cirinsqu	140	22.82852809+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq140.html
+cirinsqu	141	22.90506330+	David W. Cantrell	2010-02-11			https://www.packomania.com/csq/csq141.html
+cirinsqu	142	22.94807875+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq142.html
+cirinsqu	143	22.97239237+	Michael Goldberg	1970			https://www.packomania.com/csq/csq143.html
+cirinsqu	144	23.25376756+	David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq144.html
+cirinsqu	145	23.3255972+	David W. Cantrell	2010-08-20			https://www.packomania.com/csq/csq145.html
+cirinsqu	146	23.44595183+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq146.html
+cirinsqu	147	23.55879573+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq147.html
+cirinsqu	148	23.62378419+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq148.html
+cirinsqu	149	23.66759560+	Wenqi Huang et al.	2010-05-07			https://www.packomania.com/csq/csq149.html
+cirinsqu	150	23.72734477+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq150.html
+cirinsqu	151	23.82251439+	Wenqi Huang et al.	2010-05-07			https://www.packomania.com/csq/csq151.html
+cirinsqu	152	23.93500986+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq152.html
+cirinsqu	153	24.00460975+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq153.html
+cirinsqu	154	24.06627089+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq154.html
+cirinsqu	155	24.13241594+	Wenqi Huang et al.	2010-05-07			https://www.packomania.com/csq/csq155.html
+cirinsqu	156	24.21344528+	Wenqi Huang et al.	2010-05-07			https://www.packomania.com/csq/csq156.html
+cirinsqu	157	24.25986238+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq157.html
+cirinsqu	158	24.29561337+	David W. Cantrell	2010-05-07			https://www.packomania.com/csq/csq158.html
+cirinsqu	159	24.32250666+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq159.html
+cirinsqu	160	24.36374338+	David W. Cantrell	2010-02-13			https://www.packomania.com/csq/csq160.html
+cirinsqu	161	24.38408973+	Simon Gravel	2009			https://www.packomania.com/csq/csq161.html
+cirinsqu	162	24.51033700+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq162.html
+cirinsqu	163	24.58137642+	Eckard Specht	1999-11-29			https://www.packomania.com/csq/csq163.html
+cirinsqu	164	24.6760939+	David W. Cantrell	2010-02-13			https://www.packomania.com/csq/csq164.html
+cirinsqu	165	24.76624130+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq165.html
+cirinsqu	166	24.85229804+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq166.html
+cirinsqu	167	24.90756716+	Wenqi Huang and Tao Ye	2010-02-25	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq167.html
+cirinsqu	168	24.93616296+	Wenqi Huang et al.	2010-12-08			https://www.packomania.com/csq/csq168.html
+cirinsqu	169	25.1222240+	David W. Cantrell	2010-02-13			https://www.packomania.com/csq/csq169.html
+cirinsqu	170	25.2526971+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq170.html
+cirinsqu	171	25.32559465+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq171.html
+cirinsqu	172		Joost de Winter	2026-12-26			https://minmaxarena.com/en/problems/square-circle-packing/p01-n172-v1
+cirinsqu	173	25.4767116+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq173.html
+cirinsqu	174	25.5235238+	David W. Cantrell	2010-12-08			https://www.packomania.com/csq/csq174.html
+cirinsqu	175	25.60091808+	Wenqi Huang et al.	2010-12-08			https://www.packomania.com/csq/csq175.html
+cirinsqu	176	25.64706687+	Wenqi Huang et al.	2010-12-08			https://www.packomania.com/csq/csq176.html
+cirinsqu	177	25.73369778+	David W. Cantrell	2012-02-08			https://www.packomania.com/csq/csq177.html
+cirinsqu	178	25.81940298+	David W. Cantrell	2010-02-13			https://www.packomania.com/csq/csq178.html
+cirinsqu	179	25.85143755+	David W. Cantrell	2012-02-08			https://www.packomania.com/csq/csq179.html
+cirinsqu	180	25.8932445+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq180.html
+cirinsqu	181	25.97526048+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq181.html
+cirinsqu	182	26.02968150+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq182.html
+cirinsqu	183	26.07235096+	Eckard Specht	2000-07-18			https://www.packomania.com/csq/csq183.html
+cirinsqu	184	26.12216048+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq184.html
+cirinsqu	185	26.14703866+	David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq185.html
+cirinsqu	186	26.15480637+	Wenqi Huang et al.	2010-06-05			https://www.packomania.com/csq/csq186.html
+cirinsqu	187	26.17728097+	David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq187.html
+cirinsqu	188	26.18580922+	Michael Goldberg	1970			https://www.packomania.com/csq/csq188.html
+cirinsqu	189	26.40853018+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq189.html
+cirinsqu	190	26.52801359+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq190.html
+cirinsqu	191	26.63532394+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq191.html
+cirinsqu	192	26.70630925+	David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq192.html
+cirinsqu	193	26.79237494+	David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq193.html
+cirinsqu	194	26.83648027+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq194.html
+cirinsqu	195	26.87206337+	Péter Gábor Szabó and Eckard Specht	2007	Models and Algorithms for Global Optimization	https://doi.org/10.1007/978-0-387-36721-7_9	https://www.packomania.com/csq/csq195.html
+cirinsqu	196	26.99246722+	Wenqi Huang and Tao Ye	2010-02-25	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq196.html
+cirinsqu	197	27.12109121+	David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq197.html
+cirinsqu	198	27.19483594+	David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq198.html
+cirinsqu	199	27.27216320+	David W. Cantrell	2010-12-29			https://www.packomania.com/csq/csq199.html
+cirinsqu	200	27.31285315+	Wenqi Huang et al.	2010-03-08			https://www.packomania.com/csq/csq200.html
+cirinsqu	201	27.34511902+	David W. Cantrell	2010-02-15			https://www.packomania.com/csq/csq201.html
+cirinsqu	202	27.40855498+	Wenqi Huang et al.	2011-03-31			https://www.packomania.com/csq/csq202.html
+cirinsqu	203	27.4905961+	Eckard Specht and David W. Cantrell	2011-03-31			https://www.packomania.com/csq/csq203.html
+cirinsqu	204	27.52338197+	David W. Cantrell	2011-03-31			https://www.packomania.com/csq/csq204.html
+cirinsqu	205	27.56725011+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq205.html
+cirinsqu	206	27.6498190+	David W. Cantrell	2012-02-08			https://www.packomania.com/csq/csq206.html
+cirinsqu	207	27.67731169+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq207.html
+cirinsqu	208	27.71021875+	Eckard Specht				https://www.packomania.com/csq/csq208.html
+cirinsqu	209	27.8163285+	Wenqi Huang et al.	2011-03-31			https://www.packomania.com/csq/csq209.html
+cirinsqu	210	27.8652649+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq210.html
+cirinsqu	211	27.89519515+	David W. Cantrell	2010-02-15			https://www.packomania.com/csq/csq211.html
+cirinsqu	212	27.94337357+	Wenqi Huang et al.	2011-03-31			https://www.packomania.com/csq/csq212.html
+cirinsqu	213	27.96730167+	David W. Cantrell	2010-02-15			https://www.packomania.com/csq/csq213.html
+cirinsqu	214	27.98073035+	David W. Cantrell	2010-02-15			https://www.packomania.com/csq/csq214.html
+cirinsqu	215	27.99945701+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq215.html
+cirinsqu	216	27.99989034+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq216.html
+cirinsqu	217	28.18689258+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq217.html
+cirinsqu	218	28.39627420+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq218.html
+cirinsqu	219	28.50343871+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq219.html
+cirinsqu	220	28.57962330+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq220.html
+cirinsqu	221	28.64797038+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq221.html
+cirinsqu	223	28.7449254+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq223.html
+cirinsqu	224	28.79101200+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq224.html
+cirinsqu	225	28.87270162+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq225.html
+cirinsqu	226	28.97723792+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq226.html
+cirinsqu	227	29.04318799+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq227.html
+cirinsqu	228	29.11345512+	David W. Cantrell	2012-02-08			https://www.packomania.com/csq/csq228.html
+cirinsqu	229	29.14241385+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq229.html
+cirinsqu	230	29.18613936+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq230.html
+cirinsqu	231	29.2485342+	David W. Cantrell	2010-02-15			https://www.packomania.com/csq/csq231.html
+cirinsqu	232	29.33161517+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq232.html
+cirinsqu	233	29.37141729+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq233.html
+cirinsqu	234	29.39929720+	David W. Cantrell	2011-07-28			https://www.packomania.com/csq/csq234.html
+cirinsqu	235	29.41249823+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq235.html
+cirinsqu	236	29.48310057+	Douglas Hanson	2002			https://www.packomania.com/csq/csq236.html
+cirinsqu	237	29.4983163+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq237.html
+cirinsqu	238	29.5284324+	David W. Cantrell	2011-07-28			https://www.packomania.com/csq/csq238.html
+cirinsqu	239	29.62082328+	David W. Cantrell	2011-07-28			https://www.packomania.com/csq/csq239.html
+cirinsqu	240	29.6662793+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq240.html
+cirinsqu	242	29.75294787+	David W. Cantrell	2012-02-08			https://www.packomania.com/csq/csq242.html
+cirinsqu	243	29.86068399+	David W. Cantrell	2011-07-28			https://www.packomania.com/csq/csq243.html
+cirinsqu	244	29.91248776+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq244.html
+cirinsqu	245	29.94267337+	David W. Cantrell	2012-03-30			https://www.packomania.com/csq/csq245.html
+cirinsqu	246	29.96708368+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq246.html
+cirinsqu	247	29.97973187+	Douglas Hanson	2002			https://www.packomania.com/csq/csq247.html
+cirinsqu	248	30.18346609+	David W. Cantrell	2012-02-08			https://www.packomania.com/csq/csq248.html
+cirinsqu	249	30.33035780+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq249.html
+cirinsqu	250	30.41381010+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq250.html
+cirinsqu	251		Joost de Winter	2026-12-26			https://minmaxarena.com/en/problems/square-circle-packing/p01-n251-v1
+cirinsqu	252	30.55459485+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq252.html
+cirinsqu	253	30.5914177+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq253.html
+cirinsqu	254	30.62912231+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq254.html
+cirinsqu	255	30.688395+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq255.html
+cirinsqu	256	30.72474589+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq256.html
+cirinsqu	257	30.81843360+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq257.html
+cirinsqu	258	30.89123891+	David W. Cantrell	2012-03-30			https://www.packomania.com/csq/csq258.html
+cirinsqu	259		Joost de Winter	2026-12-26			https://minmaxarena.com/en/problems/square-circle-packing/p01-n259-v1
+cirinsqu	260	30.97626404+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq260.html
+cirinsqu	261	31.02051386+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq261.html
+cirinsqu	262	31.06169087+	David W. Cantrell	2012-03-30			https://www.packomania.com/csq/csq262.html
+cirinsqu	263	31.13522139+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq263.html
+cirinsqu	264	31.19832078+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq264.html
+cirinsqu	265	31.21751237+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq265.html
+cirinsqu	266	31.25298966+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq266.html
+cirinsqu	267	31.26200881+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq267.html
+cirinsqu	268	31.2902742+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq268.html
+cirinsqu	269	31.3147624+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq269.html
+cirinsqu	270	31.3312355+	Eckard Specht	2002-12-31			https://www.packomania.com/csq/csq270.html
+cirinsqu	271	31.43771336+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq271.html
+cirinsqu	272	31.55303091+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq272.html
+cirinsqu	273	31.60502860+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq273.html
+cirinsqu	274	31.67421541+	Eckard Specht	2002-12-31			https://www.packomania.com/csq/csq274.html
+cirinsqu	275		Joost de Winter	2026-12-26			https://minmaxarena.com/en/problems/square-circle-packing/p01-n275-v1
+cirinsqu	276	31.83520451+	Nevenka Kristan and Tomaz Kristan	2011-12-05			https://www.packomania.com/csq/csq276.html
+cirinsqu	277	31.87560574+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq277.html
+cirinsqu	278	31.89662154+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq278.html
+cirinsqu	279	31.93008278+	David W. Cantrell	2011-04-01			https://www.packomania.com/csq/csq279.html
+cirinsqu	280	31.97891545+	David W. Cantrell	2011-04-01			https://www.packomania.com/csq/csq280.html
+cirinsqu	281	32.18078157+	David W. Cantrell	2010-06-16			https://www.packomania.com/csq/csq281.html
+cirinsqu	282	32.24736782+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq282.html
+cirinsqu	283		Joost de Winter	2026-12-26			https://minmaxarena.com/en/problems/square-circle-packing/p01-n283-v1
+cirinsqu	284	32.37167153+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq284.html
+cirinsqu	285	32.44089858+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq285.html
+cirinsqu	286	32.4536262+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq286.html
+cirinsqu	287	32.5025658+	Eckard Specht	2010-02-22			https://www.packomania.com/csq/csq287.html
+cirinsqu	288	32.5719986+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq288.html
+cirinsqu	289	32.6077358+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq289.html
+cirinsqu	290	32.61966767+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq290.html
+cirinsqu	291	32.7132237+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq291.html
+cirinsqu	292	32.77137728+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq292.html
+cirinsqu	293	32.80374732+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq293.html
+cirinsqu	294	32.82717512+	Eckard Specht	2002-12-31			https://www.packomania.com/csq/csq294.html
+cirinsqu	295	32.84722079+	David W. Cantrell	2010-10-21			https://www.packomania.com/csq/csq295.html
+cirinsqu	296	32.9399655+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq296.html
+cirinsqu	297	32.99017086+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq297.html
+cirinsqu	298	33.02473066+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq298.html
+cirinsqu	299	33.05864883+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq299.html
+cirinsqu	300	33.0911549+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq300.html
+cirinsqu	301	33.10718873+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq301.html
+cirinsqu	302	33.11467407+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq302.html
+cirinsqu	303	33.12659152+	Eckard Specht				https://www.packomania.com/csq/csq303.html
+cirinsqu	304	33.13240207+	Eckard Specht	2000-09-04			https://www.packomania.com/csq/csq304.html
+cirinsqu	305	33.36564190+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq305.html
+cirinsqu	306	33.4337753+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq306.html
+cirinsqu	307	33.52816003+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq307.html
+cirinsqu	308	33.5816246+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq308.html
+cirinsqu	309	33.65305958+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq309.html
+cirinsqu	310	33.70687474+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq310.html
+cirinsqu	311	33.76382195+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq311.html
+cirinsqu	312	33.80047755+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq312.html
+cirinsqu	313	33.819647+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq313.html
+cirinsqu	314	33.86312809+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq314.html
+cirinsqu	315	33.9773556+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq315.html
+cirinsqu	316	34.0664885+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq316.html
+cirinsqu	317	34.13924438+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq317.html
+cirinsqu	318	34.21130784+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq318.html
+cirinsqu	319	34.24470131+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq319.html
+cirinsqu	320	34.29625894+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq320.html
+cirinsqu	321	34.3041460+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq321.html
+cirinsqu	322	34.36374360+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq322.html
+cirinsqu	323	34.443942+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq323.html
+cirinsqu	324	34.46929343+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq324.html
+cirinsqu	325	34.49591852+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq325.html
+cirinsqu	326	34.5309496+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq326.html
+cirinsqu	327	34.59157961+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq327.html
+cirinsqu	328	34.627258+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq328.html
+cirinsqu	329	34.64000692+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq329.html
+cirinsqu	330	34.66538565+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq330.html
+cirinsqu	331	34.75731775+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq331.html
+cirinsqu	332	34.79043777+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq332.html
+cirinsqu	333	34.82446705+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq333.html
+cirinsqu	334	34.84825239+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq334.html
+cirinsqu	335	34.88881315+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq335.html
+cirinsqu	336	34.92305238+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq336.html
+cirinsqu	337	34.9421522+	Eckard Specht				https://www.packomania.com/csq/csq337.html
+cirinsqu	338	34.9746097+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq338.html
+cirinsqu	339	34.98729252+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq339.html
+cirinsqu	340	34.99235896+	Michael Goldberg	1970			https://www.packomania.com/csq/csq340.html
+cirinsqu	341	35.2764364+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq341.html
+cirinsqu	342	35.349992+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq342.html
+cirinsqu	343	35.42452891+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq343.html
+cirinsqu	344	35.49495426+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq344.html
+cirinsqu	345	35.55786190+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq345.html
+cirinsqu	346	35.61571686+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq346.html
+cirinsqu	347	35.6532971+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq347.html
+cirinsqu	348	35.68549503+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq348.html
+cirinsqu	349	35.71892430+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq349.html
+cirinsqu	350	35.77146107+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq350.html
+cirinsqu	351	35.79367575+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq351.html
+cirinsqu	352	35.915743+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq352.html
+cirinsqu	353	35.98479965+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq353.html
+cirinsqu	354	36.00633617+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq354.html
+cirinsqu	355	36.07557395+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq355.html
+cirinsqu	356	36.09803850+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq356.html
+cirinsqu	357	36.14390017+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq357.html
+cirinsqu	358	36.1575416+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq358.html
+cirinsqu	359	36.2140809+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq359.html
+cirinsqu	360	36.29605754+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq360.html
+cirinsqu	361	36.31602097+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq361.html
+cirinsqu	362	36.35119920+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq362.html
+cirinsqu	363	36.36517217+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq363.html
+cirinsqu	364	36.36792126+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq364.html
+cirinsqu	365	36.4309038+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq365.html
+cirinsqu	366	36.4489856+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq366.html
+cirinsqu	367	36.46105936+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq367.html
+cirinsqu	368	36.47630134+	David W. Cantrell	2010-08-06			https://www.packomania.com/csq/csq368.html
+cirinsqu	369	36.57519035+	David W. Cantrell				https://www.packomania.com/csq/csq369.html
+cirinsqu	370	36.61690417+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq370.html
+cirinsqu	371	36.6306900+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq371.html
+cirinsqu	372	36.69463806+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq372.html
+cirinsqu	373	36.78309461+	Miha Hrustelj				https://www.packomania.com/csq/csq373.html
+cirinsqu	374	36.86020980+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq374.html
+cirinsqu	375	36.90576328+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq375.html
+cirinsqu	376	36.93388906+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq376.html
+cirinsqu	377	36.95144320+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq377.html
+cirinsqu	378	36.96438768+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq378.html
+cirinsqu	379	37.16335809+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq379.html
+cirinsqu	380	37.25472825+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq380.html
+cirinsqu	381	37.31794662+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq381.html
+cirinsqu	382	37.3678159+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq382.html
+cirinsqu	383	37.42710460+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq383.html
+cirinsqu	384	37.48014518+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq384.html
+cirinsqu	385	37.5202780+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq385.html
+cirinsqu	386	37.55364445+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq386.html
+cirinsqu	387	37.56198804+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq387.html
+cirinsqu	388	37.62642139+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq388.html
+cirinsqu	389	37.66821136+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq389.html
+cirinsqu	390	37.69658975+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq390.html
+cirinsqu	391	37.76975304+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq391.html
+cirinsqu	392	37.8365669+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq392.html
+cirinsqu	393	37.89948824+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq393.html
+cirinsqu	394	37.9302721+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq394.html
+cirinsqu	395	37.960263+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq395.html
+cirinsqu	396	37.97520234+	David W. Cantrell	2010-10-21			https://www.packomania.com/csq/csq396.html
+cirinsqu	397	38.0232459+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq397.html
+cirinsqu	398	38.05349685+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq398.html
+cirinsqu	399	38.12842345+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq399.html
+cirinsqu	400	38.16428699+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq400.html
+cirinsqu	401	38.19246908+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq401.html
+cirinsqu	402	38.21133141+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq402.html
+cirinsqu	403	38.22062793+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq403.html
+cirinsqu	404	38.2405725+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq404.html
+cirinsqu	405	38.26401085+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq405.html
+cirinsqu	406	38.2668171+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq406.html
+cirinsqu	407	38.2779871+	David W. Cantrell	2010-06-06			https://www.packomania.com/csq/csq407.html
+cirinsqu	408	38.39932918+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq408.html
+cirinsqu	409	38.47454765+	Nevenka Kristan and Tomaz Kristan	2012-10-18			https://www.packomania.com/csq/csq409.html
+cirinsqu	410	38.55796811+	David W. Cantrell	2011-02-15			https://www.packomania.com/csq/csq410.html
+cirinsqu	411	38.58943972+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq411.html
+cirinsqu	412	38.66977242+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq412.html
+cirinsqu	413	38.73437501+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq413.html
+cirinsqu	414	38.81956825+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq414.html
+cirinsqu	415	38.84037579+	Nevenka Kristan and Tomaz Kristan	2012-03-28			https://www.packomania.com/csq/csq415.html
+cirinsqu	416	38.87789658+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq416.html
+cirinsqu	417	38.88312561+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq417.html
+cirinsqu	418	38.91309235+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq418.html
+cirinsqu	419	39.01016984+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq419.html
+cirinsqu	420	39.15954740+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq420.html
+cirinsqu	421	39.22103585+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq421.html
+cirinsqu	422	39.29338967+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq422.html
+cirinsqu	423	39.32553737+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq423.html
+cirinsqu	424	39.38063251+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq424.html
+cirinsqu	425	39.39744986+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq425.html
+cirinsqu	426	39.4101872+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq426.html
+cirinsqu	427	39.41468336+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq427.html
+cirinsqu	428	39.50075632+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq428.html
+cirinsqu	429	39.550273+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq429.html
+cirinsqu	430	39.57359842+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq430.html
+cirinsqu	431	39.61103356+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq431.html
+cirinsqu	432	39.65902063+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq432.html
+cirinsqu	433	39.7090129+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq433.html
+cirinsqu	434	39.75128130+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq434.html
+cirinsqu	435	39.75864385+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq435.html
+cirinsqu	436	39.78047929+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq436.html
+cirinsqu	437	39.79896340+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq437.html
+cirinsqu	438	39.87681966+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq438.html
+cirinsqu	439	39.9132317+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq439.html
+cirinsqu	440	39.94375062+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq440.html
+cirinsqu	441	39.97293305+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq441.html
+cirinsqu	442	39.99254374+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq442.html
+cirinsqu	443	40.0260812+	Nevenka Kristan and Tomaz Kristan	2012-01-25			https://www.packomania.com/csq/csq443.html
+cirinsqu	444	40.05658650+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq444.html
+cirinsqu	445	40.06212156+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq445.html
+cirinsqu	446	40.06556891+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq446.html
+cirinsqu	447	40.0739200+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq447.html
+cirinsqu	448	40.075546+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq448.html
+cirinsqu	449	40.07875656+	Eckard Specht	2000-09-12			https://www.packomania.com/csq/csq449.html
+cirinsqu	450	40.32985682+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq450.html
+cirinsqu	451	40.4003341+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq451.html
+cirinsqu	452	40.49335255+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq452.html
+cirinsqu	453	40.55102829+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq453.html
+cirinsqu	454	40.6351982+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq454.html
+cirinsqu	455	40.66809999+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq455.html
+cirinsqu	456	40.71292630+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq456.html
+cirinsqu	457	40.7596030+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq457.html
+cirinsqu	458	40.79074961+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq458.html
+cirinsqu	459	40.7940489+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq459.html
+cirinsqu	460	40.83862067+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq460.html
+cirinsqu	461	40.89508200+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq461.html
+cirinsqu	462	40.99714470+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq462.html
+cirinsqu	463	41.0675663+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq463.html
+cirinsqu	464	41.15239339+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq464.html
+cirinsqu	465	41.20051442+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq465.html
+cirinsqu	466	41.22612989+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq466.html
+cirinsqu	467	41.2480724+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq467.html
+cirinsqu	468	41.2594453+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq468.html
+cirinsqu	469	41.26226865+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq469.html
+cirinsqu	470	41.3488089+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq470.html
+cirinsqu	471	41.39428769+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq471.html
+cirinsqu	472	41.418431+	Wenqi Huang et al.				https://www.packomania.com/csq/csq472.html
+cirinsqu	473	41.43821794+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq473.html
+cirinsqu	474	41.46038183+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq474.html
+cirinsqu	475	41.4870960+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq475.html
+cirinsqu	476	41.532238+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq476.html
+cirinsqu	477	41.57193528+	Wenqi Huang et al.				https://www.packomania.com/csq/csq477.html
+cirinsqu	478	41.58195036+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq478.html
+cirinsqu	479	41.60396549+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq479.html
+cirinsqu	480	41.61722522+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq480.html
+cirinsqu	481	41.70581502+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq481.html
+cirinsqu	482	41.7399749+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq482.html
+cirinsqu	483	41.7637969+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq483.html
+cirinsqu	484	41.78052479+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq484.html
+cirinsqu	485	41.80098782+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq485.html
+cirinsqu	486	41.84562100+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq486.html
+cirinsqu	487	41.91613334+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq487.html
+cirinsqu	488	41.93595894+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq488.html
+cirinsqu	489	41.96627732+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq489.html
+cirinsqu	490	41.97986160+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq490.html
+cirinsqu	491	41.9887488+	Wenqi Huang and Tao Ye	2010-12-16	Operations Research Letters	https://doi.org/10.1016/j.orl.2010.07.004	https://www.packomania.com/csq/csq491.html
+cirinsqu	492	41.99273551+	David W. Cantrell				https://www.packomania.com/csq/csq492.html
+cirinsqu	493	42.0793578+	David W. Cantrell	2010-06-16			https://www.packomania.com/csq/csq493.html
+cirinsqu	494	42.32048584+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq494.html
+cirinsqu	495	42.3962841+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq495.html
+cirinsqu	496	42.45484443+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq496.html
+cirinsqu	497	42.48474306+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq497.html
+cirinsqu	498	42.54343815+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq498.html
+cirinsqu	499	42.59994685+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq499.html
+cirinsqu	500	42.6337540+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq500.html
+cirinsqu	501	42.65059737+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq501.html
+cirinsqu	502	42.68273387+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq502.html
+cirinsqu	503	42.71154475+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq503.html
+cirinsqu	504	42.7459988+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq504.html
+cirinsqu	505	42.7691123+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq505.html
+cirinsqu	506	42.8937783+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq506.html
+cirinsqu	507	42.96687378+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq507.html
+cirinsqu	508	43.01877143+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq508.html
+cirinsqu	509	43.04150809+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq509.html
+cirinsqu	510	43.06967122+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq510.html
+cirinsqu	511	43.08236445+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq511.html
+cirinsqu	512	43.09637791+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq512.html
+cirinsqu	513	43.10039911+	Eckard Specht				https://www.packomania.com/csq/csq513.html
+cirinsqu	514	43.1235862+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq514.html
+cirinsqu	515	43.20523231+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq515.html
+cirinsqu	516	43.26590354+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq516.html
+cirinsqu	517	43.27649415+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq517.html
+cirinsqu	518	43.31297543+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq518.html
+cirinsqu	519	43.32597443+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq519.html
+cirinsqu	520	43.34918098+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq520.html
+cirinsqu	521	43.35818111+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq521.html
+cirinsqu	522	43.398804+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq522.html
+cirinsqu	523	43.40057978+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq523.html
+cirinsqu	524	43.41623403+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq524.html
+cirinsqu	525	43.42327354+	David W. Cantrell	2010-08-06			https://www.packomania.com/csq/csq525.html
+cirinsqu	526	43.53076356+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq526.html
+cirinsqu	527	43.5638267+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq527.html
+cirinsqu	528	43.57403267+	David W. Cantrell	2011-02-15			https://www.packomania.com/csq/csq528.html
+cirinsqu	529	43.62383601+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq529.html
+cirinsqu	530	43.6630768+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq530.html
+cirinsqu	531	43.73083815+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq531.html
+cirinsqu	532	43.815046+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq532.html
+cirinsqu	533	43.8650127+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq533.html
+cirinsqu	534	43.90461465+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq534.html
+cirinsqu	535	43.91627989+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq535.html
+cirinsqu	536	43.9378185+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq536.html
+cirinsqu	537	43.93788246+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq537.html
+cirinsqu	538	43.95683412+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq538.html
+cirinsqu	539	44.0790768+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq539.html
+cirinsqu	540	44.26499612+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq540.html
+cirinsqu	541	44.31732001+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq541.html
+cirinsqu	542	44.3631146+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq542.html
+cirinsqu	543	44.43070509+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq543.html
+cirinsqu	544	44.45248218+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq544.html
+cirinsqu	545	44.47482718+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq545.html
+cirinsqu	546	44.5161449+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq546.html
+cirinsqu	547	44.51864191+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq547.html
+cirinsqu	548	44.5281918+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq548.html
+cirinsqu	549	44.5880880+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq549.html
+cirinsqu	550	44.63423974+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq550.html
+cirinsqu	551	44.66528729+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq551.html
+cirinsqu	552	44.68357329+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq552.html
+cirinsqu	553	44.7736787+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq553.html
+cirinsqu	554	44.8276698+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq554.html
+cirinsqu	555	44.86603201+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq555.html
+cirinsqu	556	44.8917425+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq556.html
+cirinsqu	557	44.91665741+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq557.html
+cirinsqu	558	44.9244146+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq558.html
+cirinsqu	559	44.9292172+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq559.html
+cirinsqu	560	44.97633432+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq560.html
+cirinsqu	561	45.02701232+	Eckard Specht	2011-12-13			https://www.packomania.com/csq/csq561.html
+cirinsqu	562	45.07030750+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq562.html
+cirinsqu	563	45.1057837+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq563.html
+cirinsqu	564	45.12590088+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq564.html
+cirinsqu	565	45.1545999+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq565.html
+cirinsqu	566	45.17388005+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq566.html
+cirinsqu	567	45.18031222+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq567.html
+cirinsqu	568	45.2030565+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq568.html
+cirinsqu	569	45.2124770+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq569.html
+cirinsqu	570	45.21444860+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq570.html
+cirinsqu	571	45.2196660+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq571.html
+cirinsqu	572	45.22531498+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq572.html
+cirinsqu	573	45.4557954+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq573.html
+cirinsqu	574	45.51514237+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq574.html
+cirinsqu	575	45.5429361+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq575.html
+cirinsqu	576	45.56168746+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq576.html
+cirinsqu	577	45.61958603+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq577.html
+cirinsqu	578	45.6686572+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq578.html
+cirinsqu	579	45.735897+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq579.html
+cirinsqu	580	45.7935392+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq580.html
+cirinsqu	581	45.80915126+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq581.html
+cirinsqu	582	45.8468700+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq582.html
+cirinsqu	583	45.84776857+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq583.html
+cirinsqu	584	45.86038642+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq584.html
+cirinsqu	585	45.89315337+	David W. Cantrell	2010-07-08			https://www.packomania.com/csq/csq585.html
+cirinsqu	586	45.95456193+	David W. Cantrell	2010-07-08			https://www.packomania.com/csq/csq586.html
+cirinsqu	587	46.07863299+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq587.html
+cirinsqu	588	46.1757206+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq588.html
+cirinsqu	589	46.22282689+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq589.html
+cirinsqu	590	46.27838117+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq590.html
+cirinsqu	591	46.31077916+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq591.html
+cirinsqu	592	46.34247600+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq592.html
+cirinsqu	593	46.35765959+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq593.html
+cirinsqu	594	46.3744928+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq594.html
+cirinsqu	595	46.3748554+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq595.html
+cirinsqu	596	46.40262582+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq596.html
+cirinsqu	597	46.48998166+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq597.html
+cirinsqu	598	46.51452883+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq598.html
+cirinsqu	599	46.52984343+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq599.html
+cirinsqu	600	46.55515897+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq600.html
+cirinsqu	601	46.60113794+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq601.html
+cirinsqu	602	46.6277222+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq602.html
+cirinsqu	603	46.66499236+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq603.html
+cirinsqu	604	46.7025970+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq604.html
+cirinsqu	605	46.71098078+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq605.html
+cirinsqu	606	46.72023010+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq606.html
+cirinsqu	607	46.74970087+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq607.html
+cirinsqu	608	46.75074279+	David W. Cantrell	2010-10-21			https://www.packomania.com/csq/csq608.html
+cirinsqu	609	46.83573431+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq609.html
+cirinsqu	610	46.8719465+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq610.html
+cirinsqu	611	46.9042348+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq611.html
+cirinsqu	612	46.9163221+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq612.html
+cirinsqu	613	46.94149003+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq613.html
+cirinsqu	614	46.96189578+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq614.html
+cirinsqu	615	46.99703114+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq615.html
+cirinsqu	616	47.0072175+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq616.html
+cirinsqu	617	47.01660807+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq617.html
+cirinsqu	618	47.02102098+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq618.html
+cirinsqu	619	47.0219346+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq619.html
+cirinsqu	620	47.02402438+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq620.html
+cirinsqu	621	47.0249838+	Eckard Specht	2000-09-18			https://www.packomania.com/csq/csq621.html
+cirinsqu	622	47.3309813+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq622.html
+cirinsqu	623	47.41956952+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq623.html
+cirinsqu	624	47.4609618+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq624.html
+cirinsqu	625	47.4973403+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq625.html
+cirinsqu	626	47.52466220+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq626.html
+cirinsqu	627	47.5718442+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq627.html
+cirinsqu	628	47.6226623+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq628.html
+cirinsqu	629	47.67527717+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq629.html
+cirinsqu	630	47.68782482+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq630.html
+cirinsqu	631	47.7113042+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq631.html
+cirinsqu	632	47.7645436+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq632.html
+cirinsqu	633	47.7673825+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq633.html
+cirinsqu	634	47.80141478+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq634.html
+cirinsqu	635	47.81746460+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq635.html
+cirinsqu	636	47.89320682+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq636.html
+cirinsqu	637	47.99161427+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq637.html
+cirinsqu	638	48.04197901+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq638.html
+cirinsqu	639	48.07696772+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq639.html
+cirinsqu	640	48.1123243+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq640.html
+cirinsqu	641	48.17754264+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq641.html
+cirinsqu	642	48.1986862+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq642.html
+cirinsqu	643	48.21167485+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq643.html
+cirinsqu	644	48.2196038+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq644.html
+cirinsqu	645	48.21990717+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq645.html
+cirinsqu	646	48.28028968+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq646.html
+cirinsqu	647	48.3446327+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq647.html
+cirinsqu	648	48.3931222+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq648.html
+cirinsqu	649	48.4183602+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq649.html
+cirinsqu	650	48.42956363+	Eckard Specht	2011-12-13			https://www.packomania.com/csq/csq650.html
+cirinsqu	651	48.43023971+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq651.html
+cirinsqu	652	48.45480634+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq652.html
+cirinsqu	653	48.5107044+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq653.html
+cirinsqu	654	48.5225150+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq654.html
+cirinsqu	655	48.53203542+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq655.html
+cirinsqu	656	48.5338637+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq656.html
+cirinsqu	657	48.5567643+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq657.html
+cirinsqu	658	48.56558425+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq658.html
+cirinsqu	659	48.6726602+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq659.html
+cirinsqu	660	48.6961581+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq660.html
+cirinsqu	661	48.7061588+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq661.html
+cirinsqu	662	48.7191942+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq662.html
+cirinsqu	663	48.7347139+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq663.html
+cirinsqu	664	48.75126036+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq664.html
+cirinsqu	665	48.84815094+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq665.html
+cirinsqu	666	48.87082388+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq666.html
+cirinsqu	667	48.9102254+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq667.html
+cirinsqu	668	48.9331471+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq668.html
+cirinsqu	669	48.95649468+	Eckard Specht	2011-12-09			https://www.packomania.com/csq/csq669.html
+cirinsqu	670	48.97172429+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq670.html
+cirinsqu	671	48.9800756+	David W. Cantrell	2011-01-25			https://www.packomania.com/csq/csq671.html
+cirinsqu	672	48.983509+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq672.html
+cirinsqu	673	49.23563031+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq673.html
+cirinsqu	674	49.3264998+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq674.html
+cirinsqu	675	49.39114940+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq675.html
+cirinsqu	676	49.44033097+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq676.html
+cirinsqu	677	49.47692505+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq677.html
+cirinsqu	678	49.5174624+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq678.html
+cirinsqu	679	49.53721459+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq679.html
+cirinsqu	680	49.57636113+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq680.html
+cirinsqu	681	49.60830196+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq681.html
+cirinsqu	682	49.6163508+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq682.html
+cirinsqu	683	49.61815449+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq683.html
+cirinsqu	684	49.622759+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq684.html
+cirinsqu	685	49.6943662+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq685.html
+cirinsqu	686	49.71945193+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq686.html
+cirinsqu	687	49.74669038+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq687.html
+cirinsqu	688	49.82341772+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq688.html
+cirinsqu	689	49.8718625+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq689.html
+cirinsqu	690	49.9146853+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq690.html
+cirinsqu	691	49.94966633+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq691.html
+cirinsqu	692	49.9964816+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq692.html
+cirinsqu	693	50.028960+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq693.html
+cirinsqu	694	50.04483038+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq694.html
+cirinsqu	695	50.0528849+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq695.html
+cirinsqu	696	50.05536569+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq696.html
+cirinsqu	697	50.07661548+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq697.html
+cirinsqu	698	50.13592310+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq698.html
+cirinsqu	699	50.18710464+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq699.html
+cirinsqu	700	50.23029558+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq700.html
+cirinsqu	701	50.25100073+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq701.html
+cirinsqu	702	50.26429017+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq702.html
+cirinsqu	703	50.2845531+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq703.html
+cirinsqu	704	50.2886340+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq704.html
+cirinsqu	705	50.30282062+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq705.html
+cirinsqu	706	50.32344976+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq706.html
+cirinsqu	707	50.3492243+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq707.html
+cirinsqu	708	50.3504972+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq708.html
+cirinsqu	709	50.35932057+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq709.html
+cirinsqu	710	50.3646701+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq710.html
+cirinsqu	711	50.3707161+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq711.html
+cirinsqu	712	50.49518460+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq712.html
+cirinsqu	713	50.53473192+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq713.html
+cirinsqu	714	50.55743666+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq714.html
+cirinsqu	715	50.58404211+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq715.html
+cirinsqu	716	50.6466931+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq716.html
+cirinsqu	717	50.68409764+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq717.html
+cirinsqu	718	50.79799416+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq718.html
+cirinsqu	719	50.83885274+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq719.html
+cirinsqu	720	50.8801631+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq720.html
+cirinsqu	721	50.8883770+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq721.html
+cirinsqu	722	50.91497198+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq722.html
+cirinsqu	723	50.9180443+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq723.html
+cirinsqu	724	50.92500900+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq724.html
+cirinsqu	725	50.94043119+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq725.html
+cirinsqu	726	51.12643101+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq726.html
+cirinsqu	727	51.20756093+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq727.html
+cirinsqu	728	51.24807493+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq728.html
+cirinsqu	729	51.2907045+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq729.html
+cirinsqu	730	51.33455630+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq730.html
+cirinsqu	731	51.3745768+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq731.html
+cirinsqu	732	51.41254372+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq732.html
+cirinsqu	733	51.44968572+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq733.html
+cirinsqu	734	51.4639939+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq734.html
+cirinsqu	735	51.4787800+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq735.html
+cirinsqu	736	51.4816173+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq736.html
+cirinsqu	737	51.49301916+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq737.html
+cirinsqu	738	51.580516+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq738.html
+cirinsqu	739	51.6059244+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq739.html
+cirinsqu	740	51.63314274+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq740.html
+cirinsqu	741	51.6734263+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq741.html
+cirinsqu	742	51.7187961+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq742.html
+cirinsqu	743	51.7367149+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq743.html
+cirinsqu	744	51.7687338+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq744.html
+cirinsqu	745	51.81667355+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq745.html
+cirinsqu	746	51.83910763+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq747.html
+cirinsqu	747	51.83910763+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq747.html
+cirinsqu	748	51.87051648+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq748.html
+cirinsqu	749	51.87643870+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq749.html
+cirinsqu	750	51.88205437+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq750.html
+cirinsqu	751	51.94224349+	Eckard Specht	2011-12-13			https://www.packomania.com/csq/csq751.html
+cirinsqu	752	51.9904961+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq752.html
+cirinsqu	753	52.0212229+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq753.html
+cirinsqu	754	52.04640168+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq754.html
+cirinsqu	755	52.06056590+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq755.html
+cirinsqu	756	52.0850393+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq756.html
+cirinsqu	757	52.1145200+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq757.html
+cirinsqu	758	52.134870+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq758.html
+cirinsqu	759	52.13960033+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq759.html
+cirinsqu	760	52.14423549+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq760.html
+cirinsqu	761	52.14839149+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq761.html
+cirinsqu	762	52.1608895+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq762.html
+cirinsqu	763	52.1652871+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq763.html
+cirinsqu	764	52.1692723+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq764.html
+cirinsqu	765	52.1717261+	David W. Cantrell	2010-08-06			https://www.packomania.com/csq/csq765.html
+cirinsqu	766	52.35612456+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq766.html
+cirinsqu	767	52.40790073+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq767.html
+cirinsqu	768	52.50651889+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq768.html
+cirinsqu	769	52.53658004+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq769.html
+cirinsqu	770	52.5708450+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq770.html
+cirinsqu	771	52.60459482+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq771.html
+cirinsqu	772	52.6604349+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq772.html
+cirinsqu	773	52.6965113+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq773.html
+cirinsqu	774	52.7466036+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq774.html
+cirinsqu	775	52.81054681+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq775.html
+cirinsqu	776	52.82063377+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq776.html
+cirinsqu	777	52.8359480+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq777.html
+cirinsqu	778	52.83633400+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq778.html
+cirinsqu	779	52.84319729+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq779.html
+cirinsqu	780	52.8734833+	David W. Cantrell				https://www.packomania.com/csq/csq780.html
+cirinsqu	781	53.0267302+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq781.html
+cirinsqu	782	53.0877900+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq782.html
+cirinsqu	783	53.1372895+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq783.html
+cirinsqu	784	53.22008784+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq784.html
+cirinsqu	785	53.27298893+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq785.html
+cirinsqu	786	53.29818021+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq788.html
+cirinsqu	787	53.29818021+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq788.html
+cirinsqu	788	53.29818021+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq788.html
+cirinsqu	789	53.3321258+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq790.html
+cirinsqu	790	53.3321258+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq790.html
+cirinsqu	791	53.3338540+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq791.html
+cirinsqu	792	53.3342376+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq792.html
+cirinsqu	793	53.3733903+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq793.html
+cirinsqu	794	53.45642235+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq794.html
+cirinsqu	795	53.47939154+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq795.html
+cirinsqu	796	53.49422971+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq796.html
+cirinsqu	797	53.51832677+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq797.html
+cirinsqu	798	53.5251611+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq798.html
+cirinsqu	799	53.5731796+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq799.html
+cirinsqu	800	53.59751332+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq800.html
+cirinsqu	801	53.64633993+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq801.html
+cirinsqu	802	53.6628542+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq802.html
+cirinsqu	803	53.6628542+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq803.html
+cirinsqu	804	53.689721+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq804.html
+cirinsqu	805	53.6966383+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq805.html
+cirinsqu	806	53.7017872+	Eckard Specht				https://www.packomania.com/csq/csq806.html
+cirinsqu	807	53.79518362+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq807.html
+cirinsqu	808	53.8080768+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq808.html
+cirinsqu	809	53.8277949+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq809.html
+cirinsqu	810	53.8445241+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq810.html
+cirinsqu	811	53.868601+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq811.html
+cirinsqu	812	53.8788837+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq812.html
+cirinsqu	813	53.89512378+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq813.html
+cirinsqu	814	53.92891286+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq814.html
+cirinsqu	815	53.94986537+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq815.html
+cirinsqu	816	53.9577855+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq816.html
+cirinsqu	817	53.9755019+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq817.html
+cirinsqu	818	53.98000980+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq818.html
+cirinsqu	819	53.9953762+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq819.html
+cirinsqu	820	53.9988726+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq820.html
+cirinsqu	821	53.9995653+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq821.html
+cirinsqu	822	53.9995653+	David W. Cantrell	2011-04-01			https://www.packomania.com/csq/csq822.html
+cirinsqu	823	54.2931415+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq823.html
+cirinsqu	824	54.343803+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq824.html
+cirinsqu	825	54.4193195+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq825.html
+cirinsqu	826	54.46906810+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq826.html
+cirinsqu	827	54.5018606+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq827.html
+cirinsqu	828	54.52945125+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq828.html
+cirinsqu	829	54.59044005+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq829.html
+cirinsqu	830	54.6061660+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq830.html
+cirinsqu	831	54.6782316+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq831.html
+cirinsqu	832	54.69610895+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq832.html
+cirinsqu	833	54.7265628+	Robert Dallara	2026-11-05			https://www.packomania.com/csq/csq834.html
+cirinsqu	834	54.7265628+	Robert Dallara	2026-11-05			https://www.packomania.com/csq/csq834.html
+cirinsqu	835	54.7362417+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq835.html
+cirinsqu	836	54.76660+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq836.html
+cirinsqu	837	54.78982368+	David W. Cantrell	2011-04-01			https://www.packomania.com/csq/csq837.html
+cirinsqu	838	55.0277493+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq839.html
+cirinsqu	839	55.0277493+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq839.html
+cirinsqu	840	55.02917028+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq840.html
+cirinsqu	841	55.0821139+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq841.html
+cirinsqu	842	55.09599728+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq842.html
+cirinsqu	843	55.1075868+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq844.html
+cirinsqu	844	55.1075868+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq844.html
+cirinsqu	845	55.1388746+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq845.html
+cirinsqu	846	55.1722717+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq846.html
+cirinsqu	847	55.1753579+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq847.html
+cirinsqu	848	55.1764908+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq848.html
+cirinsqu	849	55.2358898+	Eckard Specht				https://www.packomania.com/csq/csq849.html
+cirinsqu	850	55.2944056+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq850.html
+cirinsqu	851	55.30975101+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq851.html
+cirinsqu	852	55.32581673+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq852.html
+cirinsqu	853	55.3430152+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq853.html
+cirinsqu	854	55.3601171+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq854.html
+cirinsqu	855	55.3799568+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq855.html
+cirinsqu	856	55.3913946+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq856.html
+cirinsqu	857	55.3941919+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq857.html
+cirinsqu	858	55.4250556+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq858.html
+cirinsqu	859	55.457164+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq859.html
+cirinsqu	860	55.483870+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq860.html
+cirinsqu	861	55.4870367+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq861.html
+cirinsqu	862	55.49049692+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq862.html
+cirinsqu	863	55.50602242+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq863.html
+cirinsqu	864	55.5149750+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq864.html
+cirinsqu	865	55.6655996+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq867.html
+cirinsqu	866	55.6655996+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq867.html
+cirinsqu	867	55.6655996+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq867.html
+cirinsqu	868	55.67015+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq868.html
+cirinsqu	869	55.6767497+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq869.html
+cirinsqu	870	55.68583507+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq870.html
+cirinsqu	871	55.7237927+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq871.html
+cirinsqu	872	55.8113936+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq872.html
+cirinsqu	873	55.88369139+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq873.html
+cirinsqu	874	55.9125337+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq874.html
+cirinsqu	875	55.9339614+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq875.html
+cirinsqu	876	55.95087462+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq876.html
+cirinsqu	877	55.96055029+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq877.html
+cirinsqu	878	55.9654473+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq878.html
+cirinsqu	879	55.9654475+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq879.html
+cirinsqu	880	55.9760900+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq880.html
+cirinsqu	881	55.99956277+	David W. Cantrell	2010-07-08			https://www.packomania.com/csq/csq881.html
+cirinsqu	882	56.28759293+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq882.html
+cirinsqu	883	56.3642655+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq883.html
+cirinsqu	884	56.3848948+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq884.html
+cirinsqu	885	56.4067361+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq885.html
+cirinsqu	886	56.4341837+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq886.html
+cirinsqu	887	56.4553094+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq887.html
+cirinsqu	888	56.5271100+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq888.html
+cirinsqu	889	56.5659456+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq889.html
+cirinsqu	890	56.5776831+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq890.html
+cirinsqu	891	56.57959402+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq891.html
+cirinsqu	892	56.62056738+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq892.html
+cirinsqu	893	56.62162187+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq893.html
+cirinsqu	894	56.6334964+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq894.html
+cirinsqu	895	56.67901871+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq895.html
+cirinsqu	896	56.68936435+	David W. Cantrell	2010-07-08			https://www.packomania.com/csq/csq896.html
+cirinsqu	897	56.9156548+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq898.html
+cirinsqu	898	56.9156548+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq898.html
+cirinsqu	899	56.9230689+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq899.html
+cirinsqu	900	56.9261607+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq900.html
+cirinsqu	901	56.9317240+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq901.html
+cirinsqu	902	56.96839850+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq902.html
+cirinsqu	903	57.0043632+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq906.html
+cirinsqu	904	57.0043632+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq906.html
+cirinsqu	905	57.0043632+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq906.html
+cirinsqu	906	57.0043632+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq906.html
+cirinsqu	907	57.00960680+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq907.html
+cirinsqu	908	57.02121162+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq908.html
+cirinsqu	909	57.21081563+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq909.html
+cirinsqu	910	57.25675696+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq911.html
+cirinsqu	911	57.25675696+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq911.html
+cirinsqu	912	57.2599656+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq918.html
+cirinsqu	913	57.2599656+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq918.html
+cirinsqu	914	57.2599656+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq918.html
+cirinsqu	915	57.2599656+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq918.html
+cirinsqu	916	57.2599656+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq918.html
+cirinsqu	917	57.2599656+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq918.html
+cirinsqu	918	57.2599656+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq918.html
+cirinsqu	919	57.27831078+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq919.html
+cirinsqu	920	57.29963947+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq920.html
+cirinsqu	921	57.312197+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq921.html
+cirinsqu	922	57.3124263+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq922.html
+cirinsqu	923	57.31252870+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq923.html
+cirinsqu	924	57.31761+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq924.html
+cirinsqu	925	57.6588467+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq927.html
+cirinsqu	926	57.6588467+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq927.html
+cirinsqu	927	57.6588467+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq927.html
+cirinsqu	928	57.67955409+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq928.html
+cirinsqu	929	57.7185408+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq929.html
+cirinsqu	930	57.8199772+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq930.html
+cirinsqu	931	57.83822511+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq931.html
+cirinsqu	932	57.8497303+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq935.html
+cirinsqu	933	57.8497303+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq935.html
+cirinsqu	934	57.8497303+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq935.html
+cirinsqu	935	57.8497303+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq935.html
+cirinsqu	936	57.85964735+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq936.html
+cirinsqu	937	57.9127917+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq939.html
+cirinsqu	938	57.9127917+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq939.html
+cirinsqu	939	57.9127917+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq939.html
+cirinsqu	940	57.92449017+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq940.html
+cirinsqu	941	57.92562577+	David W. Cantrell	2010-07-08			https://www.packomania.com/csq/csq941.html
+cirinsqu	942	57.9995358+	David W. Cantrell	2010-07-08			https://www.packomania.com/csq/csq942.html
+cirinsqu	943	58.3308930+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq944.html
+cirinsqu	944	58.3308930+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq944.html
+cirinsqu	945	58.36833445+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq948.html
+cirinsqu	946	58.36833445+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq948.html
+cirinsqu	947	58.36833445+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq948.html
+cirinsqu	948	58.36833445+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq948.html
+cirinsqu	949	58.4033029+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq949.html
+cirinsqu	950	58.4259201+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq950.html
+cirinsqu	951	58.440326+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq951.html
+cirinsqu	952	58.4942722+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq953.html
+cirinsqu	953	58.4942722+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq953.html
+cirinsqu	954	58.55018+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq954.html
+cirinsqu	955	58.56875326+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq956.html
+cirinsqu	956	58.56875326+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq956.html
+cirinsqu	957	58.5864814+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq957.html
+cirinsqu	958	58.6652700+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq958.html
+cirinsqu	959	58.67251771+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq959.html
+cirinsqu	960	58.69025970+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq960.html
+cirinsqu	961	58.71022303+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq961.html
+cirinsqu	962	58.7429707+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq962.html
+cirinsqu	963	58.7850162+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq963.html
+cirinsqu	964	58.7911721+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq964.html
+cirinsqu	965	58.8178880+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq965.html
+cirinsqu	966	58.8250020+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq967.html
+cirinsqu	967	58.8250020+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq967.html
+cirinsqu	968	58.8323900+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq968.html
+cirinsqu	969	58.83440747+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq969.html
+cirinsqu	970	58.93071042+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq970.html
+cirinsqu	971	58.9409151+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq971.html
+cirinsqu	972	58.9704593+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq972.html
+cirinsqu	973	58.980560+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq973.html
+cirinsqu	974	59.0105390+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq974.html
+cirinsqu	975	59.01768887+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq975.html
+cirinsqu	976	59.02694700+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq976.html
+cirinsqu	977	59.04897605+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq977.html
+cirinsqu	978	59.08754589+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq978.html
+cirinsqu	979	59.0924253+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq979.html
+cirinsqu	980	59.0945897+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq980.html
+cirinsqu	981	59.0974944+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq981.html
+cirinsqu	982	59.10900030+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq982.html
+cirinsqu	983	59.1127471+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq983.html
+cirinsqu	984	59.11313521+	Moki & Julio	2026-11-05	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/csq/csq984.html
+cirinsqu	985	59.116470+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq985.html
+cirinsqu	986	59.11805+	David W. Cantrell	2010-06-06			https://www.packomania.com/csq/csq986.html
+cirinsqu	987	59.5433655+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq990.html
+cirinsqu	988	59.5433655+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq990.html
+cirinsqu	989	59.5433655+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq990.html
+cirinsqu	990	59.5433655+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq990.html
+cirinsqu	991	59.5922975+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq992.html
+cirinsqu	992	59.5922975+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq992.html
+cirinsqu	993	59.7610023+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq998.html
+cirinsqu	994	59.7610023+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq998.html
+cirinsqu	995	59.7610023+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq998.html
+cirinsqu	996	59.7610023+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq998.html
+cirinsqu	997	59.7610023+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq998.html
+cirinsqu	998	59.7610023+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq998.html
+cirinsqu	999	59.7928901+	Vidit Patankar	2026-11-05	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/csq/csq999.html
+cirinsqu	1000	59.8459829+	Zeeshan Tariq	2026-11-03			https://www.packomania.com/csq/csq1000.html

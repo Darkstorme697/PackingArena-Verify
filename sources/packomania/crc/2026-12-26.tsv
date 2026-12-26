@@ -1,0 +1,257 @@
+# Circles in a domino: Packomania (https://www.packomania.com/crc_500/crc.html, Eckard Specht) and MinMax Arena
+# (https://minmaxarena.com, CC BY 4.0). For tools/add_published.py.
+# Facts only: the value, in the units of FORMAT.md, cut to the digits that are sure; who found the packing; the day of the
+# history of the page that names them, or the year of the paper; no date when the history does not tell.
+# No value: the one of the coordinates that MinMax Arena publishes, smaller than the value of Packomania.
+# The page is the one of a larger number of circles when that packing is smaller, or when this number has no page.
+# family	n	value	found by	date	paper	link of the paper	page
+cirindom	51	9.99782387+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc51_0.500000000000.html
+cirindom	52	10.15295150+	David W. Cantrell	2010-08-04			https://www.packomania.com/crc_500/crc52_0.500000000000.html
+cirindom	53		Joost de Winter	2026-10-28			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n53-v1
+cirindom	54	10.32157178+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc54_0.500000000000.html
+cirindom	55	10.37777644+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc55_0.500000000000.html
+cirindom	56		Joost de Winter	2026-10-27			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n56-v1
+cirindom	57		Joost de Winter	2026-10-28			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n57-v1
+cirindom	58		Joost de Winter	2026-12-26			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n58-v1
+cirindom	59		Joost de Winter	2026-10-27			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n59-v1
+cirindom	60	10.62265946+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc60_0.500000000000.html
+cirindom	61		Joost de Winter	2026-10-27			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n61-v1
+cirindom	62	10.89423114+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc62_0.500000000000.html
+cirindom	63	10.96497497+	David W. Cantrell	2010-08-02			https://www.packomania.com/crc_500/crc63_0.500000000000.html
+cirindom	64	10.99812372+	David W. Cantrell	2010-08-04			https://www.packomania.com/crc_500/crc64_0.500000000000.html
+cirindom	65	11.25021034+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc65_0.500000000000.html
+cirindom	66	11.32621188+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc66_0.500000000000.html
+cirindom	67		Joost de Winter	2026-12-25			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n67-v1
+cirindom	68		Joost de Winter	2026-12-22			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n68-v1
+cirindom	69		Joost de Winter	2026-12-25			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n69-v1
+cirindom	70		Joost de Winter	2026-12-16			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n70-v1
+cirindom	71		Joost de Winter	2026-12-25			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n71-v1
+cirindom	72	11.86020323+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc72_0.500000000000.html
+cirindom	73		Joost de Winter	2026-10-27			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n73-v1
+cirindom	74		Joost de Winter	2026-12-26			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n74-v1
+cirindom	75		Joost de Winter	2026-12-25			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n75-v1
+cirindom	76		Joost de Winter	2026-11-09			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n76-v1
+cirindom	77	12.14960146+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc77_0.500000000000.html
+cirindom	78	12.21825041+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc78_0.500000000000.html
+cirindom	79		Joost de Winter	2026-11-18			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n79-v1
+cirindom	80	12.27691972+	David W. Cantrell	2010-08-02			https://www.packomania.com/crc_500/crc80_0.500000000000.html
+cirindom	81	12.29705663+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc81_0.500000000000.html
+cirindom	82	12.39126478+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc82_0.500000000000.html
+cirindom	83	12.45351294+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc83_0.500000000000.html
+cirindom	84	12.48619618+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc84_0.500000000000.html
+cirindom	85		Joost de Winter	2026-12-25			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n85-v1
+cirindom	86		Joost de Winter	2026-11-18			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n86-v1
+cirindom	87		Joost de Winter	2026-12-22			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n87-v1
+cirindom	88	12.90124280+	David W. Cantrell	2010-08-02			https://www.packomania.com/crc_500/crc88_0.500000000000.html
+cirindom	89	12.99759188+	David W. Cantrell	2010-08-02			https://www.packomania.com/crc_500/crc89_0.500000000000.html
+cirindom	90	13.09080817+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc90_0.500000000000.html
+cirindom	91	13.22473103+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc91_0.500000000000.html
+cirindom	92		Joost de Winter	2026-12-25			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n92-v1
+cirindom	93		Joost de Winter	2026-10-27			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n93-v1
+cirindom	94		Joost de Winter	2026-11-18			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n94-v1
+cirindom	95		Joost de Winter	2026-12-26			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n95-v1
+cirindom	96	13.58936816+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc96_0.500000000000.html
+cirindom	97		Joost de Winter	2026-12-26			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n97-v1
+cirindom	98		Joost de Winter	2026-10-27			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n98-v1
+cirindom	99		Joost de Winter	2026-12-25			https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n99-v1
+cirindom	100	13.80738187+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc100_0.500000000000.html
+cirindom	101	13.85766499+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc101_0.500000000000.html
+cirindom	102	13.91167948+	Eckard Specht	2011-03-19			https://www.packomania.com/crc_500/crc102_0.500000000000.html
+cirindom	103	13.92580569+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc103_0.500000000000.html
+cirindom	104	13.96660792+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc104_0.500000000000.html
+cirindom	105	14.03817958+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc105_0.500000000000.html
+cirindom	106	14.07468047+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc106_0.500000000000.html
+cirindom	107	14.08844509+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc107_0.500000000000.html
+cirindom	108	14.09475472+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc108_0.500000000000.html
+cirindom	109	14.26400679+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc109_0.500000000000.html
+cirindom	110	14.35294070+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc110_0.500000000000.html
+cirindom	111	14.41247528+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc111_0.500000000000.html
+cirindom	112	14.45645450+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc112_0.500000000000.html
+cirindom	113	14.62078716+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc113_0.500000000000.html
+cirindom	114	14.71598177+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc114_0.500000000000.html
+cirindom	115	14.78728171+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc115_0.500000000000.html
+cirindom	116	14.82435352+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc116_0.500000000000.html
+cirindom	117	14.89884564+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc117_0.500000000000.html
+cirindom	118	14.96063707+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc118_0.500000000000.html
+cirindom	119	14.97407901+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc119_0.500000000000.html
+cirindom	120	15.10575264+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc120_0.500000000000.html
+cirindom	121	15.19805741+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc121_0.500000000000.html
+cirindom	122	15.25825674+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc122_0.500000000000.html
+cirindom	123	15.30334771+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc123_0.500000000000.html
+cirindom	124	15.34767982+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc124_0.500000000000.html
+cirindom	125	15.39983174+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc125_0.500000000000.html
+cirindom	126	15.46161651+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc126_0.500000000000.html
+cirindom	127	15.51763646+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc127_0.500000000000.html
+cirindom	128	15.55077476+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc128_0.500000000000.html
+cirindom	129	15.57065354+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc129_0.500000000000.html
+cirindom	130	15.60369007+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc130_0.500000000000.html
+cirindom	131	15.63072879+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc131_0.500000000000.html
+cirindom	132	15.70534996+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc132_0.500000000000.html
+cirindom	133	15.74047113+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc133_0.500000000000.html
+cirindom	134	15.74918444+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc134_0.500000000000.html
+cirindom	135	15.76891371+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc135_0.500000000000.html
+cirindom	136	15.83772213+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc136_0.500000000000.html
+cirindom	137	15.87312562+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc137_0.500000000000.html
+cirindom	138	15.94720892+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc138_0.500000000000.html
+cirindom	139	15.98284493+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc139_0.500000000000.html
+cirindom	140	15.99299560+	David W. Cantrell	2010-08-02			https://www.packomania.com/crc_500/crc140_0.500000000000.html
+cirindom	141	16.21678721+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc141_0.500000000000.html
+cirindom	142	16.31375811+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc142_0.500000000000.html
+cirindom	143	16.38039266+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc143_0.500000000000.html
+cirindom	144	16.39084218+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc144_0.500000000000.html
+cirindom	145	16.52719838+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc145_0.500000000000.html
+cirindom	146	16.60097616+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc146_0.500000000000.html
+cirindom	147	16.66887006+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc147_0.500000000000.html
+cirindom	148	16.70034671+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc148_0.500000000000.html
+cirindom	149	16.71177973+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc149_0.500000000000.html
+cirindom	150	16.80358827+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc150_0.500000000000.html
+cirindom	151	16.90135452+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc151_0.500000000000.html
+cirindom	152	16.93094194+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc152_0.500000000000.html
+cirindom	153	16.97626951+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc153_0.500000000000.html
+cirindom	154	17.02789253+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc154_0.500000000000.html
+cirindom	155	17.09441616+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc155_0.500000000000.html
+cirindom	156	17.12166541+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc156_0.500000000000.html
+cirindom	157	17.17079289+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc157_0.500000000000.html
+cirindom	158	17.20682487+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc158_0.500000000000.html
+cirindom	159	17.22729461+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc159_0.500000000000.html
+cirindom	160	17.28662525+	David W. Cantrell	2010-08-02			https://www.packomania.com/crc_500/crc160_0.500000000000.html
+cirindom	161	17.32993502+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc161_0.500000000000.html
+cirindom	162	17.38061044+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc162_0.500000000000.html
+cirindom	163	17.39930745+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc163_0.500000000000.html
+cirindom	164	17.41608827+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc164_0.500000000000.html
+cirindom	165	17.44068513+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc165_0.500000000000.html
+cirindom	166	17.50501014+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc166_0.500000000000.html
+cirindom	167	17.53092754+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc167_0.500000000000.html
+cirindom	168	17.55501200+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc168_0.500000000000.html
+cirindom	169	17.56332124+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc169_0.500000000000.html
+cirindom	170	17.56714066+	David W. Cantrell	2010-08-02			https://www.packomania.com/crc_500/crc170_0.500000000000.html
+cirindom	171	17.75873536+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc171_0.500000000000.html
+cirindom	172	17.82168192+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc172_0.500000000000.html
+cirindom	173	17.87311343+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc173_0.500000000000.html
+cirindom	174	17.93558886+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc174_0.500000000000.html
+cirindom	175	17.95042479+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc175_0.500000000000.html
+cirindom	176	17.99294361+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc176_0.500000000000.html
+cirindom	177	18.20199388+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc177_0.500000000000.html
+cirindom	178	18.22148243+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc178_0.500000000000.html
+cirindom	179	18.23429647+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc179_0.500000000000.html
+cirindom	180	18.30102436+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc180_0.500000000000.html
+cirindom	181	18.40891881+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc181_0.500000000000.html
+cirindom	182	18.47053555+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc182_0.500000000000.html
+cirindom	183	18.52441775+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc183_0.500000000000.html
+cirindom	184	18.55830871+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc184_0.500000000000.html
+cirindom	185	18.59100408+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc185_0.500000000000.html
+cirindom	186	18.65594952+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc186_0.500000000000.html
+cirindom	187	18.70622730+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc187_0.500000000000.html
+cirindom	188	18.74858724+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc188_0.500000000000.html
+cirindom	189	18.79464354+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc189_0.500000000000.html
+cirindom	190	18.83288125+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc190_0.500000000000.html
+cirindom	191	18.84000659+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc191_0.500000000000.html
+cirindom	192	18.91577941+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc192_0.500000000000.html
+cirindom	193	18.94177442+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc193_0.500000000000.html
+cirindom	194	18.97978585+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc194_0.500000000000.html
+cirindom	195	19.03405202+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc195_0.500000000000.html
+cirindom	196	19.04914594+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc196_0.500000000000.html
+cirindom	197	19.08185532+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc197_0.500000000000.html
+cirindom	198	19.09892193+	David W. Cantrell	2010-08-04			https://www.packomania.com/crc_500/crc198_0.500000000000.html
+cirindom	199	19.15791105+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc199_0.500000000000.html
+cirindom	200	19.18344336+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc200_0.500000000000.html
+cirindom	201	19.21013283+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc201_0.500000000000.html
+cirindom	202	19.22361277+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc202_0.500000000000.html
+cirindom	203	19.23488492+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc203_0.500000000000.html
+cirindom	204	19.24202141+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc204_0.500000000000.html
+cirindom	205	19.31338235+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc205_0.500000000000.html
+cirindom	206	19.36502260+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc206_0.500000000000.html
+cirindom	207	19.43445907+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc207_0.500000000000.html
+cirindom	208	19.46763431+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc208_0.500000000000.html
+cirindom	209	19.48543667+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc209_0.500000000000.html
+cirindom	210	19.66108833+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc210_0.500000000000.html
+cirindom	211	19.74395706+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc211_0.500000000000.html
+cirindom	212	19.79127544+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc212_0.500000000000.html
+cirindom	213	19.84789782+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc213_0.500000000000.html
+cirindom	214	19.87852021+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc214_0.500000000000.html
+cirindom	215	19.90347801+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc215_0.500000000000.html
+cirindom	216	19.99249128+	David W. Cantrell	2010-08-30			https://www.packomania.com/crc_500/crc216_0.500000000000.html
+cirindom	217	20.03417751+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc217_0.500000000000.html
+cirindom	218	20.03653283+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc218_0.500000000000.html
+cirindom	219	20.03883662+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc219_0.500000000000.html
+cirindom	220	20.19636716+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc220_0.500000000000.html
+cirindom	221	20.28037576+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc221_0.500000000000.html
+cirindom	222	20.33846930+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc222_0.500000000000.html
+cirindom	223	20.36979662+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc223_0.500000000000.html
+cirindom	224	20.39869300+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc224_0.500000000000.html
+cirindom	225	20.44462361+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc225_0.500000000000.html
+cirindom	226	20.46258712+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc226_0.500000000000.html
+cirindom	227	20.50666196+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc227_0.500000000000.html
+cirindom	228	20.57304573+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc228_0.500000000000.html
+cirindom	229	20.60106896+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc229_0.500000000000.html
+cirindom	230	20.64530288+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc230_0.500000000000.html
+cirindom	231	20.67582230+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc231_0.500000000000.html
+cirindom	232	20.68847767+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc232_0.500000000000.html
+cirindom	233	20.73959520+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc233_0.500000000000.html
+cirindom	234	20.75986950+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc234_0.500000000000.html
+cirindom	235	20.80358315+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc235_0.500000000000.html
+cirindom	236	20.83504492+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc236_0.500000000000.html
+cirindom	237	20.86840507+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc237_0.500000000000.html
+cirindom	238	20.87878930+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc238_0.500000000000.html
+cirindom	239	20.89180843+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc239_0.500000000000.html
+cirindom	240	20.91472898+	David W. Cantrell	2010-08-04			https://www.packomania.com/crc_500/crc240_0.500000000000.html
+cirindom	241	20.97529157+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc241_0.500000000000.html
+cirindom	242	20.99395946+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc242_0.500000000000.html
+cirindom	243	21.01769022+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc243_0.500000000000.html
+cirindom	244	21.03144474+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc244_0.500000000000.html
+cirindom	245	21.03776090+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc245_0.500000000000.html
+cirindom	246	21.03987881+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc246_0.500000000000.html
+cirindom	247	21.22917499+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc247_0.500000000000.html
+cirindom	248	21.28268879+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc248_0.500000000000.html
+cirindom	249	21.33524697+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc249_0.500000000000.html
+cirindom	250	21.40787580+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc250_0.500000000000.html
+cirindom	251	21.43807295+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc251_0.500000000000.html
+cirindom	252	21.45685353+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc252_0.500000000000.html
+cirindom	253	21.58458186+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc253_0.500000000000.html
+cirindom	254	21.66060660+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc254_0.500000000000.html
+cirindom	255	21.71884900+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc255_0.500000000000.html
+cirindom	256	21.74937318+	David W. Cantrell	2010-08-02			https://www.packomania.com/crc_500/crc256_0.500000000000.html
+cirindom	257	21.78655288+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc257_0.500000000000.html
+cirindom	258	21.81346033+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc258_0.500000000000.html
+cirindom	259	21.88919419+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc259_0.500000000000.html
+cirindom	260	21.97891162+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc260_0.500000000000.html
+cirindom	261	21.98484016+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc263_0.500000000000.html
+cirindom	262	21.98484016+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc263_0.500000000000.html
+cirindom	263	21.98484016+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc263_0.500000000000.html
+cirindom	264	22.03967799+	David W. Cantrell	2010-08-04			https://www.packomania.com/crc_500/crc264_0.500000000000.html
+cirindom	265	22.10469956+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc265_0.500000000000.html
+cirindom	266	22.17706319+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc266_0.500000000000.html
+cirindom	267	22.21703690+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc267_0.500000000000.html
+cirindom	268	22.24637042+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc268_0.500000000000.html
+cirindom	269	22.28815251+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc269_0.500000000000.html
+cirindom	270	22.31654294+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc270_0.500000000000.html
+cirindom	271	22.32030764+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc271_0.500000000000.html
+cirindom	272	22.39059926+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc272_0.500000000000.html
+cirindom	273	22.41153198+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc273_0.500000000000.html
+cirindom	274	22.44551927+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc274_0.500000000000.html
+cirindom	275	22.48006553+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc275_0.500000000000.html
+cirindom	276	22.51156081+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc276_0.500000000000.html
+cirindom	277	22.52682521+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc277_0.500000000000.html
+cirindom	278	22.54132563+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc278_0.500000000000.html
+cirindom	279	22.56988765+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc279_0.500000000000.html
+cirindom	280	22.58033937+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc280_0.500000000000.html
+cirindom	281	22.63393846+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc281_0.500000000000.html
+cirindom	282	22.66542120+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc282_0.500000000000.html
+cirindom	283	22.68814611+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc283_0.500000000000.html
+cirindom	284	22.69948044+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc284_0.500000000000.html
+cirindom	285	22.70718435+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc285_0.500000000000.html
+cirindom	286	22.71465535+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc286_0.500000000000.html
+cirindom	287	22.77511001+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc287_0.500000000000.html
+cirindom	288	22.79976565+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc288_0.500000000000.html
+cirindom	289	22.86566908+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc289_0.500000000000.html
+cirindom	290	22.93100085+	Eckard Specht	2010-08-04			https://www.packomania.com/crc_500/crc290_0.500000000000.html
+cirindom	291	22.96048701+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc291_0.500000000000.html
+cirindom	292	22.97957907+	Eckard Specht	2011-03-19			https://www.packomania.com/crc_500/crc292_0.500000000000.html
+cirindom	293	22.98888990+	Eckard Specht	2011-03-19			https://www.packomania.com/crc_500/crc293_0.500000000000.html
+cirindom	294	23.16545445+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc294_0.500000000000.html
+cirindom	295	23.24757742+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc295_0.500000000000.html
+cirindom	296	23.29282825+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc296_0.500000000000.html
+cirindom	297	23.34850651+	Eckard Specht	2010-07-30			https://www.packomania.com/crc_500/crc297_0.500000000000.html
+cirindom	298	23.37152385+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc298_0.500000000000.html
+cirindom	299	23.40952652+	Eckard Specht	2010-08-02			https://www.packomania.com/crc_500/crc299_0.500000000000.html
+cirindom	300	23.48079606+	Eckard Specht	2010-08-10			https://www.packomania.com/crc_500/crc300_0.500000000000.html

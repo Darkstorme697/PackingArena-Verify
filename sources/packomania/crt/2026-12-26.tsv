@@ -1,0 +1,285 @@
+# Circles in a tan: Packomania (https://www.packomania.com/crt/crt.html, Eckard Specht) and MinMax Arena
+# (https://minmaxarena.com, CC BY 4.0). For tools/add_published.py.
+# Facts only: the value, in the units of FORMAT.md, cut to the digits that are sure; who found the packing; the day of the
+# history of the page that names them, or the year of the paper; no date when the history does not tell.
+# No value: the one of the coordinates that MinMax Arena publishes, smaller than the value of Packomania.
+# The page is the one of a larger number of circles when that packing is smaller, or when this number has no page.
+# family	n	value	found by	date	paper	link of the paper	page
+cirintan	22	13.71834680+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt22.html
+cirintan	23	13.97004729+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt23.html
+cirintan	24	14.30321928+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt24.html
+cirintan	25	14.58737185+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt25.html
+cirintan	26	14.79866638+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt26.html
+cirintan	27	15.08893611+	Claudia Lopez Soto	2011-02-26			https://www.packomania.com/crt/crt27.html
+cirintan	28	15.34061043+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt28.html
+cirintan	29	15.62199800+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt29.html
+cirintan	30	15.85740689+	Claudia Lopez Soto and John E. Beasley	2010-10-17			https://www.packomania.com/crt/crt30.html
+cirintan	31	16.07538581+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt31.html
+cirintan	32	16.32067762+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt32.html
+cirintan	33	16.57222219+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt33.html
+cirintan	34	16.79847442+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt34.html
+cirintan	35	17.03497403+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt35.html
+cirintan	36	17.24795559+	Claudia Lopez Soto	2011-02-26			https://www.packomania.com/crt/crt36.html
+cirintan	37	17.48196322+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt37.html
+cirintan	38	17.69141236+	David W. Cantrell	2010-10-26			https://www.packomania.com/crt/crt38.html
+cirintan	39	17.92901957+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt39.html
+cirintan	40	18.08815905+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt40.html
+cirintan	41	18.32576484+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt41.html
+cirintan	42	18.56043904+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt42.html
+cirintan	43	18.74845076+	Eckard Specht	2010-10-26			https://www.packomania.com/crt/crt43.html
+cirintan	44	18.96110339+	Claudia Lopez Soto	2011-02-26			https://www.packomania.com/crt/crt44.html
+cirintan	45	19.17482856+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt45.html
+cirintan	46	19.33109588+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt46.html
+cirintan	47	19.51955255+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt47.html
+cirintan	48	19.73978698+	Claudia Lopez Soto	2011-02-26			https://www.packomania.com/crt/crt48.html
+cirintan	49	19.94067309+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt49.html
+cirintan	50	20.08722305+	David W. Cantrell	2010-10-26			https://www.packomania.com/crt/crt50.html
+cirintan	51	20.32080706+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt51.html
+cirintan	52	20.47340593+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt52.html
+cirintan	53	20.66084824+	David W. Cantrell	2010-10-26			https://www.packomania.com/crt/crt53.html
+cirintan	54	20.8388204+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt54.html
+cirintan	55	21.04419885+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt55.html
+cirintan	56	21.22614867+	Claudia Lopez Soto	2011-02-26			https://www.packomania.com/crt/crt56.html
+cirintan	57	21.39225239+	Claudia Lopez Soto	2011-02-26			https://www.packomania.com/crt/crt57.html
+cirintan	58	21.5418424+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt58.html
+cirintan	59	21.76256942+	David W. Cantrell	2011-03-09			https://www.packomania.com/crt/crt59.html
+cirintan	60	21.92915487+	Claudia Lopez Soto and John E. Beasley	2010-10-17			https://www.packomania.com/crt/crt60.html
+cirintan	61	22.07790582+	David W. Cantrell	2011-03-09			https://www.packomania.com/crt/crt61.html
+cirintan	62	22.26241856+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt62.html
+cirintan	63	22.43612194+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt63.html
+cirintan	64	22.61186321+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt64.html
+cirintan	65	22.76294275+	Claudia Lopez Soto and John E. Beasley	2010-10-17			https://www.packomania.com/crt/crt65.html
+cirintan	66	22.91721622+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt66.html
+cirintan	67	23.08512248+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt67.html
+cirintan	68	23.25083097+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt68.html
+cirintan	69	23.40967614+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt69.html
+cirintan	70	23.53775247+	David W. Cantrell	2011-03-09			https://www.packomania.com/crt/crt70.html
+cirintan	71	23.74399510+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt71.html
+cirintan	72	23.90703057+	David W. Cantrell	2011-03-09			https://www.packomania.com/crt/crt72.html
+cirintan	73	24.04002174+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt73.html
+cirintan	74	24.19683474+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt74.html
+cirintan	75	24.37071725+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt75.html
+cirintan	76	24.50697785+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt76.html
+cirintan	77	24.65543091+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt77.html
+cirintan	78	24.81730296+	David W. Cantrell	2011-03-09			https://www.packomania.com/crt/crt78.html
+cirintan	79	24.96387684+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt79.html
+cirintan	80	25.09751761+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt80.html
+cirintan	81	25.25322876+	David W. Cantrell	2010-10-26			https://www.packomania.com/crt/crt81.html
+cirintan	82	25.38495217+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt82.html
+cirintan	83	25.52905230+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt83.html
+cirintan	84	25.70198434+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt84.html
+cirintan	85	25.86365704+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt85.html
+cirintan	86	25.98532525+	David W. Cantrell	2010-10-26			https://www.packomania.com/crt/crt86.html
+cirintan	87	26.11536396+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt87.html
+cirintan	88	26.25496672+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt88.html
+cirintan	89	26.41066127+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt89.html
+cirintan	90	26.53049413+	David W. Cantrell	2010-10-26			https://www.packomania.com/crt/crt90.html
+cirintan	91	26.68683290+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt91.html
+cirintan	92	26.83505481+	Claudia Lopez Soto	2011-02-26			https://www.packomania.com/crt/crt92.html
+cirintan	93	26.96327513+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt93.html
+cirintan	94	27.10416417+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt94.html
+cirintan	95	27.24896331+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt95.html
+cirintan	96	27.37575883+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt96.html
+cirintan	97	27.49403292+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt97.html
+cirintan	98	27.63293756+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt98.html
+cirintan	99	27.77310798+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt99.html
+cirintan	100	27.93022726+	David W. Cantrell	2010-10-26			https://www.packomania.com/crt/crt100.html
+cirintan	101	28.04331902+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt101.html
+cirintan	102	28.17239453+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt102.html
+cirintan	103	28.31064879+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt103.html
+cirintan	104	28.44000437+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt104.html
+cirintan	105	28.56635817+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt105.html
+cirintan	106	28.68202223+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt106.html
+cirintan	107	28.82003984+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt107.html
+cirintan	108	28.94802268+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt108.html
+cirintan	109	29.09171175+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt109.html
+cirintan	110	29.21104835+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt110.html
+cirintan	111	29.33711072+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt111.html
+cirintan	112	29.45947561+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt112.html
+cirintan	113	29.56806428+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt113.html
+cirintan	114	29.70862595+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt114.html
+cirintan	115	29.84764873+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt115.html
+cirintan	116	29.96522722+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt116.html
+cirintan	117	30.07585136+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt117.html
+cirintan	118	30.20087344+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt118.html
+cirintan	119	30.31811568+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt119.html
+cirintan	120	30.43370303+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt120.html
+cirintan	121	30.57617382+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt121.html
+cirintan	122	30.67960805+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt122.html
+cirintan	123	30.81103119+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt123.html
+cirintan	124	30.9164345+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt124.html
+cirintan	125	31.05125176+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt125.html
+cirintan	126	31.17991095+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt126.html
+cirintan	127	31.28181383+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt127.html
+cirintan	128	31.37434414+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt128.html
+cirintan	129	31.4974636+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt129.html
+cirintan	130	31.61816919+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt130.html
+cirintan	131	31.74366114+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt131.html
+cirintan	132	31.85755181+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt132.html
+cirintan	133	31.97131493+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt133.html
+cirintan	134	32.08398142+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt134.html
+cirintan	135	32.19197206+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt135.html
+cirintan	136	32.30886723+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt136.html
+cirintan	137	32.42770504+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt137.html
+cirintan	138	32.55873055+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt138.html
+cirintan	139	32.66075292+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt139.html
+cirintan	140	32.76666755+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt140.html
+cirintan	141	32.87066785+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt141.html
+cirintan	142	33.01257439+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt142.html
+cirintan	143	33.11479241+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt143.html
+cirintan	144	33.21337834+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt144.html
+cirintan	145	33.32070896+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt145.html
+cirintan	146	33.43535684+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt146.html
+cirintan	147	33.52931771+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt147.html
+cirintan	148	33.638167+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt148.html
+cirintan	149	33.75899026+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt149.html
+cirintan	150	33.86266164+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt150.html
+cirintan	151	33.99515673+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt151.html
+cirintan	152	34.06866281+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt152.html
+cirintan	153	34.1892103+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt153.html
+cirintan	154	34.29731640+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt154.html
+cirintan	155	34.40502690+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt155.html
+cirintan	156	34.52164163+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt156.html
+cirintan	157	34.61195840+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt157.html
+cirintan	158	34.7258298+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt158.html
+cirintan	159	34.82208778+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt159.html
+cirintan	160	34.94057211+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt160.html
+cirintan	161	35.04215161+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt161.html
+cirintan	162	35.15415540+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt162.html
+cirintan	163	35.23873937+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt163.html
+cirintan	164	35.36989176+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt164.html
+cirintan	165	35.45795805+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt165.html
+cirintan	166	35.53975404+	Eckard Specht	2011-03-18			https://www.packomania.com/crt/crt166.html
+cirintan	167	35.64822268+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt167.html
+cirintan	168	35.77013619+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt168.html
+cirintan	169	35.87215470+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt169.html
+cirintan	170	35.95865517+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt170.html
+cirintan	171	36.04507067+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt171.html
+cirintan	172	36.16696610+	Eckard Specht	2009-05-20			https://www.packomania.com/crt/crt172.html
+cirintan	173	36.25670634+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt173.html
+cirintan	174	36.38400911+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt174.html
+cirintan	175	36.46687176+	Eckard Specht	2010-10-26			https://www.packomania.com/crt/crt175.html
+cirintan	176	36.55581692+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt176.html
+cirintan	177	36.65617885+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt177.html
+cirintan	178	36.77865260+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt178.html
+cirintan	179	36.86266319+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt179.html
+cirintan	180	36.97031352+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt180.html
+cirintan	181	37.05796995+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt181.html
+cirintan	182	37.17429990+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt182.html
+cirintan	183	37.26343036+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt183.html
+cirintan	184	37.36970308+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt184.html
+cirintan	185	37.46085941+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt185.html
+cirintan	186	37.55093054+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt186.html
+cirintan	187	37.64248026+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt187.html
+cirintan	188	37.75852638+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt188.html
+cirintan	189	37.85262059+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt189.html
+cirintan	190	37.93528032+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt190.html
+cirintan	191	38.01975142+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt191.html
+cirintan	192	38.13772055+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt192.html
+cirintan	193	38.23118730+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt193.html
+cirintan	194	38.30550468+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt194.html
+cirintan	195	38.41300092+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt195.html
+cirintan	196	38.48998280+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt196.html
+cirintan	197	38.60313264+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt197.html
+cirintan	198	38.69904455+	Antonio Guastella	2026-12-17			https://www.packomania.com/crt/crt198.html
+cirintan	199	38.78319222+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt199.html
+cirintan	200	38.8755182+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt200.html
+cirintan	201	38.9783608+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt201.html
+cirintan	202	39.07793493+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt202.html
+cirintan	203	39.18196138+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt203.html
+cirintan	204	39.27903291+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt204.html
+cirintan	205	39.35954377+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt205.html
+cirintan	206	39.42862405+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt206.html
+cirintan	207	39.52241291+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt207.html
+cirintan	208	39.64751350+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt208.html
+cirintan	209	39.72141310+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt209.html
+cirintan	210	39.8053380+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt210.html
+cirintan	211	39.91078532+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt211.html
+cirintan	212	39.99180269+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt212.html
+cirintan	213	40.08973460+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt213.html
+cirintan	214	40.17025892+	Eckard Specht	2010-10-21			https://www.packomania.com/crt/crt214.html
+cirintan	215	40.2695881+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt215.html
+cirintan	216	40.35922743+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt216.html
+cirintan	217	40.45545916+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt217.html
+cirintan	218	40.54913610+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt218.html
+cirintan	219	40.62864847+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt219.html
+cirintan	220	40.72690978+	Eckard Specht	2010-10-27			https://www.packomania.com/crt/crt220.html
+cirintan	221	40.80426037+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt221.html
+cirintan	222	40.88818921+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt222.html
+cirintan	223	40.99548728+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt223.html
+cirintan	224	41.08496278+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt224.html
+cirintan	225	41.16247640+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt225.html
+cirintan	226	41.25922171+	Eckard Specht	2010-10-21			https://www.packomania.com/crt/crt226.html
+cirintan	227	41.32115885+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt227.html
+cirintan	228	41.42719191+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt228.html
+cirintan	229	41.51470732+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt229.html
+cirintan	230	41.59381445+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt230.html
+cirintan	231	41.69032936+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt231.html
+cirintan	232	41.76409841+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt232.html
+cirintan	233	41.85156423+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt233.html
+cirintan	234	41.93618492+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt234.html
+cirintan	235	42.03022316+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt235.html
+cirintan	236	42.11469678+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt236.html
+cirintan	237	42.20171433+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt237.html
+cirintan	238	42.28780633+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt238.html
+cirintan	239	42.38673705+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt239.html
+cirintan	240	42.47858601+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt240.html
+cirintan	241	42.56770266+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt241.html
+cirintan	242	42.64160552+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt242.html
+cirintan	243	42.72699678+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt243.html
+cirintan	244	42.79809818+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt244.html
+cirintan	245	42.90018463+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt245.html
+cirintan	246	42.98494347+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt246.html
+cirintan	247	43.05390193+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt247.html
+cirintan	248	43.14511532+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt248.html
+cirintan	249	43.23070046+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt249.html
+cirintan	250	43.31414413+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt250.html
+cirintan	251	43.38776006+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt251.html
+cirintan	252	43.48642059+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt252.html
+cirintan	253	43.57671729+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt253.html
+cirintan	254	43.65158863+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt254.html
+cirintan	255	43.72231506+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt255.html
+cirintan	256	43.81021762+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt256.html
+cirintan	257	43.89708730+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt257.html
+cirintan	258	43.97434012+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt258.html
+cirintan	259	44.04921181+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt259.html
+cirintan	260	44.14269939+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt260.html
+cirintan	261	44.22558262+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt261.html
+cirintan	262	44.30316367+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt262.html
+cirintan	263	44.38694685+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt263.html
+cirintan	264	44.45262605+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt264.html
+cirintan	265	44.54126528+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt265.html
+cirintan	266	44.63076299+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt266.html
+cirintan	267	44.7151039+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt267.html
+cirintan	268	44.7995446+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt268.html
+cirintan	269	44.8625597+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt269.html
+cirintan	270	44.94625637+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt270.html
+cirintan	271	45.03228176+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt271.html
+cirintan	272	45.11919040+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt272.html
+cirintan	273	45.18471835+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt273.html
+cirintan	274	45.27569441+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt274.html
+cirintan	275	45.33263450+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt275.html
+cirintan	276	45.42744825+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt276.html
+cirintan	277	45.50490904+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt277.html
+cirintan	278	45.60393499+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt278.html
+cirintan	279	45.67598452+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt279.html
+cirintan	280	45.74048339+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt280.html
+cirintan	281	45.81023554+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt281.html
+cirintan	282	45.89759874+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt282.html
+cirintan	283	45.98583426+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt283.html
+cirintan	284	46.07993350+	Moki & Julio	2026-12-17	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/crt/crt284.html
+cirintan	285	46.14654047+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt285.html
+cirintan	286	46.22592542+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt286.html
+cirintan	287	46.28588223+	Jacobo Posada	2026-12-17			https://www.packomania.com/crt/crt287.html
+cirintan	288	46.38450823+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt288.html
+cirintan	289	46.44055891+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt289.html
+cirintan	290	46.52988555+	Thanh Van Nguyen	2026-12-17			https://www.packomania.com/crt/crt290.html
+cirintan	291	46.61970527+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt291.html
+cirintan	292	46.67492806+	Eckard Specht				https://www.packomania.com/crt/crt292.html
+cirintan	293	46.75588001+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt293.html
+cirintan	294	46.84135371+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt294.html
+cirintan	295	46.90311519+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt295.html
+cirintan	296	46.99313861+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt296.html
+cirintan	297	47.08250472+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt297.html
+cirintan	298	47.14906316+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt298.html
+cirintan	299	47.24063454+	Zeeshan Tariq	2026-12-17			https://www.packomania.com/crt/crt299.html

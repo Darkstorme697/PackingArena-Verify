@@ -174,7 +174,7 @@
       "piece": "circle",
       "container": "square",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinsqu/", "packomania": "https://www.packomania.com/csq/csq.html"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinsqu/", "packomania": "https://www.packomania.com/csq/csq.html", "minmax": "https://minmaxarena.com/en/problems/square-circle-packing"}
     },
     {
       "id": "squinsqu",
@@ -202,7 +202,7 @@
       "piece": "circle",
       "container": "pentagon",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinpen/", "packomania": "https://www.packomania.com/cpt/cpt.html"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinpen/", "packomania": "https://www.packomania.com/cpt/cpt.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-regular-polygons"}
     },
     {
       "id": "triinpen",
@@ -265,7 +265,7 @@
       "piece": "circle",
       "container": "hexagon",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinhex/", "packomania": "https://www.packomania.com/chx/chx.html"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinhex/", "packomania": "https://www.packomania.com/chx/chx.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-regular-polygons"}
     },
     {
       "id": "triinhex",

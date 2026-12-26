@@ -1,6 +1,6 @@
 """Add to the records the packings that another site publishes: values, credits, and coordinates when it gives them.
 
-    python tools/add_published.py sources/packomania/cci/2026-12-26.tsv [--coordinates FILE] [--data data]
+    python tools/add_published.py sources/packomania/*/2026-12-26.tsv [--coordinates FILE] [--data data]
 
 A line of the table: family, n, value ("5.75282433+"), found by, date, paper, link of the paper, page, between tabs.
 Without a value, it is the one of the coordinates. FILE is {"cirincir/25": certificate, ...}.
@@ -11,6 +11,7 @@ It follows the rule of the credits, whatever was sent to Packing Arena in the me
   * the same value on file gets the credit of the table, which was the first to publish it. Its coordinates
     stay, with the name of who sent them;
   * a smaller record does not change.
+A table that has been put right may be added again: only what differs changes.
 Every record is checked before anything is written, and the proofs about other cases are carried (packing_verify/carry.py).
 """
 
@@ -56,7 +57,7 @@ def published_entry(case, value, credit, page, certificate, day):
     if certificate:
         own = proved_value(certificate)
         entry.update(value=own, certificate=certificate, note=NOTE)
-        if value and check_published(own, value):
+        if value and is_truncated(value) and check_published(own, value):
             entry["published"] = value
         if certificate.get("credit", {}).get("sources", [{}])[0].get("url") == page:
             entry["certificate"] = {k: v for k, v in certificate.items() if k != "credit"}  # found and sent by the same person
@@ -79,11 +80,11 @@ def compare(old, new):
 
 def with_credit(old, new):
     """The entry on file, credited to who published the packing first."""
-    entry = {**old, "found": new["found"], "sources": new["sources"]}
     certificate = old.get("certificate")
     if certificate is None or is_exact(new["value"]) and not is_exact(old["value"]):
-        return new if "certificate" in new else entry
-    if "credit" not in certificate and "found" in old:  # what was sent was the whole record
+        return new
+    entry = {k: v for k, v in old.items() if k != "published"} | {"found": new["found"], "sources": new["sources"]}
+    if "credit" not in certificate and "found" in old and old["sources"] != new["sources"]:  # what was sent was the whole record
         sender = {k: v for k, v in old["found"].items() if k in ("name", "ai")}
         entry["certificate"] = {**certificate, "credit": {**sender, "sources": old["sources"]}}
     digits = new["value"] if is_truncated(new["value"]) else new.get("published")
@@ -104,7 +105,7 @@ def add(batch, family, n, new):
         order = compare(old["value"], new["value"])
         if order < 0:
             return "smaller"
-        if order == 0 and (old.get("found"), old["sources"]) == (new["found"], new["sources"]):
+        if order == 0 and with_credit(old, new) == old:
             return "there"
         if "proved" in old and order > 0 or old.get("trivial"):
             sys.exit("%s/%d: %s, but %s on file: a person must look" % (family["id"], n, new["value"], old["value"]))
@@ -124,27 +125,27 @@ def add(batch, family, n, new):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Add to the records the packings that another site publishes.")
-    ap.add_argument("table", type=Path)
+    ap.add_argument("tables", type=Path, nargs="+")
     ap.add_argument("--coordinates", type=Path)
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     args = ap.parse_args(argv)
     families = {f["id"]: f for f in json.loads((args.data / "families.json").read_text(encoding="utf-8"))["families"]}
     certificates = json.loads(args.coordinates.read_text(encoding="utf-8")) if args.coordinates else {}
-    batch, said, before = Batch(args.data), Counter(), {}
-    for family, n, value, credit, page in read_table(args.table):
+    batch, said, before = Batch(args.data), Counter(), []
+    for day, (family, n, value, credit, page) in ((table.stem, line) for table in args.tables for line in read_table(table)):
         family = families[family]
         certificate = certificates.get("%s/%d" % (family["id"], n))
         if value is None and certificate is None:
             sys.exit("%s/%d: no value and no coordinates" % (family["id"], n))
         case = {"piece": family["piece"], "container": family["container"], "n": n}
         old = (batch.records.get(key_of(case)) or {}).get("best")
-        what = add(batch, family, n, published_entry(case, value, credit, page, certificate, args.table.stem))
+        what = add(batch, family, n, published_entry(case, value, credit, page, certificate, day))
         said[what] += 1
         if old and what != "there":
-            before[n] = "%s/%d: %s by %s, %s" % (family["id"], n, old["value"][:14], old.get("found", {}).get("name"), what)
+            before.append("%s/%d: %s by %s, %s" % (family["id"], n, old["value"][:14], old.get("found", {}).get("name"), what))
     others = batch.carry()
     batch.write()
-    print(*before.values(), sep="\n")
+    print(*before, sep="\n")
     print(dict(said), "; also changes %d other record(s)" % len(others))
     return 0
 

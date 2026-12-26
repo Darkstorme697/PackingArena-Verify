@@ -1,86 +1,86 @@
-# Circles in a circle, n = 25 to 1000: Packomania (https://www.packomania.com/cci/, Eckard Specht) and MinMax Arena
-# (https://minmaxarena.com/problems/circle-circle-packing, CC BY 4.0). For tools/add_published.py.
-# Facts only: the value ("ratio" of Packomania, cut to the digits that are sure), who found the packing, and the day of the
+# Circles in a circle: Packomania (https://www.packomania.com/cci/cci.html, Eckard Specht) and MinMax Arena
+# (https://minmaxarena.com, CC BY 4.0). For tools/add_published.py.
+# Facts only: the value, in the units of FORMAT.md, cut to the digits that are sure; who found the packing; the day of the
 # history of the page that names them, or the year of the paper; no date when the history does not tell.
 # No value: the one of the coordinates that MinMax Arena publishes, smaller than the value of Packomania.
-# The page of 937 circles has a smaller packing than the one of 936: without one of them, it is the record of 936 too.
+# The page is the one of a larger number of circles when that packing is smaller, or when this number has no page.
 # family	n	value	found by	date	paper	link of the paper	page
-cirincir	25	5.75282433+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci25.html
-cirincir	26	5.82817653+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci26.html
-cirincir	27	5.90639784+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci27.html
-cirincir	28	6.01493809+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci28.html
-cirincir	29	6.13859790+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci29.html
-cirincir	30	6.19774107+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci30.html
-cirincir	31	6.29150262+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci31.html
-cirincir	32	6.42946297+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci32.html
-cirincir	33	6.48670312+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci33.html
-cirincir	34	6.6109570+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci34.html
-cirincir	35	6.69717109+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci35.html
-cirincir	36	6.74675379+	B. D. Lubachevsky and R. L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci36.html
-cirincir	37	6.75877048+	B. D. Lubachevsky and R. L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci37.html
-cirincir	38	6.96188696+	B. D. Lubachevsky and R. L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci38.html
-cirincir	39	7.05788416+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci39.html
-cirincir	40	7.12384643+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci40.html
-cirincir	41	7.26001232+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci41.html
-cirincir	42	7.34679640+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci42.html
-cirincir	43	7.41994485+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci43.html
-cirincir	44	7.49803668+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci44.html
+cirincir	25	5.75282433+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci25.html
+cirincir	26	5.82817653+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci26.html
+cirincir	27	5.90639784+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci27.html
+cirincir	28	6.01493809+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci28.html
+cirincir	29	6.13859790+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci29.html
+cirincir	30	6.19774107+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci30.html
+cirincir	31	6.29150262+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci31.html
+cirincir	32	6.42946297+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci32.html
+cirincir	33	6.48670312+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci33.html
+cirincir	34	6.6109570+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci34.html
+cirincir	35	6.69717109+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci35.html
+cirincir	36	6.74675379+	Boris D. Lubachevsky and Ronald L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci36.html
+cirincir	37	6.75877048+	Boris D. Lubachevsky and Ronald L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci37.html
+cirincir	38	6.96188696+	Boris D. Lubachevsky and Ronald L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci38.html
+cirincir	39	7.05788416+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci39.html
+cirincir	40	7.12384643+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci40.html
+cirincir	41	7.26001232+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci41.html
+cirincir	42	7.34679640+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci42.html
+cirincir	43	7.41994485+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci43.html
+cirincir	44	7.49803668+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci44.html
 cirincir	45	7.57291232+	Eckard Specht	2000-08-02			https://www.packomania.com/cci/cci45.html
-cirincir	46	7.65017991+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci46.html
-cirincir	47	7.72417005+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci47.html
-cirincir	48	7.79127143+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci48.html
-cirincir	49	7.88687095+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci49.html
-cirincir	50	7.94751527+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci50.html
-cirincir	51	8.02750695+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci51.html
-cirincir	52	8.08471719+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci52.html
+cirincir	46	7.65017991+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci46.html
+cirincir	47	7.72417005+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci47.html
+cirincir	48	7.79127143+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci48.html
+cirincir	49	7.88687095+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci49.html
+cirincir	50	7.94751527+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci50.html
+cirincir	51	8.02750695+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci51.html
+cirincir	52	8.08471719+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci52.html
 cirincir	53	8.17958282+	Eckard Specht	2003-11-04			https://www.packomania.com/cci/cci53.html
-cirincir	54	8.20398238+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci54.html
-cirincir	55	8.21110255+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci55.html
+cirincir	54	8.20398238+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci54.html
+cirincir	55	8.21110255+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci55.html
 cirincir	56	8.38352992+	Eckard Specht				https://www.packomania.com/cci/cci56.html
-cirincir	57	8.44718465+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci57.html
-cirincir	58	8.52455377+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci58.html
-cirincir	59	8.59249995+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci59.html
-cirincir	60	8.64621984+	B. D. Lubachevsky and R. L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci60.html
-cirincir	61	8.66129757+	B. D. Lubachevsky and R. L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci61.html
-cirincir	62	8.82976540+	B. D. Lubachevsky and R. L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci62.html
-cirincir	63	8.89235153+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci63.html
+cirincir	57	8.44718465+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci57.html
+cirincir	58	8.52455377+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci58.html
+cirincir	59	8.59249995+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci59.html
+cirincir	60	8.64621984+	Boris D. Lubachevsky and Ronald L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci60.html
+cirincir	61	8.66129757+	Boris D. Lubachevsky and Ronald L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci61.html
+cirincir	62	8.82976540+	Boris D. Lubachevsky and Ronald L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci62.html
+cirincir	63	8.89235153+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci63.html
 cirincir	64	8.96197110+	James Buddenhagen	2004-09-02			https://www.packomania.com/cci/cci64.html
-cirincir	65	9.01739732+	R. L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci65.html
-cirincir	66	9.09627942+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci66.html
-cirincir	67	9.16897188+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci67.html
+cirincir	65	9.01739732+	Ronald L. Graham et al.	1998	Discrete Mathematics	https://doi.org/10.1016/S0012-365X(97)00050-2	https://www.packomania.com/cci/cci65.html
+cirincir	66	9.09627942+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci66.html
+cirincir	67	9.16897188+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci67.html
 cirincir	68	9.22977374+	Eckard Specht				https://www.packomania.com/cci/cci68.html
 cirincir	69	9.26976126+	Eckard Specht				https://www.packomania.com/cci/cci69.html
-cirincir	70	9.34565319+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci70.html
-cirincir	71	9.41579689+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci71.html
+cirincir	70	9.34565319+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci70.html
+cirincir	71	9.41579689+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci71.html
 cirincir	72	9.47389085+	Eckard Specht				https://www.packomania.com/cci/cci72.html
-cirincir	73	9.54034615+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci73.html
-cirincir	74	9.58923276+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci74.html
-cirincir	75	9.67202963+	A. Grosso et al.	2008-10-06	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci75.html
+cirincir	73	9.54034615+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci73.html
+cirincir	74	9.58923276+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci74.html
+cirincir	75	9.67202963+	Andrea Grosso et al.	2008-10-06	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci75.html
 cirincir	76	9.72959680+	Eckard Specht				https://www.packomania.com/cci/cci76.html
-cirincir	77	9.79891192+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci77.html
-cirincir	78	9.857709+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci78.html
+cirincir	77	9.79891192+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci77.html
+cirincir	78	9.857709+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci78.html
 cirincir	79	9.90506346+	Eckard Specht	2003-11-04			https://www.packomania.com/cci/cci79.html
 cirincir	80	9.96815181+	Eckard Specht	2007-07-02			https://www.packomania.com/cci/cci80.html
 cirincir	81	10.01086424+	Eckard Specht	2003-11-04			https://www.packomania.com/cci/cci81.html
 cirincir	82	10.05082422+	Eckard Specht	2003-11-04			https://www.packomania.com/cci/cci82.html
-cirincir	83	10.11685787+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci83.html
+cirincir	83	10.11685787+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci83.html
 cirincir	84	10.14953086+	Eckard Specht	2007-07-02			https://www.packomania.com/cci/cci84.html
-cirincir	85	10.16311146+	J. Donovan				https://www.packomania.com/cci/cci85.html
-cirincir	86	10.29870105+	A. Grosso et al.	2008-10-06	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci86.html
-cirincir	87	10.36320850+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci87.html
-cirincir	88	10.43233769+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci88.html
-cirincir	89	10.50049181+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci89.html
-cirincir	90	10.54606917+	B. D. Lubachevsky and R. L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci90.html
-cirincir	91	10.56677223+	B. D. Lubachevsky and R. L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci91.html
-cirincir	92	10.68464584+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci92.html
-cirincir	93	10.73335260+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci93.html
-cirincir	94	10.77803216+	A. Grosso et al.	2008-10-06	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci94.html
+cirincir	85	10.16311146+	Jerry Donovan				https://www.packomania.com/cci/cci85.html
+cirincir	86	10.29870105+	Andrea Grosso et al.	2008-10-06	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci86.html
+cirincir	87	10.36320850+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci87.html
+cirincir	88	10.43233769+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci88.html
+cirincir	89	10.50049181+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci89.html
+cirincir	90	10.54606917+	Boris D. Lubachevsky and Ronald L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci90.html
+cirincir	91	10.56677223+	Boris D. Lubachevsky and Ronald L. Graham	1997	Discrete & Computational Geometry	https://doi.org/10.1007/PL00009314	https://www.packomania.com/cci/cci91.html
+cirincir	92	10.68464584+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci92.html
+cirincir	93	10.73335260+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci93.html
+cirincir	94	10.77803216+	Andrea Grosso et al.	2008-10-06	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci94.html
 cirincir	95	10.84020502+	Eckard Specht	2003-11-04			https://www.packomania.com/cci/cci95.html
-cirincir	96	10.88320275+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci96.html
-cirincir	97	10.9385901+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci97.html
+cirincir	96	10.88320275+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci96.html
+cirincir	97	10.9385901+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci97.html
 cirincir	98	10.97938312+	Eckard Specht				https://www.packomania.com/cci/cci98.html
-cirincir	99	11.03314115+	A. Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci99.html
-cirincir	100	11.08214972+	A. Grosso et al.	2008-10-06	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci100.html
+cirincir	99	11.03314115+	Andrea Grosso et al.	2008-03-20	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci99.html
+cirincir	100	11.08214972+	Andrea Grosso et al.	2008-10-06	Journal of Global Optimization	https://doi.org/10.1007/s10898-009-9458-3	https://www.packomania.com/cci/cci100.html
 cirincir	101	11.14693357+	Wenqi Huang and Tao Ye	2008-10-07			https://www.packomania.com/cci/cci101.html
 cirincir	102	11.19686347+	Eckard Specht	2003-11-04			https://www.packomania.com/cci/cci102.html
 cirincir	103	11.26514356+	James Buddenhagen	2004-09-02			https://www.packomania.com/cci/cci103.html
@@ -89,7 +89,7 @@ cirincir	105	11.36265961+	Wenqi Huang and Tao Ye	2008-10-07			https://www.packom
 cirincir	106	11.42183436+	Wenqi Huang and Tao Ye	2009-06-01			https://www.packomania.com/cci/cci106.html
 cirincir	107	11.47205183+	Wenqi Huang and Tao Ye	2009-12-01			https://www.packomania.com/cci/cci107.html
 cirincir	108	11.52401613+	Wenqi Huang and Tao Ye	2009-12-01			https://www.packomania.com/cci/cci108.html
-cirincir	109	11.56211907+	J. Donovan				https://www.packomania.com/cci/cci109.html
+cirincir	109	11.56211907+	Jerry Donovan				https://www.packomania.com/cci/cci109.html
 cirincir	110	11.61686155+	David W. Cantrell	2012-03-21			https://www.packomania.com/cci/cci110.html
 cirincir	111	11.66281118+	Wenqi Huang and Tao Ye	2008-11-17			https://www.packomania.com/cci/cci111.html
 cirincir	112	11.70527452+	Wenqi Huang and Tao Ye	2009-12-01			https://www.packomania.com/cci/cci112.html
@@ -101,7 +101,7 @@ cirincir	117	11.94347553+	Eckard Specht	2003-11-04			https://www.packomania.com/
 cirincir	118	11.98555104+	Wenqi Huang and Tao Ye	2008-10-07			https://www.packomania.com/cci/cci118.html
 cirincir	119	12.04233444+	Wenqi Huang and Tao Ye	2008-11-17			https://www.packomania.com/cci/cci119.html
 cirincir	120	12.0852124+	Wenqi Huang and Tao Ye	2008-10-25			https://www.packomania.com/cci/cci120.html
-cirincir	121	12.12480308+	J. Donovan				https://www.packomania.com/cci/cci121.html
+cirincir	121	12.12480308+	Jerry Donovan				https://www.packomania.com/cci/cci121.html
 cirincir	122	12.20437481+	Eckard Specht				https://www.packomania.com/cci/cci122.html
 cirincir	123	12.27639990+	Eckard Specht				https://www.packomania.com/cci/cci123.html
 cirincir	124	12.32170831+	Wenqi Huang and Tao Ye	2009-06-01			https://www.packomania.com/cci/cci124.html
@@ -114,7 +114,7 @@ cirincir	130	12.6003399+	Xiangjing Lai et al.	2021-09-20			https://www.packomani
 cirincir	131	12.64962046+	Wenqi Huang and Tao Ye	2009-06-01			https://www.packomania.com/cci/cci131.html
 cirincir	132	12.68743679+	Eckard Specht				https://www.packomania.com/cci/cci132.html
 cirincir	133	12.73527308+	Wenqi Huang and Tao Ye	2009-12-01			https://www.packomania.com/cci/cci133.html
-cirincir	134	12.77144623+	Wenqi Huang and Tao Ye	2009-06-01			https://www.packomania.com/cci/cci134.html
+cirincir	134	12.7714462+	Wenqi Huang and Tao Ye	2009-06-01			https://www.packomania.com/cci/cci134.html
 cirincir	135	12.81425477+	Wenqi Huang and Tao Ye	2009-12-01			https://www.packomania.com/cci/cci135.html
 cirincir	136	12.86575955+	Wenqi Huang and Tao Ye	2009-12-01			https://www.packomania.com/cci/cci136.html
 cirincir	137	12.91446990+	Xiangjing Lai et al.	2021-09-20			https://www.packomania.com/cci/cci137.html
@@ -235,7 +235,7 @@ cirincir	251	17.29538989+	Xiangjing Lai et al.	2021-09-20			https://www.packoman
 cirincir	252		Joost de Winter	2026-12-12			https://minmaxarena.com/en/problems/circle-circle-packing/p02-n252-v1
 cirincir	253		Joost de Winter	2026-12-09			https://minmaxarena.com/en/problems/circle-circle-packing/p02-n253-v1
 cirincir	254	17.39373178+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci254.html
-cirincir	255	17.44401135+	Xiangjing Lai et al.	2021-09-20			https://www.packomania.com/cci/cci255.html
+cirincir	255	17.4440113+	Xiangjing Lai et al.	2021-09-20			https://www.packomania.com/cci/cci255.html
 cirincir	256	17.48625130+	Xiangjing Lai et al.	2021-09-20			https://www.packomania.com/cci/cci256.html
 cirincir	257	17.51796321+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci257.html
 cirincir	258	17.53823577+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci258.html
@@ -303,14 +303,14 @@ cirincir	319	19.4242778+	Xiangjing Lai et al.	2021-09-20			https://www.packomani
 cirincir	320	19.45120573+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci320.html
 cirincir	321	19.48406162+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci321.html
 cirincir	322	19.51560094+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci322.html
-cirincir	323	19.54772177+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci323.html
+cirincir	323	19.5477217+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci323.html
 cirincir	324	19.56865877+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci324.html
 cirincir	325	19.59924168+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci325.html
 cirincir	326	19.62122203+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci326.html
 cirincir	327	19.64918099+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci327.html
 cirincir	328	19.67561442+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci328.html
 cirincir	329	19.70503480+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci329.html
-cirincir	330	19.73231092+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci330.html
+cirincir	330	19.7323109+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci330.html
 cirincir	331	19.76060507+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci331.html
 cirincir	332	19.79260824+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci332.html
 cirincir	333	19.82234362+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci333.html
@@ -320,7 +320,7 @@ cirincir	336	19.91899413+	Xiangjing Lai et al.	2024-05-23			https://www.packoman
 cirincir	337	19.95040474+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci337.html
 cirincir	338	19.98976333+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci338.html
 cirincir	339	20.02086218+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci339.html
-cirincir	340	20.05268257+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci340.html
+cirincir	340	20.0526825+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci340.html
 cirincir	341	20.07870951+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci341.html
 cirincir	342	20.10116556+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci342.html
 cirincir	343	20.11325099+	Eckard Specht	2007-07-02			https://www.packomania.com/cci/cci343.html
@@ -345,7 +345,7 @@ cirincir	361	20.59650758+	Eckard Specht				https://www.packomania.com/cci/cci361
 cirincir	362	20.63991695+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci362.html
 cirincir	363	20.66327385+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci363.html
 cirincir	364	20.69144376+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci364.html
-cirincir	365	20.72225376+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci365.html
+cirincir	365	20.7222537+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci365.html
 cirincir	366	20.74655359+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci366.html
 cirincir	367	20.77431733+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci367.html
 cirincir	368	20.81972211+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci368.html
@@ -355,7 +355,7 @@ cirincir	371	20.92373428+	Xiangjing Lai et al.	2024-05-23			https://www.packoman
 cirincir	372	20.94639191+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci372.html
 cirincir	373	20.97178475+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci373.html
 cirincir	374	20.99242711+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci374.html
-cirincir	375	21.02236454+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci375.html
+cirincir	375	21.0223645+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci375.html
 cirincir	376	21.03799057+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci376.html
 cirincir	377	21.06338752+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci377.html
 cirincir	378	21.08950471+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci378.html
@@ -370,19 +370,19 @@ cirincir	386	21.30754880+	Xiangjing Lai et al.	2024-05-23			https://www.packoman
 cirincir	387	21.34010521+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci387.html
 cirincir	388	21.3637761+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci388.html
 cirincir	389	21.39238836+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci389.html
-cirincir	390	21.42238639+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci390.html
+cirincir	390	21.422386+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci390.html
 cirincir	391	21.44604500+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci391.html
 cirincir	392	21.47055146+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci392.html
 cirincir	393	21.49820481+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci393.html
 cirincir	394	21.52593228+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci394.html
 cirincir	395	21.55164143+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci395.html
-cirincir	396	21.57854357+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci396.html
+cirincir	396	21.5785435+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci396.html
 cirincir	397	21.60704843+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci397.html
 cirincir	398	21.63422136+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci398.html
-cirincir	399	21.65886589+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci399.html
+cirincir	399	21.658865+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci399.html
 cirincir	400	21.68695732+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci400.html
 cirincir	401	21.71109973+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci401.html
-cirincir	402	21.72904442+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci402.html
+cirincir	402	21.7290444+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci402.html
 cirincir	403	21.76962826+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci403.html
 cirincir	404	21.80405770+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci404.html
 cirincir	405	21.82355965+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci405.html
@@ -393,7 +393,7 @@ cirincir	409	21.87928252+	Karl Desfontaines	2026-11-21			https://www.packomania.
 cirincir	410	21.91921125+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci410.html
 cirincir	411	21.9361256+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci411.html
 cirincir	412	21.95745673+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci412.html
-cirincir	413	21.98726694+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci413.html
+cirincir	413	21.9872669+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci413.html
 cirincir	414	22.00518002+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci414.html
 cirincir	415	22.01602718+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci415.html
 cirincir	416	22.05240700+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci416.html
@@ -403,12 +403,12 @@ cirincir	419	22.11861540+	Karl Desfontaines	2026-11-21			https://www.packomania.
 cirincir	420	22.13533322+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci420.html
 cirincir	421	22.13968298+	David W. Cantrell	2008-10-20			https://www.packomania.com/cci/cci421.html
 cirincir	422	22.20993458+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci422.html
-cirincir	423	22.25114222+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci423.html
+cirincir	423	22.2511422+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci423.html
 cirincir	424	22.2865874+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci424.html
 cirincir	425	22.30976853+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci425.html
 cirincir	426	22.33763012+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci426.html
 cirincir	427	22.36542746+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci427.html
-cirincir	428	22.39570192+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci428.html
+cirincir	428	22.3957019+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci428.html
 cirincir	429	22.42316293+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci429.html
 cirincir	430	22.45134083+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci430.html
 cirincir	431	22.48588716+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci431.html
@@ -429,8 +429,8 @@ cirincir	445	22.83916270+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	446	22.85879563+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci446.html
 cirincir	447	22.88496739+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci447.html
 cirincir	448	22.90323017+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci448.html
-cirincir	449	22.92799040+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci449.html
-cirincir	450	22.94618190+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci450.html
+cirincir	449	22.927990+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci449.html
+cirincir	450	22.9461819+	Eduardo Basurto et al.	2024-12-25			https://www.packomania.com/cci/cci450.html
 cirincir	451	22.97358891+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci451.html
 cirincir	452	22.99180803+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci452.html
 cirincir	453	23.00433567+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci453.html
@@ -440,13 +440,13 @@ cirincir	456	23.10141401+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	457	23.12919531+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci457.html
 cirincir	458	23.14934898+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci458.html
 cirincir	459	23.17171344+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci459.html
-cirincir	460	23.21412436+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci460.html
+cirincir	460	23.2141243+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci460.html
 cirincir	461	23.24164769+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci461.html
 cirincir	462	23.25429989+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci462.html
 cirincir	463	23.28757717+	Eduardo Basurto et al.	2024-05-23	The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci463.html
 cirincir	464	23.31422906+	Eduardo Basurto et al.	2024-05-23	The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci464.html
 cirincir	465	23.34311022+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci465.html
-cirincir	466	23.36702878+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci466.html
+cirincir	466	23.3670287+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci466.html
 cirincir	467	23.38864640+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci467.html
 cirincir	468	23.41784337+	Eduardo Basurto et al.	2024-05-23	The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci468.html
 cirincir	469	23.44724876+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci469.html
@@ -476,16 +476,16 @@ cirincir	492	23.92368008+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	493	23.94033183+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci493.html
 cirincir	494	23.96323546+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci494.html
 cirincir	495	23.98583687+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci495.html
-cirincir	496	24.00630180+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci496.html
+cirincir	496	24.0063018+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci496.html
 cirincir	497	24.04424204+	Karl Desfontaines				https://www.packomania.com/cci/cci497.html
 cirincir	498	24.05401845+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci498.html
 cirincir	499	24.05902307+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci499.html
-cirincir	500	24.13096091+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci500.html
+cirincir	500	24.1309609+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci500.html
 cirincir	501	24.17580026+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci501.html
 cirincir	502	24.21291736+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci502.html
 cirincir	503	24.23982074+	Eckard Specht				https://www.packomania.com/cci/cci503.html
 cirincir	504	24.26747422+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci504.html
-cirincir	505	24.28889196+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci505.html
+cirincir	505	24.2888919+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci505.html
 cirincir	506	24.32024211+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci506.html
 cirincir	507	24.34810676+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci507.html
 cirincir	508	24.37508267+	Eduardo Basurto et al.	2024-05-23	The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci508.html
@@ -516,7 +516,7 @@ cirincir	532	24.90090731+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	533	24.92183283+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci533.html
 cirincir	534	24.94497149+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci534.html
 cirincir	535	24.96931032+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci535.html
-cirincir	536	24.99482389+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci536.html
+cirincir	536	24.994823+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci536.html
 cirincir	537	25.01790950+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci537.html
 cirincir	538	25.03857689+	Eckard Specht				https://www.packomania.com/cci/cci538.html
 cirincir	539	25.06441574+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci539.html
@@ -544,25 +544,25 @@ cirincir	560	25.51215421+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	561	25.53064877+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci561.html
 cirincir	562	25.54355831+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci562.html
 cirincir	563	25.56644546+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci563.html
-cirincir	564	25.57341682+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci564.html
-cirincir	565	25.57580631+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci565.html
-cirincir	566	25.61925635+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci566.html
+cirincir	564	25.5734168+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci564.html
+cirincir	565	25.5758063+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci565.html
+cirincir	566	25.6192563+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci566.html
 cirincir	567	25.65030865+	Eckard Specht				https://www.packomania.com/cci/cci567.html
 cirincir	568	25.67427468+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci568.html
 cirincir	569	25.69779370+	Eduardo Basurto et al.	2024-05-23	The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci569.html
 cirincir	570	25.71341664+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci570.html
 cirincir	571	25.73521498+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci571.html
 cirincir	572	25.77429134+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci572.html
-cirincir	573	25.78903254+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci573.html
-cirincir	574	25.80639235+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci574.html
+cirincir	573	25.7890325+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci573.html
+cirincir	574	25.8063923+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci574.html
 cirincir	575	25.82904310+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci575.html
-cirincir	576	25.87418911+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci576.html
+cirincir	576	25.8741891+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci576.html
 cirincir	577	25.887376+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci577.html
 cirincir	578	25.91054341+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci578.html
 cirincir	579	25.93848858+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci579.html
 cirincir	580	25.94749220+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci580.html
 cirincir	581	25.99259039+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci581.html
-cirincir	582	26.01561052+	Eckard Specht				https://www.packomania.com/cci/cci582.html
+cirincir	582	26.0156105+	Eckard Specht				https://www.packomania.com/cci/cci582.html
 cirincir	583	26.02436105+	David W. Cantrell	2008-12-08			https://www.packomania.com/cci/cci583.html
 cirincir	584	26.07476300+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci584.html
 cirincir	585	26.10267930+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci585.html
@@ -582,7 +582,7 @@ cirincir	598	26.38353853+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	599	26.40022497+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci599.html
 cirincir	600	26.41565985+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci600.html
 cirincir	601	26.45081244+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci601.html
-cirincir	602	26.47069045+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci602.html
+cirincir	602	26.4706904+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci602.html
 cirincir	603	26.49173546+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci603.html
 cirincir	604	26.50892055+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci604.html
 cirincir	605	26.5222103+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci605.html
@@ -597,7 +597,7 @@ cirincir	613	26.68018545+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	614	26.70244110+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci614.html
 cirincir	615	26.73206450+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci615.html
 cirincir	616	26.75693979+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci616.html
-cirincir	617	26.77748075+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci617.html
+cirincir	617	26.7774807+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci617.html
 cirincir	618	26.79942133+	Eduardo Basurto et al.		The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci618.html
 cirincir	619	26.83455700+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci619.html
 cirincir	620	26.83650030+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci620.html
@@ -609,18 +609,18 @@ cirincir	625	26.96141904+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	626	26.98572133+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci626.html
 cirincir	627	26.9994121+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci627.html
 cirincir	628	27.01373181+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci628.html
-cirincir	629	27.02925590+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci629.html
+cirincir	629	27.029255+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci629.html
 cirincir	630	27.03344047+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci630.html
 cirincir	631	27.03628928+	Eckard Specht				https://www.packomania.com/cci/cci631.html
-cirincir	632	27.08035201+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci632.html
+cirincir	632	27.0803520+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci632.html
 cirincir	633	27.09404191+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci633.html
 cirincir	634	27.11109052+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci634.html
-cirincir	635	27.14117685+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci635.html
+cirincir	635	27.1411768+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci635.html
 cirincir	636	27.15476120+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci636.html
 cirincir	637	27.15915368+	David W. Cantrell	2008-12-08			https://www.packomania.com/cci/cci637.html
 cirincir	638	27.20699088+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci638.html
 cirincir	639	27.21303848+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci639.html
-cirincir	640	27.23672227+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci640.html
+cirincir	640	27.2367222+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci640.html
 cirincir	641	27.26706828+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci641.html
 cirincir	642	27.28363335+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci642.html
 cirincir	643	27.30257148+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci643.html
@@ -629,11 +629,11 @@ cirincir	645	27.34743695+	Eduardo Basurto et al.	2024-05-23	The Journal of Chemi
 cirincir	646	27.37032606+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci646.html
 cirincir	647	27.38390399+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci647.html
 cirincir	648	27.39977358+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci648.html
-cirincir	649	27.40645615+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci649.html
+cirincir	649	27.4064561+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci649.html
 cirincir	650	27.43780971+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci650.html
 cirincir	651	27.46286167+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci651.html
 cirincir	652	27.47906719+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci652.html
-cirincir	653	27.49783018+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci653.html
+cirincir	653	27.4978301+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci653.html
 cirincir	654	27.52247055+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci654.html
 cirincir	655	27.53510205+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci655.html
 cirincir	656	27.576585+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci656.html
@@ -662,11 +662,11 @@ cirincir	678	28.04494236+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.or
 cirincir	679	28.06458402+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci679.html
 cirincir	680	28.08231894+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci680.html
 cirincir	681	28.11319139+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci681.html
-cirincir	682	28.13469036+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci682.html
+cirincir	682	28.1346903+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci682.html
 cirincir	683	28.14879668+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci683.html
 cirincir	684	28.15333900+	David W. Cantrell	2008-12-08			https://www.packomania.com/cci/cci684.html
 cirincir	685	28.17816570+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci685.html
-cirincir	686	28.18747019+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci686.html
+cirincir	686	28.187470+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci686.html
 cirincir	687	28.20478768+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci687.html
 cirincir	688	28.22300871+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci688.html
 cirincir	689	28.23711842+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci689.html
@@ -674,18 +674,18 @@ cirincir	690	28.24471550+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	691	28.29706388+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci691.html
 cirincir	692	28.31866662+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci692.html
 cirincir	693	28.33921474+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci693.html
-cirincir	694	28.35812637+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci694.html
+cirincir	694	28.3581263+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci694.html
 cirincir	695	28.38213166+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci695.html
 cirincir	696	28.39876094+	Eduardo Basurto et al.	2024-05-23	The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci696.html
 cirincir	697	28.42400695+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci697.html
 cirincir	698	28.45436506+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci698.html
 cirincir	699	28.46146323+	Eduardo Basurto et al.	2024-05-23	The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci699.html
-cirincir	700	28.47465418+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci700.html
+cirincir	700	28.4746541+	Xiangjing Lai et al.	2024-05-23			https://www.packomania.com/cci/cci700.html
 cirincir	701	28.49898328+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci701.html
 cirincir	702	28.52461517+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci702.html
-cirincir	703	28.55133356+	Eduardo Basurto et al.		The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci703.html
+cirincir	703	28.5513335+	Eduardo Basurto et al.		The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci703.html
 cirincir	704	28.56735986+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci704.html
-cirincir	705	28.58333325+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci705.html
+cirincir	705	28.5833332+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci705.html
 cirincir	706	28.60909306+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci706.html
 cirincir	707	28.63446545+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci707.html
 cirincir	708	28.64732763+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci708.html
@@ -693,13 +693,13 @@ cirincir	709	28.67029568+	Eduardo Basurto et al.	2024			https://www.packomania.c
 cirincir	710	28.69383238+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci710.html
 cirincir	711	28.71411913+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci711.html
 cirincir	712	28.74026792+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci712.html
-cirincir	713	28.75809425+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci713.html
+cirincir	713	28.7580942+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci713.html
 cirincir	714	28.76988974+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci714.html
-cirincir	715	28.78048325+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci715.html
+cirincir	715	28.7804832+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci715.html
 cirincir	716	28.79991057+	Eduardo Basurto et al.	2024-05-23	The Journal of Chemical Physics	https://doi.org/10.1063/5.0219006	https://www.packomania.com/cci/cci716.html
-cirincir	717	28.81487400+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci717.html
+cirincir	717	28.81487+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci717.html
 cirincir	718	28.82648595+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci718.html
-cirincir	719	28.84683540+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci719.html
+cirincir	719	28.846835+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci719.html
 cirincir	720	28.85475833+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci720.html
 cirincir	721	28.86690603+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci721.html
 cirincir	722	28.89808047+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci722.html
@@ -711,12 +711,12 @@ cirincir	727	28.96248458+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	728	29.00989969+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci728.html
 cirincir	729	29.02769856+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci729.html
 cirincir	730	29.03687925+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci730.html
-cirincir	731	29.06021372+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci731.html
+cirincir	731	29.0602137+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci731.html
 cirincir	732	29.08130233+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci732.html
 cirincir	733	29.10738334+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci733.html
 cirincir	734	29.12470788+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci734.html
 cirincir	735	29.1378692+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci735.html
-cirincir	736	29.16658759+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci736.html
+cirincir	736	29.1665875+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci736.html
 cirincir	737	29.18056022+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci737.html
 cirincir	738	29.20393996+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci738.html
 cirincir	739	29.22321982+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci739.html
@@ -740,30 +740,30 @@ cirincir	756	29.59569290+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	757	29.61033890+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci757.html
 cirincir	758	29.63175186+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci758.html
 cirincir	759	29.64272113+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci759.html
-cirincir	760	29.65208852+	Karl Desfontaines				https://www.packomania.com/cci/cci760.html
-cirincir	761	29.67517718+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci761.html
+cirincir	760	29.6520885+	Karl Desfontaines				https://www.packomania.com/cci/cci760.html
+cirincir	761	29.6751771+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci761.html
 cirincir	762	29.69876424+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci762.html
 cirincir	763	29.71561189+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci763.html
-cirincir	764	29.73216435+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci764.html
-cirincir	765	29.75329307+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci765.html
+cirincir	764	29.7321643+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci764.html
+cirincir	765	29.7532930+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci765.html
 cirincir	766	29.76924108+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci766.html
-cirincir	767	29.79314960+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci767.html
-cirincir	768	29.80841129+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci768.html
-cirincir	769	29.82528522+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci769.html
-cirincir	770	29.84155355+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci770.html
-cirincir	771	29.85979028+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci771.html
+cirincir	767	29.793149+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci767.html
+cirincir	768	29.808411+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci768.html
+cirincir	769	29.8252852+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci769.html
+cirincir	770	29.8415535+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci770.html
+cirincir	771	29.8597902+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci771.html
 cirincir	772	29.87798924+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci772.html
 cirincir	773	29.89929057+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci773.html
-cirincir	774	29.90690065+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci774.html
+cirincir	774	29.9069006+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci774.html
 cirincir	775	29.93202540+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci775.html
 cirincir	776	29.95645648+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci776.html
 cirincir	777	29.97219340+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci777.html
 cirincir	778	29.98255833+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci778.html
 cirincir	779	30.00018169+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci779.html
 cirincir	780	30.01387574+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci780.html
-cirincir	781	30.02751774+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci781.html
+cirincir	781	30.0275177+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci781.html
 cirincir	782	30.04642080+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci782.html
-cirincir	783	30.04913489+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci783.html
+cirincir	783	30.049134+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci783.html
 cirincir	784	30.08408374+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci784.html
 cirincir	785	30.10110800+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci785.html
 cirincir	786	30.11957019+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci786.html
@@ -771,7 +771,7 @@ cirincir	787	30.14457467+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	788	30.16301858+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci788.html
 cirincir	789	30.17446649+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci789.html
 cirincir	790	30.21402575+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci790.html
-cirincir	791	30.23517478+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci791.html
+cirincir	791	30.2351747+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci791.html
 cirincir	792	30.26612594+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci792.html
 cirincir	793	30.28126079+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci793.html
 cirincir	794	30.30092779+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci794.html
@@ -788,7 +788,7 @@ cirincir	804	30.49405017+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	805	30.50492324+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci805.html
 cirincir	806	30.53138333+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci806.html
 cirincir	807	30.55142543+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci807.html
-cirincir	808	30.56375357+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci808.html
+cirincir	808	30.5637535+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci808.html
 cirincir	809	30.58639013+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci809.html
 cirincir	810	30.59567052+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci810.html
 cirincir	811	30.60629708+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci811.html
@@ -796,15 +796,15 @@ cirincir	812	30.62750792+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	813	30.64057728+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci813.html
 cirincir	814	30.65326177+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci814.html
 cirincir	815	30.68151061+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci815.html
-cirincir	816	30.68810901+	Vidit Patankar	2026-11-21			https://www.packomania.com/cci/cci816.html
+cirincir	816	30.68810901+	Vidit Patankar	2026-11-21	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/cci/cci816.html
 cirincir	817	30.69261543+	Eckard Specht	2014-08-10			https://www.packomania.com/cci/cci817.html
 cirincir	818	30.71813085+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci818.html
 cirincir	819	30.7349496+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci819.html
 cirincir	820	30.74898367+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci820.html
 cirincir	821	30.77485646+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci821.html
 cirincir	822	30.77816232+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci822.html
-cirincir	823	30.78963004+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci823.html
-cirincir	824	30.82202262+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci824.html
+cirincir	823	30.7896300+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci823.html
+cirincir	824	30.8220226+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci824.html
 cirincir	825	30.84958156+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci825.html
 cirincir	826	30.86803109+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci826.html
 cirincir	827	30.88384569+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci827.html
@@ -813,25 +813,25 @@ cirincir	829	30.91974970+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	830	30.92976172+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci830.html
 cirincir	831	30.94934858+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci831.html
 cirincir	832	30.97379140+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci832.html
-cirincir	833	30.98495326+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci833.html
+cirincir	833	30.9849532+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci833.html
 cirincir	834	31.00906835+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci834.html
 cirincir	835	31.02744386+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci835.html
 cirincir	836	31.05571987+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci836.html
 cirincir	837	31.06816905+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci837.html
 cirincir	838	31.08326887+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci838.html
 cirincir	839	31.10471181+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci839.html
-cirincir	840	31.11945788+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci840.html
+cirincir	840	31.1194578+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci840.html
 cirincir	841	31.13985525+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci841.html
-cirincir	842	31.15716320+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci842.html
-cirincir	843	31.17661778+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci843.html
+cirincir	842	31.1571632+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci842.html
+cirincir	843	31.1766177+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci843.html
 cirincir	844	31.19223104+	Karl Desfontaines	2026-11-21			https://www.packomania.com/cci/cci844.html
 cirincir	845	31.20576141+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci845.html
 cirincir	846	31.21573785+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci846.html
 cirincir	847	31.22110372+	David W. Cantrell	2010-06-04			https://www.packomania.com/cci/cci847.html
-cirincir	848	31.27658445+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci848.html
+cirincir	848	31.2765844+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci848.html
 cirincir	849	31.31187088+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci849.html
-cirincir	850	31.33184576+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci850.html
-cirincir	851	31.35491709+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci851.html
+cirincir	850	31.3318457+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci850.html
+cirincir	851	31.354917+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci851.html
 cirincir	852	31.37812819+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci852.html
 cirincir	853	31.39998314+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci853.html
 cirincir	854	31.40866605+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci854.html
@@ -847,20 +847,20 @@ cirincir	863	31.56083879+	Eduardo Basurto et al.	2026-11-30			https://www.packom
 cirincir	864	31.57816007+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci864.html
 cirincir	865	31.59560375+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci865.html
 cirincir	866	31.61588564+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci866.html
-cirincir	867	31.63433234+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci867.html
+cirincir	867	31.6343323+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci867.html
 cirincir	868	31.64328049+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci868.html
 cirincir	869	31.66820315+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci869.html
-cirincir	870	31.67472524+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci870.html
+cirincir	870	31.6747252+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci870.html
 cirincir	871	31.6966079+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci871.html
 cirincir	872	31.70252258+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci872.html
 cirincir	873	31.72202243+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci873.html
 cirincir	874	31.75104800+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci874.html
-cirincir	875	31.77128449+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci875.html
-cirincir	876	31.78712302+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci876.html
+cirincir	875	31.7712844+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci875.html
+cirincir	876	31.7871230+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci876.html
 cirincir	877	31.79240388+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci877.html
 cirincir	878	31.82107808+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci878.html
 cirincir	879	31.82652084+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci879.html
-cirincir	880	31.84627484+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci880.html
+cirincir	880	31.8462748+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci880.html
 cirincir	881	31.87008245+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci881.html
 cirincir	882	31.88570915+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci882.html
 cirincir	883	31.90729449+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci883.html
@@ -873,33 +873,33 @@ cirincir	889	32.01985564+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	890	32.03808544+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci890.html
 cirincir	891	32.05819850+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci891.html
 cirincir	892	32.07836859+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci892.html
-cirincir	893	32.09947386+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci893.html
+cirincir	893	32.0994738+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci893.html
 cirincir	894	32.11464010+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci894.html
 cirincir	895	32.13858065+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci895.html
 cirincir	896	32.15782982+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci896.html
 cirincir	897	32.17462343+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci897.html
 cirincir	898	32.19606156+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci898.html
-cirincir	899	32.20439156+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci899.html
+cirincir	899	32.2043915+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci899.html
 cirincir	900	32.21995334+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci900.html
 cirincir	901	32.23366429+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci901.html
 cirincir	902	32.24959437+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci902.html
 cirincir	903	32.27228724+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci903.html
 cirincir	904	32.28715060+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci904.html
-cirincir	905	32.29919096+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci905.html
+cirincir	905	32.2991909+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci905.html
 cirincir	906	32.30308424+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci906.html
 cirincir	907	32.31569083+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci907.html
 cirincir	908	32.33884566+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci908.html
 cirincir	909	32.35023637+	Karl Desfontaines				https://www.packomania.com/cci/cci909.html
 cirincir	910	32.36585809+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci910.html
 cirincir	911	32.37158467+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci911.html
-cirincir	912	32.38103594+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci912.html
+cirincir	912	32.3810359+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci912.html
 cirincir	913	32.38272031+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci913.html
-cirincir	914	32.43004384+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci914.html
+cirincir	914	32.4300438+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci914.html
 cirincir	915	32.45007198+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci915.html
 cirincir	916	32.48999236+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci916.html
 cirincir	917	32.50473898+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci917.html
 cirincir	918	32.51657518+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci918.html
-cirincir	919	32.52229719+	Vidit Patankar	2026-11-21			https://www.packomania.com/cci/cci919.html
+cirincir	919	32.52229719+	Vidit Patankar	2026-11-21	GitHub	https://github.com/vidigoat/optimization-records	https://www.packomania.com/cci/cci919.html
 cirincir	920	32.53475346+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci920.html
 cirincir	921	32.56226145+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci921.html
 cirincir	922	32.57805059+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci922.html
@@ -920,13 +920,13 @@ cirincir	936	32.82849358+	Eduardo Basurto et al.	2024			https://www.packomania.c
 cirincir	937	32.82849358+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci937.html
 cirincir	938	32.84897303+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci938.html
 cirincir	939	32.87080937+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci939.html
-cirincir	940	32.90097717+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci940.html
+cirincir	940	32.9009771+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci940.html
 cirincir	941	32.91113953+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci941.html
 cirincir	942	32.92694680+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci942.html
 cirincir	943	32.94652743+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci943.html
 cirincir	944	32.96801946+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci944.html
 cirincir	945	32.98393333+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci945.html
-cirincir	946	33.00579959+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci946.html
+cirincir	946	33.0057995+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci946.html
 cirincir	947	33.02706705+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci947.html
 cirincir	948	33.04877300+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci948.html
 cirincir	949	33.06530555+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci949.html
@@ -948,7 +948,7 @@ cirincir	964	33.31659540+	Eckard Specht	2026-11-22			https://www.packomania.com/
 cirincir	965	33.33687697+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci965.html
 cirincir	966	33.35085199+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci966.html
 cirincir	967	33.37074105+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci967.html
-cirincir	968	33.39508960+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci968.html
+cirincir	968	33.3950896+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci968.html
 cirincir	969	33.41400782+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci969.html
 cirincir	970	33.42256682+	Jianrong Zhou et al.	2023-03-13	arXiv	https://arxiv.org/abs/2303.02650	https://www.packomania.com/cci/cci970.html
 cirincir	971	33.43951260+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci971.html
@@ -960,23 +960,23 @@ cirincir	976	33.51105593+	Eduardo Basurto et al.	2026-11-30			https://www.packom
 cirincir	977	33.52558991+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci977.html
 cirincir	978	33.5393781+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci978.html
 cirincir	979	33.55618985+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci979.html
-cirincir	980	33.58182312+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci980.html
+cirincir	980	33.5818231+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci980.html
 cirincir	981	33.58831801+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci981.html
 cirincir	982	33.60586576+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci982.html
 cirincir	983	33.62430109+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci983.html
-cirincir	984	33.64012885+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci984.html
+cirincir	984	33.6401288+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci984.html
 cirincir	985	33.65622713+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci985.html
 cirincir	986	33.67707110+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci986.html
 cirincir	987	33.69180163+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci987.html
-cirincir	988	33.71377519+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci988.html
+cirincir	988	33.7137751+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci988.html
 cirincir	989	33.73049606+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci989.html
 cirincir	990	33.74969418+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci990.html
 cirincir	991	33.76595510+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci991.html
 cirincir	992	33.78564631+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci992.html
 cirincir	993	33.81004012+	Eduardo Basurto et al.	2026-11-30			https://www.packomania.com/cci/cci993.html
-cirincir	994	33.82735366+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci994.html
-cirincir	995	33.84852372+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci995.html
-cirincir	996	33.86897719+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci996.html
+cirincir	994	33.8273536+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci994.html
+cirincir	995	33.8485237+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci995.html
+cirincir	996	33.868977+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci996.html
 cirincir	997	33.88621600+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci997.html
 cirincir	998	33.90985136+	Eckard Specht	2026-11-22			https://www.packomania.com/cci/cci998.html
 cirincir	999	33.92810255+	Eduardo Basurto et al.	2024			https://www.packomania.com/cci/cci999.html

@@ -1,0 +1,79 @@
+# Circles in a octagon: Packomania (https://www.packomania.com/coc/coc.html, Eckard Specht) and MinMax Arena
+# (https://minmaxarena.com, CC BY 4.0). For tools/add_published.py.
+# Facts only: the value, in the units of FORMAT.md, cut to the digits that are sure; who found the packing; the day of the
+# history of the page that names them, or the year of the paper; no date when the history does not tell.
+# No value: the one of the coordinates that MinMax Arena publishes, smaller than the value of Packomania.
+# The page is the one of a larger number of circles when that packing is smaller, or when this number has no page.
+# family	n	value	found by	date	paper	link of the paper	page
+cirinoct	49	6.34625612+	Jorgy72 & Sine	2026-12-22			https://www.packomania.com/coc/coc49.html
+cirinoct	50	6.38374245+	Jorgy72 & Sine	2026-12-22			https://www.packomania.com/coc/coc50.html
+cirinoct	51	6.47620624+	Jorgy72 & Sine	2026-12-22			https://www.packomania.com/coc/coc51.html
+cirinoct	52	6.54079827+	Jorgy72 & Sine	2026-12-22			https://www.packomania.com/coc/coc52.html
+cirinoct	53	6.59430526+	Jorgy72 & Sine	2026-12-22			https://www.packomania.com/coc/coc53.html
+cirinoct	54	6.63037622+	Jorgy72 & Sine	2026-12-22			https://www.packomania.com/coc/coc54.html
+cirinoct	55	6.70745974+	Jorgy72 & Sine	2026-12-22			https://www.packomania.com/coc/coc55.html
+cirinoct	56	6.74302562+	Jorgy72 & Sine	2026-12-22			https://www.packomania.com/coc/coc56.html
+cirinoct	57	6.78567295+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc57.html
+cirinoct	58	6.85150934+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc58.html
+cirinoct	59	6.93332534+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc59.html
+cirinoct	60	7.00297031+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc60.html
+cirinoct	61	7.06223249+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc61.html
+cirinoct	62	7.11527021+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc62.html
+cirinoct	63	7.16650469+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc63.html
+cirinoct	64	7.19742893+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc64.html
+cirinoct	65	7.27121587+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc65.html
+cirinoct	66	7.32610798+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc66.html
+cirinoct	67	7.37990007+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc67.html
+cirinoct	68	7.43017024+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc68.html
+cirinoct	69	7.48642493+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc69.html
+cirinoct	70	7.54966839+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc70.html
+cirinoct	71	7.590390+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc71.html
+cirinoct	72	7.63727836+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc72.html
+cirinoct	73	7.69530186+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc73.html
+cirinoct	74	7.74890535+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc74.html
+cirinoct	75	7.79861514+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc75.html
+cirinoct	76	7.82898825+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc76.html
+cirinoct	77	7.89399935+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc77.html
+cirinoct	78	7.93892272+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc78.html
+cirinoct	79	8.0080645+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc79.html
+cirinoct	80	8.0468554+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc80.html
+cirinoct	81	8.08157681+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc81.html
+cirinoct	82	8.13880363+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc82.html
+cirinoct	83	8.18316399+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc83.html
+cirinoct	84	8.23459345+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc84.html
+cirinoct	85	8.28592561+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc85.html
+cirinoct	86	8.32561392+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc86.html
+cirinoct	87	8.35686506+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc87.html
+cirinoct	88	8.41468943+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc88.html
+cirinoct	89	8.46806882+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc89.html
+cirinoct	90	8.51593227+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc90.html
+cirinoct	91	8.56148597+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc91.html
+cirinoct	92	8.60219276+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc92.html
+cirinoct	93	8.63740929+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc93.html
+cirinoct	94	8.67468765+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc94.html
+cirinoct	95	8.71890504+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc95.html
+cirinoct	96	8.75328824+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc96.html
+cirinoct	97	8.79827543+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc97.html
+cirinoct	98	8.82764723+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc98.html
+cirinoct	99	8.88730203+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc99.html
+cirinoct	100	8.93969499+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc100.html
+cirinoct	101	8.98622801+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc101.html
+cirinoct	102	9.01869782+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc102.html
+cirinoct	103	9.08127789+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc103.html
+cirinoct	104	9.13016076+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc104.html
+cirinoct	105	9.18068782+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc105.html
+cirinoct	106	9.21142326+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc106.html
+cirinoct	107	9.24764799+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc107.html
+cirinoct	108	9.27223301+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc108.html
+cirinoct	109	9.29844899+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc109.html
+cirinoct	110	9.34745926+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc110.html
+cirinoct	111	9.37107325+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc111.html
+cirinoct	112	9.40144316+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc112.html
+cirinoct	113	9.46733470+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc113.html
+cirinoct	114	9.51614941+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc114.html
+cirinoct	115	9.54539871+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc115.html
+cirinoct	116	9.58840685+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc116.html
+cirinoct	117	9.64660210+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc117.html
+cirinoct	118	9.68849036+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc118.html
+cirinoct	119	9.72325961+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc119.html
+cirinoct	120	9.77446300+	Eckard Specht	2026-12-22			https://www.packomania.com/coc/coc120.html

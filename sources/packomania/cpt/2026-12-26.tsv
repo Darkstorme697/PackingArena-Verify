@@ -1,0 +1,183 @@
+# Circles in a pentagon: Packomania (https://www.packomania.com/cpt/cpt.html, Eckard Specht) and MinMax Arena
+# (https://minmaxarena.com, CC BY 4.0). For tools/add_published.py.
+# Facts only: the value, in the units of FORMAT.md, cut to the digits that are sure; who found the packing; the day of the
+# history of the page that names them, or the year of the paper; no date when the history does not tell.
+# No value: the one of the coordinates that MinMax Arena publishes, smaller than the value of Packomania.
+# The page is the one of a larger number of circles when that packing is smaller, or when this number has no page.
+# family	n	value	found by	date	paper	link of the paper	page
+cirinpen	25	7.67733497+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt25.html
+cirinpen	26	7.80159591+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt26.html
+cirinpen	27	7.93566673+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt27.html
+cirinpen	28	8.08260965+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt28.html
+cirinpen	29	8.20167300+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt29.html
+cirinpen	30	8.29629961+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt30.html
+cirinpen	31	8.48074849+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt31.html
+cirinpen	32	8.65703839+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt32.html
+cirinpen	33	8.76409782+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt33.html
+cirinpen	34	8.90850061+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt34.html
+cirinpen	35	9.03099907+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt35.html
+cirinpen	36	9.16873405+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt36.html
+cirinpen	37	9.27986721+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt37.html
+cirinpen	38	9.40029269+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt38.html
+cirinpen	39	9.4662276+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt39.html
+cirinpen	40	9.60325211+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt40.html
+cirinpen	41	9.71684581+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt41.html
+cirinpen	42	9.80876649+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt42.html
+cirinpen	43	9.92701526+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt43.html
+cirinpen	44	10.02554100+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt44.html
+cirinpen	45	10.15235184+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt45.html
+cirinpen	46	10.25036969+	Paolo Amore	2020-12-04			https://www.packomania.com/cpt/cpt46.html
+cirinpen	47	10.33603658+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt47.html
+cirinpen	48	10.40352366+	Eckard Specht	2020-12-01			https://www.packomania.com/cpt/cpt48.html
+cirinpen	49	10.56226097+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt49.html
+cirinpen	50	10.64642462+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt50.html
+cirinpen	51	10.78788868+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt51.html
+cirinpen	52	10.89980646+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt52.html
+cirinpen	53	11.01518950+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt53.html
+cirinpen	54	11.10120292+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt54.html
+cirinpen	55	11.21051451+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt55.html
+cirinpen	56	11.27615868+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt56.html
+cirinpen	57	11.39256299+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt57.html
+cirinpen	58	11.47618300+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt58.html
+cirinpen	59	11.58559009+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt59.html
+cirinpen	60	11.66937952+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt60.html
+cirinpen	61	11.7722218+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt61.html
+cirinpen	62	11.85106901+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt62.html
+cirinpen	63	11.94019168+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt63.html
+cirinpen	64	12.01591917+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt64.html
+cirinpen	65	12.11760468+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt65.html
+cirinpen	66	12.21294424+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt66.html
+cirinpen	67	12.27300072+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt67.html
+cirinpen	68	12.36430789+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt68.html
+cirinpen	69	12.44794701+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt69.html
+cirinpen	70	12.54124638+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt70.html
+cirinpen	71	12.64029462+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt71.html
+cirinpen	72	12.72181523+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt72.html
+cirinpen	73	12.79789028+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt73.html
+cirinpen	74	12.90686074+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt74.html
+cirinpen	75	12.98593661+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt75.html
+cirinpen	76	13.07850931+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt76.html
+cirinpen	77	13.16785700+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt77.html
+cirinpen	78	13.24526136+	Yuan Gao	2026-12-14			https://www.packomania.com/cpt/cpt78.html
+cirinpen	79	13.33512211+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt79.html
+cirinpen	80	13.39538114+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt80.html
+cirinpen	81	13.47257940+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt81.html
+cirinpen	82	13.58553874+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt82.html
+cirinpen	83	13.65949716+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt83.html
+cirinpen	84	13.73545617+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt84.html
+cirinpen	85	13.81306556+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt85.html
+cirinpen	86	13.88026480+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt86.html
+cirinpen	87	13.93622888+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt87.html
+cirinpen	88	14.00141357+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt88.html
+cirinpen	89	14.09939919+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt89.html
+cirinpen	90	14.17779448+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt90.html
+cirinpen	91	14.25162208+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt91.html
+cirinpen	92	14.31926674+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt92.html
+cirinpen	93	14.40558812+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt93.html
+cirinpen	94	14.47280105+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt94.html
+cirinpen	95	14.55489828+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt95.html
+cirinpen	96	14.63915522+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt96.html
+cirinpen	97	14.70506591+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt97.html
+cirinpen	98		Joost de Winter	2026-12-25			https://minmaxarena.com/en/problems/circles-in-regular-polygons/p82-m5-n98-v1
+cirinpen	99	14.82376677+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt99.html
+cirinpen	100	14.90956744+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt100.html
+cirinpen	101	14.99508118+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt101.html
+cirinpen	102	15.06193659+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt102.html
+cirinpen	103	15.14294851+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt103.html
+cirinpen	104	15.23366873+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt104.html
+cirinpen	105	15.30945358+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt105.html
+cirinpen	106	15.36373428+	Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt106.html
+cirinpen	107	15.43428800+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt107.html
+cirinpen	108	15.51803751+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt108.html
+cirinpen	109	15.57388828+	Jacobo Posada	2026-12-15			https://www.packomania.com/cpt/cpt109.html
+cirinpen	110	15.64690943+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt110.html
+cirinpen	111	15.69998626+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt111.html
+cirinpen	112	15.77184627+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt112.html
+cirinpen	113	15.82325907+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt113.html
+cirinpen	114	15.89270168+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt114.html
+cirinpen	115	15.96648769+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt115.html
+cirinpen	116	16.03138882+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt116.html
+cirinpen	117	16.1030085+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt117.html
+cirinpen	118	16.16805505+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt118.html
+cirinpen	119	16.23879524+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt119.html
+cirinpen	120	16.29787317+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt120.html
+cirinpen	121	16.36634245+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt121.html
+cirinpen	122	16.42657814+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt122.html
+cirinpen	123	16.49564722+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt123.html
+cirinpen	124	16.56239981+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt124.html
+cirinpen	125	16.62509557+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt125.html
+cirinpen	126	16.68879865+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt126.html
+cirinpen	127	16.7432932+	Yuan Gao	2026-12-14			https://www.packomania.com/cpt/cpt127.html
+cirinpen	128	16.80937293+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt128.html
+cirinpen	129	16.85898979+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt129.html
+cirinpen	130	16.94170144+	Thanh Van Nguyen	2026-12-14			https://www.packomania.com/cpt/cpt130.html
+cirinpen	131	17.01062235+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt131.html
+cirinpen	132	17.07477071+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt132.html
+cirinpen	133	17.13933218+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt133.html
+cirinpen	134	17.221611+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt134.html
+cirinpen	135	17.27652356+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt135.html
+cirinpen	136	17.34746605+	Jacobo Posada	2026-12-15			https://www.packomania.com/cpt/cpt136.html
+cirinpen	137	17.40379926+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt137.html
+cirinpen	138	17.45763755+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt138.html
+cirinpen	139	17.52214723+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt139.html
+cirinpen	140	17.58079513+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt140.html
+cirinpen	141	17.6248362+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt141.html
+cirinpen	142	17.68513840+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt142.html
+cirinpen	143	17.76357644+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt143.html
+cirinpen	144	17.81974265+	Yuan Gao	2026-12-14			https://www.packomania.com/cpt/cpt144.html
+cirinpen	145	17.87075068+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt145.html
+cirinpen	146	17.92850001+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt146.html
+cirinpen	147	17.9716763+	Thanh Van Nguyen	2026-12-14			https://www.packomania.com/cpt/cpt147.html
+cirinpen	148	18.0442004+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt148.html
+cirinpen	149	18.0968081+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt149.html
+cirinpen	150	18.16071754+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt150.html
+cirinpen	151	18.2295978+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt151.html
+cirinpen	152	18.28092431+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt152.html
+cirinpen	153	18.33753390+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt153.html
+cirinpen	154	18.38662375+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt154.html
+cirinpen	155	18.42557637+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt155.html
+cirinpen	156	18.49912030+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt156.html
+cirinpen	157	18.54834498+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt157.html
+cirinpen	158	18.62155400+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt158.html
+cirinpen	159	18.67651413+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt159.html
+cirinpen	160	18.73592762+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt160.html
+cirinpen	161	18.79841599+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt161.html
+cirinpen	162	18.86061973+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt162.html
+cirinpen	163	18.92065396+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt163.html
+cirinpen	164	18.96883605+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt164.html
+cirinpen	165	19.03153338+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt165.html
+cirinpen	166	19.09177424+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt166.html
+cirinpen	167	19.14908488+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt167.html
+cirinpen	168	19.20877100+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt168.html
+cirinpen	169	19.25681956+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt169.html
+cirinpen	170	19.31247530+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt170.html
+cirinpen	171	19.36571775+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt171.html
+cirinpen	172	19.41855138+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt172.html
+cirinpen	173	19.47674214+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt173.html
+cirinpen	174	19.52453209+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt174.html
+cirinpen	175	19.58649590+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt175.html
+cirinpen	176	19.64147472+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt176.html
+cirinpen	177	19.70380404+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt177.html
+cirinpen	178	19.7550562+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt178.html
+cirinpen	179	19.80337510+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt179.html
+cirinpen	180	19.85142599+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt180.html
+cirinpen	181	19.88989580+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt181.html
+cirinpen	182	19.9543034+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt182.html
+cirinpen	183	19.99833304+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt183.html
+cirinpen	184	20.06059653+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt184.html
+cirinpen	185	20.11131841+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt185.html
+cirinpen	186	20.16331297+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt186.html
+cirinpen	187	20.21061196+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt187.html
+cirinpen	188	20.26298835+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt188.html
+cirinpen	189	20.30637466+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt189.html
+cirinpen	190	20.35882961+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt190.html
+cirinpen	191	20.41312826+	Jacobo Posada	2026-12-15			https://www.packomania.com/cpt/cpt191.html
+cirinpen	192	20.46216170+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt192.html
+cirinpen	193	20.51158978+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt193.html
+cirinpen	194	20.57170240+	Jacobo Posada	2026-12-15			https://www.packomania.com/cpt/cpt194.html
+cirinpen	195	20.62988398+	Eckard Specht	2023-02-26			https://www.packomania.com/cpt/cpt195.html
+cirinpen	196	20.68539387+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt196.html
+cirinpen	197	20.74090499+	WolfFrogs	2026-12-15			https://www.packomania.com/cpt/cpt197.html
+cirinpen	198	20.79146696+	Thanh Van Nguyen	2026-12-14			https://www.packomania.com/cpt/cpt198.html
+cirinpen	199	20.83942806+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt199.html
+cirinpen	200	20.89102004+	Moki & Julio	2026-12-14	GitHub	https://github.com/Hashirama1337s/moki-julio-circle-packing	https://www.packomania.com/cpt/cpt200.html

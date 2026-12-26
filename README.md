@@ -78,9 +78,9 @@ worked on (`data/rows`).
 * Values and credits from [Erich's Packing Center](https://erich-friedman.github.io/packing/)
   (Erich Friedman), read on 2026-12-21 and 2026-12-22; for squares in a square,
   from [David Ellsworth's page](https://kingbird.myphotos.cc/packing/squares_in_squares.html);
-  for circles in an octagon and in a domino, 25 to 30 circles in a square and 21 to 1000 in a
-  circle, from [Packomania](https://www.packomania.com/) (Eckard Specht), which also gives the
-  same values for fewer circles in a circle, a square, a pentagon, a hexagon and a tan.
+  for circles in a circle, a square, a regular polygon of 5 to 8 sides, a tan and a domino,
+  up to 1000 when it has them, from [Packomania](https://www.packomania.com/) (Eckard Specht),
+  which also gives the same values as Erich's page for the first ones (`sources/packomania`).
   Only facts are taken (values, names, dates); no picture.
 * For regular polygons of 3 to 7 sides in one another, the
   [public data](https://github.com/DominikKamp/Packing) of T. Berthold, D. Kamp, G. Mexi, S. Pokutta
