@@ -6,14 +6,69 @@
     "n": 47
   },
   "best": {
-    "value": "12.12435+",
+    "value": "7*sqrt(3)",
     "found": {
       "name": "Beppe Björkland",
       "date": "2026-10"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinsqu/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "7*sqrt(3)",
+      "placements": [
+        {"x": "1111/100", "y": "7*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "48/5", "y": "867/100", "turn": "27/100", "quarter": 1},
+        {"x": "278/25", "y": "9*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "303/50", "y": "sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "303/50", "y": "5*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "48/5", "y": "521/50", "turn": "27/100", "quarter": 1},
+        {"x": "278/25", "y": "5*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "278/25", "y": "3*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "202/25", "y": "5*sqrt(3)/2", "quarter": 2},
+        {"x": "48/5", "y": "171/100"},
+        {"x": "202/25", "y": "11*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "807/100", "y": "13*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "202/25", "y": "7*sqrt(3)/2", "quarter": 2},
+        {"x": "81/20", "y": "13*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "303/50", "y": "3*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "253/100", "y": "867/100", "turn": "-27/100", "quarter": 3},
+        {"x": "101/100", "y": "13*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "253/100", "y": "693/100"},
+        {"x": "81/20", "y": "5*sqrt(3)/2", "quarter": 2},
+        {"x": "81/20", "y": "11*sqrt(3)/2", "quarter": 2},
+        {"x": "101/100", "y": "3*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "48/5", "y": "693/100"},
+        {"x": "278/25", "y": "13*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "101/100", "y": "7*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "253/100", "y": "69/20", "turn": "27/100", "quarter": 3},
+        {"x": "101/100", "y": "5*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "303/50", "y": "13*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "303/50", "y": "9*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "253/100", "y": "171/100", "turn": "27/100", "quarter": 3},
+        {"x": "101/100", "y": "9*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "101/100", "y": "11*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "81/20", "y": "9*sqrt(3)/2"},
+        {"x": "253/100", "y": "521/50", "quarter": 2},
+        {"x": "81/20", "y": "3*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "81/20", "y": "sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "81/20", "y": "7*sqrt(3)/2"},
+        {"x": "807/100", "y": "sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "303/50", "y": "11*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "48/5", "y": "69/20", "turn": "-27/100", "quarter": 1},
+        {"x": "278/25", "y": "sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "48/5", "y": "519/100", "quarter": 2},
+        {"x": "202/25", "y": "9*sqrt(3)/2"},
+        {"x": "202/25", "y": "3*sqrt(3)/2"},
+        {"x": "278/25", "y": "11*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "253/100", "y": "519/100", "quarter": 2},
+        {"x": "101/100", "y": "sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "303/50", "y": "7*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "published": "12.12435+"
   },
   "credits": {
     "first_lean_proof": null,

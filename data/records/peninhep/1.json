@@ -5,24 +5,6 @@
     "piece": "pentagon",
     "container": "heptagon"
   },
-  "best": {
-    "value": "0.809107055004",
-    "found": {
-      "name": "Dmitry Kamenetsky",
-      "date": "2026-12-25",
-      "ai": true
-    },
-    "sources": [
-      {"name": "Packing Arena", "id": "deposit-1466", "license": "CC BY 4.0"}
-    ],
-    "certificate": {
-      "side": "0.809107055004",
-      "field": "Q(sin72,sin(pi/7))",
-      "placements": [
-        {"x": "0", "y": "-0.03218700479775", "turn": "0.15838444032454"}
-      ]
-    }
-  },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
@@ -39,5 +21,20 @@
       ],
       "value": "0.70323993378"
     }
+  },
+  "best": {
+    "value": "0.809107055004",
+    "trivial": true,
+    "certificate": {
+      "field": "Q(sin72,sin(pi/7))",
+      "side": "0.809107055004",
+      "placements": [
+        {"x": "0", "y": "-0.032187004797753", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
   }
 }

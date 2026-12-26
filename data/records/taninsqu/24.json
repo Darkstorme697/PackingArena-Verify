@@ -6,14 +6,45 @@
     "n": 24
   },
   "best": {
-    "value": "3.51127+",
+    "value": "2/5+11*sqrt(2)/5",
     "found": {
       "name": "Joshua Wolk",
       "date": "2026-09"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "2/5+11*sqrt(2)/5",
+      "placements": [
+        {"x": "2/5+17*sqrt(2)/10", "y": "2/5+11*sqrt(2)/5", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "2/5+6*sqrt(2)/5", "y": "2/5+17*sqrt(2)/10", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "3/2", "y": "-1/10+11*sqrt(2)/5", "quarter": 3},
+        {"x": "1/2", "y": "-1/10+11*sqrt(2)/5", "quarter": 1},
+        {"x": "2/5+11*sqrt(2)/5", "y": "6/5+11*sqrt(2)/10", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "6/5+sqrt(2)/10", "y": "-2/5+9*sqrt(2)/5", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "-2/5+9*sqrt(2)/5", "y": "2/5+17*sqrt(2)/10", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "2/5+17*sqrt(2)/10", "y": "6/5+3*sqrt(2)/5", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "1/2", "y": "-11/10+11*sqrt(2)/5", "quarter": 3},
+        {"x": "2/5+7*sqrt(2)/10", "y": "-2/5+9*sqrt(2)/5", "turn": "-1+sqrt(2)"},
+        {"x": "sqrt(2)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "2/5+6*sqrt(2)/5", "y": "-2/5+13*sqrt(2)/10", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "2/5+17*sqrt(2)/10", "y": "6/5+3*sqrt(2)/5", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "3*sqrt(2)/2", "y": "8/5-sqrt(2)/5", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-1/10+11*sqrt(2)/5", "y": "3/2", "quarter": 1},
+        {"x": "sqrt(2)/2", "y": "sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "sqrt(2)", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "sqrt(2)", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "0", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-1/10+11*sqrt(2)/5", "y": "1/2", "quarter": 3},
+        {"x": "-11/10+11*sqrt(2)/5", "y": "1/2", "quarter": 1},
+        {"x": "-1/10+11*sqrt(2)/5", "y": "1/2", "quarter": 1},
+        {"x": "sqrt(2)/2", "y": "0", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "1/2", "y": "-1/10+11*sqrt(2)/5", "quarter": 3}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

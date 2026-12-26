@@ -14,7 +14,48 @@
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triindom/", "accessed": "2026-12-23"}
     ],
-    "published": "2.91826+"
+    "published": "2.91826+",
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "61/12-5*sqrt(3)/4",
+      "placements": [
+        {"x": "25/6-139*sqrt(3)/900", "y": "5*sqrt(3)/6", "turn": "2-sqrt(3)"},
+        {"x": "26/3-279*sqrt(3)/100", "y": "sqrt(3)/6", "quarter": 1},
+        {"x": "5/2+29*sqrt(3)/100", "y": "4/3+sqrt(3)/6", "turn": "2-sqrt(3)"},
+        {"x": "61/12-5*sqrt(3)/4", "y": "4/3+sqrt(3)/2", "turn": "-2+sqrt(3)"},
+        {"x": "67/12-5*sqrt(3)/4", "y": "4/3+2*sqrt(3)/3", "turn": "2-sqrt(3)"},
+        {"x": "11/2-2111*sqrt(3)/900", "y": "4/3-sqrt(3)/3", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "61/6-8*sqrt(3)/3", "y": "163/100", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "23/3-279*sqrt(3)/100", "y": "sqrt(3)/6", "turn": "-2+sqrt(3)"},
+        {"x": "sqrt(3)/6", "y": "2161/300-23*sqrt(3)/6", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "13/3-1711*sqrt(3)/900", "y": "sqrt(3)/6", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "3/2", "y": "61/12-17*sqrt(3)/12", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "95/12-416*sqrt(3)/225", "y": "61/12-23*sqrt(3)/12", "quarter": 3},
+        {"x": "1+29*sqrt(3)/100", "y": "4/3", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "1/2", "y": "61/12-17*sqrt(3)/12", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "2+29*sqrt(3)/100", "y": "4/3", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "1", "y": "61/12-19*sqrt(3)/12", "turn": "-2+sqrt(3)"},
+        {"x": "11/3-139*sqrt(3)/900", "y": "2*sqrt(3)/3", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "61/6-17*sqrt(3)/6", "y": "113/100", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "13/2-2111*sqrt(3)/900", "y": "4/3-sqrt(3)/3", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "55/6-279*sqrt(3)/100", "y": "sqrt(3)/3", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "3/2+29*sqrt(3)/100", "y": "4/3+sqrt(3)/6", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "6-2111*sqrt(3)/900", "y": "4/3-sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "25/6-139*sqrt(3)/900", "y": "7*sqrt(3)/6", "turn": "-2+sqrt(3)"},
+        {"x": "61/6-8*sqrt(3)/3", "y": "63/100", "quarter": 2},
+        {"x": "sqrt(3)/6", "y": "2461/300-23*sqrt(3)/6", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "5/2", "y": "61/12-17*sqrt(3)/12", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "29/3-5*sqrt(3)/2", "y": "61/12-17*sqrt(3)/12", "turn": "2-sqrt(3)"},
+        {"x": "26/3-5*sqrt(3)/2", "y": "61/12-17*sqrt(3)/12", "turn": "2-sqrt(3)"},
+        {"x": "49/6-279*sqrt(3)/100", "y": "sqrt(3)/3", "quarter": 3},
+        {"x": "sqrt(3)/3", "y": "2311/300-23*sqrt(3)/6", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "14/3-139*sqrt(3)/900", "y": "2*sqrt(3)/3", "quarter": 1},
+        {"x": "29/3-279*sqrt(3)/100", "y": "sqrt(3)/6", "turn": "-2+sqrt(3)"},
+        {"x": "2", "y": "61/12-19*sqrt(3)/12", "quarter": 1},
+        {"x": "55/6-5*sqrt(3)/2", "y": "61/12-19*sqrt(3)/12", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "-19/12+77*sqrt(3)/50", "y": "61/12-23*sqrt(3)/12", "turn": "2-sqrt(3)"}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

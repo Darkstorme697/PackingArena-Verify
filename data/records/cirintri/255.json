@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "triangle",
+    "n": 255
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "46.38261795+",
+    "found": {
+      "name": "Ronald L. Graham and Boris D. Lubachevsky",
+      "date": "1995"
+    },
+    "sources": [
+      {"name": "Graham and Lubachevsky", "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1", "accessed": "2026-12-26"}
+    ]
+  }
+}

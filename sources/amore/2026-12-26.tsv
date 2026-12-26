@@ -1,0 +1,668 @@
+# Circles in regular polygons: Paolo Amore, Circle packing in regular polygons (Physics of Fluids, 2023), whose coordinates are at
+# https://zenodo.org/records/7574070 (CC BY 4.0); in a triangle, R. L. Graham and B. D. Lubachevsky (1995,
+# https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1), who print the same values
+# for some of them, and who say that the packing of 19 circles is of Melissen (1993). For tools/add_published.py.
+# No value: the one of the coordinates. A packing that is on another page, with an older credit, only gets its coordinates here.
+# family	n	value	found by	date	paper	link of the paper	page
+cirintri	19	13.44805445+	Hans Melissen	1993			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	22	14.61256574+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	23	14.88266977+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	24	14.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	25	15.29381004+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	26	15.45893907+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	29	16.60560284+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	30	16.73008793+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	31	16.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	32	17.24749307+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	33	17.40649362+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	34	17.46287633+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	37	18.53124122+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	38		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	39		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	40	18.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	41		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	42	19.40649585+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	43	19.46355375+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	46	20.52750026+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	47		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	48		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	49	20.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	50		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	51		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	52		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	56	22.47021030+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	57	22.61256574+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	58	22.73008793+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	59		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	60	22.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	61		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	62		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	63	23.44805445+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	67	24.46778968+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	68		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	69		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	70		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	71	24.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	72		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	73		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	74		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	75		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	79	26.42202216+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	80		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	81		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	82		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	83		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	84	26.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	85		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	86		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	87		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	88		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	92	28.42026457+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	93	28.53124122+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	94		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	95	28.73008793+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	96		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	97	28.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	98		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	99		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	100		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	101		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	106	30.38261795+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	107		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	108	30.61256574+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	109		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	110		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	111		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	112	30.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	113		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	114		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	115		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	116		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	121	32.38128932+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	122		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	123		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	124		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	125		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	126		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	127	32.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	128		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	129		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	130		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	131		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	132		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	137		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	138		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	139		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	140		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	141		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	142		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	143		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	144	34.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	145		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	146		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	147		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	148		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	149		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	154		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	155		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	156		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	157		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	158		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	159		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	160		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	161	36.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	162		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	163		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	164		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	165		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	166		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	167		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	172		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	173		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	174		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	175	38.61256574+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	176		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	177		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	178		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	179		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	180	38.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	181		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	182		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	183		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	184		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	185		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	186		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	191		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	192		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	193		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	194		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	195		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	196		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	197		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	198		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	199	40.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	200		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	201		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	202		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	203		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	204		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	205		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	211		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	212		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	213		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	214		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	215		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	216		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	217		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	218		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	219		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	220	42.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	221		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	222		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	223		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	224		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	225		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	232		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	233		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	234		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	235		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	236		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	237		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	238		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	239		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	240		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	241	44.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	242		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	243		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	244		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	245		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	246		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	247		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	248		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	254	46.27503345+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	255	46.38261795+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	256	46.47021030+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	257		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	258	46.61256574+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	259		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	260	46.73008793+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	261		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	262		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	263		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	264	46.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	265		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	266		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	267		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	268		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	269		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	270		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	277		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	278		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	279		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	280		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	281		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	282		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	283		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	284		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	285		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	286		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	287	48.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	288		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	289		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	290		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	291		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	292		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	293		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	294		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	301		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	302		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	303		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	304		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	305		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	306		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	307		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	308		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	309		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	310		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	311		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	312	50.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	313		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	314		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	315		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	316		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	317		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	318		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	326		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	327		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	328		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	329		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	330		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	331		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	332		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	333		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	334		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	335		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	336		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	337	52.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	338		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	339		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	340		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	341		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	342		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	343		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	344		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	352		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	353		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	354		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	355		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	356		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	357		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	358		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	359		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	360		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	361		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	362		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	363		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	364	54.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	365		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	366		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	367		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	368		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	369		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	370		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	371		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	373		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	379		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	380		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	381		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	382		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	383		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	384		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	385		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	386		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	387		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	388		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	389		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	390		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	391	56.92820322+	Ronald L. Graham and Boris D. Lubachevsky	1995			https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1
+cirintri	392		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	393		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	394		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	395		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	396		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	397		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	399		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirintri	400		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	49		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	50		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	51		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	53		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	54		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	57		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	59		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	60		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	63		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	64		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	68		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	69		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	70		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	73		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	83		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	106		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://www.packomania.com/cpt/cpt106.html
+cirinpen	109		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinpen	111		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	101		Eckard Specht				https://www.packomania.com/chx/chx101.html
+cirinhex	102		Eckard Specht				https://www.packomania.com/chx/chx102.html
+cirinhex	103		Paolo Amore	2020-12-04			https://www.packomania.com/chx/chx103.html
+cirinhex	104		Paolo Amore	2020-12-04			https://www.packomania.com/chx/chx104.html
+cirinhex	105		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	106		Eckard Specht				https://www.packomania.com/chx/chx106.html
+cirinhex	107		Eckard Specht				https://www.packomania.com/chx/chx107.html
+cirinhex	108		Eckard Specht				https://www.packomania.com/chx/chx108.html
+cirinhex	109		Paolo Amore	2020-12-04			https://www.packomania.com/chx/chx109.html
+cirinhex	112		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	113		Eckard Specht				https://www.packomania.com/chx/chx113.html
+cirinhex	114		Eckard Specht				https://www.packomania.com/chx/chx114.html
+cirinhex	116		Eckard Specht				https://www.packomania.com/chx/chx116.html
+cirinhex	118		Paolo Amore	2020-12-04			https://www.packomania.com/chx/chx118.html
+cirinhex	120		Eckard Specht				https://www.packomania.com/chx/chx120.html
+cirinhex	121		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	123		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	124		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	128		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	130		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	131		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	133		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	135		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	136		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	139		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	143		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	144		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	145		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	146		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	147		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	148		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	149		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	150		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	151		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	152		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	153		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	154		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx154.html
+cirinhex	155		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	157		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	158		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	160		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	161		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx161.html
+cirinhex	163		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	170		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	172		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	173		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	175		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	176		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	183		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	186		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	188		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	189		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	191		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	192		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	193		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	199		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	200		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx200.html
+cirinhex	201		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	207		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	208		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx208.html
+cirinhex	214		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	218		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	224		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	225		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	233		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	238		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	242		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	243		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	244		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	247		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	248		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	251		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	252		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx252.html
+cirinhex	256		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	260		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	261		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx261.html
+cirinhex	264		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	272		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	273		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	274		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	275		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	276		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	279		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	280		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	283		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	284		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	289		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	297		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	299		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	300		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	306		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	307		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	309		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	310		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx310.html
+cirinhex	316		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	318		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	319		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	320		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx320.html
+cirinhex	323		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	327		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	337		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	340		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	341		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	351		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	357		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	362		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	363		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	364		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	365		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	368		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	373		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	374		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx374.html
+cirinhex	377		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	380		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	382		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	384		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	385		Eckard Specht	2020-12-18			https://www.packomania.com/chx/chx385.html
+cirinhex	387		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhex	391		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	11		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp11.html
+cirinhep	12		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp12.html
+cirinhep	13		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp13.html
+cirinhep	14		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp14.html
+cirinhep	15		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp15.html
+cirinhep	16		Paolo Amore	2020-12-05			https://www.packomania.com/chp/chp16.html
+cirinhep	17		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp17.html
+cirinhep	18		Paolo Amore	2020-12-05			https://www.packomania.com/chp/chp18.html
+cirinhep	19		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp19.html
+cirinhep	20		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp20.html
+cirinhep	21		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp21.html
+cirinhep	22		Paolo Amore	2020-12-05			https://www.packomania.com/chp/chp22.html
+cirinhep	23		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp23.html
+cirinhep	24		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp24.html
+cirinhep	25		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp25.html
+cirinhep	26		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp26.html
+cirinhep	27		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp27.html
+cirinhep	28		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp28.html
+cirinhep	29		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp29.html
+cirinhep	30		Paolo Amore	2020-12-05			https://www.packomania.com/chp/chp30.html
+cirinhep	31		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp31.html
+cirinhep	32		Paolo Amore	2020-12-05			https://www.packomania.com/chp/chp32.html
+cirinhep	33		Paolo Amore	2020-12-05			https://www.packomania.com/chp/chp33.html
+cirinhep	34		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp34.html
+cirinhep	35		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp35.html
+cirinhep	36		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp36.html
+cirinhep	37		Paolo Amore	2020-12-05			https://www.packomania.com/chp/chp37.html
+cirinhep	38		Paolo Amore	2020-12-05			https://www.packomania.com/chp/chp38.html
+cirinhep	42		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp42.html
+cirinhep	43		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp43.html
+cirinhep	46		Paolo Amore	2020-12-05			https://www.packomania.com/chp/chp46.html
+cirinhep	48		Eckard Specht	2020-12-01			https://www.packomania.com/chp/chp48.html
+cirinhep	49		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	51		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	54		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	55		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	56		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	58		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	59		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	60		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	61		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	62		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	63		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	65		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	67		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	68		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	69		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	70		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	71		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	72		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	73		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	75		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	76		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	77		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	78		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	79		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	80		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	81		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	82		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	84		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	85		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	86		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	87		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	90		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	91		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	92		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	96		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	98		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	101		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	102		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	106		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	107		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	112		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	113		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	114		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	115		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	116		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	117		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	119		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	120		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	121		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	122		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	123		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	124		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	126		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	127		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	128		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	135		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	145		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	151		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	152		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	153		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	154		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	155		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	156		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	157		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	158		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	160		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	161		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	162		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	169		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	170		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	173		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	175		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	182		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	186		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	188		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	189		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	191		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	192		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	193		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	194		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	195		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	198		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinhep	199		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	49		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	50		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	51		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	52		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	53		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	55		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	59		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	60		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	61		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	62		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	63		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	64		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	65		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	66		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	68		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	70		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	73		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	74		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	79		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	80		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	81		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	82		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	83		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	84		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	85		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	86		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	88		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	89		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	90		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	91		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	95		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	101		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	103		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	104		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	105		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	109		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	112		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	113		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	114		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	117		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	118		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	121		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	122		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	123		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	124		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	125		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	126		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	127		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	128		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	129		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	130		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	131		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	132		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	133		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	134		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	135		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	136		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	137		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	138		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	139		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	140		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	141		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	142		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	143		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	144		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	145		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	146		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	147		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	148		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	149		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	150		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	151		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	152		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	153		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	154		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	155		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	156		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	157		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	158		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	159		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	160		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	161		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	162		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	163		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	164		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	165		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	166		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	167		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	168		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	169		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	170		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	171		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	172		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	173		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	174		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	175		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	176		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	177		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	178		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	179		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	180		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	181		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	182		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	183		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	184		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	185		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	186		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	187		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	188		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	189		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	190		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	191		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	192		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	193		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	194		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	195		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	196		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	197		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	198		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	199		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070
+cirinoct	200		Paolo Amore	2023	Physics of Fluids	https://doi.org/10.1063/5.0140644	https://zenodo.org/records/7574070

@@ -1,4 +1,4 @@
-# The packings in rows are checked when they change, or when the verifier does: that takes longer than all the records.
+# The packings in rows are checked when their file changes, and all of them when the verifier does: that takes longer than all the records.
 name: rows
 
 on:
@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 12  # the deposits are checked meanwhile
       matrix:
         # Each file of data/rows is in one of them (tests/test_rows.py): bash expands them.
         files:
@@ -36,13 +37,47 @@ jobs:
           - "tin{squ,dom,tan}"
           - "tin{l,t,cross}"
           - "triin{squ,dom,tan}"
+          - "triin{l,t,cross}"
           - "crossin{squ,dom,tan}"
           - "crossin{l,t}"
           - "crossincross"
+          - "cirin{tri,pen,oct}"
+          - "cirin{hep,tan,dom}"
+          - "cirin{l,t,cross}"
+          - "crossin{cir,tri,pen}"
+          - "crossin{hex,hep,oct}"
+          - "penin{cir,tri,pen}"
+          - "penin{hex,hep,oct}"
+          - "penin{squ,dom,tan}"
+          - "penin{l,t,cross}"
+          - "hexin{cir,tri,pen}"
+          - "hexin{hex,hep,oct}"
+          - "hexin{squ,dom,tan}"
+          - "hexin{l,t,cross}"
+          - "hepin{cir,tri,pen}"
+          - "hepin{hex,hep,oct}"
+          - "hepin{squ,dom,tan}"
+          - "hepin{l,t,cross}"
+          - "octin{cir,tri,pen}"
+          - "octin{hex,hep,oct}"
+          - "octin{squ,dom,tan}"
+          - "octin{l,t,cross}"
+          - "tanin{cir,tri,pen}"
+          - "tanin{hex,hep,oct}"
+          - "tanin{squ,dom,tan}"
+          - "tanin{l,t,cross}"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Every packing in rows is valid
-        run: python -m packing_verify --quiet data/rows/${{ matrix.files }}.json
+        env:
+          BEFORE: ${{ github.event.before }}
+        # The files that did not change were checked before, by the same verifier.
+        run: |
+          files=$(ls data/rows/${{ matrix.files }}.json)
+          if git fetch -q --depth 1 origin "$BEFORE" && git diff --quiet "$BEFORE" -- packing_verify/{files,numbers,rows,shapes,verify}.py; then
+            files=$(git diff --name-only "$BEFORE" -- $files)
+          fi
+          if [ -n "$files" ]; then python -m packing_verify --quiet $files; fi

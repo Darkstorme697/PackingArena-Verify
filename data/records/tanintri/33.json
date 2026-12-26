@@ -14,7 +14,46 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanintri/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "8/11+75*sqrt(2)/22+16*sqrt(3)/11-15*sqrt(6)/22",
+      "placements": [
+        {"x": "7*sqrt(2)/4", "y": "7*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)", "quarter": 1},
+        {"x": "15/44+19*sqrt(2)/22+19*sqrt(3)/44+5*sqrt(6)/22", "y": "13/44-7*sqrt(2)/22+15*sqrt(3)/44+19*sqrt(6)/22", "turn": "-2+sqrt(3)"},
+        {"x": "4/11+119*sqrt(2)/44+8*sqrt(3)/11-13*sqrt(6)/22", "y": "24/11-14*sqrt(2)/11+4*sqrt(3)/11+31*sqrt(6)/44", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)", "quarter": 2},
+        {"x": "sqrt(2)/4", "y": "sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)", "quarter": 1},
+        {"x": "3*sqrt(2)/2+sqrt(6)/4", "y": "-sqrt(2)/4+3*sqrt(6)/2", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)", "quarter": 3},
+        {"x": "-7/44+19*sqrt(2)/22+19*sqrt(3)/44+5*sqrt(6)/22", "y": "13/44-7*sqrt(2)/22-7*sqrt(3)/44+19*sqrt(6)/22", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "4/11+97*sqrt(2)/44+8*sqrt(3)/11-13*sqrt(6)/22", "y": "24/11-14*sqrt(2)/11+4*sqrt(3)/11+53*sqrt(6)/44", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)", "quarter": 2},
+        {"x": "3*sqrt(2)/4", "y": "3*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)", "quarter": 1},
+        {"x": "-29/44+19*sqrt(2)/22+19*sqrt(3)/44+5*sqrt(6)/22", "y": "13/44-7*sqrt(2)/22-29*sqrt(3)/44+19*sqrt(6)/22", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "9/44+113*sqrt(2)/44+29*sqrt(3)/44-27*sqrt(6)/44", "y": "61/44-53*sqrt(2)/44+23*sqrt(3)/44+37*sqrt(6)/44", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "8/11+10*sqrt(2)/11+16*sqrt(3)/11-15*sqrt(6)/22", "y": "0", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "8/11-sqrt(2)/11+16*sqrt(3)/11-15*sqrt(6)/22", "y": "0", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "1/22+37*sqrt(2)/22+12*sqrt(3)/11-7*sqrt(6)/11", "y": "1/2+sqrt(2)/2", "quarter": 1},
+        {"x": "sqrt(2)+sqrt(6)/4", "y": "-sqrt(2)/4+sqrt(6)", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)", "quarter": 3},
+        {"x": "8/11+32*sqrt(2)/11+16*sqrt(3)/11-15*sqrt(6)/22", "y": "0", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "8/11+9*sqrt(2)/22+16*sqrt(3)/11-15*sqrt(6)/22", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "23/22+37*sqrt(2)/22+12*sqrt(3)/11-7*sqrt(6)/11", "y": "1/2+sqrt(2)/2"},
+        {"x": "sqrt(2)/2+sqrt(6)/4", "y": "-sqrt(2)/4+sqrt(6)/2", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)", "quarter": 3},
+        {"x": "8/11+21*sqrt(2)/11+16*sqrt(3)/11-15*sqrt(6)/22", "y": "0", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "45/22+37*sqrt(2)/22+12*sqrt(3)/11-7*sqrt(6)/11", "y": "1/2+sqrt(2)/2"},
+        {"x": "-7/44+19*sqrt(2)/22+19*sqrt(3)/44+5*sqrt(6)/22", "y": "13/44-7*sqrt(2)/22-7*sqrt(3)/44+19*sqrt(6)/22", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "4/11+65*sqrt(2)/22+8*sqrt(3)/11-15*sqrt(6)/44", "y": "24/11-45*sqrt(2)/44+4*sqrt(3)/11+5*sqrt(6)/11", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"},
+        {"x": "4/11+38*sqrt(2)/11+8*sqrt(3)/11-15*sqrt(6)/44", "y": "24/11-45*sqrt(2)/44+4*sqrt(3)/11-sqrt(6)/22", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"},
+        {"x": "31/44+113*sqrt(2)/44+29*sqrt(3)/44-27*sqrt(6)/44", "y": "61/44-53*sqrt(2)/44+sqrt(3)/44+37*sqrt(6)/44", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "8/11+31*sqrt(2)/22+16*sqrt(3)/11-15*sqrt(6)/22", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "4/11+43*sqrt(2)/22+8*sqrt(3)/11-15*sqrt(6)/44", "y": "24/11-45*sqrt(2)/44+4*sqrt(3)/11+16*sqrt(6)/11", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"},
+        {"x": "4/11+141*sqrt(2)/44+8*sqrt(3)/11-13*sqrt(6)/22", "y": "24/11-14*sqrt(2)/11+4*sqrt(3)/11+9*sqrt(6)/44", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)", "quarter": 2},
+        {"x": "9/44+113*sqrt(2)/44+29*sqrt(3)/44-27*sqrt(6)/44", "y": "61/44-53*sqrt(2)/44+23*sqrt(3)/44+37*sqrt(6)/44", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "8/11+53*sqrt(2)/22+16*sqrt(3)/11-15*sqrt(6)/22", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "4/11+27*sqrt(2)/11+8*sqrt(3)/11-15*sqrt(6)/44", "y": "24/11-45*sqrt(2)/44+4*sqrt(3)/11+21*sqrt(6)/22", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"},
+        {"x": "-13/44+113*sqrt(2)/44+29*sqrt(3)/44-27*sqrt(6)/44", "y": "61/44-53*sqrt(2)/44+45*sqrt(3)/44+37*sqrt(6)/44", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "23/22+37*sqrt(2)/22+12*sqrt(3)/11-7*sqrt(6)/11", "y": "1/2+sqrt(2)/2", "quarter": 2},
+        {"x": "5*sqrt(2)/4", "y": "5*sqrt(6)/4", "turn": "-2+sqrt(2)-sqrt(3)+sqrt(6)", "quarter": 1}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

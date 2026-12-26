@@ -7,24 +7,22 @@
   },
   "best": {
     "value": "2",
-    "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-25",
-      "ai": true
-    },
-    "sources": [
-      {"name": "Packing Arena", "id": "deposit-841", "license": "CC BY 4.0"}
-    ],
+    "trivial": true,
     "certificate": {
+      "field": "Q(sqrt3)",
       "side": "2",
       "placements": [
+        {"x": "0", "y": "-2"},
         {"x": "-2", "y": "0"},
-        {"x": "0", "y": "2"},
-        {"x": "0", "y": "0"},
-        {"x": "2", "y": "0"},
-        {"x": "0", "y": "-2"}
-      ]
-    }
+        {"x": "-2+1*2", "y": "0"},
+        {"x": "-2+2*2", "y": "0"},
+        {"x": "0", "y": "2"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
   },
   "credits": {
     "first_lean_proof": null,

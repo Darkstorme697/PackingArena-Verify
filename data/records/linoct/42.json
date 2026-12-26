@@ -6,14 +6,64 @@
     "n": 42
   },
   "best": {
-    "value": "5.38477+",
+    "value": "-13+13*sqrt(2)",
     "found": {
       "name": "Maurizio Morandi",
       "date": "2026-10"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Linoct/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "-13+13*sqrt(2)",
+      "placements": [
+        {"x": "-5757119/1000000", "y": "-736839/1000000", "turn": "384539/1000000", "quarter": 1},
+        {"x": "2798061/1000000-11*sqrt(2)/2", "y": "-2798061/1000000", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "-2133687/500000", "y": "-2133687/500000+11*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "-2860581/500000", "y": "-2860581/500000+11*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "-5*sqrt(2)/2", "y": "0", "turn": "-1+sqrt(2)"},
+        {"x": "-2*sqrt(2)", "y": "sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "439571/125000-11*sqrt(2)/2", "y": "-439571/125000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "-698719/250000", "y": "-698719/250000+11*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "-3*sqrt(2)/2", "y": "2*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "-3*sqrt(2)/2", "y": "-2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "4263573/1000000-9*sqrt(2)/2", "y": "4263573/1000000", "turn": "-1+sqrt(2)"},
+        {"x": "247143/50000-11*sqrt(2)/2", "y": "-247143/50000", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "-sqrt(2)", "y": "-sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "-sqrt(2)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "-sqrt(2)/2", "y": "-sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "-sqrt(2)/2", "y": "-2*sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "-690739/1000000", "y": "46123/8000", "turn": "-39359/100000", "quarter": 1},
+        {"x": "-sqrt(2)", "y": "-7*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "0", "y": "5*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "0", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "sqrt(2)/2", "y": "2*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "sqrt(2)", "y": "-7*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "sqrt(2)", "y": "-sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "sqrt(2)", "y": "-3*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "sqrt(2)", "y": "-5*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "676243/500000", "y": "-676243/500000+9*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "3*sqrt(2)/2", "y": "sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "2*sqrt(2)", "y": "-7*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "2*sqrt(2)", "y": "3*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "-4991479/1000000+11*sqrt(2)/2", "y": "4991479/1000000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "5*sqrt(2)/2", "y": "0", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "5*sqrt(2)/2", "y": "-sqrt(2)", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "5*sqrt(2)/2", "y": "-3*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "5*sqrt(2)/2", "y": "-2*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "4254149/1000000", "y": "-4254149/1000000+11*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "2492033/500000", "y": "-2492033/500000+11*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "5006521/1000000", "y": "-5006521/1000000+9*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "-279083/100000+11*sqrt(2)/2", "y": "-279083/100000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "2889777/500000", "y": "-730063/1000000", "turn": "-204467/500000"},
+        {"x": "-5*sqrt(2)/2", "y": "-sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "0", "y": "-7*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "-4289593/1000000", "y": "-4289593/1000000+9*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "published": "5.38477+"
   },
   "credits": {
     "first_lean_proof": null,

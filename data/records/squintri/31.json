@@ -14,7 +14,45 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "7+4*sqrt(3)/3",
+      "placements": [
+        {"x": "1/4+5*sqrt(3)/12", "y": "1/4+sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "3/4+5*sqrt(3)/12", "y": "1/4+3*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "1/2+sqrt(3)", "y": "1/2", "quarter": 2},
+        {"x": "199/100", "y": "2/3+301*sqrt(3)/300", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "72/25", "y": "159/100", "turn": "-1/25", "quarter": 2},
+        {"x": "3/2+sqrt(3)", "y": "53/100", "quarter": 1},
+        {"x": "249/100", "y": "2/3+451*sqrt(3)/300", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "341/100", "y": "277/100", "turn": "-29/100", "quarter": 2},
+        {"x": "303/100", "y": "2/3+199*sqrt(3)/100", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "397/100", "y": "183/50", "turn": "-27/100", "quarter": 2},
+        {"x": "411/100", "y": "177/100", "turn": "27/100", "quarter": 1},
+        {"x": "5/2+sqrt(3)", "y": "57/100", "quarter": 1},
+        {"x": "349/100", "y": "2/3+751*sqrt(3)/300", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "9/2", "y": "93/20", "turn": "-3/10", "quarter": 2},
+        {"x": "119/25", "y": "67/25", "turn": "3/10", "quarter": 1},
+        {"x": "53/10", "y": "87/50", "turn": "23/100", "quarter": 1},
+        {"x": "7/2+sqrt(3)", "y": "53/100", "quarter": 1},
+        {"x": "13/4+5*sqrt(3)/12", "y": "1/4+13*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "27/5", "y": "361/100", "turn": "7/25", "quarter": 2},
+        {"x": "597/100", "y": "269/100", "turn": "1/4", "quarter": 1},
+        {"x": "162/25", "y": "177/100", "turn": "29/100", "quarter": 1},
+        {"x": "9/2+sqrt(3)", "y": "14/25", "quarter": 1},
+        {"x": "141/25", "y": "2/3+191*sqrt(3)/75", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "17/4+7*sqrt(3)/12", "y": "5/4+11*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "15/4+7*sqrt(3)/12", "y": "5/4+13*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "311/50", "y": "2/3+311*sqrt(3)/150", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "27/4", "y": "2/3+19*sqrt(3)/12", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "723/100", "y": "2/3+323*sqrt(3)/300", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "27/4+7*sqrt(3)/12", "y": "5/4+sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "11/2+sqrt(3)", "y": "1/2", "quarter": 1},
+        {"x": "13/2+sqrt(3)", "y": "1/2", "quarter": 2}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
   },
   "credits": {
     "first_lean_proof": null,

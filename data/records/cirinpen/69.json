@@ -8,11 +8,20 @@
   "best": {
     "value": "12.447947015403",
     "found": {
-      "name": "Eckard Specht",
-      "date": "2023-02-26"
+      "name": "Paolo Amore",
+      "date": "2023",
+      "sources": [
+        {"name": "Physics of Fluids", "url": "https://doi.org/10.1063/5.0140644"}
+      ]
     },
     "sources": [
-      {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt69.html", "accessed": "2026-12-26"}
+      {
+        "name": "Paolo Amore",
+        "url": "https://zenodo.org/records/7574070",
+        "accessed": "2026-12-26",
+        "id": "7574070",
+        "license": "CC BY 4.0"
+      }
     ],
     "certificate": {
       "field": "Q(sin72)",
@@ -101,8 +110,7 @@
         ]
       }
     },
-    "note": "Coordinates of the source, tightened by Packing Arena.",
-    "published": "12.44794701+"
+    "note": "Coordinates of the source, tightened by Packing Arena."
   },
   "credits": {
     "first_lean_proof": null,

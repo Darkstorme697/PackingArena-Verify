@@ -14,7 +14,47 @@
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintan/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "4+7*sqrt(2)/2",
+      "placements": [
+        {"x": "5/2", "y": "5/2", "quarter": 3},
+        {"x": "509/1000", "y": "513/1000", "quarter": 2},
+        {"x": "127/250", "y": "2293/500", "turn": "3/1000", "quarter": 2},
+        {"x": "3*sqrt(2)/2", "y": "4+sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "3/2", "y": "2557/1000"},
+        {"x": "4579/1000", "y": "51/100", "turn": "-1/500", "quarter": 3},
+        {"x": "sqrt(2)/2", "y": "4+3*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "3561/1000", "y": "1/2", "quarter": 3},
+        {"x": "4+3*sqrt(2)/2", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "1267/500", "y": "1/2", "quarter": 1},
+        {"x": "1/2", "y": "2553/1000"},
+        {"x": "4+2*sqrt(2)", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "4+sqrt(2)", "y": "2*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "1519/1000", "y": "64/125", "quarter": 1},
+        {"x": "7/2", "y": "5/2", "quarter": 1},
+        {"x": "3/2", "y": "767/500", "quarter": 1},
+        {"x": "sqrt(2)", "y": "4+2*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "5/2", "y": "7/2", "quarter": 1},
+        {"x": "1403/1000", "y": "5403/1000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "2*sqrt(2)", "y": "4+sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "1269/500", "y": "3/2", "quarter": 3},
+        {"x": "27/5", "y": "7/5", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "4+sqrt(2)/2", "y": "3*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "4+5*sqrt(2)/2", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "1/2", "y": "1533/1000"},
+        {"x": "529/250", "y": "1529/250", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "sqrt(2)/2", "y": "4+5*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "1223/200", "y": "423/200", "turn": "1-sqrt(2)"},
+        {"x": "3/2", "y": "3577/1000", "quarter": 2},
+        {"x": "446/125", "y": "3/2", "quarter": 1},
+        {"x": "7/2", "y": "7/2", "quarter": 3},
+        {"x": "1/2", "y": "1787/500", "quarter": 2},
+        {"x": "4+sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "5*sqrt(2)/2", "y": "4+sqrt(2)/2", "turn": "1-sqrt(2)"}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

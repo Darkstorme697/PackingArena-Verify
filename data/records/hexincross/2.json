@@ -5,25 +5,6 @@
     "piece": "hexagon",
     "container": "cross"
   },
-  "best": {
-    "value": "sqrt(3)",
-    "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-25",
-      "ai": true
-    },
-    "sources": [
-      {"name": "Packing Arena", "id": "deposit-916", "license": "CC BY 4.0"}
-    ],
-    "certificate": {
-      "side": "sqrt(3)",
-      "field": "Q(sqrt3)",
-      "placements": [
-        {"x": "0", "y": "7/5", "turn": "2-sqrt(3)"},
-        {"x": "-1/100", "y": "-12/25", "turn": "-27/100", "quarter": 3}
-      ]
-    }
-  },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
@@ -41,5 +22,21 @@
       ],
       "value": "1.09544511501"
     }
+  },
+  "best": {
+    "value": "sqrt(3)",
+    "trivial": true,
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "sqrt(3)",
+      "placements": [
+        {"x": "1-3*sqrt(3)/2", "y": "0"},
+        {"x": "4-3*sqrt(3)/2", "y": "0"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
   }
 }

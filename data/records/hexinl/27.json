@@ -6,14 +6,49 @@
     "n": 27
   },
   "best": {
-    "value": "5.38878+",
+    "value": "51/4-17*sqrt(3)/4",
     "found": {
       "name": "Joshua Wolk",
       "date": "2026-09"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexinL/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "51/4-17*sqrt(3)/4",
+      "placements": [
+        {"x": "2147/500", "y": "643/100", "turn": "-67/250", "quarter": 3},
+        {"x": "9777/1000", "y": "564/125", "turn": "-1/1000", "quarter": 2},
+        {"x": "49/2-17*sqrt(3)/2", "y": "sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "1923/500", "y": "873/1000", "quarter": 2},
+        {"x": "45/4-17*sqrt(3)/4", "y": "51/4-23*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "49/2-17*sqrt(3)/2", "y": "3*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "1", "y": "51/2-11*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "577/500", "y": "51/2-10*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "1", "y": "sqrt(3)/2", "quarter": 2},
+        {"x": "23-17*sqrt(3)/2", "y": "sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "20-913*sqrt(3)/120", "y": "107/40", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "4323/1000", "y": "9907/1000", "turn": "-269/1000", "quarter": 3},
+        {"x": "57/4-17*sqrt(3)/4", "y": "51/4-19*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "1373/500", "y": "7381/1000", "turn": "267/1000", "quarter": 3},
+        {"x": "43/2-17*sqrt(3)/2", "y": "sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "21-2744*sqrt(3)/375", "y": "887/250"},
+        {"x": "7/2-469*sqrt(3)/750", "y": "469/250"},
+        {"x": "51/4-17*sqrt(3)/4", "y": "51/4-21*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "16-20809*sqrt(3)/3000", "y": "4691/1000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "1057/1000", "y": "51/2-9*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "19-23699*sqrt(3)/3000", "y": "1801/1000"},
+        {"x": "27/10", "y": "9153/1000", "turn": "13/50", "quarter": 3},
+        {"x": "14-19877*sqrt(3)/3000", "y": "5623/1000", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "4359/1000", "y": "8169/1000", "turn": "-1/1000", "quarter": 2},
+        {"x": "501/500", "y": "1451/500", "turn": "-269/1000", "quarter": 3},
+        {"x": "1", "y": "51/2-12*sqrt(3)", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "15-21683*sqrt(3)/3000", "y": "3817/1000", "turn": "2-sqrt(3)", "quarter": 1}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "published": "5.38878+"
   },
   "credits": {
     "first_lean_proof": null,

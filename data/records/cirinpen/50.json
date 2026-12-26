@@ -13,11 +13,20 @@
   "best": {
     "value": "9/2-sqrt(5)/2-sqrt(10-2*sqrt(5))+sqrt(10+2*sqrt(5))-sqrt(3)*sqrt(10-2*sqrt(5))+3*sqrt(3)*sqrt(10+2*sqrt(5))/2",
     "found": {
-      "name": "Eckard Specht",
-      "date": "2023-02-26"
+      "name": "Paolo Amore",
+      "date": "2023",
+      "sources": [
+        {"name": "Physics of Fluids", "url": "https://doi.org/10.1063/5.0140644"}
+      ]
     },
     "sources": [
-      {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt50.html", "accessed": "2026-12-26"}
+      {
+        "name": "Paolo Amore",
+        "url": "https://zenodo.org/records/7574070",
+        "accessed": "2026-12-26",
+        "id": "7574070",
+        "license": "CC BY 4.0"
+      }
     ],
     "certificate": {
       "field": "Q(sqrt3,sin72)",
@@ -87,7 +96,6 @@
         ]
       }
     },
-    "note": "Coordinates of the source, tightened by Packing Arena.",
-    "published": "10.64642462+"
+    "note": "Coordinates of the source, tightened by Packing Arena."
   }
 }

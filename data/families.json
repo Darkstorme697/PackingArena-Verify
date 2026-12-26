@@ -118,7 +118,7 @@
       "piece": "circle",
       "container": "triangle",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/cirintri/"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirintri/", "amore": "https://zenodo.org/records/7574070", "graham": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1"}
     },
     {
       "id": "triintri",
@@ -202,7 +202,7 @@
       "piece": "circle",
       "container": "pentagon",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinpen/", "packomania": "https://www.packomania.com/cpt/cpt.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-regular-polygons"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinpen/", "packomania": "https://www.packomania.com/cpt/cpt.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-regular-polygons", "amore": "https://zenodo.org/records/7574070"}
     },
     {
       "id": "triinpen",
@@ -265,7 +265,7 @@
       "piece": "circle",
       "container": "hexagon",
       "logo_n": 8,
-      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinhex/", "packomania": "https://www.packomania.com/chx/chx.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-regular-polygons"}
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinhex/", "packomania": "https://www.packomania.com/chx/chx.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-regular-polygons", "amore": "https://zenodo.org/records/7574070"}
     },
     {
       "id": "triinhex",
@@ -328,7 +328,7 @@
       "piece": "circle",
       "container": "octagon",
       "logo_n": 8,
-      "links": {"packomania": "https://www.packomania.com/coc/coc.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-regular-polygons"}
+      "links": {"packomania": "https://www.packomania.com/coc/coc.html", "minmax": "https://minmaxarena.com/en/problems/circles-in-regular-polygons", "amore": "https://zenodo.org/records/7574070"}
     },
     {
       "id": "triinoct",
@@ -685,7 +685,7 @@
       "piece": "circle",
       "container": "heptagon",
       "logo_n": 7,
-      "links": {"packomania": "https://www.packomania.com/chp/chp.html"}
+      "links": {"packomania": "https://www.packomania.com/chp/chp.html", "amore": "https://zenodo.org/records/7574070"}
     },
     {
       "id": "triinhep",
