@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "pentagon",
+    "n": 167
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "19.14908488+",
+    "found": {
+      "name": "WolfFrogs",
+      "date": "2026-12-15"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt167.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

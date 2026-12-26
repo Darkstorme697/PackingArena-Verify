@@ -8,12 +8,10 @@
   "best": {
     "value": "9.709400094981",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-26",
-      "ai": true
+      "name": "Eckard Specht"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-7705", "license": "CC BY 4.0"}
+      {"name": "Packomania", "url": "https://www.packomania.com/chx/chx65.html", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "side": "9.709400094981",
@@ -84,8 +82,16 @@
         {"x": "0.27734977830001", "y": "-7.40858713775937"},
         {"x": "2.27734977830009", "y": "-7.40858713775937"},
         {"x": "4.27734977830017", "y": "-7.40858713775937"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-7705", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "9.70940009+"
   },
   "credits": {
     "first_lean_proof": null,

@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 359
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "36.2140809+",
+    "found": {
+      "name": "Xiangjing Lai et al.",
+      "date": "2022-08-22",
+      "sources": [
+        {"name": "INFORMS Journal on Computing", "url": "https://doi.org/10.1287/ijoc.2023.1290"}
+      ]
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq359.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

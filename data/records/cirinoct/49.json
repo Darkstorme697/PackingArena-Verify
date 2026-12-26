@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "octagon",
+    "n": 49
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "6.34625612+",
+    "found": {
+      "name": "Jorgy72 & Sine",
+      "date": "2026-12-22"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/coc/coc49.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "domino",
+    "n": 211
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "19.74395706+",
+    "found": {
+      "name": "Eckard Specht",
+      "date": "2010-08-02"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/crc_500/crc211_0.500000000000.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 561
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "45.02701232+",
+    "found": {
+      "name": "Eckard Specht",
+      "date": "2011-12-13"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq561.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

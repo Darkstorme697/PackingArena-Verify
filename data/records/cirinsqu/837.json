@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 837
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "54.78982368+",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2011-04-01"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq837.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

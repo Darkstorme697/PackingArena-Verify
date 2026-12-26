@@ -8,12 +8,14 @@
   "best": {
     "value": "344/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-26",
-      "ai": true
+      "name": "Ronald L. Graham and Boris D. Lubachevsky",
+      "date": "1996",
+      "sources": [
+        {"name": "The Electronic Journal of Combinatorics", "url": "https://doi.org/10.37236/1240"}
+      ]
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-7232", "license": "CC BY 4.0"}
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq56.html", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "side": "344/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25",
@@ -75,8 +77,16 @@
         {"x": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "193/25-16*sqrt(2)*sin(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)/25+32*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
         {"x": "319/25-28*sqrt(2)*sin(pi/7)/25+28*sqrt(2)*sin(pi/7)*cos(pi/7)/25+56*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25", "y": "109/25-8*sqrt(2)*sin(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)/25+16*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"},
         {"x": "1", "y": "67/25-4*sqrt(2)*sin(pi/7)/25+4*sqrt(2)*sin(pi/7)*cos(pi/7)/25+8*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/25"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-7232", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "14.80766406+"
   },
   "credits": {
     "first_lean_proof": null,

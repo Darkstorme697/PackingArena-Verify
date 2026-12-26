@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "pentagon",
+    "n": 145
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "17.87075068+",
+    "found": {
+      "name": "Eckard Specht",
+      "date": "2023-02-26"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt145.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

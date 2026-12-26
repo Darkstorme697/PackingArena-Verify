@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "hexagon",
+    "n": 197
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "16.65344702+",
+    "found": {
+      "name": "WolfFrogs",
+      "date": "2026-12-15"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/chx/chx197.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

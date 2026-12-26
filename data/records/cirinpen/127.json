@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "pentagon",
+    "n": 127
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "16.7432932+",
+    "found": {
+      "name": "Yuan Gao",
+      "date": "2026-12-14"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt127.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

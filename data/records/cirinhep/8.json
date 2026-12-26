@@ -8,12 +8,11 @@
   "best": {
     "value": "2+8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
     "found": {
-      "name": "Dmitry Kamenetsky",
-      "date": "2026-12-25",
-      "ai": true
+      "name": "Eckard Specht",
+      "date": "2020-12-01"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-1500", "license": "CC BY 4.0"}
+      {"name": "Packomania", "url": "https://www.packomania.com/chp/chp8.html", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "side": "2+8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)",
@@ -27,8 +26,16 @@
         {"x": "-1", "y": "4*sin(pi/7)/7-20*sin(pi/7)*cos(pi/7)/7-24*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 1},
         {"x": "-2*cos(pi/7)", "y": "-10*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"},
         {"x": "2*cos(pi/7)", "y": "-10*sin(pi/7)/7+8*sin(pi/7)*cos(pi/7)/7+32*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "quarter": 2}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Dmitry Kamenetsky",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-1500", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "2.96314923+"
   },
   "credits": {
     "first_lean_proof": null,

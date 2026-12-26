@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "tan",
+    "n": 100
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "27.93022726+",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2010-10-26"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/crt/crt100.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 617
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "47.01660807+",
+    "found": {
+      "name": "Moki & Julio",
+      "date": "2026-11-05",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Hashirama1337s/moki-julio-circle-packing"}
+      ]
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq617.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

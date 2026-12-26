@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "pentagon",
+    "n": 106
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "15.36373428+",
+    "found": {
+      "name": "Paolo Amore",
+      "date": "2023",
+      "sources": [
+        {"name": "Physics of Fluids", "url": "https://doi.org/10.1063/5.0140644"}
+      ]
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt106.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

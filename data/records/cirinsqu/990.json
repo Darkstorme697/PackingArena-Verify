@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 990
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "59.5433655+",
+    "found": {
+      "name": "Vidit Patankar",
+      "date": "2026-11-05",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/vidigoat/optimization-records"}
+      ]
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq990.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 621
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "47.0249838+",
+    "found": {
+      "name": "Eckard Specht",
+      "date": "2000-09-18"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq621.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 409
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "38.47454765+",
+    "found": {
+      "name": "Nevenka Kristan and Tomaz Kristan",
+      "date": "2012-10-18"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq409.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

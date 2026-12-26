@@ -1,0 +1,22 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "square",
+    "n": 477
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "41.57193528+",
+    "found": {
+      "name": "Wenqi Huang et al."
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq477.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

@@ -8,12 +8,11 @@
   "best": {
     "value": "14.092904612580",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-26",
-      "ai": true
+      "name": "Michael Goldberg",
+      "date": "1970"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-6859", "license": "CC BY 4.0"}
+      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq52.html", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "side": "14.092904612580",
@@ -70,8 +69,16 @@
         {"x": "8.05419435733772", "y": "1.00000000000011"},
         {"x": "10.06967845943417", "y": "1.00000000000011"},
         {"x": "12.08516256153063", "y": "1.00000000000011"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-6859", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "14.09290461+"
   },
   "credits": {
     "first_lean_proof": null,

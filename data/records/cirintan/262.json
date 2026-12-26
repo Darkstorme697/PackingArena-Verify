@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "tan",
+    "n": 262
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "44.30316367+",
+    "found": {
+      "name": "Zeeshan Tariq",
+      "date": "2026-12-17"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/crt/crt262.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

@@ -8,12 +8,17 @@
   "best": {
     "value": "10.815085986190",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-26",
-      "ai": true
+      "name": "Joost de Winter",
+      "date": "2026-10-27"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-7620", "license": "CC BY 4.0"}
+      {
+        "name": "MinMax Arena",
+        "url": "https://minmaxarena.com/en/problems/circles-in-rectangle/p12-n61-v1",
+        "accessed": "2026-12-26",
+        "id": "p12-n61-v1",
+        "license": "CC BY 4.0"
+      }
     ],
     "certificate": {
       "side": "10.815085986190",
@@ -79,7 +84,14 @@
         {"x": "1.00000000000009", "y": "4.46410161513799"},
         {"x": "1.00000000000009", "y": "1.00000000000009"},
         {"x": "20.6301719723776", "y": "7.18866682938284"}
-      ]
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-7620", "license": "CC BY 4.0"}
+        ]
+      }
     }
   },
   "credits": {

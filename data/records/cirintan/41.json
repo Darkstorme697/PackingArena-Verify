@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "tan",
+    "n": 41
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "18.32576484+",
+    "found": {
+      "name": "Eckard Specht",
+      "date": "2009-05-20"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/crt/crt41.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

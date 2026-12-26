@@ -1,0 +1,74 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "pentagon",
+    "n": 31
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "5/2-sqrt(5)/2+sqrt(10+2*sqrt(5))+sqrt(3)*sqrt(10+2*sqrt(5))/2",
+    "found": {
+      "name": "Eckard Specht",
+      "date": "2020-12-01"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/cpt/cpt31.html", "accessed": "2026-12-26"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin72)",
+      "side": "5/2-sqrt(5)/2+sqrt(10+2*sqrt(5))+sqrt(3)*sqrt(10+2*sqrt(5))/2",
+      "placements": [
+        {"x": "-5/4+sqrt(5)/4-sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2-sqrt(5)/2-sqrt(10+2*sqrt(5))/4-3*sqrt(3)/4-sqrt(15)/4"},
+        {"x": "-3/4-sqrt(5)/4-sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2-sqrt(5)/2-sqrt(10+2*sqrt(5))/4-3*sqrt(3)/4-sqrt(15)/4"},
+        {"x": "-3/4-sqrt(5)/4+sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2-sqrt(5)/2-sqrt(10+2*sqrt(5))/4-3*sqrt(3)/4-sqrt(15)/4"},
+        {"x": "5/4-sqrt(5)/4+sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2-sqrt(5)/2-sqrt(10+2*sqrt(5))/4-3*sqrt(3)/4-sqrt(15)/4"},
+        {"x": "-1-sqrt(10-2*sqrt(5))/2", "y": "-1/2-sqrt(5)/2-sqrt(3)"},
+        {"x": "-3/4-sqrt(5)/4+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-sqrt(10+2*sqrt(5))/4-3*sqrt(3)/4-sqrt(15)/4"},
+        {"x": "1/4-sqrt(5)/4+sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2-sqrt(5)/2-sqrt(10+2*sqrt(5))/4+sqrt(3)/4-sqrt(15)/4"},
+        {"x": "-3/4-sqrt(5)/4-sqrt(10-2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2-sqrt(5)/2+sqrt(10+2*sqrt(5))/4-3*sqrt(3)/4-sqrt(15)/4"},
+        {"x": "1/2+sqrt(10-2*sqrt(5))/2+sqrt(3)*sqrt(10-2*sqrt(5))/4+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2-sqrt(5)/2-sqrt(10-2*sqrt(5))/4-sqrt(10+2*sqrt(5))/4+sqrt(3)/2"},
+        {"x": "-1", "y": "-sqrt(3)"},
+        {"x": "1/4-sqrt(5)/4+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-sqrt(10+2*sqrt(5))/4+sqrt(3)/4-sqrt(15)/4"},
+        {"x": "-3/4-sqrt(5)/4-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "sqrt(10+2*sqrt(5))/4-3*sqrt(3)/4-sqrt(15)/4"},
+        {"x": "-3/4-sqrt(5)/4-sqrt(10+2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2+sqrt(5)/2+sqrt(10+2*sqrt(5))/4-3*sqrt(3)/4-sqrt(15)/4"},
+        {"x": "1/2+sqrt(3)*sqrt(10-2*sqrt(5))/4+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-sqrt(10-2*sqrt(5))/4-sqrt(10+2*sqrt(5))/4+sqrt(3)/2"},
+        {"x": "1/2+sqrt(10+2*sqrt(5))/2+sqrt(3)*sqrt(10-2*sqrt(5))/4+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2+sqrt(5)/2-sqrt(10-2*sqrt(5))/4-sqrt(10+2*sqrt(5))/4+sqrt(3)/2"},
+        {"x": "0", "y": "0"},
+        {"x": "1/4-sqrt(5)/4-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "sqrt(10+2*sqrt(5))/4+sqrt(3)/4-sqrt(15)/4"},
+        {"x": "1/4+sqrt(5)/4+sqrt(3)*sqrt(10-2*sqrt(5))/4", "y": "-sqrt(10-2*sqrt(5))/4+sqrt(3)/4+sqrt(15)/4"},
+        {"x": "1/4-sqrt(5)/4-sqrt(10+2*sqrt(5))/2-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2+sqrt(5)/2+sqrt(10+2*sqrt(5))/4+sqrt(3)/4-sqrt(15)/4"},
+        {"x": "1/4+sqrt(5)/4+sqrt(10+2*sqrt(5))/2+sqrt(3)*sqrt(10-2*sqrt(5))/4", "y": "-1/2+sqrt(5)/2-sqrt(10-2*sqrt(5))/4+sqrt(3)/4+sqrt(15)/4"},
+        {"x": "-sqrt(5)/2-sqrt(10+2*sqrt(5))/2-sqrt(3)*sqrt(10-2*sqrt(5))/4-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2+sqrt(5)/2-sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4+sqrt(3)/2"},
+        {"x": "sqrt(5)/2+sqrt(10+2*sqrt(5))/2+sqrt(3)*sqrt(10-2*sqrt(5))/4+sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2+sqrt(5)/2-sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4+sqrt(3)/2"},
+        {"x": "1/4+sqrt(5)/4-sqrt(3)*sqrt(10-2*sqrt(5))/4", "y": "sqrt(10-2*sqrt(5))/4+sqrt(3)/4+sqrt(15)/4"},
+        {"x": "1/2-sqrt(3)*sqrt(10-2*sqrt(5))/4-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4+sqrt(3)/2"},
+        {"x": "1/2+sqrt(5)/2", "y": "sqrt(3)/2+sqrt(15)/2"},
+        {"x": "1/2-sqrt(10+2*sqrt(5))/2-sqrt(3)*sqrt(10-2*sqrt(5))/4-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "-1/2+sqrt(5)/2+sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4+sqrt(3)/2"},
+        {"x": "1/2+sqrt(5)/2+sqrt(10+2*sqrt(5))/2", "y": "-1/2+sqrt(5)/2+sqrt(3)/2+sqrt(15)/2"},
+        {"x": "1/4+sqrt(5)/4-sqrt(3)*sqrt(10-2*sqrt(5))/4", "y": "2+sqrt(10-2*sqrt(5))/4+sqrt(3)/4+sqrt(15)/4"},
+        {"x": "1/2-sqrt(3)*sqrt(10-2*sqrt(5))/4-sqrt(3)*sqrt(10+2*sqrt(5))/4", "y": "2+sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4+sqrt(3)/2"},
+        {"x": "1/2+sqrt(5)/2", "y": "2+sqrt(3)/2+sqrt(15)/2"},
+        {"x": "0", "y": "2+sqrt(10-2*sqrt(5))/2+sqrt(3)/2+sqrt(15)/2"}
+      ],
+      "credit": {
+        "name": "MinMax Arena",
+        "sources": [
+          {
+            "name": "MinMax Arena",
+            "url": "https://minmaxarena.com/en/problems/circles-in-regular-polygons/p82-m5-n31-v1",
+            "id": "p82-m5-n31-v1",
+            "license": "CC BY 4.0",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "note": "Coordinates of the source, tightened by Packing Arena.",
+    "published": "8.48074849+"
+  }
+}

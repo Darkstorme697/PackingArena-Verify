@@ -8,12 +8,11 @@
   "best": {
     "value": "2.762115651665",
     "found": {
-      "name": "Dmitry Kamenetsky",
-      "date": "2026-12-25",
-      "ai": true
+      "name": "Eckard Specht",
+      "date": "2020-12-01"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-1490", "license": "CC BY 4.0"}
+      {"name": "Packomania", "url": "https://www.packomania.com/chp/chp6.html", "accessed": "2026-12-26"}
     ],
     "certificate": {
       "side": "2.762115651665",
@@ -25,8 +24,16 @@
         {"x": "0", "y": "2.07309729757086"},
         {"x": "1.327436738697", "y": "-1.33115937016405"},
         {"x": "-0.09445983940319", "y": "0.07532920824215"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Dmitry Kamenetsky",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-1490", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "2.76211565+"
   },
   "credits": {
     "first_lean_proof": null,

@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "hexagon",
+    "n": 182
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "16.01173445+",
+    "found": {
+      "name": "Jacobo Posada",
+      "date": "2026-12-13"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/chx/chx182.html", "accessed": "2026-12-26"}
+    ]
+  }
+}

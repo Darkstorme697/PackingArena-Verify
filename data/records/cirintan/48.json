@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "tan",
+    "n": 48
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "19.73978698+",
+    "found": {
+      "name": "Claudia Lopez Soto",
+      "date": "2011-02-26"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/crt/crt48.html", "accessed": "2026-12-26"}
+    ]
+  }
+}
