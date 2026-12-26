@@ -59,6 +59,14 @@ SETTLED = {
     ("octintri", 17): ("16.06191+", "Bhavithran Ananthan"),  # the same
     ("peninsqu", 26): ("7.57344+", "Beppe Björkland"),  # MinMax Arena
     ("triinpen", 13): ("2.017+", "Timo Berthold et al."),  # 2.01780 in their data
+    ("linhex", 33): ("6.65006+", "Jaeseok Park"),  # here one day before
+    ("linsqu", 35): ("8+2*sqrt(2)", "Jaeseok Park"),  # MinMax Arena, 12 days before
+    ("peninl", 48): ("5.88968+", "Jaeseok Park"),  # here since 22 December
+    ("squintan", 49): ("10.60660+", "Joshua Wolk"),  # plain rows, 15/sqrt(2)
+    ("taninoct", 18): ("1.414211+", "Jaeseok Park"),  # here since 24 December
+    ("taninpen", 26): ("2.88906+", "Jaeseok Park"),  # here since 22 December
+    ("taninsqu", 23): ("3.45794+", "Yanis Gomes"),  # published on 17 November by Joost de Winter
+    ("tanintri", 19): ("4.94035+", "Jaeseok Park"),  # here since 22 December
 }
 
 

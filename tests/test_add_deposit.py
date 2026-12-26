@@ -16,7 +16,7 @@ import add_deposit  # noqa: E402
 from certified import bundle_of, claim_of  # noqa: E402
 from packing_verify import certificates  # noqa: E402
 from packing_verify.names import credited_names  # noqa: E402
-from packing_verify.records import check_record, fills, proved_value  # noqa: E402
+from packing_verify.records import check_record, check_submission, fills, proved_value  # noqa: E402
 
 TANS = json.loads((ROOT / "data/records/taninsqu/8.json").read_text(encoding="utf-8"))
 SEVEN = dict(TANS, case=dict(TANS["case"], n=7), best={"value": "2", "trivial": True, "sources": [{"name": "Somewhere"}]})
@@ -382,6 +382,27 @@ class Names(unittest.TestCase):
             (self.data / path).write_bytes(content)
         self.assertEqual(self.many(*deposits), (0, apart))
         self.assertEqual(self.folder(), after)
+
+    def test_a_record_takes_the_place_of_larger_ones_of_fewer_pieces(self):
+        bound = {"name": "Eve", "value": "19/10"}
+        for n, value, credits in ((8, "2.1+", {}), (7, "2.05+", {}), (6, "2.01+", {"lower_bound": bound}), (5, "1.9+", {}), (4, "2.5+", {})):
+            old = record(value, **credits)
+            self.path(n).write_text(json.dumps(dict(old, case=dict(old["case"], n=n))), encoding="utf-8")
+        before = self.folder()
+        status, said = self.many(dict(deposit(ai=True), user="u"), dict(deposit(id=8, payload=dict(deposit()["payload"], case=dict(TANS["case"], n=7))), user="u"))
+        self.assertEqual((status, [s for s, _what in said]), (0, [0, 1]), said)
+        after = {n: json.loads(self.path(n).read_text(encoding="utf-8")) for n in (7, 6)}
+        for n, new in after.items():
+            self.assertTrue(check_record(new).ok, n)
+            best = new["best"]
+            self.assertEqual((best["value"], len(best["certificate"]["placements"]), "fills" in best), ("2", n, False))
+            self.assertEqual(best["found"], {"name": "Ada", "date": "2026-12-21", "ai": True, "sources": [dict(SOURCE, id="deposit-7")]})
+            self.assertTrue(check_submission({"format": "packing-arena-submission-1", "case": new["case"], "certificate": best["certificate"]})[0].ok)
+        self.assertEqual(after[6]["credits"]["lower_bound"], bound)
+        self.assertEqual(after[7]["credits"]["lower_bound"]["from"]["n"], 6)
+        # The next one is smaller: it stays, and so do those below.
+        changed = {k for k, v in self.folder().items() if before.get(k) != v}  # the bound goes to other families
+        self.assertEqual({k for k in changed if "/taninsqu/" in k}, {"records/taninsqu/%d.json" % n for n in (8, 7, 6)})
 
     def test_many_that_do_not_hold_together(self):
         """Nothing is written: the site finds out which one it is."""

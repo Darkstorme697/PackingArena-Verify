@@ -154,6 +154,9 @@ class Judge(unittest.TestCase):
             self.assertIs(accepted, False)
             self.assertIn(words, reason)
             self.assertEqual(details, "line 3\nerror")
+        # What Lake says when the proof imports the whole of Mathlib.
+        whole = {"judgement": "failure", "output": {"proc": {"stderr": "error: read-only file system (error code: 30)\nerror: build failed"}}}
+        self.assertIn("Import only the modules", judge_lean.verdict(report("failure", build_solution=whole))[1])
 
     def test_our_faults_say_nothing_about_the_proof(self):
         for name in ("resolve_dependencies", "build_challenge", "export_challenge"):

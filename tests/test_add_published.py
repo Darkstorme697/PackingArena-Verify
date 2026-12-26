@@ -92,6 +92,18 @@ class Published(unittest.TestCase):
         best, _ = self.add("2.0000000+", name="Bob Hope")
         self.assertEqual((best["published"], best["certificate"]["credit"]["name"]), ("2.0000000+", "Ada"))
 
+    def test_an_obvious_packing_gives_way_to_a_smaller_one_only(self):
+        self.sent(WORSE)
+        record = json.loads(self.path().read_text(encoding="utf-8"))
+        del record["best"]["found"]
+        record["best"]["trivial"] = True
+        self.path().write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "a person must look"):
+            self.add("2.10000000+")
+        best, said = self.add()
+        self.assertEqual((best["value"], best["found"]["name"], best.get("trivial")), ("2.00000000+", "Bob", None))
+        self.assertIn("'better': 1", said)
+
     def test_a_smaller_record_stays(self):
         self.sent(TWO)
         best, said = self.add("2.00000001+")

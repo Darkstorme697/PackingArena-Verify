@@ -149,7 +149,7 @@ def _owner_number(certificate):
 def check_signature(bundle, workflow=WORKFLOW, owner=True):
     """Was this signed in a run of our workflow, on a machine of GitHub, for a public repository of a person?
 
-    An organization can replace the machines of GitHub by its own. certify.yml skips them, but what it
+    An organization can replace the machines of GitHub by its own. certify.yml refuses them, but what it
     reads is as old as the event, which a run started again keeps: so GitHub is asked again here.
     owner=False leaves that question out, for certificates that were accepted before.
     """

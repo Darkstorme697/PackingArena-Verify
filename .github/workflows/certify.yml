@@ -29,6 +29,15 @@ on:
 permissions: {}
 
 jobs:
+  # Without it, the run of an organization would be skipped without a word.
+  personal-account:
+    if: github.event.repository.owner.type != 'User'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "::error title=No certificate::The repository of the proof must belong to a personal account, not to an organization: see lean/README.md of PackingArena-Verify."
+          exit 1
   certify:
     # An organization can replace the machines of GitHub by its own images, under the same name,
     # and sign anything there. A personal account cannot. A run started again keeps this answer, even

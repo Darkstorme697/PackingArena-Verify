@@ -27,6 +27,8 @@ A contribution (a Lean proof), credited to the account of GitHub that has it, as
     greater than the one on file, and than the one that the areas give, by more than
     ROUNDED_CERTIFICATE_GAP: one more digit of the same bound is not another one.
 What the proofs say of other cases, now, goes to their records too (packing_verify/carry.py).
+A record that is smaller than those of fewer pieces takes their place, without its last pieces: nobody has to send it again,
+and nothing has to be checked again.
 A name that the records already have is not published on the word of the depositor: the site
 owner asks who it is, and adds the name to confirmed_names.
 The certificate goes to data/certificates; one that the record no longer uses is deleted.
@@ -50,7 +52,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from packing_verify import certificates, rows  # noqa: E402
+from packing_verify import certificates, obvious, rows  # noqa: E402
 from packing_verify.carry import Contradiction, carry, case_of, key_of, load, n_max, name_of  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
@@ -298,12 +300,29 @@ class Batch:
             self.credited.add(text)
         self.records[key], self.files[path] = new, text
         self.late.add(key)
+        if not proof and new is not record:
+            self.cut(new)
         if proof:
             self._keep(deposit["payload"]["certificate"], new is not record)
         before, after = ({certificates.file_name(case, kind, credit["lean"]["sha256"]) for _where, credit, kind, _value in certificates.lean_credits(r)}
                          if r else set() for r in (record, new))
         self.certificates.update(dict.fromkeys(before - after))
         return "%s: %s" % (path.relative_to(self.data).as_posix(), what)
+
+    def cut(self, record):
+        """Give the packing of this record, without its last pieces, to the cases just before that have a larger one. How many?"""
+        case, best = record["case"], record["best"]
+        if "certificate" not in best:
+            return 0
+        for n in range(case["n"] - 1, 0, -1):
+            smaller = dict(case, n=n)
+            path, key = record_path(self.data, smaller), key_of(smaller)
+            old = self.records.get(key) or rows.in_rows(path, smaller)
+            if not old or "best" not in old or not obvious.gives_way(old["best"], best):
+                return case["n"] - 1 - n
+            self.records[key] = dict(old, best=obvious.fewer(best, n))
+            self.files[path] = self._text(self.records[key])  # not in late: a series of deposits would have carry() at each one
+        return case["n"] - 1
 
     def _keep(self, signed, new):
         claim = certificates.read(signed)

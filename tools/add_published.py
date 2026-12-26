@@ -34,7 +34,7 @@ from packing_verify.fillings import AUTHOR  # noqa: E402
 from packing_verify.numbers import enclose_expression, parse_published  # noqa: E402
 from packing_verify.records import CREDIT_SLOTS, RECORD_FORMAT, check_published, check_record, fills, is_exact, is_truncated, proved_value, record_path  # noqa: E402
 
-SITES = {"www.packomania.com": "Packomania", "minmaxarena.com": "MinMax Arena"}
+SITES = {"www.packomania.com": "Packomania", "minmaxarena.com": "MinMax Arena", "erich-friedman.github.io": "Erich's Packing Center"}
 # The work of one person or team, on a site that hosts others.
 WORKS = {"https://zenodo.org/records/7574070": "Paolo Amore",
          "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1": "Graham and Lubachevsky"}
@@ -112,7 +112,8 @@ def add(batch, family, n, new):
             return "smaller"
         if order == 0 and ("found" not in new or with_credit(old, new) == old):
             return "there"
-        if "proved" in old and order > 0 or old.get("trivial"):
+        # An obvious packing, which nobody is credited for, gives way to a smaller one.
+        if "proved" in old and order > 0 or old.get("trivial") and (order == 0 or "fills" in old):
             sys.exit("%s/%d: %s, but %s on file: a person must look" % (family["id"], n, new["value"], old["value"]))
         if order == 0:
             best, what = with_credit(old, new), "same"
@@ -145,6 +146,8 @@ def main(argv=None):
         case = {"piece": family["piece"], "container": family["container"], "n": n}
         old = (batch.records.get(key_of(case)) or {}).get("best")
         what = add(batch, family, n, published_entry(case, value, credit, page, certificate, day))
+        if what in ("new", "better"):
+            batch.cut(batch.records[key_of(case)])
         said[what] += 1
         if old and what != "there":
             before.append("%s/%d: %s by %s, %s" % (family["id"], n, old["value"][:14], old.get("found", {}).get("name"), what))

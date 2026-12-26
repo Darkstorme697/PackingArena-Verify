@@ -31,7 +31,7 @@ HALVED = ("cirinl", "squinl")
 
 # Slips of the pages.
 NAMES = {"Aapo Lippoen": "Aapo Lipponen", "JBeppe Björkland": "Beppe Björkland", "Jonathan Viqueratl": "Jonathan Viquerat",
-         "Melissen": "Hans Melissen"}
+         "Melissen": "Hans Melissen", "Yanis Homes": "Yanis Gomes"}
 
 
 def cells(page):

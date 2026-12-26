@@ -357,6 +357,9 @@ cases whose pieces fill the container, with their coordinates. The check of the 
 Then `python tools/obvious_packings.py` gives an obvious packing to the records that have none, or a larger one,
 and writes `data/rows`.
 
+A packing of n pieces is one of n − 1 pieces as well. When a deposit is smaller than the records of the cases just
+before, it takes their place without its last pieces, with the same author (`tools/add_deposit.py`).
+
 ## 7. MinMax Arena certificates
 
 MinMax Arena normalises the container to side 1 and gives a `radius`. To read

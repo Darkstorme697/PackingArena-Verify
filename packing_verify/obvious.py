@@ -69,6 +69,23 @@ def _drawn(record, packing):
     return record if check_record(record).ok else None
 
 
+def fewer(best, n):
+    """The best entry of a case of n pieces that this packing of more pieces gives: the same one without the last ones, by the same author."""
+    nobody = {k: True for k in ("trivial", "unnamed") if k in best}
+    who = {} if nobody else best.get("found") or best["proved"]
+    who = {k: who[k] for k in ("name", "date", "sources", "ai") if k in who}
+    if who and best["sources"] != [AUTHOR]:
+        who.setdefault("sources", best["sources"])
+    cut = {k: v for k, v in best["certificate"].items() if k != "note"}
+    cut["placements"] = cut["placements"][:n]
+    return {"value": proved_value(cut), **({"found": who} if who else nobody), "certificate": cut, "sources": [dict(AUTHOR)]}
+
+
+def gives_way(old, best):
+    """Does the packing of a case, old, give way to a packing of more pieces? One that is proved, or fills, cannot be larger."""
+    return not {"proved", "fills"} & set(old) and _size(proved_value(best["certificate"])) < _size(old["value"]) - 1e-9
+
+
 def better(folder, found):
     """(path, record) of each record of the folder of a family that an obvious packing improves, or that has none.
     A smaller packing of more pieces takes the place of the one of a record, with the same author. A record without
@@ -92,13 +109,7 @@ def better(folder, found):
                     continue  # data/rows has it
                 size, new = mine, {"trivial": True, "certificate": dict(certificate(found[n][1]()), credit=dict(AUTHOR))}
             elif (best or found) and least < size - 1e-9:
-                nobody = {k: True for k in ("trivial", "unnamed") if k in more}
-                who = {} if nobody else more.get("found") or more["proved"]
-                who = {k: who[k] for k in ("name", "date", "sources", "ai") if k in who}
-                if who and more["sources"] != [AUTHOR]:
-                    who.setdefault("sources", more["sources"])
-                cut = {k: v for k, v in more["certificate"].items() if k != "note"}
-                size, new = least, {**({"found": who} if who else nobody), "certificate": dict(cut, placements=cut["placements"][:n])}
+                size, new = least, fewer(more, n)
         if new:
             best = {"value": proved_value(new["certificate"]), **new, "sources": [dict(AUTHOR)]}
             yield path, dict(record, best=best)

@@ -51,7 +51,9 @@ compares what Lean understood with the data.
 ## A proof
 
 Replace `sorry` by the proof, and leave the definitions and the name of the theorem as
-they are. Lemmas may be added before the theorem, and imports of Mathlib at the top.
+they are. Lemmas may be added before the theorem, and imports of Mathlib at the top: the
+modules that the proof uses, since `import Mathlib` is refused (the judge cannot build
+what is missing from its copy).
 `tests/lean/squinsqu_4_optimal.lean` is a short example.
 
 The verdict is the one of `lake comparator`, which comes with Lean for this use. The
@@ -64,8 +66,8 @@ come with it.
 
 GitHub can run this check in your own public repository, for free, and sign the
 verdict. You then send the certificate to the site, which only has to check the
-signature. Put the proof in a public repository of your personal account, with this file as
-`.github/workflows/packing-arena.yml`:
+signature. Put the proof in a public repository of your personal account (that of an
+organization gets no certificate), with this file as `.github/workflows/packing-arena.yml`:
 
 ```yaml
 name: packing arena
@@ -99,7 +101,7 @@ Sigstore signs for this identity. A certificate is accepted only if
 * it was signed by a run of `certify.yml` of this repository, at its branch `main`:
   this file decides what is judged, and the repository that calls it cannot change it;
 * the run was on a machine of GitHub, for a public repository. The repositories of
-  organizations are refused (the run is skipped, and GitHub is asked again who the owner
+  organizations are refused (the run fails, and GitHub is asked again who the owner
   is when the certificate is received): an organization can replace these machines by its own;
 * it names the case, the value, the statement and the proof: file, commit and hash.
 

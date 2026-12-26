@@ -49,6 +49,8 @@ STEPS = (
     ("check_axioms", "the proof relies on an axiom that is not allowed"),
 )
 
+# Mathlib is built before the proof comes, and the sandbox keeps it as it is.
+UNBUILT = ": it needs a part of Mathlib that is not built here. Import only the modules that the proof uses, not the whole of Mathlib"
 
 # The sandbox does not hide these. Whoever may write to one is root on this machine.
 SOCKETS = ("/run/docker.sock", "/run/podman/podman.sock", "/run/containerd/containerd.sock")
@@ -122,7 +124,10 @@ def verdict(report):
             continue
         if meaning is None:
             raise CannotJudge("%s: %s" % (name, text_of(step)[-2000:]))
-        return False, meaning, text_of(step)[-4000:]
+        text = text_of(step)
+        if name == "build_solution" and "read-only file system" in text.lower():
+            meaning += UNBUILT
+        return False, meaning, text[-4000:]
     refusing = {name: k for name, k in steps["kernel_reports"].items() if k["judgement"] != "success"}
     return False, "refused by " + ", ".join(sorted(refusing)), "\n".join(text_of(k) for k in refusing.values())[-4000:]
 
