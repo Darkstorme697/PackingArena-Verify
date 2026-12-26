@@ -60,6 +60,14 @@ class Published(unittest.TestCase):
         self.assertIn("'new': 1", said)
         self.assertIn("'there': 1", self.add("33.94244481+", 900)[1])
 
+    def test_nobody_is_named_when_the_source_does_not(self):
+        best, said = self.add(name="")
+        self.assertEqual((best["value"], best["unnamed"], "found" in best), ("2.00000000+", True, False))
+        self.assertIn("'there': 1", self.add(name="")[1])
+        self.assertEqual(self.add()[0]["found"]["name"], "Bob")
+        self.sent(LOOSE)
+        self.assertEqual(self.add(name="")[0]["found"]["name"], "Ada")
+
     def test_a_larger_record_gives_way(self):
         self.sent(WORSE)
         best, said = self.add()

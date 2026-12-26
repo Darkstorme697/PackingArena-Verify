@@ -40,11 +40,11 @@ NOTE = "Coordinates of the source, tightened by Packing Arena."
 
 
 def read_table(path):
-    """(family, n, value or None, credit, page), for each line."""
+    """(family, n, value or None, credit, page), for each line. No credit: the page does not say who found the packing."""
     for line in path.read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
             family, n, value, name, date, paper, link, page = line.split("\t")
-            credit = {"name": name, **({"date": date} if date else {}), **({"sources": [{"name": paper, "url": link}]} if paper else {})}
+            credit = {"name": name, **({"date": date} if date else {}), **({"sources": [{"name": paper, "url": link}]} if paper else {})} if name else None
             yield family, int(n), value or None, credit, page
 
 
@@ -53,7 +53,7 @@ def published_entry(case, value, credit, page, certificate, day):
     source = {"name": SITES[page.split("/")[2]], "url": page, "accessed": day}
     if source["name"] == "MinMax Arena":
         source.update(id=page.rsplit("/", 1)[1], license="CC BY 4.0")
-    entry = {"value": value, "found": credit, "sources": [source]}
+    entry = {"value": value, **({"found": credit} if credit else {"unnamed": True}), "sources": [source]}
     if certificate:
         own = proved_value(certificate)
         entry.update(value=own, certificate=certificate, note=NOTE)
@@ -105,7 +105,7 @@ def add(batch, family, n, new):
         order = compare(old["value"], new["value"])
         if order < 0:
             return "smaller"
-        if order == 0 and with_credit(old, new) == old:
+        if order == 0 and ("found" not in new or with_credit(old, new) == old):
             return "there"
         if "proved" in old and order > 0 or old.get("trivial"):
             sys.exit("%s/%d: %s, but %s on file: a person must look" % (family["id"], n, new["value"], old["value"]))

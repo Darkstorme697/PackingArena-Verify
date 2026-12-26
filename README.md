@@ -70,8 +70,8 @@ the container exactly. Nobody has to look for the second ones: no proof is accep
 `tools/fill_containers.py` writes their records from the shapes alone, for a new family too. For pieces
 and containers made of unit squares, and for the tan as a container, `tools/obvious_packings.py` finds the
 packings that are rows or a piece of a regular tiling, straight or sloped, with their exact size. It finds
-rows of squares, dominoes, L's, T's and triangles in the other containers too, for every case that nobody has
-worked on (`data/rows`).
+rows of squares, dominoes, L's, T's and triangles in the other containers too, all in one direction or along
+several sides of a tan or a rectangle. Every case of these families that nobody has worked on has one (`data/rows`).
 
 ## Sources and credit
 

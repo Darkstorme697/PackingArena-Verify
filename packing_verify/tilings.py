@@ -6,24 +6,20 @@ numbers. A packing can always slide until it touches the left and the bottom of 
 few places where the tiling can start: each one is tried, and gives the size that n pieces need, for every
 n at once.
 
-This is for pieces and containers made of unit squares, and for the tan as a container. row_search.py has other ones, for
-the convex containers.
-tools/obvious_packings.py writes the records.
+This is for pieces and containers made of unit squares, and for the tan as a container. row_search.py and layers.py have
+other ones, and obvious.py takes the least one.
 """
 
 from __future__ import annotations
 
-import json
 from fractions import Fraction as F
-from functools import cache, partial
+from functools import cache, lru_cache
 from heapq import nsmallest
 from itertools import product
 from math import sqrt
 
-from . import row_search
-from .fillings import AUTHOR, _cells, _turned
-from .records import CREDIT_SLOTS, RECORD_FORMAT, value_interval
-from .rows import certificate
+from .fillings import _cells, _turned
+from .row_search import _runs
 
 H = F(1, 2)
 SLOPES = ((1, 0), (1, 1), (2, 1), (3, 1))
@@ -42,6 +38,10 @@ CONTAINERS = {
     "cross": {"area": 5, "box": (3, 3), "forms": [(F(2, 3), 0), (F(-2, 3), 0), (0, F(2, 3)), (0, F(-2, 3))],
               "notches": [(H, H), (-H, H), (H, -H), (-H, -H)], "steps": (H, H)},
 }
+
+
+def knows(piece, container):
+    return container in CONTAINERS and bool(_cells(piece))
 
 
 @cache
@@ -90,6 +90,7 @@ def _outline(piece, orientation, a, b):
     return [[_along(a, b, x + u, y + v) for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))] for x, y in shape]
 
 
+@cache
 def _in_notch(piece, orientation, a, b, u, v, gap):
     """The greatest min(x/u, y/v + gap) on the piece."""
     best = None
@@ -186,8 +187,17 @@ def _text(q, square):
     return sign + ("" if top == 1 else "%d*" % top) + "sqrt(%d)" % square + ("" if q.denominator == 1 else "/%d" % q.denominator)
 
 
-def coordinates(piece, container, n, where):
-    """The certificate of one of the layouts."""
+def _asked(piece, container, a, b, k, x, y, forms):
+    """The size that the piece at (x, y) asks for, exactly."""
+    size = max(F(u) * x + F(v) * y + d for u, v, d in forms)
+    for u, v in CONTAINERS[container].get("notches", ()):
+        size = max(size, F(x) / u + _in_notch(piece, k, a, b, u, v, F(y) / v - F(x) / u))
+    return size
+
+
+@lru_cache(maxsize=256)
+def _nearest(piece, container, where, n):
+    """The n pieces of a tiling that ask for the least sizes, in order: [(x, y, orientation, forms)]."""
     a, b, index, start = where
     about, square = CONTAINERS[container], a * a + b * b
     w, shift, h, pieces = tilings(piece)[index]
@@ -195,80 +205,38 @@ def coordinates(piece, container, n, where):
     reach = [side * (1.2 * sqrt(n * len(_cells(piece)[0]) / about["area"]) + 3) * sqrt(square) for side in about["box"]]
     found = []
     for x0, y0, k, forms, notches, low in _parts(piece, container, a, b, pieces):
+        near = [tuple(map(float, form)) for form in forms]
         for x, y in _places(big, x0 + start[0], y0 + start[1], low, reach):
-            size = max(F(u) * x + F(v) * y + d for u, v, d in forms)
-            for u, v, _p, _q in notches:
-                size = max(size, F(x) / u + _in_notch(piece, k, a, b, u, v, F(y) / v - F(x) / u))
-            found.append((size, x, y, k))
-    found = nsmallest(n, found)
-    size = found[-1][0]
+            fx, fy = float(x), float(y)
+            size = max([u * fx + v * fy + d for u, v, d in near])
+            for u, v, p, q in notches:
+                if fx / u + p > size and fy / v + q > size:
+                    size = max(size, fx / u + float(_in_notch(piece, k, a, b, u, v, F(y) / v - F(x) / u)))
+            found.append((round(size, 9), x, y, k, forms))
+    return [place for _size, *place in nsmallest(n, found, key=lambda place: place[:4])]
+
+
+def written(piece, container, n, layout):
+    """One of the layouts, as rows.py reads it."""
+    _size, where = layout
+    a, b, _index, _start = where
+    square, most = a * a + b * b, 50
+    while most < n:
+        most *= 2
+    found = _nearest(piece, container, where, most)[:n]
+    size = _asked(piece, container, a, b, found[-1][2], *found[-1][:2], found[-1][3])
     # The slope as FORMAT.md has it: quarters, then at most half of one.
     quarter = next(q for q, (c, s) in enumerate(((a, b), (b, -a), (-a, -b), (-b, a))) if c >= abs(s))
     c, s = ((a, b), (b, -a), (-a, -b), (-b, a))[quarter]
     turn = {0: None, 1: "sqrt(%d)-%d" % (square, c), -1: "%d-sqrt(%d)" % (c, square)}[s]  # SLOPES has no other
-    out = []
-    for _size, x, y, k in found:
+    pieces = []
+    for x, y, k, _forms in found:
         _shape, u, v, own = _turned(piece)[k]
         u, v = _along(a, b, u, v)
         x, y, q = x + u, y + v, own + quarter
         if container == "t-tetromino":
             x, y, q = -x, size / 2 - y, q + 2
-        place = {"x": _text(F(x), square), "y": _text(F(y), square)}
-        if turn:
-            place["turn"] = turn
-        if q % 4 and piece not in ("square", "cross"):
-            place["quarter"] = q % 4
-        out.append(place)
-    return {"field": FIELD[square], "side": _text(size, square), "placements": out, "credit": dict(AUTHOR)}
-
-
-def _size(best):
-    return float(sum(value_interval(best["value"]))) / 2
-
-
-def better(folder, piece, container, rowed=None):
-    """(path, record) of each record of the folder of a family that an obvious packing improves, or that has none.
-    A smaller packing of more pieces takes the place of the one of a record, with the same author.
-    rowed: what row_search.search gives, when it is known, for at least as many pieces."""
-    records = [(path, json.loads(path.read_text(encoding="utf-8"))) for path in folder.glob("*.json")]
-    records = {r["case"]["n"]: (path, r) for path, r in records}
-    still = [n for n, (_path, r) in records.items() if not {"proved", "fills"} & set(r.get("best", ()))]
-    tiled = layouts(piece, container, max(still, default=0)) if container in CONTAINERS and _cells(piece) else None
-    if rowed is None and row_search.knows(piece, container) and still:
-        rowed = row_search.search(piece, container, max(still))
-    in_rows = rowed and row_search.fills_in(piece, container)
-    if in_rows:  # each other case has its packing in rows
-        for n in range(1, len(rowed)):
-            case = {"piece": piece, "container": container, "n": n}
-            if n not in records:
-                records[n] = folder / ("%d.json" % n), {"format": RECORD_FORMAT, "case": case, "credits": dict.fromkeys(CREDIT_SLOTS)}
-    more, least = None, float("inf")
-    for n, (path, record) in sorted(records.items(), reverse=True):
-        best = record.get("best")
-        size, new, mine = _size(best) if best else float("inf"), None, float("inf")
-        if not {"proved", "fills"} & set(best or ()):
-            if tiled:
-                mine, write = tiled[n][0], partial(coordinates, piece, container, n, tiled[n][1])
-            if rowed:
-                if rowed[n][0] < mine - 1e-9:
-                    mine, write = rowed[n][0], partial(_in_rows, piece, container, n, rowed[n])
-            if mine < min(size, least + 2e-9) - 1e-9:
-                if best is None and not any(record["credits"].values()) and in_rows:
-                    continue  # rows.py has it
-                size, new = mine, {"trivial": True, "certificate": write()}
-            elif (best or tiled or rowed) and least < size - 1e-9:
-                who = {} if more.get("trivial") else more.get("found") or more["proved"]
-                who = {k: who[k] for k in ("name", "date", "sources", "ai") if k in who}
-                if who and more["sources"] != [AUTHOR]:
-                    who.setdefault("sources", more["sources"])
-                cut = {k: v for k, v in more["certificate"].items() if k != "note"}
-                size, new = least, {**({"found": who} if who else {"trivial": True}), "certificate": dict(cut, placements=cut["placements"][:n])}
-        if new:
-            best = {"value": new["certificate"]["side"], **new, "sources": [dict(AUTHOR)]}
-            yield path, dict(record, best=best)
-        if best and "certificate" in best and size < least:
-            more, least = best, size
-
-
-def _in_rows(piece, container, n, packing):
-    return dict(certificate(row_search.written(piece, container, n, packing)), credit=dict(AUTHOR))
+        pieces.append((F(x), F(y), q % 4 if piece not in ("square", "cross") else 0))
+    rows = [[_text(x, square), _text(y, square), q, count, step] for x, y, q, count, step in _runs(pieces)]
+    return {"field": FIELD[square], "side": _text(size, square), **({} if square == 1 else {"along": [_text(1, square), "0"]}),
+            **({"turn": turn} if turn else {}), "rows": rows}

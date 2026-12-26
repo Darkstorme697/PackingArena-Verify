@@ -345,7 +345,7 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
     if not isinstance(entry, dict):
         rep.error(where, "an entry is a JSON object")
         return
-    check_keys(rep, where, entry, ("value", "published", "trivial", "found", "proved", "fills", "sources", "certificate", "note"))
+    check_keys(rep, where, entry, ("value", "published", "trivial", "unnamed", "found", "proved", "fills", "sources", "certificate", "note"))
     value = entry.get("value")
     try:
         if is_truncated(value):
@@ -376,12 +376,15 @@ def _check_entry(rep, where, entry, case, with_certificate=True):
             _check_credit(rep, "%s %s" % (where, key), entry[key], *more_keys)
     if isinstance(entry.get("proved"), dict):
         _check_from(rep, where + " proved", entry["proved"], case)
-    if entry.get("trivial", True) is not True:
-        rep.error(where, "trivial is true or left out")
-    elif "trivial" in entry and "found" in entry:
+    said = {"trivial", "unnamed", "found"} & set(entry)
+    if any(entry.get(key, True) is not True for key in ("trivial", "unnamed")):
+        rep.error(where, "trivial and unnamed are true or left out")
+    elif "trivial" in said and "found" in said:
         rep.error(where, "nobody is credited for a trivial packing")
-    elif not {"trivial", "found", "proved"} & set(entry):
-        rep.error(where, "an entry says who found the packing, who proved it optimal, or that it is trivial")
+    elif len(said) > 1:
+        rep.error(where, "unnamed is for a packing without a finder that is not trivial")
+    elif not said and "proved" not in entry:
+        rep.error(where, "an entry says who found the packing, who proved it optimal, that it is trivial, or that its source names nobody")
     full = fills(case, value)
     if entry.get("fills", False) is not full:
         rep.error(where, "fills must be %s" % ("true: the pieces fill the container" if full else "left out: the container is not full"))

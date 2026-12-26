@@ -155,6 +155,7 @@ An **entry**:
 | `found`       | who found the packing: `{name, date, sources, ai}`; left out when the source names nobody             |
 | `proved`      | who proved it optimal: `{name, date, sources}`; left out when no proof is listed                  |
 | `trivial`     | `true` for an obvious construction, such as rows or a piece of a regular tiling, for which nobody is credited; it says nothing about a proof; left out otherwise |
+| `unnamed`     | `true` when the source gives the packing and does not say who found it; left out otherwise |
 | `fills`       | `true` when the pieces fill the container exactly: the areas alone prove that the value is optimal; left out otherwise. The verifier computes it and refuses a file that says something else |
 | `sources`     | list of `{name, url, id, license, accessed, note}` (name required)                                 |
 | `certificate` | the coordinates, when known (§ 3). Without it the site says "coordinates missing".               |
@@ -220,7 +221,7 @@ this case.
 The people of `found` and `proved` have a name; `date` (`YYYY`, `YYYY-MM` or
 `YYYY-MM-DD`, as precise as the source) and `sources` are optional: they are where
 that person's work is, when the sources of the entry do not say it. An entry has at
-least one of `found`, `proved` and `trivial`, and never `found` with `trivial`. `ai` is `true` when
+least one of `found`, `proved`, `trivial` and `unnamed`, and only one of `found`, `trivial` and `unnamed`. `ai` is `true` when
 that person says that an AI helped them, and left out otherwise: the site then writes "Ada & AI".
 
 Names (`name` of a person or of a credit) are on one line, without hidden characters,
@@ -245,7 +246,8 @@ record file, only that one counts.
 `side` and `field` are those of the certificate (§ 3). Each row is `[x, y, quarter, count, step]`: `count`
 pieces with the same `quarter`, the first one at (x, y) and the k-th one `k * step` further, along the
 direction `along` of the packing (`["1", "0"]` when it is left out). `turn`, if there is one, is the same for
-all the pieces. `packing_verify/rows.py` writes the record that such a packing stands for.
+all the pieces. A packing with rows in several directions has `parts` instead: a list of `along`, `turn` and `rows`,
+one for each direction. `packing_verify/rows.py` writes the record that such a packing stands for.
 
 `python -m packing_verify data` only counts the pieces of these packings; `python -m packing_verify data/rows`
 checks each one like any other certificate, which takes longer.

@@ -72,7 +72,7 @@ class ChangeName(unittest.TestCase):
         self.assertEqual(self.change("Ada Lovelace"), (0, "0 record(s) changed\n"))
 
     def test_a_packing_that_serves_for_fewer_pieces(self):
-        """The record of 4 pieces has the packing that Ada deposited for 5, as packing_verify/tilings.py writes it."""
+        """The record of 4 pieces has the packing that Ada deposited for 5, as packing_verify/obvious.py writes it."""
         fewer = record(4, "Ada")
         fewer["best"]["found"]["sources"] = record(5, "Ada", 5)["best"]["sources"]
         self.path(4).write_text(dumps(fewer), encoding="utf-8", newline="\n")

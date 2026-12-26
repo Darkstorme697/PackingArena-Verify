@@ -18,18 +18,24 @@ ROWS_FORMAT = "packing-arena-rows-1"
 MAX_BYTES = 10_000_000  # of a file: it has all the cases of a family
 
 
+def parts(packing):
+    """The rows of each direction, with this direction: the packing itself when there is one."""
+    return packing.get("parts", [packing])
+
+
 def certificate(packing):
     """The certificate of a packing in rows, piece by piece."""
-    along = packing.get("along", ["1", "0"])
     out = []
-    for x, y, quarter, count, step in packing["rows"]:
-        for k in range(count):
-            place = {"x": _moved(x, k * step, along[0]), "y": _moved(y, k * step, along[1])}
-            if "turn" in packing:
-                place["turn"] = packing["turn"]
-            if quarter:
-                place["quarter"] = quarter
-            out.append(place)
+    for part in parts(packing):
+        along = part.get("along", ["1", "0"])
+        for x, y, quarter, count, step in part["rows"]:
+            for k in range(count):
+                place = {"x": _moved(x, k * step, along[0]), "y": _moved(y, k * step, along[1])}
+                if "turn" in part:
+                    place["turn"] = part["turn"]
+                if quarter:
+                    place["quarter"] = quarter
+                out.append(place)
     return {"field": packing.get("field", "Q"), "side": packing["side"], "placements": out}
 
 
@@ -121,7 +127,7 @@ def problems(data):
             out.append("%s: not the rows of a family" % path.name)
         elif ns != sorted(set(ns)) or not ns or not 1 <= ns[0] <= ns[-1] <= families["n_max"]:
             out.append("%s: each n once, in order, up to %d" % (path.name, families["n_max"]))
-        elif any(sum(row[3] for row in p["rows"]) != p["n"] for p in packings):
+        elif any(sum(row[3] for part in parts(p) for row in part["rows"]) != p["n"] for p in packings):
             out.append("%s: a packing has not its n pieces" % path.name)
         else:
             out += ["%s, n = %d: %s" % (path.stem, p["n"], why) for p in packings for why in [_against(data, path.stem, p)] if why]

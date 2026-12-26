@@ -2,7 +2,7 @@
 # (https://minmaxarena.com, CC BY 4.0). For tools/add_published.py.
 # Facts only: the value, in the units of FORMAT.md, cut to the digits that are sure; who found the packing; the day of the
 # history of the page that names them, or the year of the paper; no date when the history does not tell.
-# Left out: 222 and 241, by an unknown author.
+# Nobody is named for 222 and 241: the page says that their author is unknown.
 # No value: the one of the coordinates that MinMax Arena publishes, smaller than the value of Packomania.
 # The page is the one of a larger number of circles when that packing is smaller, or when this number has no page.
 # family	n	value	found by	date	paper	link of the paper	page
@@ -197,6 +197,7 @@ cirinsqu	218	28.39627420+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Com
 cirinsqu	219	28.50343871+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq219.html
 cirinsqu	220	28.57962330+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq220.html
 cirinsqu	221	28.64797038+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq221.html
+cirinsqu	222	28.68866781+					https://www.packomania.com/csq/csq222.html
 cirinsqu	223	28.7449254+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq223.html
 cirinsqu	224	28.79101200+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq224.html
 cirinsqu	225	28.87270162+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq225.html
@@ -215,6 +216,7 @@ cirinsqu	237	29.4983163+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Comp
 cirinsqu	238	29.5284324+	David W. Cantrell	2011-07-28			https://www.packomania.com/csq/csq238.html
 cirinsqu	239	29.62082328+	David W. Cantrell	2011-07-28			https://www.packomania.com/csq/csq239.html
 cirinsqu	240	29.6662793+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq240.html
+cirinsqu	241	29.69307867+					https://www.packomania.com/csq/csq241.html
 cirinsqu	242	29.75294787+	David W. Cantrell	2012-02-08			https://www.packomania.com/csq/csq242.html
 cirinsqu	243	29.86068399+	David W. Cantrell	2011-07-28			https://www.packomania.com/csq/csq243.html
 cirinsqu	244	29.91248776+	Xiangjing Lai et al.	2022-08-22	INFORMS Journal on Computing	https://doi.org/10.1287/ijoc.2023.1290	https://www.packomania.com/csq/csq244.html

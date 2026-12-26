@@ -331,12 +331,6 @@ def knows(piece, container):
     return piece in HEIGHTS and container not in ("l-tromino", "t-tetromino", "cross")
 
 
-def fills_in(piece, container):
-    """Do the cases without a record of this family have a packing in data/rows? In a container that is not made of
-    squares, nor of half a square, there is no other obvious packing."""
-    return knows(piece, container) and container not in ("square", "domino", "tan")
-
-
 def frames(container):
     return FRAMES.get(container, [(0, None), (1, None)])
 

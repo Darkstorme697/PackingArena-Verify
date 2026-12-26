@@ -1,5 +1,5 @@
-"""Write the obvious packings (packing_verify/tilings.py and row_search.py) of the records that they improve, or that
-have no packing, and data/rows for the cases that have no record. Then give the other records what they say of them,
+"""Write the obvious packings (packing_verify/obvious.py) of the records that they improve, or that have no packing,
+and data/rows for the cases that have no record. Then give the other records what they say of them,
 until nothing changes.
 
     python tools/obvious_packings.py [--data data] [--jobs 7] [family ...]
@@ -21,9 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import carry_proofs  # noqa: E402
-from packing_verify import row_search, rows  # noqa: E402
+from packing_verify import obvious, row_search, rows  # noqa: E402
 from packing_verify.records import write  # noqa: E402
-from packing_verify.tilings import better  # noqa: E402
 
 
 def _descend(pool, piece, container, n_max):
@@ -33,7 +32,7 @@ def _descend(pool, piece, container, n_max):
 
 def _search(pool, families, n_max):
     """The packings in rows of each family, None if it has none: every part of the search on its own processor."""
-    known = [family for family in families if row_search.knows(*family[1:])]
+    known = [family for family in families if obvious.searched(*family[1:])]
     parts = [_descend(pool, *family[1:], n_max) for family in known]
     first = [pool.submit(row_search.settle, *family[1:], row_search.least([part.result() for part in some])) for family, some in zip(known, parts)]
     parts = []
@@ -45,15 +44,15 @@ def _search(pool, families, n_max):
     return [found.get(family) for family in families]
 
 
-def _better(family, rowed):
-    return list(better(*family, rowed))
+def _better(family, rowed, n_max):
+    return list(obvious.better(family[0], obvious.packings(*family[1:], n_max, rowed)))
 
 
-def _rows(folder, piece, container, rowed):
+def _rows(folder, piece, container, rowed, n_max):
     """The file of data/rows of a family: the cases that have no record."""
-    left = [n for n in range(1, len(rowed)) if not (folder / ("%d.json" % n)).is_file()]
-    return {"format": rows.ROWS_FORMAT, "piece": piece, "container": container,
-            "packings": [{"n": n, **row_search.written(piece, container, n, rowed[n])} for n in left]}
+    found = obvious.packings(piece, container, n_max, rowed)
+    left = [n for n in range(1, n_max + 1) if not (folder / ("%d.json" % n)).is_file()]
+    return {"format": rows.ROWS_FORMAT, "piece": piece, "container": container, "packings": [{"n": n, **found[n][1]()} for n in left]}
 
 
 def main(argv=None):
@@ -67,16 +66,20 @@ def main(argv=None):
     with ProcessPoolExecutor(args.jobs) as pool:
         rowed = _search(pool, families, doc["n_max"])
         while True:  # what the records say of each other makes new ones, that may have an obvious packing too
-            new = [one for some in pool.map(_better, families, rowed) for one in some]
+            new = [one for some in pool.map(_better, families, rowed, [doc["n_max"]] * len(families)) for one in some]
             for path, record in new:
                 write(path, record)
                 print(path.relative_to(args.data).as_posix(), record["best"]["value"])
             status = carry_proofs.main(["--data", str(args.data)])
             if status or not new:
                 break
-        filled = [(*family, some) for family, some in zip(families, rowed) if some and row_search.fills_in(*family[1:])]
+        filled = [(*family, some, doc["n_max"]) for family, some in zip(families, rowed) if obvious.knows(*family[1:])]
         for (folder, *_rest), packings in zip(filled, pool.map(_rows, *zip(*filled)) if filled else ()):
-            rows.write(args.data / "rows" / ("%s.json" % folder.name), packings)
+            path = args.data / "rows" / ("%s.json" % folder.name)
+            if packings["packings"]:
+                rows.write(path, packings)
+            else:  # every case has a record
+                path.unlink(missing_ok=True)
     return status
 
 
