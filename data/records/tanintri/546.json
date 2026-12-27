@@ -6,19 +6,19 @@
     "container": "triangle"
   },
   "best": {
-    "value": "25.869017982013",
+    "value": "25.604265352961",
     "found": {
-      "name": "Dmitry Kamenetsky",
+      "name": "August Zonkjer",
       "date": "2026-12-27",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-20913", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-24745", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "25.869017982013",
+      "side": "25.604265352961",
       "field": "Q(sqrt3)",
-      "first_of": 547
+      "first_of": 549
     },
     "sources": [
       {"name": "Packing Arena"}

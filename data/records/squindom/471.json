@@ -6,24 +6,23 @@
     "n": 471
   },
   "best": {
-    "value": "15.861934390609",
+    "value": "15.815865815015",
     "found": {
-      "name": "Evan Daniel",
-      "date": "2026-10-16",
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true,
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/236.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+        {"name": "Packing Arena", "id": "deposit-25390", "license": "CC BY 4.0"}
       ]
+    },
+    "certificate": {
+      "side": "15.815865815015",
+      "field": "Q",
+      "first_of": 477
     },
     "sources": [
       {"name": "Packing Arena"}
-    ],
-    "certificate": {
-      "field": "Q",
-      "side": "15.861934390609",
-      "first_of": 472,
-      "credit": {"name": "Packing Arena"},
-      "note": "2 squares in a domino, with 236 squares in each."
-    }
+    ]
   },
   "credits": {
     "first_lean_proof": null,
