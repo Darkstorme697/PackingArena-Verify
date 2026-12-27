@@ -8,13 +8,13 @@
   "best": {
     "value": "3.248483671151",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-27",
-      "ai": true
+      "name": "Joshua Wolk",
+      "date": "2026-09"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-17163", "license": "CC BY 4.0"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinpen/", "accessed": "2026-12-22"}
     ],
+    "published": "3.24848+",
     "certificate": {
       "side": "3.248483671151",
       "field": "Q(sqrt3,sin72)",
@@ -57,7 +57,14 @@
         {"x": "0.2348295103691", "y": "2.23588954489534", "turn": "0.21255656167002", "quarter": 1},
         {"x": "0.46965902073819", "y": "1.70845382900838", "turn": "-0.32491969623291", "quarter": 1},
         {"x": "1.76271866490677", "y": "0.05894505818776", "turn": "-0.16009674265612"}
-      ]
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-17163", "license": "CC BY 4.0"}
+        ],
+        "ai": true
+      }
     }
   },
   "credits": {

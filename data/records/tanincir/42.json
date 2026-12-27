@@ -8,13 +8,13 @@
   "best": {
     "value": "2.733934853541",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-27",
-      "ai": true
+      "name": "Jaeseok Park",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-16633", "license": "CC BY 4.0"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanincir/", "accessed": "2026-12-26"}
     ],
+    "published": "2.73393+",
     "certificate": {
       "side": "2.733934853541",
       "placements": [
@@ -60,7 +60,14 @@
         {"x": "-0.66411970288344", "y": "-1.94898322967711", "turn": "-0.40130205929682", "quarter": 1},
         {"x": "-0.05846887437321", "y": "2.64026157305139", "turn": "-0.40130205929682", "quarter": 1},
         {"x": "-1.05377637947013", "y": "-1.4574896319637", "turn": "0.01107119619491", "quarter": 1}
-      ]
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-16633", "license": "CC BY 4.0"}
+        ],
+        "ai": true
+      }
     }
   },
   "credits": {

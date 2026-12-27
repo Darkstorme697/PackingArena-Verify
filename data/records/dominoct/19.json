@@ -8,13 +8,13 @@
   "best": {
     "value": "3.077795898171",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-27",
-      "ai": true
+      "name": "Joshua Wolk",
+      "date": "2026-09"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-17219", "license": "CC BY 4.0"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominoct/", "accessed": "2026-12-22"}
     ],
+    "published": "3.07779+",
     "certificate": {
       "side": "3.077795898171",
       "field": "Q(sqrt2)",
@@ -38,7 +38,14 @@
         {"x": "-0.90269247024856", "y": "-2.71516892651003", "turn": "0.0000593803315", "quarter": 1},
         {"x": "1.21522829978923", "y": "0.45133021213972", "quarter": 1},
         {"x": "1.80279603673453", "y": "1.9513302121398"}
-      ]
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-17219", "license": "CC BY 4.0"}
+        ],
+        "ai": true
+      }
     }
   },
   "credits": {
