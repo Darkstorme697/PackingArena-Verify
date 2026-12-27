@@ -2,7 +2,7 @@
 
     python tools/add_deposit.py deposit.json [--data data] [--seconds S]
 
-deposit.json is written by the site, which publishes the deposits by itself, or by its review job:
+deposit.json is written by publish_deposits.py, or by the site for its owner ("review deposit"):
 {"id": 12, "created_at": "2026-12-21T...", "display_name": "...", "confirmed_names": ["..."],
  "payload": <submission or contribution file>}
 or a list of them, each with its "user", added one after the other: the records are read once. It then
@@ -224,14 +224,21 @@ def merge_better_proof(record, credit):
     return dict(record, credits=new), what
 
 
+def credited_with(record, deposit):
+    """The names that this record gives to the one who sent this packing: none when it is not there, None for a trivial one."""
+    best = record.get("best", {})
+    credit = best.get("certificate", {}).get("credit") or {}
+    return [who.get("name") for who, sources in ((best.get("found") or {}, best.get("sources", [])), (credit, credit.get("sources", [])))
+            if any(s.get("id") == deposit_source(deposit)["id"] for s in sources)]
+
+
 def already_there(record, deposit):
     """Was this deposit published before? (The job that publishes may have stopped halfway.)"""
     if record is None:
         return False
-    best, payload = record.get("best", {}), deposit["payload"]
+    payload = deposit["payload"]
     if not is_proof(deposit):
-        holders = [best, best.get("certificate", {}).get("credit") or {}]
-        return any(s.get("id") == deposit_source(deposit)["id"] for h in holders for s in h.get("sources", []))
+        return bool(credited_with(record, deposit))
     # One file may prove several statements, and another account may have a copy of it.
     claim = certificates.read(payload["certificate"])
     return any((c["lean"]["sha256"], kind, value, c["name"]) == (claim["proof"]["sha256"], claim["kind"], claim["value"], certificates.author(claim))
@@ -305,6 +312,8 @@ class Batch:
             if not proof:
                 self.names[deposit.get("user")].add(public_name(deposit))
             self.credited.add(text)
+        elif not proof:  # published by a run that stopped before it could say so: this name is theirs, for the next ones too
+            self.names[deposit.get("user")].update(credited_with(record, deposit))
         self.records[key] = self.files[path] = new
         self.late.add(key)
         if not proof and new is not record:

@@ -2,7 +2,7 @@
 
     python tools/change_name.py change.json [--data data]
 
-change.json is written by the site, which runs this by itself:
+change.json is what tools/publish_deposits.py writes:
 {"name": "...", "confirmed_names": ["..."], "deposits": [{"id": 12, "ai": true}, ...]}
 with all the packings of that user that were published. "ai" is true for those that they found with
 the help of an AI. The records say which deposit a packing,

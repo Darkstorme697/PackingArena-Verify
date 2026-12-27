@@ -9,7 +9,7 @@ Run by .github/workflows/deposits.yml, which the database of the site starts whe
      (/tighten.mjs): what the verifier accepts takes the place of what was sent. That is most of the work, and is
      done already for those of the Submit page and of this tool, which then only has a look;
   3. the database gets the result: "rejected" when there are errors, else "verified".
-What is valid is checked again and published by the site itself (add_deposit.py), not from here.
+What is valid is checked again and published by another run (publish_deposits.py).
 
 A run goes on for ten minutes, on all the processors, with the deposits that arrive meanwhile. The database says in
 which order: the users take turns, the packings that are tight already come first, and those of a user from the
@@ -18,8 +18,8 @@ pieces: it is declined unchecked, since add_deposit.py publishes it by itself. A
 not be checked stays there, for another run.
 
 This repository is public, and so are the logs: they say how many deposits, and nothing of any of them. Why one could not be
-checked goes to the database. The key below opens nothing but the six functions check_... of the database: to read
-a deposit that waits, and to say what the verifier found.
+checked goes to the database. The key below opens nothing but the functions check_... and publish_... of the database: to read
+a deposit that waits, and to say what became of it.
 
 Environment:
   SUPABASE_URL, SUPABASE_ANON_KEY   the address of the database and the key that every visitor of the site has

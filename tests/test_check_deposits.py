@@ -714,19 +714,33 @@ class Limits(RealVerifier):
 class Workflows(unittest.TestCase):
     """What could give a key of this repository to somebody else, or a deposit to the public."""
 
-    def test_the_key_is_for_one_step(self):
+    def test_the_keys_are_for_the_steps_that_need_them(self):
+        using = {"deposits.yml": ["Check what waits"], "publish.yml": ["Put the valid deposits in the records", "Publish them", "Tell the depositors, and have the site built",
+                                                             "Tell the database that nothing is published"]}
         for path in (ROOT / ".github" / "workflows").glob("*.yml"):
             text = path.read_text(encoding="utf-8")
             # They run with the secrets on files that anybody proposes.
             self.assertNotRegex(text, r"(?m)^  (pull_request_target|workflow_run|issue_comment):", path.name)
             self.assertNotRegex(text, r"secrets: inherit|toJSON\(secrets\)|\bset -x\b", path.name)
-            used = re.findall(r"secrets\.(\w+)", text)
-            self.assertEqual(used, ["CHECK_KEY"] if path.name == "deposits.yml" else [], path.name)
-        text = (ROOT / ".github" / "workflows" / "deposits.yml").read_text(encoding="utf-8")
-        self.assertNotIn("upload-artifact", text)
-        self.assertNotIn("actions/cache", text)
-        self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n\n")
-        self.assertRegex(text, r"(?m)^  workflow_dispatch:$")  # the database starts it, without any input
+            if path.name not in using:
+                self.assertNotIn("secrets.", text, path.name)
+                continue
+            self.assertEqual(set(re.findall(r"secrets\.(\w+)", text)), {"CHECK_KEY"})
+            self.assertNotIn("upload-artifact", text)
+            self.assertNotIn("actions/cache", text)
+            self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n\n")
+            self.assertRegex(text, r"(?m)^  workflow_dispatch:\n\n")  # the database starts it, without any input
+            self.assertRegex(text, r"(?m)^    if: github\.repository == 'Darkstorme697/PackingArena-Verify' && github\.ref == 'refs/heads/main'$")
+            head, *steps = re.split(r"(?m)^      - ", text)
+            self.assertNotRegex(head, r"secrets\.|github\.token")
+            self.assertEqual([re.match("name: (.*)", step)[1] for step in steps if re.search(r"secrets\.|github\.token", step)], using[path.name])
+            for step in steps:  # nothing is written in a script by GitHub
+                self.assertNotIn("${{", step.partition("run:")[2])
+            # Only what is published writes here, and not in the step that reads the texts of users.
+            self.assertEqual(re.findall(r"(?m)^ *(.*): write$", text), ["contents"] if path.name == "publish.yml" else [])
+            self.assertEqual(text.count("persist-credentials: false"), text.count("actions/checkout@"))
+            if path.name == "publish.yml":
+                self.assertEqual([step.split("\n")[0] for step in steps if "github.token" in step], ["name: Publish them"])
 
 
 if __name__ == "__main__":
