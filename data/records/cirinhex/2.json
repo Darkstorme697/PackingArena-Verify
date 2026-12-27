@@ -33,22 +33,19 @@
         ]
       },
       "note": "Coordinates of the source, tightened by Packing Arena."
+    },
+    "proved": {
+      "name": "CreadevOrg",
+      "date": "2026-12-27",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/29e80db415323cbd47c4be5e9bcf40a79dff5d00/threads/packing-arena/cirinhex-2-optimal/Proof.lean"}
+      ],
+      "lean": {"sha256": "14d0036cfe6e25d213c53906341e6682e6c22182bb95e46d4ad64a5e0c5e6b01", "bytes": 19126}
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Graham",
-      "date": "1968",
-      "sources": [
-        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
-      ],
-      "from": {"piece": "circle", "container": "circle", "n": 2},
-      "through": [
-        {"piece": "hexagon", "container": "circle", "n": 1}
-      ],
-      "value": "2"
-    }
+    "lower_bound": null
   }
 }

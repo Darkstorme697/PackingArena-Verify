@@ -1,0 +1,31 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 972,
+    "piece": "tan",
+    "container": "circle"
+  },
+  "best": {
+    "value": "12.810378266230",
+    "found": {
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-27",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-21137", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "12.810378266230",
+      "first_of": 977
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
