@@ -30,6 +30,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Kiaelen",
+      "date": "2026-12-27",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/arena/hexincir-4.lean"},
+        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/four-hexagons/paper/main.pdf", "note": "paper proof"}
+      ],
+      "from": {"piece": "hexagon", "container": "circle", "n": 4},
+      "through": [
+        {"piece": "hexagon", "container": "triangle", "n": 1}
+      ],
+      "value": "0.7465337851"
+    }
   }
 }

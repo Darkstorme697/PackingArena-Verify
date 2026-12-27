@@ -39,17 +39,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "unnir",
-      "date": "2026-11-08",
+      "name": "Kiaelen",
+      "date": "2026-12-27",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/12.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/unnir/s12-lower-bound-3.9716/tree/064c2955670765321aaf1c0a2d5c778949daab6b"}
+        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/a0897eef365f39765ec0f977f0279634a7326859/arena/squincir-12.lean"},
+        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/a0897eef365f39765ec0f977f0279634a7326859/twelve-squares/paper/main.pdf", "note": "paper proof"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 12},
+      "from": {"piece": "square", "container": "circle", "n": 12},
       "through": [
-        {"piece": "octagon", "container": "square", "n": 1}
+        {"piece": "octagon", "container": "circle", "n": 1}
       ],
-      "value": "1.64509058432"
+      "value": "1.711412337262"
     }
   }
 }

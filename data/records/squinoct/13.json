@@ -40,16 +40,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Wolfram Bentz",
-      "date": "2009-08",
+      "name": "Kiaelen",
+      "date": "2026-12-27",
       "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/a0897eef365f39765ec0f977f0279634a7326859/arena/squincir-12.lean"},
+        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/a0897eef365f39765ec0f977f0279634a7326859/twelve-squares/paper/main.pdf", "note": "paper proof"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 13},
+      "from": {"piece": "square", "container": "circle", "n": 12},
       "through": [
-        {"piece": "octagon", "container": "square", "n": 1}
+        {"piece": "octagon", "container": "circle", "n": 1}
       ],
-      "value": "1.656854249492"
+      "value": "1.711412337262"
     }
   }
 }

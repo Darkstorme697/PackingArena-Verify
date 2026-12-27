@@ -31,18 +31,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Graham",
-      "date": "1968",
+      "name": "Kiaelen",
+      "date": "2026-12-27",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirincir/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/cci/cci.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/arena/hexincir-5.lean"},
+        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/five-hexagons/paper/main.pdf", "note": "paper proof"}
       ],
-      "from": {"piece": "circle", "container": "circle", "n": 5},
+      "from": {"piece": "hexagon", "container": "circle", "n": 5},
       "through": [
-        {"piece": "circle", "container": "hexagon", "n": 1},
         {"piece": "heptagon", "container": "circle", "n": 1}
       ],
-      "value": "2.030051614221"
+      "value": "2.144557050614"
     }
   }
 }

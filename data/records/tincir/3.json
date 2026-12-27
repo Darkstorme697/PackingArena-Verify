@@ -9,16 +9,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Roy Sadaka",
-      "date": "2026-12",
+      "name": "Kiaelen",
+      "date": "2026-12-27",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-24"}
+        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/a0897eef365f39765ec0f977f0279634a7326859/arena/squincir-12.lean"},
+        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/a0897eef365f39765ec0f977f0279634a7326859/twelve-squares/paper/main.pdf", "note": "paper proof"}
       ],
-      "from": {"piece": "square", "container": "circle", "n": 9},
+      "from": {"piece": "square", "container": "circle", "n": 12},
       "through": [
-        {"piece": "square", "container": "t-tetromino", "n": 3}
+        {"piece": "square", "container": "t-tetromino", "n": 4}
       ],
-      "value": "sqrt(1105)/16"
+      "value": "sqrt(5)"
     }
   },
   "best": {

@@ -25,22 +25,20 @@
         {"x": "0.61675583039448", "y": "-1.07527845962842", "turn": "-0.001416995794291"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Kiaelen",
+      "date": "2026-12-27",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/arena/hexincir-4.lean"},
+        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/four-hexagons/paper/main.pdf", "note": "paper proof"}
+      ],
+      "lean": {"sha256": "d7e4f5f09f5ccc7ea8b4dd11e00e8b967f2161ab474a97ba72402dd42ce71a55", "bytes": 89116}
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Graham",
-      "date": "1968",
-      "sources": [
-        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
-      ],
-      "from": {"piece": "circle", "container": "circle", "n": 4},
-      "through": [
-        {"piece": "circle", "container": "hexagon", "n": 1}
-      ],
-      "value": "2.090770275176"
-    }
+    "lower_bound": null
   }
 }
