@@ -16,9 +16,7 @@
       "field": "Q",
       "unit": "0.500000000",
       "side": "1",
-      "placements": [
-        {"turn": "0.000000000", "x": "0.500000000", "y": "0.250000000"}
-      ],
+      "first_of": 2,
       "credit": {
         "name": "MinMax Arena",
         "sources": [

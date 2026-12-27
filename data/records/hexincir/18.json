@@ -15,26 +15,7 @@
     "certificate": {
       "field": "Q(sqrt3)",
       "side": "sqrt(19)",
-      "placements": [
-        {"x": "-2*sqrt(3)", "y": "0", "quarter": 1},
-        {"x": "-3*sqrt(3)/2", "y": "3/2", "quarter": 1},
-        {"x": "-sqrt(3)", "y": "3", "quarter": 1},
-        {"x": "-3*sqrt(3)/2", "y": "-3/2", "quarter": 1},
-        {"x": "-sqrt(3)", "y": "0", "quarter": 1},
-        {"x": "-sqrt(3)/2", "y": "3/2", "quarter": 1},
-        {"x": "0", "y": "3", "quarter": 1},
-        {"x": "-sqrt(3)", "y": "-3", "quarter": 1},
-        {"x": "-sqrt(3)/2", "y": "-3/2", "quarter": 1},
-        {"x": "0", "y": "0", "quarter": 1},
-        {"x": "sqrt(3)/2", "y": "3/2", "quarter": 1},
-        {"x": "sqrt(3)", "y": "3", "quarter": 1},
-        {"x": "0", "y": "-3", "quarter": 1},
-        {"x": "sqrt(3)/2", "y": "-3/2", "quarter": 1},
-        {"x": "sqrt(3)", "y": "0", "quarter": 1},
-        {"x": "3*sqrt(3)/2", "y": "3/2", "quarter": 1},
-        {"x": "sqrt(3)", "y": "-3", "quarter": 1},
-        {"x": "3*sqrt(3)/2", "y": "-3/2", "quarter": 1}
-      ],
+      "first_of": 19,
       "credit": {"name": "Yanis Gomes"}
     }
   },
