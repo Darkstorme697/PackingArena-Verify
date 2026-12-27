@@ -731,6 +731,7 @@ class Workflows(unittest.TestCase):
             self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n\n")
             self.assertRegex(text, r"(?m)^  workflow_dispatch:\n\n")  # the database starts it, without any input
             self.assertRegex(text, r"(?m)^    if: github\.repository == 'Darkstorme697/PackingArena-Verify' && github\.ref == 'refs/heads/main'$")
+            self.assertRegex(text, r"(?m)^  GIT_HTTP_LOW_SPEED_LIMIT: 1000\n  GIT_HTTP_LOW_SPEED_TIME: 60$")  # for the whole run
             head, *steps = re.split(r"(?m)^      - ", text)
             self.assertNotRegex(head, r"secrets\.|github\.token")
             self.assertEqual([re.match("name: (.*)", step)[1] for step in steps if re.search(r"secrets\.|github\.token", step)], using[path.name])

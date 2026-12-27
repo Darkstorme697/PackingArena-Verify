@@ -16,6 +16,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # Git waits for ever for a server that says nothing, as GitHub did once, for ten minutes. After one minute it gives up, and
+  # actions/checkout tries again.
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
   # What every visitor of the site has (https://packingarena.pages.dev/agents.md).
   SUPABASE_URL: https://xmdxifmetlunjegcxihx.supabase.co
   SUPABASE_ANON_KEY: sb_publishable_whoZkiuXs32Dq7GXPBZPug_fN4sjwiv
