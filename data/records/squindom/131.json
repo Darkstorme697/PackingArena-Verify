@@ -6,17 +6,23 @@
     "n": 131
   },
   "best": {
-    "value": "17/2",
-    "trivial": true,
+    "value": "17/3+2*sqrt(2)",
+    "found": {
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-27",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-18924", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "17/3+2*sqrt(2)",
+      "field": "Q(sqrt2)",
+      "first_of": 132
+    },
     "sources": [
       {"name": "Packing Arena"}
-    ],
-    "certificate": {
-      "field": "Q",
-      "side": "17/2",
-      "first_of": 136,
-      "credit": {"name": "Packing Arena"}
-    }
+    ]
   },
   "credits": {
     "first_lean_proof": null,

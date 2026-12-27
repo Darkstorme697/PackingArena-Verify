@@ -6,17 +6,22 @@
     "n": 397
   },
   "best": {
-    "value": "29/2",
-    "trivial": true,
+    "value": "14.480257498290",
+    "found": {
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-27",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-18942", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "14.480257498290",
+      "first_of": 398
+    },
     "sources": [
       {"name": "Packing Arena"}
-    ],
-    "certificate": {
-      "field": "Q",
-      "side": "29/2",
-      "first_of": 406,
-      "credit": {"name": "Packing Arena"}
-    }
+    ]
   },
   "credits": {
     "first_lean_proof": null,

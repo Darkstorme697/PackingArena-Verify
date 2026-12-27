@@ -6,17 +6,17 @@
     "container": "l-tromino"
   },
   "best": {
-    "value": "13/3+11*sqrt(2)/6",
+    "value": "11/2+sqrt(2)",
     "found": {
       "name": "Dmitry Kamenetsky",
       "date": "2026-12-27",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-16826", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-19099", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "13/3+11*sqrt(2)/6",
+      "side": "11/2+sqrt(2)",
       "field": "Q(sqrt2)",
       "first_of": 126
     },
