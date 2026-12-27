@@ -1,0 +1,334 @@
+"""Checks the deposits that wait on https://packingarena.pages.dev, with nobody at work.
+
+Run by .github/workflows/deposits.yml, which the database of the site starts when something waits. For each deposit:
+  0. a packing that is not smaller than the record any more is declined: the database refused such
+     ones when they were sent, and the record has changed since;
+  1. the exact verifier checks it, in a program apart with a time limit (check_one.py), then compares it
+     with the record; for a Lean proof, it also checks the signature of the certificate;
+  2. a packing is tightened, and its exact form looked for, by the tool that the site gives to all
+     (/tighten.mjs): what the verifier accepts takes the place of what was sent. That is most of the work, and is
+     done already for those of the Submit page and of this tool, which then only has a look;
+  3. the database gets the result: "rejected" when there are errors, else "verified".
+What is valid is checked again and published by the site itself (add_deposit.py), not from here.
+
+A run goes on for ten minutes, on all the processors, with the deposits that arrive meanwhile. The database says in
+which order: the users take turns, the packings that are tight already come first, and those of a user from the
+most pieces to the fewest. One that is no smaller than a valid one of more pieces is that one without some
+pieces: it is declined unchecked, since add_deposit.py publishes it by itself. A deposit that could
+not be checked stays there, for another run.
+
+This repository is public, and so are the logs: they say how many deposits, and nothing of any of them. Why one could not be
+checked goes to the database. The key below opens nothing but the six functions check_... of the database: to read
+a deposit that waits, and to say what the verifier found.
+
+Environment:
+  SUPABASE_URL, SUPABASE_ANON_KEY   the address of the database and the key that every visitor of the site has
+  CHECK_KEY                         secret of this repository; without it a run does nothing
+  TIGHTEN                           the file /tighten.mjs of the site
+  VERIFY_REF                        commit of this repository, kept with each result
+Standard library only, but for the signatures: requirements-certificates.txt.
+"""
+
+import http.client
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
+from pathlib import Path
+
+CHECK_ONE = Path(__file__).resolve().with_name("check_one.py")
+TIME_LIMIT_S = 60  # per step; 1,000 pentagons take about 10 s
+TIGHTEN_LIMIT_S = 120  # the tool stops by itself before that
+BATCH = 10  # between two looks at what waits
+RUN_TIME_S = 600  # then what is valid is published, and the next run goes on
+USER_TIME_S = 300  # of a processor; then a user comes after all the other ones
+WORKERS = os.cpu_count() or 1
+OPEN = threading.local()
+
+
+def request(function, **body):
+    """The answer of a function of the database, as bytes. Each thread keeps its connection open: to open one takes several exchanges."""
+    site = urllib.parse.urlsplit(os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/rpc/")
+    headers = {"apikey": os.environ["SUPABASE_ANON_KEY"], "Content-Type": "application/json"}
+    data = json.dumps(dict(body, key=os.environ["CHECK_KEY"])).encode()
+    kept, OPEN.one = getattr(OPEN, "one", None), None
+    while True:
+        one = kept or (http.client.HTTPSConnection if site.scheme == "https" else http.client.HTTPConnection)(site.netloc, timeout=60)
+        try:
+            one.request("POST", site.path + function, data, headers)
+            r = one.getresponse()
+            said = r.read()
+            break
+        except (http.client.HTTPException, OSError) as e:
+            one.close()
+            if not kept or isinstance(e, TimeoutError):
+                raise
+            kept = None  # the other side had closed it: what is asked here can be asked twice
+    OPEN.one = one
+    if r.status >= 300:
+        raise urllib.error.HTTPError(site.geturl() + function, r.status, r.reason, r.headers, io.BytesIO(said))
+    return said
+
+
+def ask(function, **body):
+    said = request(function, **body)
+    return json.loads(said) if said else None
+
+
+class TooLong(RuntimeError):
+    pass
+
+
+def without_keys(*others):
+    # The deposits are texts of users, and the tool comes from the network: the keys are not for them.
+    return {name: value for name, value in os.environ.items() if name.upper() not in ("CHECK_KEY", *others) and not name.upper().startswith("SUPABASE_")}
+
+
+class Child:
+    """A program that answers each line with a line. It stays from one deposit to the next, but for one that breaks it."""
+
+    def __init__(self, *command, env):
+        self.command, self.env, self.process = command, env, None
+
+    def ask(self, line, limit_s):
+        """None when the program stops without an answer."""
+        if not self.process:
+            self.process = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=self.env)
+        late = threading.Event()
+        timer = threading.Timer(limit_s, lambda: (late.set(), self.process.kill()))
+        timer.start()
+        try:
+            # A line break cannot be in a text of the answer: it is written \\n there.
+            self.process.stdin.write(line.replace(b"\n", b" ") + b"\n")
+            self.process.stdin.flush()
+            answer = self.process.stdout.readline()
+        except OSError:  # it has stopped already
+            answer = b""
+        finally:
+            timer.cancel()
+            timer.join()
+        if late.is_set() or not answer:
+            self.stop()
+        if late.is_set():
+            raise TooLong("the verification took longer than %d s" % limit_s)
+        return answer or None
+
+    def stop(self):
+        if self.process:
+            self.process.kill()
+            self.process.communicate()
+            self.process = None
+
+
+def verifier():
+    return sys.executable, "-I", str(CHECK_ONE)
+
+
+def tightener():
+    return "node", os.environ.get("TIGHTEN", "tighten.mjs"), "--lines"
+
+
+def started(name, command, line, answer):
+    """Without one of these programs, valid deposits would be rejected, and their content erased."""
+    r = subprocess.run(command, input=line, capture_output=True, timeout=TIME_LIMIT_S, env=without_keys("GH_TOKEN"))
+    if r.returncode or r.stdout.strip() != answer:
+        raise RuntimeError("%s does not work: %s" % (name, (r.stderr.decode(errors="replace").strip().splitlines() or ["no message"])[-1][:300]))
+
+
+class Tools:
+    """The programs that one processor needs."""
+
+    def __init__(self):
+        self.verifier = Child(*verifier(), env=without_keys())  # it asks GitHub who owns a proof, with GH_TOKEN
+        self.tightener = Child(*tightener(), env=without_keys("GH_TOKEN"))
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.verifier.stop()
+        self.tightener.stop()
+
+    def run(self, step, sent):
+        """A step of check_one.py."""
+        said = self.verifier.ask(step.encode() + b" " + sent, TIME_LIMIT_S)
+        answer, error = json.loads(said) if said else (None, "no message")
+        if error is not None:
+            raise RuntimeError("verifier error: " + error[:300])
+        return answer
+
+    def tightened(self, sent):
+        """The same packing in a smaller container, or with its exact form. None when there is
+        nothing to gain, and when anything goes wrong: what was sent is then checked alone."""
+        try:
+            return json.loads(self.tightener.ask(sent, TIGHTEN_LIMIT_S) or b"null")
+        except (OSError, TooLong, ValueError, RecursionError):
+            return None
+
+
+def examine(tools, sent):
+    """The report of a deposit. No error means that it can be published."""
+    try:
+        rep = tools.run("check", sent)
+    except RuntimeError as e:
+        return {"errors": [str(e)], "notes": []}
+    if not rep["errors"] and "side" in rep:
+        try:
+            rep.update(tools.run("compare", sent))
+        except RuntimeError as e:  # the packing is valid all the same
+            rep["compared"] = "unknown (%s)" % e
+    elif not rep["errors"]:
+        try:
+            signature = tools.run("signature", sent)
+        except TooLong:  # the network: the deposit stays there
+            raise
+        except RuntimeError as e:
+            signature = {"errors": [str(e)]}
+        if "unavailable" in signature:
+            raise ConnectionError(signature["unavailable"])
+        rep["errors"] = signature["errors"]
+    return rep
+
+
+def beaten(tools, sent):
+    """The value of the record, when this packing is not smaller. Whatever else is wrong with it, examine() says it."""
+    try:
+        return tools.run("useless", sent)
+    except RuntimeError:
+        return None
+
+
+def handle(row, tools):
+    """The result of a deposit, or None for one that its user took back meanwhile."""
+    def write(result, **more):
+        return result if ask("check_write", deposit=row["id"], result=result, ref=os.environ.get("VERIFY_REF", ""), **more) else None
+
+    sent = request("check_read", deposit=row["id"])
+    if sent == b"null":
+        return None
+    if not sent.startswith(b'{"payload":'):  # not a fault of the deposit, whose content would be erased
+        raise ValueError("the answer of the database is not a deposit")
+    if value := beaten(tools, sent):
+        return write("declined", note="the record of this case is %s now: this packing is not smaller" % value)
+    if more := row.get("given"):
+        return write("declined", note="your submission %d, with %d pieces, is not larger: without some of them, it is published for this case too, under your name"
+                     % (more["id"], more["n"]))
+    rep, change = examine(tools, sent), {}
+    # Contacts that were rounded are put right as well: a packing with an error may become a valid one.
+    better = tools.tightened(sent) if "side" in rep else None
+    if better:
+        again = examine(tools, json.dumps({"payload": better["payload"]}).encode())
+        if not again["errors"] and (rep["errors"] or better["gains"]):
+            again["notes"].append("tightened by the site")
+            rep, change = again, {"certificate": better["payload"]["certificate"]}
+    return write("rejected" if rep["errors"] else "verified", report=rep, **change)
+
+
+def gives(more, row):
+    """Is the second packing the first one without some of its pieces, or larger than that? Of one user: another one may have been first."""
+    if any(more[k] != row[k] for k in ("who", "family")) or more["n"] <= row["n"]:
+        return False
+    # Only for plain numbers, as in the database: the other ones are checked.
+    sides = [r["side"] for r in (more, row)]
+    return all(side and re.fullmatch(r"[0-9]{1,20}([.][0-9]{1,60})?", side) for side in sides) and Decimal(sides[0]) <= Decimal(sides[1])
+
+
+class Queue:
+    """What waits, for several threads."""
+
+    def __init__(self):
+        self.end, self.spent, self.seen, self.next = time.monotonic() + RUN_TIME_S, Counter(), set(), []
+        self.begun, self.valid = [], []  # what the processors are at, and what they have found valid
+        self.results, self.lock = Counter(), threading.Lock()
+        self.alone = False  # nobody waits but the users whose time is over
+
+    def _late(self):
+        """The users whose time is over."""
+        return sorted(who for who, time_s in self.spent.items() if time_s >= USER_TIME_S)
+
+    def _look(self):
+        """Without them, who could fill the whole answer, unless nobody else waits."""
+        late = self._late()
+        for users in ([late] if late else []) + [[]]:
+            self.alone = bool(late) and not users
+            self.next = [row for row in ask("check_next", late=users) if row["id"] not in self.seen][:BATCH]
+            if self.next:
+                break
+
+    def take(self):
+        """The next deposit, or None at the end."""
+        with self.lock:
+            if time.monotonic() >= self.end:
+                return None
+            if self.next and not self.alone and self.next[0]["who"] in self._late():
+                self.next = []
+            if not self.next:
+                self._look()
+            if not self.next:
+                return None
+            # One that may need no check waits for the one that says so, as long as there is something else to do.
+            row = next((r for r in self.next if not any(gives(more, r) for more in self.begun)), self.next[0])
+            self.next.remove(row)
+            self.seen.add(row["id"])
+            self.begun.append(row)
+            return dict(row, given=next((more for more in self.valid if gives(more, row)), None))
+
+    def done(self, row, time_s, result):
+        with self.lock:
+            self.begun = [r for r in self.begun if r["id"] != row["id"]]
+            self.valid += [row] if result == "verified" else []
+            self.spent[row["who"]] += time_s
+            self.results[result] += 1
+
+
+def work(queue):
+    """What each processor does."""
+    with Tools() as tools:
+        while row := queue.take():
+            begun = time.monotonic()
+            try:
+                result = handle(row, tools) or "taken back"
+            except Exception as e:  # whatever happens to one deposit, it stays there and the next ones are handled
+                result = "failed"
+                try:
+                    ask("check_failed", deposit=row["id"], why="%s: %s" % (type(e).__name__, e))
+                except Exception:  # it counts as one that was never tried
+                    pass
+            queue.done(row, time.monotonic() - begun, result)
+
+
+def main():
+    if not os.environ.get("CHECK_KEY"):
+        print("There is no key: nothing to do.")
+        return 0
+    if not ask("check_begin", scheduled=os.environ.get("GITHUB_EVENT_NAME") == "schedule"):
+        print("The database starts the runs itself: nothing to do.")
+        return 0
+    try:
+        started("the verifier", verifier(), b"", b"")
+        started("the tool that tightens packings", tightener(), b"null\n", b"null")
+        queue, stopped = Queue(), 0
+        with ThreadPoolExecutor(WORKERS) as pool:
+            ends = [pool.submit(work, queue) for _ in range(WORKERS)]
+        for end in ends:
+            if e := end.exception():  # such as the database that does not answer: what is checked already can be published
+                stopped += 1
+                print("The run stopped before its end: %s" % type(e).__name__)
+        print("%d deposits: %d valid, %d refused, %d no smaller than another one, %d taken back meanwhile, %d to try again" % (
+            len(queue.seen), *(queue.results[k] for k in ("verified", "rejected", "declined", "taken back", "failed"))))
+        return 1 if stopped or queue.results["failed"] else 0
+    finally:
+        ask("check_end")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

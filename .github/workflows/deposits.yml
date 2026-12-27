@@ -1,0 +1,52 @@
+# Checks what waits to be published on https://packingarena.pages.dev (tools/check_deposits.py).
+# The database of the site starts it when a deposit waits. The schedule is for the day when it cannot.
+# The logs are public: they say how many deposits there were, and nothing of any of them.
+name: deposits
+
+on:
+  schedule:
+    - cron: "47 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deposits
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # Not in a copy of this repository, which has no key.
+    if: github.repository == 'Darkstorme697/PackingArena-Verify' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # The branch as it is now: this run may have waited for another one.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      # Only for the signatures of the certificates of Lean proofs.
+      - name: Library of Sigstore
+        run: python -m pip install --quiet --require-hashes -r requirements-certificates.txt
+      - name: The tool of the site that tightens packings
+        run: curl --fail --silent --show-error --retry 5 --output "$RUNNER_TEMP/tighten.mjs" https://packingarena.pages.dev/tighten.mjs
+      - name: Check what waits
+        env:
+          # What every visitor of the site has (https://packingarena.pages.dev/agents.md).
+          SUPABASE_URL: https://xmdxifmetlunjegcxihx.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_whoZkiuXs32Dq7GXPBZPug_fN4sjwiv
+          # Opens only the functions check_... of the database.
+          CHECK_KEY: ${{ secrets.CHECK_KEY }}
+          # It can only read, and it is asked who owns the repository of a Lean proof.
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export TIGHTEN="$RUNNER_TEMP/tighten.mjs" VERIFY_REF="$(git rev-parse HEAD)"
+          python tools/check_deposits.py

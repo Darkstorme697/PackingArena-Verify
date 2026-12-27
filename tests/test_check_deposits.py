@@ -1,0 +1,723 @@
+"""tools/check_deposits.py: the deposits that wait, against a database that the tests make up."""
+import contextlib
+import http.server
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import textwrap
+import threading
+import unittest
+import urllib.error
+from decimal import Decimal
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")]
+
+import check_deposits  # noqa: E402
+from certified import claim_of, contribution  # noqa: E402
+
+from packing_verify.deposits import useless_from  # noqa: E402
+
+CASE = {"piece": "domino", "container": "square", "n": 1}
+LINK = "https://arxiv.org/abs/2601.00001"
+SLOTS = ("first_lean_proof", "best_proof", "lower_bound")
+TIGHTENED = check_deposits.Tools.tightened
+COUNTS = "%d deposits: %d valid, %d refused, %d no smaller than another one, %d taken back meanwhile, %d to try again"
+
+# Stands for the verifier where it is missing: the comment of a deposit says what happens.
+STUB = {
+    "__init__.py": "",
+    "records.py": """
+        import os, sys, time
+
+        def record_path(data, case):
+            return data / "records" / "dominsqu" / ("%d.json" % case["n"])
+
+        class Report:
+            def __init__(self):
+                self.errors, self.notes = [], ["a note"]
+
+            ok = property(lambda self: not self.errors)
+
+            def error(self, where, message):
+                self.errors.append("%s: %s" % (where, message))
+
+        def check_submission(deposit, name):
+            what = deposit["comment"] if isinstance(deposit, dict) else "invalid"
+            rep = Report()
+            if what == "crash":
+                raise TypeError("first line\\n::error::second line")
+            if what == "silent crash":
+                sys.exit(3)
+            if what == "hang":
+                time.sleep(60)
+            if what == "environment":
+                rep.errors = sorted(os.environ)
+                return rep, 2
+            if what != "valid" and what != "crash later":
+                rep.errors = [what] * 30
+            return rep, 2
+        """,
+    "certificates.py": """
+        import time
+
+        class Invalid(Exception):
+            pass
+
+        class Unavailable(Exception):
+            pass
+
+        def check_signature(certificate):
+            if certificate == "hang":
+                time.sleep(60)
+            if certificate == "crash":
+                raise TypeError("crash")
+            if certificate != "signed":
+                raise {"forged": Invalid, "no network": Unavailable}[certificate](certificate)
+        """,
+    "deposits.py": """
+        from fractions import Fraction
+
+        from .records import Report
+
+        CONTRIBUTION_FORMAT = "packing-arena-contribution-1"
+
+        def check_contribution(deposit, record=None):
+            rep = Report()
+            if record and "bound" in deposit:
+                rep.errors = ["above %s" % record["best"]["value"]]
+            return rep
+
+        def useless_from(record):
+            return Fraction(record["best"]["value"]) + 1
+
+        def outcome(deposit, record, checked=False):
+            if deposit["comment"] == "crash later":
+                raise ArithmeticError("cannot tell")
+            return "record"
+        """,
+    "rows.py": """
+        import json
+
+        from .records import record_path
+
+        def on_file(data, case):
+            path = record_path(data, case)
+            return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        """,
+}
+
+
+def packing(side="2", **changes):
+    """One domino at the bottom left: valid for every side of at least 2."""
+    return dict({"format": "packing-arena-submission-1", "case": CASE,
+                 "certificate": {"side": side, "placements": [{"x": "1", "y": "1/2"}]}}, **changes)
+
+
+def proof(**changes):
+    own = {"value": "3"} if changes.get("kind", "optimality") == "optimality" else {}
+    return dict({"format": "packing-arena-contribution-1", "case": CASE, "kind": "optimality", "certificate": "signed", **own}, **changes)
+
+
+def certified(kind="optimality", value="3", owner="ada-l", n=1, family="dominsqu", **changes):
+    """A proof, about one domino by default. Its signature is not checked (see RealVerifier)."""
+    return contribution(claim_of(family, n, "optimal" if kind == "optimality" else kind, value, owner=owner), **changes)
+
+
+class FakeDatabase:
+    """The functions check_... of the database of the site, and the deposits, all pending. Payloads are kept as JSON text:
+    Python cannot read them all."""
+
+    def __init__(self, *payloads):
+        self.unwritable, self.begins, self.asked, self.order, self.failures, self.at_work = set(), True, [], [], {}, None
+        self.rows = {i: {"id": i, "who": "u", "status": "pending", "payload": p if isinstance(p, str) else json.dumps(p)}
+                     for i, p in enumerate(payloads, 1)}
+
+    def __call__(self, function, **body):
+        self.asked.append((function, body))
+        return json.dumps(getattr(self, function)(**body)).encode() if function != "check_read" else self.check_read(**body)
+
+    def check_begin(self, scheduled):
+        self.at_work = self.begins
+        return self.begins
+
+    def check_next(self, late):
+        def of(row):
+            try:
+                payload = json.loads(row["payload"])
+                return {"family": payload["case"]["piece"], "n": payload["case"]["n"], "side": payload["certificate"]["side"]}
+            except (AttributeError, KeyError, RecursionError, TypeError, ValueError):  # a payload is any JSON
+                return {"family": None, "n": 0, "side": None}
+
+        return [{"id": r["id"], "who": r["who"], **of(r)} for r in sorted(self.rows.values(), key=lambda r: r["id"]) if r["status"] == "pending" and r["who"] not in late]
+
+    def check_read(self, deposit):
+        self.order.append(deposit)
+        row = self.rows[deposit]
+        return ('{"payload": %s}' % row["payload"] if row["status"] == "pending" else "null").encode()
+
+    def check_write(self, deposit, result, ref, report=None, note=None, certificate=None):
+        if deposit in self.unwritable:
+            raise urllib.error.HTTPError("check_write", 400, "Bad Request", {}, None)
+        row = self.rows[deposit]
+        if row["status"] != "pending":
+            return False
+        row.update(status=result, report=json.loads(json.dumps(report)), note=note, ref=ref)
+        if certificate:
+            row["payload"] = json.dumps(dict(json.loads(row["payload"]), certificate=certificate))
+        return True
+
+    def check_failed(self, deposit, why):
+        self.failures[deposit] = why
+
+    def check_end(self):
+        self.at_work = False
+
+
+class Checkout(unittest.TestCase):
+    """A folder like this repository, with the record of one domino."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        self.data = self.dir / "data"
+        self.record_file = self.data / "records" / "dominsqu" / "1.json"
+        self.record_file.parent.mkdir(parents=True)
+        families = [{"id": "dominsqu", "piece": "domino", "container": "square", "logo_n": 1}]
+        (self.data / "families.json").write_text(json.dumps({"format": "packing-arena-families-1", "n_max": 2, "families": families}), encoding="utf-8")
+        self.write_record("3")
+        (self.dir / "tools").mkdir()
+        shutil.copy(ROOT / "tools" / "check_one.py", self.dir / "tools")
+        self.addCleanup(mock.patch.stopall)
+        mock.patch.object(check_deposits, "CHECK_ONE", self.dir / "tools" / "check_one.py").start()
+        mock.patch.object(check_deposits, "WORKERS", 1).start()  # in the order of the queue: see test_several_processors
+        # A loose domino says more of the comparison with a record than a tight one: see Tightened.
+        self.tightened = mock.patch.object(check_deposits.Tools, "tightened", return_value=None).start()
+        mock.patch.object(check_deposits, "tightener", return_value=(sys.executable, "-c", "print('null')")).start()
+
+    def write_stub(self):
+        (self.dir / "packing_verify").mkdir()
+        for name, code in STUB.items():
+            (self.dir / "packing_verify" / name).write_text(textwrap.dedent(code), encoding="utf-8")
+
+    def write_record(self, value, certificate=None, case=CASE):
+        best = {"value": value, "found": {"name": "Bob", "date": "2020"}, "sources": [{"name": "Somewhere"}]}
+        if certificate:
+            best["certificate"] = certificate
+        self.record = {"format": "packing-arena-record-1", "case": case, "best": best, "credits": dict.fromkeys(SLOTS)}
+        self.record_file.write_text(json.dumps(self.record), encoding="utf-8")
+
+    def check(self, database, expected=0, **more):
+        """A run; the lines that it printed. It never leaves the database without a word."""
+        env = {"SUPABASE_URL": "https://x.invalid", "SUPABASE_ANON_KEY": "k", "CHECK_KEY": "secret", "VERIFY_REF": "abc", **more}
+        with mock.patch.object(check_deposits, "request", database), mock.patch.dict(os.environ, env), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(check_deposits.main(), expected)
+        return out.getvalue().splitlines()
+
+
+class Batch(Checkout):
+    """One deposit never prevents the next ones from being handled."""
+
+    def setUp(self):
+        super().setUp()
+        self.write_stub()
+
+    def packing(self, comment):
+        return {"case": CASE, "comment": comment}
+
+    def test_reports(self):
+        db = FakeDatabase(self.packing("wrong " * 100), self.packing("valid"), dict(self.packing("valid"), case=dict(CASE, n=2)),
+                          self.packing("crash later"))
+        self.check(db)
+        self.assertEqual([r["status"] for r in db.rows.values()], ["rejected", "verified", "verified", "verified"])
+        reports = [r["report"] for r in db.rows.values()]
+        self.assertEqual(reports[0]["errors"], [("wrong " * 100)[:300]] * 20)
+        self.assertEqual(reports[1], {"errors": [], "notes": ["a note"], "side": "2", "outcome": "record", "compared": "better than 3"})
+        self.assertEqual((reports[2]["outcome"], reports[2]["compared"]), ("first", "no record yet"))
+        self.assertEqual(reports[3]["compared"], "unknown (verifier error: ArithmeticError: cannot tell)")
+        self.assertNotIn("outcome", reports[3])
+        self.assertEqual({r["ref"] for r in db.rows.values()}, {"abc"})
+
+    def test_a_proof_is_checked_against_the_record(self):
+        db = FakeDatabase(proof(), proof(bound="4"), proof(case=dict(CASE, n=2)))
+        self.check(db)
+        self.assertEqual([r["report"] for r in db.rows.values()], [
+            {"errors": [], "notes": ["a note"]}, {"errors": ["above 3"], "notes": ["a note"]},
+            {"errors": ["case: there is no record for this case"], "notes": ["a note"]}])
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected", "rejected"])
+
+    def test_a_certificate_must_be_signed(self):
+        db = FakeDatabase(proof(certificate="signed"), proof(certificate="forged"), proof(certificate="crash"), proof(certificate="forged", bound="4"))
+        self.check(db)
+        self.assertEqual([r["report"]["errors"] for r in db.rows.values()],
+                         [[], ["certificate: forged"], ["verifier error: TypeError: crash"], ["above 3"]])
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected", "rejected", "rejected"])
+
+    def test_a_signature_that_cannot_be_checked_rejects_nothing(self):
+        db = FakeDatabase(proof(certificate="no network"), proof(certificate="hang"), proof(certificate="signed"))
+        with mock.patch.object(check_deposits, "TIME_LIMIT_S", 4):
+            lines = self.check(db, expected=1)
+        self.assertEqual([r["status"] for r in db.rows.values()], ["pending", "pending", "verified"])
+        self.assertEqual(db.failures, {1: "ConnectionError: no network", 2: "TooLong: the verification took longer than 4 s"})
+        self.assertEqual(lines, [COUNTS % (3, 1, 0, 0, 0, 2)])
+
+    def test_deposits_that_break_the_verifier(self):
+        db = FakeDatabase(self.packing("crash"), self.packing("silent crash"), "7" * 5000, "[" * 100000 + "]" * 100000, self.packing("valid"))
+        self.check(db)
+        self.assertEqual([r["status"] for r in db.rows.values()], ["rejected"] * 4 + ["verified"])
+        errors = [row["report"]["errors"][0] for row in db.rows.values() if row["status"] == "rejected"]
+        for error in errors[:3]:
+            self.assertRegex(error, "^verifier error: .")
+        # Some versions of Python can read lists this deep: it is refused as any other text.
+        self.assertRegex(errors[3], "^(verifier error: .|invalid$)")
+
+    def test_the_verifier_does_not_get_the_key(self):
+        db = FakeDatabase(self.packing("environment"))
+        with mock.patch.dict(os.environ, {"A_PLAIN_VARIABLE": "1"}, clear=True):
+            self.check(db)
+        names = [name.upper() for name in db.rows[1]["report"]["errors"]]
+        self.assertIn("A_PLAIN_VARIABLE", names)
+        self.assertFalse([name for name in names if "SUPABASE" in name])
+
+    def test_time_limit(self):
+        db = FakeDatabase(self.packing("hang"), self.packing("valid"))
+        with mock.patch.object(check_deposits, "TIME_LIMIT_S", 4):
+            self.check(db)
+        self.assertEqual(db.rows[1]["report"], {"errors": ["the verification took longer than 4 s"], "notes": []})
+        self.assertEqual([r["status"] for r in db.rows.values()], ["rejected", "verified"])
+
+    def test_a_result_that_cannot_be_written(self):
+        db = FakeDatabase(*[self.packing("valid")] * 3)
+        db.unwritable = {2}
+        self.assertEqual(self.check(db, expected=1), [COUNTS % (3, 2, 0, 0, 0, 1)])
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "pending", "verified"])
+        self.assertEqual(db.failures, {2: "HTTPError: HTTP Error 400: Bad Request"})
+
+    def test_an_answer_that_is_not_a_deposit(self):
+        """What is refused is erased: nothing is, for a fault of the database or of the way between them."""
+        for answer in (b"[]", b'[{"payload": {}}]', b'{"message": "x"}', b"", json.dumps(self.packing("valid")).encode()):
+            db = FakeDatabase(self.packing("valid"))
+            db.check_read = lambda deposit, answer=answer: answer
+            self.assertEqual(self.check(db, expected=1), [COUNTS % (1, 0, 0, 0, 0, 1)])
+            self.assertEqual((db.rows[1]["status"], db.failures), ("pending", {1: "ValueError: the answer of the database is not a deposit"}))
+
+    def order(self, db):
+        self.check(db)
+        return db.order
+
+    def test_only_pending_deposits_oldest_first(self):
+        db = FakeDatabase(*[self.packing("valid")] * 4)
+        db.rows[1]["status"] = "approved"
+        db.rows = {i: db.rows[i] for i in (4, 2, 3, 1)}
+        with mock.patch.object(check_deposits, "BATCH", 2):
+            self.assertEqual(self.order(db), [2, 3, 4])
+        self.assertEqual(db.rows[1]["status"], "approved")
+
+    def test_a_deposit_that_arrives_during_the_run(self):
+        db, handle = FakeDatabase(self.packing("valid")), check_deposits.handle
+
+        def arrives(*args):
+            db.rows.setdefault(2, dict(db.rows[1], id=2))
+            return handle(*args)
+
+        with mock.patch.object(check_deposits, "handle", arrives):
+            self.assertEqual(self.order(db), [1, 2])
+
+    def test_a_user_who_takes_long(self):
+        """The other ones come first, then the run goes on with this one."""
+        for batch in (1, 10):  # looked at before each deposit, and not once for ten of them
+            db = FakeDatabase(*[self.packing("valid")] * 4)
+            db.rows[4]["who"] = "another"
+            with mock.patch.object(check_deposits, "BATCH", batch), mock.patch.object(check_deposits, "USER_TIME_S", 1e-9):
+                self.assertEqual(self.order(db), [1, 4, 2, 3])
+
+    def test_a_run_has_an_end(self):
+        db = FakeDatabase(self.packing("valid"))
+        with mock.patch.object(check_deposits, "RUN_TIME_S", 0):
+            self.assertEqual(self.order(db), [])
+        self.assertEqual(db.rows[1]["status"], "pending")
+
+    def test_a_queue_that_cannot_be_read(self):
+        """What is checked before that is published all the same."""
+        db, asked = FakeDatabase(self.packing("valid"), self.packing("valid")), []
+
+        def request(function, **body):
+            if function == "check_next":
+                asked.append(body)
+                if len(asked) == 2:
+                    raise OSError("no network")
+            return db(function, **body)
+
+        with mock.patch.object(check_deposits, "BATCH", 1):
+            self.assertEqual(self.check(request, expected=1), ["The run stopped before its end: OSError", COUNTS % (1, 1, 0, 0, 0, 0)])
+        self.assertEqual(([r["status"] for r in db.rows.values()], db.at_work), (["verified", "pending"], False))
+
+    def test_several_processors(self):
+        """Each deposit once, two at the same time: each of these waits for the other one."""
+        both, handle = threading.Barrier(2, timeout=30), check_deposits.handle
+
+        def together(*args):
+            both.wait()
+            return handle(*args)
+
+        db = FakeDatabase(*[self.packing("valid"), self.packing("crash")] * 3)
+        with mock.patch.object(check_deposits, "WORKERS", 2), mock.patch.object(check_deposits, "handle", together):
+            self.assertEqual(sorted(self.order(db)), [1, 2, 3, 4, 5, 6])
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected"] * 3)
+
+    def test_a_program_for_many_deposits(self):
+        db, started = FakeDatabase(*[self.packing(c) for c in ("valid", "crash", "valid", "silent crash", "valid")]), []
+        with mock.patch.object(check_deposits.subprocess, "Popen", side_effect=lambda *a, popen=subprocess.Popen, **k: started.append(k["stderr"]) or popen(*a, **k)):
+            self.check(db)
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected", "verified", "rejected", "verified"])
+        # The first look at both programs, then one that stops once. What they complain of may quote a deposit: it never goes to the log.
+        self.assertEqual(started, [subprocess.PIPE] * 2 + [subprocess.DEVNULL] * 2)
+
+    def test_what_no_longer_beats_the_record(self):
+        """The database refuses such a packing when it is sent: here the record came later."""
+        def of(side, **changes):
+            return dict(self.packing("crash"), format="packing-arena-submission-1", certificate={"side": side, **changes})
+
+        db = FakeDatabase(of("4"), of("8.5", unit="2"), of("3.99"), of("sqrt(99)"), of("4", unit="0"), dict(of("4"), case=dict(CASE, n=2)),
+                          dict(of("4"), format="packing-arena-contribution-1"))
+        self.check(db)
+        self.assertEqual([r["status"] for r in db.rows.values()], ["declined"] * 2 + ["rejected"] * 5)
+        self.assertEqual(db.rows[1]["note"], "the record of this case is 3 now: this packing is not smaller")
+        self.assertIsNone(db.rows[1]["report"])
+
+    def test_a_packing_without_some_pieces_is_not_checked(self):
+        def of(n, side, comment="valid", user="u", **changes):
+            payload = dict(self.packing(comment), format="packing-arena-submission-1", case=dict(CASE, n=n), certificate={"side": side})
+            return dict(payload, **changes), user
+
+        sent = [of(9, "2.5"), of(8, "2.5"), of(7, "2.6"), of(6, "2.4"), of(5, "2.5"), of(5, "2.5", user="v"), of(4, "sqrt(6)"),
+                of(4, "2.5", case=dict(CASE, piece="tan", n=4))]
+        db = FakeDatabase(*[payload for payload, _user in sent])
+        for row, (_payload, user) in zip(db.rows.values(), sent):
+            row["who"] = user
+        self.check(db)
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "declined", "declined", "verified", "declined", "verified", "verified", "verified"])
+        self.assertEqual(db.rows[2]["note"], "your submission 1, with 9 pieces, is not larger: without some of them, it is published for this case too, under your name")
+        # The larger one is not valid: it says nothing of the other one.
+        db = FakeDatabase(of(9, "2.5", "overlap")[0], of(8, "2.5")[0])
+        self.check(db)
+        self.assertEqual([r["status"] for r in db.rows.values()], ["rejected", "verified"])
+        # The user took the larger one back while it was checked: it will not be published.
+        db, examine = FakeDatabase(of(9, "2.5")[0], of(8, "2.5")[0]), check_deposits.examine
+
+        def slow(*args):
+            if db.order == [1]:
+                db.rows[1]["status"] = "withdrawn"
+            return examine(*args)
+
+        with mock.patch.object(check_deposits, "examine", slow):
+            self.assertEqual(self.check(db), [COUNTS % (2, 1, 0, 0, 1, 0)])
+        self.assertEqual([r["status"] for r in db.rows.values()], ["withdrawn", "verified"])
+
+    def test_one_that_may_need_no_check_waits_for_the_other(self):
+        rows = [{"id": i, "who": "u", "family": f, "n": n, "side": "2"} for i, f, n in ((1, "a", 9), (2, "a", 8), (3, "b", 5), (4, "a", 7))]
+        queue = check_deposits.Queue()
+        queue.next = list(rows)
+        first, second = queue.take(), queue.take()
+        self.assertEqual((first["id"], second["id"]), (1, 3))
+        queue.done(first, 0, "verified")
+        third, fourth = queue.take(), queue.take()
+        self.assertEqual([(r["id"], r["given"] and r["given"]["id"]) for r in (third, fourth)], [(2, 1), (4, 1)])
+        # Nothing else to do: it is checked at the same time.
+        queue = check_deposits.Queue()
+        queue.next = rows[:2]
+        self.assertEqual([(r["id"], r["given"]) for r in (queue.take(), queue.take())], [(1, None), (2, None)])
+
+    def test_a_deposit_decided_meanwhile_is_left_alone(self):
+        db = FakeDatabase(self.packing("valid"))
+        examine = check_deposits.examine
+
+        def slow(*args):
+            db.rows[1]["status"] = "withdrawn"
+            return examine(*args)
+
+        with mock.patch.object(check_deposits, "examine", slow):
+            self.check(db)
+        self.assertEqual((db.rows[1]["status"], "report" in db.rows[1]), ("withdrawn", False))
+
+    def test_one_that_its_user_took_back(self):
+        db = FakeDatabase(self.packing("valid"), self.packing("valid"))
+
+        def request(function, **body):
+            if function == "check_read":
+                db.rows[1]["status"] = "withdrawn"
+            return db(function, **body)
+
+        self.assertEqual(self.check(request), [COUNTS % (2, 1, 0, 0, 1, 0)])
+        self.assertEqual([r["status"] for r in db.rows.values()], ["withdrawn", "verified"])
+
+    def test_a_verifier_that_does_not_start_rejects_nothing(self):
+        (self.dir / "packing_verify" / "deposits.py").unlink()
+        db = FakeDatabase(self.packing("valid"))
+        with self.assertRaisesRegex(RuntimeError, "No module named 'packing_verify.deposits'"):
+            self.check(db)
+        self.assertEqual((db.rows[1]["status"], db.at_work), ("pending", False))
+
+    def test_a_tool_that_does_not_start_rejects_nothing(self):
+        """It puts right contacts that were rounded: without it, these packings would be refused. The site may serve an older one, or a page of error."""
+        for code, why in (("raise SystemExit('no option --lines')", "no option --lines"), ("print('<html>')", "no message"), ("pass", "no message")):
+            db = FakeDatabase(self.packing("valid"))
+            with mock.patch.object(check_deposits, "tightener", return_value=(sys.executable, "-c", code)), self.assertRaisesRegex(RuntimeError, "the tool that tightens packings does not work: " + why):
+                self.check(db)
+            self.assertEqual((db.rows[1]["status"], db.at_work), ("pending", False))
+
+    def test_the_log_says_nothing_of_a_deposit(self):
+        """It is public. The texts of a user, their number, their case and the reasons are not there."""
+        hostile = "a\n::stop-commands::x\r##[add-mask]b\u2028::error::c"
+        db = FakeDatabase(self.packing(hostile), self.packing("valid"), proof(certificate="no network"), self.packing("crash"), self.packing("valid"))
+        db.unwritable = {5}
+        self.assertEqual(self.check(db, expected=1), [COUNTS % (5, 1, 2, 0, 0, 2)])
+
+    def test_the_database_knows_when_a_run_begins_and_ends(self):
+        for event, scheduled in (("workflow_dispatch", False), ("schedule", True)):
+            db = FakeDatabase(self.packing("valid"))
+            self.check(db, GITHUB_EVENT_NAME=event)
+            self.assertEqual((db.asked[0], db.asked[-1]), (("check_begin", {"scheduled": scheduled}), ("check_end", {})))
+        # One of the schedule of GitHub that the database does not need.
+        db = FakeDatabase(self.packing("valid"))
+        db.begins = False
+        self.assertEqual(self.check(db, GITHUB_EVENT_NAME="schedule"), ["The database starts the runs itself: nothing to do."])
+        self.assertEqual((db.order, len(db.asked)), ([], 1))
+
+    def test_without_the_key(self):
+        db = FakeDatabase(self.packing("valid"))
+        self.assertEqual(self.check(db, CHECK_KEY=""), ["There is no key: nothing to do."])
+        self.assertEqual(db.asked, [])
+
+
+class Requests(unittest.TestCase):
+    def test_a_connection_is_kept(self):
+        served = []  # the port that each request comes from, and what it says
+
+        class Database(http.server.BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers["Content-Length"]))
+                served.append((self.client_address[1], self.path, self.headers["apikey"], json.loads(body)))
+                self.send_response(400 if "wrong" in self.path else 200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                self.close_connection = "last" in self.path  # without a word
+
+            def log_message(self, *_):
+                pass
+
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Database) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            env = {"SUPABASE_URL": "http://127.0.0.1:%d/" % server.server_port, "SUPABASE_ANON_KEY": "public", "CHECK_KEY": "secret"}
+            with mock.patch.dict(os.environ, env), mock.patch.object(check_deposits, "OPEN", threading.local()):
+                self.assertEqual([check_deposits.ask(function, i=i) for i, function in enumerate(("a", "b", "last", "c"))],
+                                 [{"i": i, "key": "secret"} for i in range(4)])
+                with self.assertRaisesRegex(urllib.error.HTTPError, "400") as wrong:
+                    check_deposits.ask("wrong")
+                self.assertNotIn("secret", str(wrong.exception) + wrong.exception.url)
+                check_deposits.ask("d")
+                ports = [port for port, *_ in served]
+                self.assertEqual([ports.index(port) for port in ports], [0, 0, 0, 3, 3, 3])
+                self.assertEqual(served[0][1:], ("/rest/v1/rpc/a", "public", {"i": 0, "key": "secret"}))
+                server.shutdown()
+                check_deposits.OPEN.one.close()
+            server.server_close()
+            with mock.patch.dict(os.environ, env), self.assertRaises(OSError):
+                check_deposits.ask("a")
+
+
+class RealVerifier(Checkout):
+    """The same with the package of this repository."""
+
+    def setUp(self):
+        super().setUp()
+        shutil.copytree(ROOT / "packing_verify", self.dir / "packing_verify", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(ROOT / "lean", self.dir / "lean", ignore=lambda _folder, names: [n for n in names if n != "Definitions.lean"])
+        with open(self.dir / "packing_verify" / "certificates.py", "a", encoding="utf-8") as f:
+            f.write("\n\ndef check_signature(bundle, workflow=WORKFLOW, owner=True):\n    pass  # what the tests sign is not signed\n")
+
+
+class Contract(RealVerifier):
+    def reports(self, *payloads):
+        db = FakeDatabase(*payloads)
+        self.check(db)
+        for row in db.rows.values():
+            self.assertEqual(row["status"], "rejected" if row["report"]["errors"] else "verified")
+        return [row["report"] for row in db.rows.values()]
+
+    @mock.patch.object(check_deposits, "beaten", return_value=None)
+    def test_outcome_and_comparison_agree(self, _):
+        for value, side, on_file, outcome, compared in (
+                ("3", "2.9", None, "record", "better than 3"),
+                ("3", "3", None, "coordinates", "equal to 3"),
+                ("3", "3.0000005", None, "coordinates", "equal to 3"),
+                ("3", "3", "3.0000005", "coordinates", "equal to 3"),
+                ("3", "3.0000005", "3", "known", "equal to 3"),
+                ("2.9+", "2.95", None, "coordinates", "equal to 2.9+"),
+                ("2.9+", "3", None, "worse", "worse than 2.9+"),
+                ("2*sqrt(2)", "2.8", None, "record", "better than 2*sqrt(2)"),
+                ("3", "3.000001", None, "worse", "worse than 3")):
+            with self.subTest(value=value, side=side):
+                self.write_record(value, on_file and packing(on_file)["certificate"])
+                [report] = self.reports(packing(side))
+                self.assertEqual((report["errors"], report["outcome"], report["compared"]), ([], outcome, compared))
+
+    def test_what_the_database_refuses_brings_nothing(self):
+        for value, on_file, limit in (("3", None, "3.000001000002"), ("3", "3", "2.999999999002"), ("3", "3.0000005", "3.000000500002"),
+                                      ("2.95+", None, "2.960000000002"), ("sqrt(8)", None, "2.828428124748")):
+            self.write_record(value, on_file and packing(on_file)["certificate"])
+            with mock.patch.object(check_deposits, "beaten", return_value=None):
+                [report] = self.reports(packing(limit))
+            self.assertIn(report["outcome"], ("known", "worse"), value)
+            # One that was sent before this record does not take the time of a check.
+            db = FakeDatabase(packing(limit), packing(str(Decimal(limit) - Decimal("5e-12"))))
+            self.check(db)
+            self.assertEqual("%d.%012d" % divmod(int(useless_from(self.record) * 10 ** 12) + 2, 10 ** 12), limit)  # as tools/limits.py
+            self.assertEqual([r["status"] for r in db.rows.values()], ["declined", "verified"])
+
+    def test_cases_without_a_record(self):
+        two = [{"x": "1", "y": "1/2"}, {"x": "1", "y": "3/2"}]
+        in_triangle = dict(CASE, container="triangle", n=2)
+        reports = self.reports(
+            packing(case=dict(CASE, n=2), certificate={"side": "2", "placements": two}),
+            packing(case=in_triangle, certificate={"field": "Q(sqrt3)", "side": "9", "placements": [{"x": "4", "y": "1/2"}, {"x": "4", "y": "3/2"}]}),
+            packing(case=dict(CASE, n=3), certificate={"side": "3", "placements": two + [{"x": "1", "y": "5/2"}]}),
+            certified(n=2))
+        self.assertEqual((reports[0]["errors"], reports[0]["outcome"], reports[0]["compared"]), ([], "first", "no record yet"))
+        for report in reports[1:3]:  # valid, but another family, or above n_max
+            self.assertEqual((report["errors"], "outcome" in report), (["case: the site does not cover this case"], False))
+        self.assertEqual(reports[3]["errors"], ["case: there is no record for this case"])
+
+    def test_proofs(self):
+        lean = "Lean proof of 27 bytes, certified on 2026-12-22"
+        self.assertEqual(self.reports(certified(), certified("lower_bound", paper=LINK)),
+                         [{"errors": [], "notes": [lean, "optimality, record 3"]}, {"errors": [], "notes": [lean, "lower bound 3, record 3"]}])
+        without = certified()
+        del without["certificate"]
+        for report in self.reports(certified("lower_bound", "3.0001"), proof(kind="lower_bound", certificate=certified()["certificate"]), certified(bound="2"), without,
+                                   certified(value="29/10"), certified(paper="http://arxiv.org/abs/1"), certified(paper="https://a:b@arxiv.org/"), certified(url=LINK)):
+            self.assertEqual((set(report), len(report["errors"])), ({"errors", "notes"}, 1), report)
+
+    def test_hostile_payloads(self):
+        def cert(**changes):
+            return packing(certificate=dict(packing()["certificate"], **changes))
+
+        cases = [None, [], 1, "x", {"piece": "domino"}, dict(CASE, n="../../../families"), dict(CASE, n=True), dict(CASE, n=1.0),
+                 dict(CASE, n=0), dict(CASE, n=10 ** 9), dict(CASE, piece=[]), dict(CASE, container={}), dict(CASE, piece=None)]
+        hostile = [None, [], [packing()], 0, 1.5, True, "", "null", {}, {"format": None}, {"format": ["packing-arena-submission-1"]}]
+        payloads = [json.dumps(p) for p in hostile + [packing(case=c) for c in cases] + [proof(case=c) for c in cases[:7]]
+                    + [packing(certificate=c) for c in (None, [], "x", {})]
+                    + [cert(field=[]), cert(side="-" * 1500 + "9"), cert(side="1" + "0" * 400), cert(side=2), cert(placements=[None])]
+                    + [certified(paper=[LINK]), certified(paper="https://" + "a" * 100000), dict(certified(), kind={}), proof(kind="lower_bound", bound=[]),
+                       proof(kind="lower_bound", bound="1/0"), certified(certificate={}), certified(certificate=[]), {"format": proof()["format"]}]]
+        payloads += ["7" * 5000, '{"format": %s}' % ("9" * 5000), "[" * 90000 + "]" * 90000,
+                     json.dumps(certified(paper="NESTED")).replace('"NESTED"', "[" * 90000 + "]" * 90000)]
+        long_sum = cert(side="1" + "+1" * 3 + "+0" * 90)  # hard to read, but valid
+        reports = self.reports(*payloads, long_sum, packing(), certified())
+        for payload, report in zip(payloads, reports):
+            self.assertTrue(report["errors"], payload[:200])
+            self.assertTrue(all(isinstance(e, str) and 0 < len(e) <= 330 for e in report["errors"]), report)
+        self.assertEqual([r["errors"] for r in reports[-3:]], [[], [], []])
+
+
+TWO = dict(CASE, n=2)
+
+
+def two(side, *places, **changes):
+    """Two upright dominoes."""
+    return packing(case=TWO, certificate={"side": side, "placements": [{"x": x, "y": y, "quarter": 1} for x, y in places]}, **changes)
+
+
+class Tightened(RealVerifier):
+    """The packing of the tool of the site takes the place of what was sent, if the verifier accepts it."""
+    SENT = two("2.01", ("0.5", "1"), ("1.505", "1.004"), comment="mine")
+
+    def row(self, better, gains=True, sent=SENT):
+        self.tightened.return_value = better and {"payload": better, "gains": gains}
+        db = FakeDatabase(sent)
+        self.check(db)
+        return db.rows[1], json.loads(db.rows[1]["payload"])
+
+    def test_a_tighter_packing(self):
+        better = two("2", ("1/2", "1"), ("3/2", "1"))
+        row, payload = self.row(better)
+        self.assertEqual(payload, dict(self.SENT, certificate=better["certificate"]))
+        self.assertEqual((row["status"], row["report"]["side"], row["report"]["errors"]), ("verified", "2", []))
+        self.assertIn("tightened by the site", row["report"]["notes"])
+        # Contacts that were rounded, and pieces that overlap a little.
+        row, payload = self.row(better, sent=two("1.99999", ("0.5", "1"), ("1.49999", "1")))
+        self.assertEqual((row["status"], payload["certificate"]), ("verified", better["certificate"]))
+
+    def test_the_verifier_has_the_last_word(self):
+        for better, gains in ((two("1.9", ("0.5", "1"), ("1.4", "1")), True), (two("2.01", ("0.5", "1"), ("1.505", "1.003")), False), (None, False)):
+            row, payload = self.row(better, gains)
+            self.assertEqual((row["status"], payload, row["report"]["side"]), ("verified", self.SENT, "2.01"))
+            self.assertNotIn("tightened by the site", row["report"]["notes"])
+        row, _payload = self.row(two("1.9", ("0.5", "1"), ("1.4", "1")), sent=two("1.9", ("0.5", "1"), ("1.4", "1")))
+        self.assertEqual(row["status"], "rejected")
+
+    def program(self, code):
+        """What a tool written in Python says, in place of the one of the site."""
+        with check_deposits.Tools() as tools:
+            tools.tightener.command = (sys.executable, "-c", code)
+            return TIGHTENED(tools, b"{}")
+
+    def test_a_tool_that_does_not_answer(self):
+        self.assertEqual(self.program("print('{\"gains\": true}')"), {"gains": True})
+        for code in ("print('null')", "print('not JSON')", "raise SystemExit(1)", "print('[' * 100000)"):
+            self.assertIsNone(self.program(code), code)
+        with mock.patch.object(check_deposits, "TIGHTEN_LIMIT_S", 0.5):
+            self.assertIsNone(self.program("import time; time.sleep(60)"))
+
+    def test_the_programs_do_not_get_the_keys(self):
+        names = {"SUPABASE_URL": "u", "SUPABASE_ANON_KEY": "k", "CHECK_KEY": "secret", "GH_TOKEN": "t", "A_PLAIN_VARIABLE": "1"}
+        with mock.patch.dict(os.environ, names):
+            tools = check_deposits.Tools()
+        self.assertEqual([sorted(set(names) & set(child.env)) for child in (tools.verifier, tools.tightener)], [["A_PLAIN_VARIABLE", "GH_TOKEN"], ["A_PLAIN_VARIABLE"]])
+
+
+class Limits(RealVerifier):
+    def test_what_the_database_gets(self):
+        shutil.copy(ROOT / "tools" / "limits.py", self.dir / "tools")
+        filled = dict(self.record, case=TWO, best={"value": "2", "fills": True, "sources": [], "proved": {"name": "area"}})
+        (self.data / "records" / "dominsqu" / "2.json").write_text(json.dumps(filled), encoding="utf-8")
+        # Only a lower bound: nothing to refuse.
+        (self.data / "records" / "dominsqu" / "3.json").write_text(json.dumps({"case": dict(CASE, n=3)}), encoding="utf-8")
+        r = subprocess.run([sys.executable, str(self.dir / "tools" / "limits.py")], capture_output=True, check=True)
+        known = json.loads(r.stdout)
+        self.assertEqual(sorted(known["limits"], key=lambda row: row[2])[0], ["domino", "square", 1, "3.000001000002", "3", False])
+        self.assertEqual([(row[2], row[4], row[5]) for row in sorted(known["limits"], key=lambda row: row[2])], [(1, "3", False), (2, "2", True)])
+        self.assertIn("Bob", known["names"])
+
+
+class Workflows(unittest.TestCase):
+    """What could give a key of this repository to somebody else, or a deposit to the public."""
+
+    def test_the_key_is_for_one_step(self):
+        for path in (ROOT / ".github" / "workflows").glob("*.yml"):
+            text = path.read_text(encoding="utf-8")
+            # They run with the secrets on files that anybody proposes.
+            self.assertNotRegex(text, r"(?m)^  (pull_request_target|workflow_run|issue_comment):", path.name)
+            self.assertNotRegex(text, r"secrets: inherit|toJSON\(secrets\)|\bset -x\b", path.name)
+            used = re.findall(r"secrets\.(\w+)", text)
+            self.assertEqual(used, ["CHECK_KEY"] if path.name == "deposits.yml" else [], path.name)
+        text = (ROOT / ".github" / "workflows" / "deposits.yml").read_text(encoding="utf-8")
+        self.assertNotIn("upload-artifact", text)
+        self.assertNotIn("actions/cache", text)
+        self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n\n")
+        self.assertRegex(text, r"(?m)^  workflow_dispatch:$")  # the database starts it, without any input
+
+
+if __name__ == "__main__":
+    unittest.main()
