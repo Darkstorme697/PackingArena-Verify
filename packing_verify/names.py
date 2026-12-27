@@ -56,7 +56,7 @@ class Credited:
         """instead: the texts to read in place of some of the files, by path."""
         self.whole, self.words, self.accounts = set(), set(), set()
         self.seen = set()
-        for path in Path(data, "records").glob("*/*.json"):
+        for path in Path(data, "records").glob("*/*.json") if data else ():
             self.add((instead or {}).get(path) or path.read_text(encoding="utf-8"))
 
     def add(self, text):

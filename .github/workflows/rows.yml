@@ -11,6 +11,7 @@ on:
       - "packing_verify/verify.py"
       - "packing_verify/shapes.py"
       - "packing_verify/numbers.py"
+      - "packing_verify/sieve.py"
       - ".github/workflows/rows.yml"
 
 permissions:

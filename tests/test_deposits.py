@@ -112,6 +112,15 @@ class Outcome(unittest.TestCase):
             self.check(expected, "3.05", side, on_file=certificate("3.05"), published="3.0+")
         self.check("record", "61/20", "3.049", on_file=certificate("3.05"), published="3.05+")  # an exact value says it all
 
+    def test_the_published_digits_count_when_the_coordinates_are_of_somebody_else(self):
+        # The finder published "3.0+", and somebody else has made coordinates of side 3.05: the finder may have gone lower.
+        other = dict(certificate("3.05"), credit={"name": "Zoe"})
+        for expected, side in (("record", "2.9999999999999"), ("coordinates", "3"), ("coordinates", "3.0499999989"),
+                               ("known", "3.0499999991"), ("known", "3.0500009"), ("worse", "3.050001"), ("worse", "3.1")):
+            self.check(expected, "3.05", side, on_file=other, published="3.0+")
+        self.check("record", "3.05", "3.0499999989", on_file=other)
+        self.check("record", "61/20", "3.049", on_file=other, published="3.05+")
+
     def test_long_side_and_unit(self):
         side, unit = "3." + "0" * 197 + "1", "1." + "0" * 198
         self.check("coordinates", "3", side, unit)

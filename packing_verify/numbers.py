@@ -24,7 +24,8 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
-from math import isfinite, isqrt, lcm, sqrt as float_sqrt
+from functools import lru_cache
+from math import gcd, isfinite, isqrt, lcm, sqrt as float_sqrt
 
 __all__ = [
     "FIELDS",
@@ -127,6 +128,7 @@ class Field:
         self.bits = max(64, 16 * self.degree)
         if self.minpoly[-1] != 1 or self.degree < 1:
             raise ValueError("minimal polynomial must be monic of degree >= 1")
+        self.reduction = [(j, int(c)) for j, c in enumerate(minpoly[:-1]) if c]
         lo, hi = Fraction(lo), Fraction(hi)
         if not 0 < lo < hi:
             raise ValueError("isolating interval must satisfy 0 < lo < hi")
@@ -203,6 +205,7 @@ class Field:
             raise ValueError("bad square-root table entry in %s" % self.name)
         self._sqrt_table.append((square, root))
 
+    @lru_cache(maxsize=1000)  # the same few roots come back all along a certificate
     def sqrt(self, x):
         """The nonnegative square root of x, if it is found in this field: x is an
         entry of the table times the square of a rational or of some p + q*sqrt(d)."""
@@ -267,18 +270,33 @@ def _interval_poly(p, lo, hi):
 
 
 class Num:
-    """An element of a Field: sum of c[k] * alpha**k, k < degree."""
+    """An element of a Field: the sum of p[k] * alpha**k, k < degree, over d. All integers, without a common divisor, and d > 0."""
 
-    __slots__ = ("field", "c", "_bounds")
+    __slots__ = ("field", "p", "d", "_bounds")
 
     def __init__(self, field, coeffs):
-        c = [x if type(x) is Fraction else Fraction(x) for x in coeffs]
-        if len(c) > field.degree:
-            c = _reduce(c, field)
-        c += [Fraction(0)] * (field.degree - len(c))
-        self.field = field
-        self.c = tuple(c)
-        self._bounds = None
+        coeffs = [x if type(x) is Fraction else Fraction(x) for x in coeffs]
+        d = lcm(*(x.denominator for x in coeffs))
+        self._set(field, [x.numerator * (d // x.denominator) for x in coeffs], d)
+
+    def _set(self, field, p, d):
+        if len(p) > field.degree:
+            p = _reduce(p, field)
+        g = gcd(d, *p)
+        if g > 1:
+            p, d = [x // g for x in p], d // g
+        self.field, self.d, self._bounds = field, d, None
+        self.p = tuple(p) + (0,) * (field.degree - len(p))
+
+    def _new(self, p, d):
+        new = Num.__new__(Num)
+        new._set(self.field, p, d)
+        return new
+
+    @property
+    def c(self):
+        """The rational coefficients."""
+        return tuple(Fraction(x, self.d) for x in self.p)
 
     # -- arithmetic
     def _coerce(self, other):
@@ -287,25 +305,31 @@ class Num:
                 raise NotInFieldError("numbers from fields %s and %s mixed" % (self.field.name, other.field.name))
             return other
         if isinstance(other, (int, Fraction)):
-            return Num(self.field, [other])
+            return self._new([other.numerator], other.denominator)
         return NotImplemented
 
     def __add__(self, other):
         other = self._coerce(other)
         if other is NotImplemented:
             return other
-        return Num(self.field, [a + b for a, b in zip(self.c, other.c)])
+        d, e = self.d, other.d
+        if d == e:
+            return self._new([a + b for a, b in zip(self.p, other.p)], d)
+        return self._new([a * e + b * d for a, b in zip(self.p, other.p)], d * e)
 
     __radd__ = __add__
 
     def __neg__(self):
-        return Num(self.field, [-a for a in self.c])
+        return self._new([-a for a in self.p], self.d)
 
     def __sub__(self, other):
         other = self._coerce(other)
         if other is NotImplemented:
             return other
-        return Num(self.field, [a - b for a, b in zip(self.c, other.c)])
+        d, e = self.d, other.d
+        if d == e:
+            return self._new([a - b for a, b in zip(self.p, other.p)], d)
+        return self._new([a * e - b * d for a, b in zip(self.p, other.p)], d * e)
 
     def __rsub__(self, other):
         return (-self) + other
@@ -314,18 +338,22 @@ class Num:
         other = self._coerce(other)
         if other is NotImplemented:
             return other
-        for a, b in ((self, other), (other, self)):
-            q = a.rational()
-            if q is not None:
-                return Num(self.field, [q * x for x in b.c])
-        return Num(self.field, _reduce(_poly_mul(_trim(self.c), _trim(other.c)), self.field))
+        out = [0] * (2 * self.field.degree - 1)
+        terms = [(j, b) for j, b in enumerate(other.p) if b]
+        for i, a in enumerate(self.p):
+            if a:
+                for j, b in terms:
+                    out[i + j] += a * b
+        return self._new(out, self.d * other.d)
 
     __rmul__ = __mul__
 
     def inverse(self):
-        p = _trim(self.c)
+        p = _trim(map(Fraction, self.p))
         if not p:
             raise ZeroDivisionError("division by zero")
+        if len(p) == 1:
+            return Num(self.field, [self.d / p[0]])
         m = list(self.field.minpoly)
         # Extended Euclid: u*p + v*m = gcd = nonzero constant (m irreducible).
         r0, r1 = m, p
@@ -334,7 +362,7 @@ class Num:
             q, r = _poly_divmod(r0, r1)
             r0, r1 = r1, r
             s0, s1 = s1, _poly_sub(s0, _poly_mul(q, s1))
-        return Num(self.field, [x / r1[0] for x in s1])
+        return Num(self.field, [self.d * x / r1[0] for x in s1])
 
     def __truediv__(self, other):
         other = self._coerce(other)
@@ -347,29 +375,24 @@ class Num:
 
     # -- exact tests
     def is_zero(self):
-        return not any(self.c)
+        return not any(self.p)
 
     def rational(self):
         """The value as a Fraction when it is rational, else None."""
-        if any(self.c[1:]):
-            return None
-        return self.c[0]
+        return None if any(self.p[1:]) else Fraction(self.p[0], self.d)
 
     def _enclose(self, bits):
         """Integers (lo, hi, scale), scale > 0, with lo <= self * scale <= hi."""
-        q = self.rational()
-        if q is not None:
-            return q.numerator, q.numerator, q.denominator
+        if not any(self.p[1:]):
+            return self.p[0], self.p[0], self.d
         pl, ph, scale = self.field._power_bounds(bits)
-        d = lcm(*(c.denominator for c in self.c))
         a = b = 0
-        for c, lo, hi in zip(self.c, pl, ph):
-            m = c.numerator * (d // c.denominator)
+        for m, lo, hi in zip(self.p, pl, ph):
             if m > 0:
                 a, b = a + m * lo, b + m * hi
             elif m < 0:
                 a, b = a + m * hi, b + m * lo
-        return a, b, d * scale
+        return a, b, self.d * scale
 
     def enclose(self, bits=64):
         """Rationals (lo, hi) with lo <= self <= hi."""
@@ -401,10 +424,10 @@ class Num:
         other = self._coerce(other)
         if other is NotImplemented:
             return False
-        return self.c == other.c
+        return self.d == other.d and self.p == other.p
 
     def __hash__(self):
-        return hash((self.field.name, self.c))
+        return hash((self.field.name, self.p, self.d))
 
     def __lt__(self, other):
         return (self - other).sign() < 0
@@ -436,15 +459,14 @@ class Num:
 
 
 def _reduce(p, field):
-    """p modulo the minimal polynomial of the field (which is monic)."""
+    """p modulo the minimal polynomial of the field, which is monic with integer coefficients."""
     p = list(p)
-    m, d = field.minpoly, field.degree
+    m, d = field.reduction, field.degree
     for i in range(len(p) - 1, d - 1, -1):
         c = p[i]
         if c:
-            for j in range(d):
-                p[i - d + j] -= c * m[j]
-            p[i] = Fraction(0)
+            for j, a in m:
+                p[i - d + j] -= c * a
     return p[:d]
 
 

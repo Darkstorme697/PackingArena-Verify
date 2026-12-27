@@ -71,15 +71,21 @@ def record_of(case, packing):
             "credits": dict.fromkeys(CREDIT_SLOTS)}
 
 
-@lru_cache(maxsize=4)
-def _packings(path, _changed):
-    return {p["n"]: p for p in json.loads(path.read_text(encoding="utf-8"))["packings"]}
+@lru_cache(maxsize=None)
+def _lines(path, _changed):
+    """{n: the line of its packing}, as write() puts them: reading them all takes 50 ms, and one deposit needs one."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    out = {int(m[1]): line.rstrip(",") for line in lines[1:-1] if (m := re.match(r'\{"n":([0-9]+),', line))}
+    if len(out) != len(lines) - 2:
+        raise ValueError("%s: not one packing on each line" % path.name)
+    return out
 
 
 def _packing(path, n):
     """path: the one of the record."""
     rows = path.parents[2] / "rows" / ("%s.json" % path.parent.name)
-    return _packings(rows, rows.stat().st_mtime_ns).get(n) if rows.is_file() else None
+    line = _lines(rows, rows.stat().st_mtime_ns).get(n) if rows.is_file() else None
+    return line and json.loads(line)
 
 
 def on_file(data, case):

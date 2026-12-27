@@ -11,12 +11,12 @@ is used: a single overlap of 10**-30 is an overlap.
 
 from __future__ import annotations
 
-import itertools
 from fractions import Fraction
 from math import sqrt
 
 from .numbers import FIELDS, NotInFieldError, ParseError, UndecidedError, compare, evaluate, evaluate_square, keeps_its_value
 from .shapes import CONTAINERS, PIECES, Disc, container_shape, piece_parts
+from .sieve import Sieve, plain
 
 MAX_PIECES = 2000
 MAX_SIDE = 10 ** 6  # in units: far above any case, and small enough to be displayed
@@ -62,6 +62,12 @@ def place(part, x, y, c, s, unit):
     if isinstance(part, Disc):
         return Disc(*move(part.x, part.y), unit * part.r)
     return [move(u, v) for u, v in part]
+
+
+def _moved(part, x, y):
+    if isinstance(part, Disc):
+        return Disc(part.x + x, part.y + y, part.r, part.r2)
+    return [(u + x, v + y) for u, v in part]
 
 
 def cross(o, a, b):
@@ -169,20 +175,6 @@ def _boxes_apart(a, b):
     return a[1] < b[0] or b[1] < a[0] or a[3] < b[2] or b[3] < a[2]
 
 
-def _neighbours(pieces):
-    """The pairs i < j of the pieces, given as lists of boxes, that may overlap: all the other ones
-    are apart from left to right. From left to right, a piece is only compared with those that start
-    before its right end."""
-    spans = sorted((min(b[0] for b in boxes), max(b[1] for b in boxes), i) for i, boxes in enumerate(pieces))
-    pairs = []
-    for a, (_left, right, i) in enumerate(spans):
-        for left, _right, j in itertools.islice(spans, a + 1, None):
-            if left > right:
-                break
-            pairs.append((min(i, j), max(i, j)))
-    return sorted(pairs)
-
-
 def _read(text, field, what, scale=1.0, squared=False):
     """The value of a number string, or its square. scale: see keeps_its_value."""
     if not isinstance(text, str):
@@ -263,7 +255,28 @@ def _check(case, cert, res, fits):
     if fits:
         return
 
-    pieces = []  # per piece: list of (part, box)
+    sieve, read, exact, turned = Sieve(unit_parts, unit, hull, notches), {}, {}, {}
+
+    def number(text, what, scale):
+        """As _read, but (p, q) for a decimal p / q. The other ones often come more than once."""
+        value = plain(text)
+        if value is None:
+            value = read.get((text, scale)) if isinstance(text, str) else None
+        if value is None:
+            value = read[text, scale] = _read(text, field, what, scale)
+        return value
+
+    def parts_of(i):
+        """The piece, in exact numbers."""
+        if i not in exact:
+            x, y, t, q = places[i]
+            x, y, t = (field(Fraction(*v)) if type(v) is tuple else v for v in (x, y, t))
+            if (t, q) not in turned:
+                turned[t, q] = [place(part, field(0), field(0), *rotation(q, t), unit) for part in unit_parts]
+            exact[i] = [(part, _box(part)) for part in (_moved(part, x, y) for part in turned[t, q])]
+        return exact[i]
+
+    places = []  # per piece: x, y, turn, quarter
     for i, pl in enumerate(pls):
         name = "piece %d" % (i + 1)
         if not isinstance(pl, dict):
@@ -274,20 +287,18 @@ def _check(case, cert, res, fits):
         q = pl.get("quarter", 0)
         if not isinstance(q, int) or isinstance(q, bool) or not 0 <= q <= 3:
             raise CertificateError("%s: quarter must be 0, 1, 2 or 3" % name)
-        x = _read(pl.get("x"), field, name + " x", scale)
-        y = _read(pl.get("y"), field, name + " y", scale)
-        t = _read(pl.get("turn", "0"), field, name + " turn")
-        c, s = rotation(q, t)
-        parts = [place(part, x, y, c, s, unit) for part in unit_parts]
-        if not all(inside(part, hull) and all(separated(part, notch) for notch in notches) for part in parts):
+        x = number(pl.get("x"), name + " x", scale)
+        y = number(pl.get("y"), name + " y", scale)
+        t = number(pl.get("turn", "0"), name + " turn", 1.0)
+        places.append((x, y, t, q))
+        if not sieve.add(x, y, t, q) and not all(inside(part, hull) and all(separated(part, notch) for notch in notches) for part, _box in parts_of(i)):
             res.fail("%s is not inside the container" % name)
-        pieces.append([(part, _box(part)) for part in parts])
         if len(res.errors) >= 10:
             return
 
-    for i, j in _neighbours([[box for _part, box in piece] for piece in pieces]):
-        for pa, ba in pieces[i]:
-            if all(_boxes_apart(ba, bb) or separated(pa, pb) for pb, bb in pieces[j]):
+    for i, j in sieve.unsettled():
+        for pa, ba in parts_of(i):
+            if all(_boxes_apart(ba, bb) or separated(pa, pb) for pb, bb in parts_of(j)):
                 continue
             res.fail("pieces %d and %d overlap" % (i + 1, j + 1))
             if len(res.errors) >= 10:

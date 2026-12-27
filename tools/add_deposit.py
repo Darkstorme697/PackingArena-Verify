@@ -1,12 +1,13 @@
 """Turn valid deposits into changes of their record files.
 
-    python tools/add_deposit.py deposit.json [--data data]
+    python tools/add_deposit.py deposit.json [--data data] [--seconds S]
 
 deposit.json is written by the site, which publishes the deposits by itself, or by its review job:
 {"id": 12, "created_at": "2026-12-21T...", "display_name": "...", "confirmed_names": ["..."],
  "payload": <submission or contribution file>}
-or a list of them, each with its "user", added one after the other: the records are read once, and written
-if they hold together. It then prints [[exit status, what is said], ...], in the same order.
+or a list of them, each with its "user", added one after the other: the records are read once. It then
+prints [[exit status, what is said], ...], in the same order. When they do not hold together, each half is added
+alone, down to the deposit that is the cause. Those that are not checked after S seconds wait.
 
 A packing for a case without a record opens it, credited to display_name. The
 others, by their outcome (packing_verify.deposits.outcome):
@@ -38,7 +39,7 @@ The credit and the note that a deposited certificate may hold are not published.
 
 The new record file is checked as a whole before it is written. Exit status: 0 when the
 deposit is in the record, 1 when it brings nothing, 3 when a person must look, 4 when it
-could not be checked now. For a list, 0 or 3: when 3, one of them is wrong with the others, and nothing is changed.
+could not be checked now. For a list, 0.
 """
 
 from __future__ import annotations
@@ -47,6 +48,7 @@ import argparse
 import json
 import multiprocessing
 import sys
+import time
 from collections import defaultdict
 from pathlib import Path
 
@@ -268,7 +270,8 @@ class Batch:
     """Deposits added one after the other to the records of a folder, which are read once. Only write() changes the files."""
 
     def __init__(self, data):
-        self.data, self.records, self.credited = data, load(data), Credited(data)
+        self.data, self.credited = data, Credited(None)
+        self.records = load(data, self.credited.add)
         self.files, self.certificates = {}, {}  # the records and the certificates to write, by path and by name: None for a file to delete
         self.late = set()  # cases that have changed since the last look at what the proofs say of the other ones
         self.held, self.names = [], defaultdict(set)  # cases to try again, names of each user
@@ -361,6 +364,32 @@ class Batch:
         self.late.clear()
         return others
 
+    def state(self):
+        """What add() and carry() change. The records themselves never change: another one takes their place."""
+        c = self.credited
+        return (dict(self.records), dict(self.files), dict(self.certificates), set(self.late), list(self.held),
+                {user: set(names) for user, names in self.names.items()}, [set(s) for s in (c.whole, c.words, c.accounts, c.seen)])
+
+    def back(self, state):
+        c = self.credited
+        self.records, self.files, self.certificates, self.late, self.held, names, (c.whole, c.words, c.accounts, c.seen) = state
+        self.names = defaultdict(set, names)
+
+    def add_all(self, deposits, errors):
+        """What add() says of each one. When they do not hold together, each half goes alone, down to the deposit that is the cause."""
+        before = self.state()
+        try:
+            said = [self.add(d, e) for d, e in zip(deposits, errors)]
+            if self.late:
+                self.carry()
+            return said
+        except Refused as e:
+            self.back(before)
+            if len(deposits) == 1:
+                return [(3 if isinstance(e, Unclear) else 1, "nothing changed: %s" % e)]
+        half = len(deposits) // 2
+        return self.add_all(deposits[:half], errors[:half]) + self.add_all(deposits[half:], errors[half:])
+
     def write(self):
         store.write(self.files)
         for name, text in self.certificates.items():
@@ -372,14 +401,19 @@ class Batch:
                 path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def known(deposits):
-    """These deposits, and the errors of each one if there are enough packings to share between the processors."""
+def known(deposits, seconds=None):
+    """These deposits, and the errors of each one if there are enough packings to share between the processors: without
+    the first one that is not checked after so many seconds, nor those that come after it."""
     packings = [i for i, d in enumerate(deposits) if not is_proof(d)]
-    errors = [None] * len(deposits)
+    errors, end = [None] * len(deposits), seconds and time.monotonic() + seconds
     if len(packings) > 20:
         with multiprocessing.Pool() as pool:
-            for i, some in zip(packings, pool.imap(errors_of, (deposits[i]["payload"] for i in packings))):
-                errors[i] = some
+            answers = pool.imap(errors_of, (deposits[i]["payload"] for i in packings))
+            for i in packings:
+                try:
+                    errors[i] = answers.next(end and max(0, end - time.monotonic()))
+                except multiprocessing.TimeoutError:
+                    return deposits[:i], errors[:i]
     return deposits, errors
 
 
@@ -387,20 +421,23 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Turn valid deposits into changes of their record files.")
     ap.add_argument("deposit", type=Path)
     ap.add_argument("--data", type=Path, default=ROOT / "data")
+    ap.add_argument("--seconds", type=float)
     args = ap.parse_args(argv)
     deposit = json.loads(args.deposit.read_text(encoding="utf-8"))
-    batch, many = Batch(args.data), isinstance(deposit, list)
-    said = [batch.add(d, errors) for d, errors in zip(*known(deposit if many else [deposit]))]
+    batch = Batch(args.data)
+    if isinstance(deposit, list):
+        now, errors = known(deposit, args.seconds)
+        said = batch.add_all(now, errors) if now else []
+        batch.write()
+        print(json.dumps(said + [(4, "nothing changed: no time was left")] * (len(deposit) - len(now))))
+        return 0
+    status, what = batch.add(deposit)
     try:
         others = batch.carry() if batch.late else []
-    except Refused as e:  # of many deposits, nobody knows which one
+    except Refused as e:
         print("nothing changed: %s" % e)
-        return 3 if many or isinstance(e, Unclear) else 1
+        return 3 if isinstance(e, Unclear) else 1
     batch.write()
-    if many:
-        print(json.dumps(said))
-        return 0
-    [(status, what)] = said
     print(what + ("; also changes %d other record(s), such as %s" % (len(others), others[0]) if others else ""))
     return status
 

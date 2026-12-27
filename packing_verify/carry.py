@@ -207,6 +207,6 @@ def n_max(data):
     return json.loads((data / "families.json").read_text(encoding="utf-8"))["n_max"]
 
 
-def load(data):
-    """{key: record}: all the records of the folder data (a Path)."""
-    return {key_of(r["case"]): r for folder in sorted(data.glob("records/*")) for _n, r in sorted(store.read_folder(folder).items())}
+def load(data, see=None):
+    """{key: record}: all the records of the folder data (a Path). see: gets the text of each file."""
+    return {key_of(r["case"]): r for folder in sorted(data.glob("records/*")) for _n, r in sorted(store.read_folder(folder, see).items())}

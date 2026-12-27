@@ -8,7 +8,7 @@ from fractions import Fraction
 from . import certificates
 from .numbers import UndecidedError, parse, parse_published
 from .records import (ROUNDED_CERTIFICATE_GAP, Report, _tree, certificate_side, check_case, check_keys, check_link, check_lower_bound, check_submission,
-                      compare_values, is_exact, is_truncated, proved_value, side_against, value_interval)
+                      compare_values, is_exact, is_truncated, known_digits, proved_value, side_against, value_interval)
 
 CONTRIBUTION_FORMAT = "packing-arena-contribution-1"
 KINDS = ("optimality", "lower_bound")
@@ -64,8 +64,9 @@ def outcome(submission, record, checked=False):
     "worse"        none of these.
     Smaller is smaller, by however little: FINER only covers the last decimals of coordinates
     that are written with twelve of them, so that copying a packing never earns its record.
-    Without coordinates, only the digits D+ of the source are known: a side below D is smaller
-    than all that they can mean, and one that has these digits is the same value.
+    Without coordinates, or with those of somebody else, only the digits D+ are known of what the
+    finder reached: a side below D is smaller than all that they can mean, and one that has these
+    digits is the same value.
     checked: with check_submission, just before."""
     if not checked:
         rep, _side = check_submission(submission)
@@ -80,7 +81,11 @@ def outcome(submission, record, checked=False):
         raise UndecidedError("the side cannot be told from the value %s" % best["value"])
     if against == "above":
         return "worse"
-    better = against == "below" and (is_truncated(best["value"]) or _shorter(side, parse(best["value"]), FINER))
+    digits = known_digits(best) if "credit" in best.get("certificate", {}) else None
+    if digits or is_truncated(best["value"]):
+        better = side_against(side, digits or best["value"]) == "below"
+    else:
+        better = against == "below" and _shorter(side, parse(best["value"]), FINER)
     smaller = "record" if better else "coordinates"
     if "certificate" not in best:
         return smaller

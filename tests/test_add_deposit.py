@@ -117,6 +117,18 @@ class AddDeposit(unittest.TestCase):
         with self.assertRaisesRegex(add_deposit.Unclear, "proved optimal by Eve"):
             add_deposit.merge(rec, scaled("2.0003999"))
 
+    def test_the_digits_of_the_finder_when_the_coordinates_are_of_somebody_else(self):
+        """The finder may have gone that low: the name stays, and the coordinates are of the last one."""
+        rec = record("2.0004", dict(scaled("2.0004")["payload"]["certificate"], credit={"name": "Zoe"}), "2.00+")
+        for side in ("2.0003999", "2.0001", "2"):
+            new, what = add_deposit.merge(rec, scaled(side))
+            best = new["best"]
+            self.assertEqual((best["value"], best["published"], best["found"]["name"], best["certificate"]["credit"]["name"]), (side, "2.00+", "Bob", "Ada"))
+            self.assertEqual((check_record(new).errors, new["credits"]), ([], rec["credits"]))
+            self.assertIn("coordinates by Ada", what)
+        rec["best"]["published"] = "2.0003+"  # a value that is below all that these digits can mean
+        self.assertEqual(add_deposit.merge(rec, scaled("2.0002"))[0]["best"]["found"]["name"], "Ada")
+
     def test_refused(self):
         overlap = deposit()
         overlap["payload"]["certificate"]["placements"] = [{"x": "1/2", "y": "1/2"}] * 8
@@ -349,13 +361,13 @@ class Names(unittest.TestCase):
         self.assertEqual(self.publish("David Ellsworth ", "Li Wei", "David Ellsworth")[0], 0)
         self.assertEqual(self.publish("David Ellsworth", "Li Wei")[0], 3)
 
-    def many(self, *deposits):
+    def many(self, *deposits, more=()):
         """The exit status of a list, and what is said of each one."""
         file, said = self.data / "deposits.json", io.StringIO()
         file.write_text(json.dumps(deposits), encoding="utf-8")
         with redirect_stdout(said), mock.patch.object(certificates, "check_signature"):
-            status = add_deposit.main([str(file), "--data", str(self.data)])
-        return status, said.getvalue() if status else json.loads(said.getvalue())
+            status = add_deposit.main([str(file), "--data", str(self.data), *more])
+        return status, json.loads(said.getvalue())
 
     def folder(self):
         return {path.relative_to(self.data).as_posix(): path.read_bytes() for path in self.data.glob("*/**/*.json")}
@@ -397,6 +409,15 @@ class Names(unittest.TestCase):
         with self.assertRaisesRegex(add_deposit.Refused, "invalid submission"):
             add_deposit.merge(record("2.1+"), overlap, errors[15])
         self.assertEqual(add_deposit.known(deposits[:9])[1], [None] * 9)
+        now, some = add_deposit.known(deposits, 1e-6)
+        self.assertLess(len(now), len(deposits))
+        self.assertEqual((now, some), (deposits[:len(now)], errors[:len(now)]))
+
+    def test_what_is_not_checked_in_time_waits(self):
+        with mock.patch.object(add_deposit, "known", side_effect=lambda deposits, seconds: (deposits[:1], [None])) as known:
+            status, said = self.many(dict(deposit(), user="u"), deposit(id=8), deposit(id=9), more=["--seconds", "5"])
+        self.assertEqual((known.call_args[0][1], status, [s for s, _what in said]), (5, 0, [0, 4, 4]))
+        self.assertTrue(self.path(8).is_file())
 
     def test_a_record_takes_the_place_of_larger_ones_of_fewer_pieces(self):
         bound = {"name": "Eve", "value": "19/10"}
@@ -420,11 +441,30 @@ class Names(unittest.TestCase):
         self.assertEqual({k for k in changed if "/taninsqu/" in k}, {"records/taninsqu/%d.json" % n for n in (8, 7, 6)})
 
     def test_many_that_do_not_hold_together(self):
-        """Nothing is written: the site finds out which one it is."""
-        before = self.folder()
+        """Only the one that is the cause is left out, with what it brought: its name, its record, the ones that it cut."""
+        deposits = [dict(deposit(id=i, display_name=name, payload=dict(deposit()["payload"], case=dict(TANS["case"], n=8))), user=user)
+                    for i, name, user in ((7, "Ada", "u"), (8, "Eve", "v"), (9, "Eve", "w"))]
+        deposits[0] = dict(scaled("2.2"), id=7, user="u")
+        deposits[1] = dict(scaled("2.1"), id=8, display_name="Eve", user="v")
+        real, before = add_deposit.carry, self.folder()
+
+        def carry(records, n_max):
+            if any(r.get("best", {}).get("found", {}).get("name") == "Eve" and r["best"]["value"] == "2.1" for r in records.values()):
+                raise add_deposit.Contradiction("two proofs")
+            return real(records, n_max)
+
+        with mock.patch.object(add_deposit, "carry", carry):
+            status, said = self.many(*deposits)
+        self.assertEqual((status, [s for s, _what in said]), (0, [0, 3, 0]), said)
+        self.assertIn("two proofs: one of the two is wrong", said[1][1])
+        self.assertEqual(store.read(self.path(8))["best"]["found"]["name"], "Eve")
+        self.assertEqual(store.read(self.path(8))["best"]["value"], "2")
+        for path, content in before.items():
+            (self.data / path).write_bytes(content)
         with mock.patch.object(add_deposit, "carry", side_effect=add_deposit.Contradiction("two proofs")):
-            self.assertEqual(self.many(deposit()), (3, "nothing changed: two proofs: one of the two is wrong\n"))
-        self.assertEqual(self.folder(), before)
+            store.write({self.path(8): None})
+            self.assertEqual(self.many(deposit()), (0, [[3, "nothing changed: two proofs: one of the two is wrong"]]))
+        self.assertFalse(self.path(8).is_file())
 
     def test_after_one_that_has_to_wait(self):
         self.path(8).write_text(json.dumps(record("2.1+")), encoding="utf-8")
