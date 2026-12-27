@@ -1,0 +1,52 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "l-tromino",
+    "n": 10
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10-13",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/600.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 600},
+      "through": [
+        {"piece": "l-tromino", "container": "square", "n": 12},
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "4.090224048711"
+    }
+  },
+  "best": {
+    "value": "5.091168824544",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1420", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "5.091168824544",
+      "placements": [
+        {"x": "1.55563491861044", "y": "8.76812408671341", "turn": "-0.41421356237309"},
+        {"x": "1.41421356237314", "y": "6.08111831820446", "turn": "-0.4142135623731", "quarter": 3},
+        {"x": "3.67695526217014", "y": "8.06101730552686", "turn": "-0.4142135623731", "quarter": 2},
+        {"x": "1.69705627484776", "y": "3.53553390593284", "turn": "0.41421356237309", "quarter": 3},
+        {"x": "6.04696255146808", "y": "3.64011193055028", "turn": "-0.411074399143"},
+        {"x": "2.40416305603431", "y": "1.41421356237314", "turn": "-0.4142135623731", "quarter": 1},
+        {"x": "3.81837662213011", "y": "4.24264068339673", "turn": "0.41421356237309", "quarter": 1},
+        {"x": "5.26027220124994", "y": "1.42301235830365", "turn": "-0.411057776034", "quarter": 2},
+        {"x": "8.76435078908215", "y": "3.54309039796737", "turn": "-0.411074266423"},
+        {"x": "8.06865541089629", "y": "1.41798686023384", "turn": "-0.411074266423"}
+      ]
+    }
+  }
+}

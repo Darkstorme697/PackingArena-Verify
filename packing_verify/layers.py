@@ -21,7 +21,7 @@ from .row_search import EPS, HEIGHTS, _band, _ends, _pieces, _quarter, _runs, te
 
 ROOT2, RISE = math.sqrt(2), math.sqrt(3) / 2
 UP, LONG = {"along": ["0", "1"]}, {"along": ["-sqrt(2)/2", "sqrt(2)/2"], "turn": "sqrt(2)-1"}
-IN_RECTANGLES = ("square", "domino", "l-tromino", "t-tetromino", "cross")
+IN_RECTANGLES = ("square", "domino", "l-tromino", "t-tetromino", "x-pentomino")
 H = F(1, 2)
 
 
@@ -205,7 +205,7 @@ class _Cut:
         else:  # i rows across the bar, on its highest side; the rest of the T has its middle down to its foot
             for i in range(int(s / RISE + EPS) + 1):
                 rows = [(False, (-3 * H, 0, H, k + 1), (3, 0)) for k in range(i)]
-                head = [((-H, 0, H, 0), (1, 0, 1, 0))] if name == "cross" else []
+                head = [((-H, 0, H, 0), (1, 0, 1, 0))] if name == "x-pentomino" else []
                 yield rows, head + [((-3 * H, 0, -H, 0), (3, 0, 1, i)), ((-H, 0, -3 * H, 0), (1, 0, 1, 0))]
                 yield rows, head + [((-H, 0, -3 * H, 0), (1, 0, 2, i)), ((-3 * H, 0, -H, 0), (1, 0, 1, i)), ((H, 0, -H, 0), (1, 0, 1, i))]
 
@@ -231,8 +231,8 @@ class _Cut:
 
 def _in_rectangles(container, n_max):
     """[(size, how it is written, container)]: a size is where a side has room for one more triangle, or one more row."""
-    lengths = {"square": (1,), "domino": (1, 2), "l-tromino": (1, 2), "t-tetromino": (1, 2, 3), "cross": (1, 2, 3)}[container]
-    top = 1.3 * math.sqrt(n_max * RISE / 2 / {"square": 1, "domino": 2, "l-tromino": 3, "t-tetromino": 4, "cross": 5}[container]) + 2
+    lengths = {"square": (1,), "domino": (1, 2), "l-tromino": (1, 2), "t-tetromino": (1, 2, 3), "x-pentomino": (1, 2, 3)}[container]
+    top = 1.3 * math.sqrt(n_max * RISE / 2 / {"square": 1, "domino": 2, "l-tromino": 3, "t-tetromino": 4, "x-pentomino": 5}[container]) + 2
     sizes = {}
     for a in lengths:
         for j in range(int(a * top / RISE) + 1):

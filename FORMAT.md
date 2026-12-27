@@ -14,7 +14,7 @@ The same twelve shapes serve as pieces and as containers. Pieces have unit size,
 as on Erich's Packing Center. The container is the unit shape enlarged s times,
 and s is the **value** of the packing: the radius of a circle, the side of a
 regular polygon, the leg of a tan, the short side of a domino, the side of the
-squares of an L, a T or a cross. Smaller is better.
+squares of an L, a T or an X. Smaller is better.
 
 | shape        | unit size                          | reference point            | rest orientation (rotation 0)                     |
 |--------------|------------------------------------|----------------------------|---------------------------------------------------|
@@ -29,7 +29,7 @@ squares of an L, a T or a cross. Smaller is better.
 | `domino`     | 1 × 2 rectangle                    | centre                     | long side horizontal                              |
 | `l-tromino`  | three unit squares in an L         | centre of its 2 × 2 box    | cells at bottom-left, bottom-right and top-left   |
 | `t-tetromino` | four unit squares in a T          | middle of its bar of three | bar on top, like the letter                       |
-| `cross`      | five unit squares in a +           | centre                     | sides horizontal and vertical                     |
+| `x-pentomino` | five unit squares in a +          | centre                     | sides horizontal and vertical                     |
 
 | container   | for the value s                                                              |
 |-------------|------------------------------------------------------------------------------|
@@ -43,8 +43,8 @@ squares of an L, a T or a cross. Smaller is better.
 | `tan`       | (0, 0), (s, 0), (0, s)                                                       |
 | `domino`    | (0, 0), (2s, 0), (2s, s), (0, s)                                             |
 | `l-tromino` | (0, 0), (2s, 0), (2s, s), (s, s), (s, 2s), (0, 2s)                           |
-| `t-tetromino` | the cross without its upper square: y at most s/2                          |
-| `cross`     | centre (0, 0), sides horizontal and vertical: |x| and |y| at most 3s/2, one of them at most s/2 |
+| `t-tetromino` | the X without its upper square: y at most s/2                              |
+| `x-pentomino` | centre (0, 0), sides horizontal and vertical: |x| and |y| at most 3s/2, one of them at most s/2 |
 
 A placement `{x, y, turn, quarter}` moves the reference point of the piece to
 (x, y) and turns the piece about it, counterclockwise, by
@@ -418,7 +418,7 @@ Most signs of cross products are read from integer bounds of the coordinates
 meet, the sign of their difference is known. The others are computed as above.
 
 **Why the overlap test is complete.** Each piece is cut into convex parts (the
-L and the T into two rectangles, the cross into three, the others are convex). Two pieces have disjoint
+L and the T into two rectangles, the X into three, the others are convex). Two pieces have disjoint
 interiors if and only if all their parts do: if the interiors met, some part of
 one and some part of the other would meet on a set of positive area. For two
 parts:
@@ -443,7 +443,7 @@ a circle, if and only if its vertices do. A circle lies in a convex polygon if
 and only if its centre is inside, at least the radius away from the line of each
 edge; it lies in a circle of radius R if and only if the centres are at most
 R − r apart, with r ≤ R. Three containers are not convex: the L is a
-square without a smaller one, its notch, the cross a square without one at each
+square without a smaller one, its notch, the X a square without one at each
 corner, and the T a rectangle without two. A part that lies in the whole square or
 rectangle lies in the closed container if and only if its
 interior does not meet the interior of a notch, which is the overlap test above.

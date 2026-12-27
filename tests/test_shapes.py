@@ -53,7 +53,7 @@ class Contacts(unittest.TestCase):
                 ("heptagon", "2*sin(pi/7)/cos(pi/7)", "0", "0", None),
                 ("l-tromino", "1+sqrt(2)/2", "1", "1", "Q(sqrt2)"),  # against the inner corner
                 ("t-tetromino", "8/5", "0", "-1/5", None),  # its top and two inner corners (3, 4, 5)
-                ("cross", "sqrt(2)", "0", "0", "Q(sqrt2)")):  # against the four of them
+                ("x-pentomino", "sqrt(2)", "0", "0", "Q(sqrt2)")):  # against the four of them
             self.tight("circle", container, side, [{"x": x, "y": y}], field)
 
     def test_two_discs(self):
@@ -70,8 +70,8 @@ class Contacts(unittest.TestCase):
                                    ("heptagon", "1/(2*sin(pi/7))", None)):
             self.tight(piece, "circle", side, [zero], field)
         self.tight("tan", "circle", "sqrt(2)/2", [zero], "Q(sqrt2)")
-        self.assertEqual(check("cross", "circle", "sqrt(10)/2", [zero]).errors, [])  # read by its square
-        self.assertFalse(check("cross", "circle", "1.58113883008418966599944677221635926685977756966260", [zero]).valid)
+        self.assertEqual(check("x-pentomino", "circle", "sqrt(10)/2", [zero]).errors, [])  # read by its square
+        self.assertFalse(check("x-pentomino", "circle", "1.58113883008418966599944677221635926685977756966260", [zero]).valid)
 
     def test_the_inner_corner_of_the_l(self):
         # Two dominoes, one in each arm; and a square turned by 45 degrees whose side leans on the inner corner.
@@ -92,16 +92,16 @@ class Contacts(unittest.TestCase):
     def test_the_four_notches_of_the_cross(self):
         # Five squares fill it; one that goes into a notch, even barely, is refused.
         five = [{"x": x, "y": y} for x, y in (("0", "0"), ("1", "0"), ("-1", "0"), ("0", "1"), ("0", "-1"))]
-        self.tight("square", "cross", "1", five)
+        self.tight("square", "x-pentomino", "1", five)
         for a, b in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
             x, y = "%d*" % a, "%d*" % b
-            self.assertFalse(check("square", "cross", "1", [{"x": x + "1", "y": y + "1"}]).valid)
-            self.assertEqual(check("square", "cross", "2", [{"x": x + "1/2", "y": y + "5/2"}]).errors, [])
+            self.assertFalse(check("square", "x-pentomino", "1", [{"x": x + "1", "y": y + "1"}]).valid)
+            self.assertEqual(check("square", "x-pentomino", "2", [{"x": x + "1/2", "y": y + "5/2"}]).errors, [])
             for px, py in ((x + "(1/2+" + TINY + ")", y + "5/2"), (x + "5/2", y + "(1/2+" + TINY + ")")):
-                self.assertFalse(check("square", "cross", "2", [{"x": px, "y": py}]).valid)
+                self.assertFalse(check("square", "x-pentomino", "2", [{"x": px, "y": py}]).valid)
             # A disc at the inner corner (1, 1) of the cross of side 2, at the distance 1 (3, 4, 5).
-            self.assertTrue(check("circle", "cross", "2", [{"x": x + "2/5", "y": y + "1/5"}]).valid)
-            self.assertFalse(check("circle", "cross", "2", [{"x": x + "2/5", "y": y + "(1/5+" + TINY + ")"}]).valid)
+            self.assertTrue(check("circle", "x-pentomino", "2", [{"x": x + "2/5", "y": y + "1/5"}]).valid)
+            self.assertFalse(check("circle", "x-pentomino", "2", [{"x": x + "2/5", "y": y + "(1/5+" + TINY + ")"}]).valid)
 
     def test_the_two_notches_of_the_t(self):
         # Four squares fill it, and the place of the fifth square of the cross is outside.
@@ -117,9 +117,9 @@ class Contacts(unittest.TestCase):
     def test_two_crosses(self):
         # Nested: the arm of one in the corner of the other.
         pair = [{"x": "3/2", "y": "3/2"}, {"x": "5/2", "y": "7/2"}]
-        self.tight("cross", "square", "5", pair)
+        self.tight("x-pentomino", "square", "5", pair)
         for moved in ({"x": "5/2-" + TINY, "y": "7/2"}, {"x": "5/2", "y": "7/2-" + TINY}):
-            self.assertEqual(check("cross", "square", "5", [pair[0], moved]).errors, ["pieces 1 and 2 overlap"])
+            self.assertEqual(check("x-pentomino", "square", "5", [pair[0], moved]).errors, ["pieces 1 and 2 overlap"])
 
     def test_shapes_side_by_side(self):
         # Hexagons share their upper side, octagons their right side.
@@ -153,11 +153,11 @@ def ring(k, first=0.0):
 
 
 CONVEX = {"triangle": [ring(3)], "square": [ring(4, pi / 4)], "pentagon": [ring(5)], "hexagon": [ring(6)], "octagon": [ring(8, pi / 8)],
-          "heptagon": [ring(7)], "cross": [[(-1.5, -.5), (1.5, -.5), (1.5, .5), (-1.5, .5)], [(-.5, -1.5), (.5, -1.5), (.5, 1.5), (-.5, 1.5)]],
+          "heptagon": [ring(7)], "x-pentomino": [[(-1.5, -.5), (1.5, -.5), (1.5, .5), (-1.5, .5)], [(-.5, -1.5), (.5, -1.5), (.5, 1.5), (-.5, 1.5)]],
           "t-tetromino": [[(-1.5, -.5), (1.5, -.5), (1.5, .5), (-1.5, .5)], [(-.5, -1.5), (.5, -1.5), (.5, .5), (-.5, .5)]],
           "tan": [[(-.5, -.5), (.5, -.5), (-.5, .5)]], "domino": [[(-1, -.5), (1, -.5), (1, .5), (-1, .5)]],
           "l-tromino": [[(-1, -1), (1, -1), (1, 0), (-1, 0)], [(-1, -1), (0, -1), (0, 1), (-1, 1)]]}
-FRAME = {"heptagon": [ring(7, pi / 2)], "cross": CONVEX["cross"], "t-tetromino": CONVEX["t-tetromino"], "triangle": [[(0, 0), (1, 0), (.5, sqrt(3) / 2)]], "square": [[(0, 0), (1, 0), (1, 1), (0, 1)]],
+FRAME = {"heptagon": [ring(7, pi / 2)], "x-pentomino": CONVEX["x-pentomino"], "t-tetromino": CONVEX["t-tetromino"], "triangle": [[(0, 0), (1, 0), (.5, sqrt(3) / 2)]], "square": [[(0, 0), (1, 0), (1, 1), (0, 1)]],
          "pentagon": [ring(5, pi / 2)], "hexagon": [ring(6)], "octagon": [ring(8, pi / 8)], "tan": [[(0, 0), (1, 0), (0, 1)]],
          "domino": [[(0, 0), (2, 0), (2, 1), (0, 1)]], "l-tromino": [[(0, 0), (2, 0), (2, 1), (0, 1)], [(0, 0), (1, 0), (1, 2), (0, 2)]]}
 

@@ -1,0 +1,63 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "t-tetromino",
+    "n": 23
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/457.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1228"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 457},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "5.375138427462"
+    }
+  },
+  "best": {
+    "value": "2*sqrt(10)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin72)",
+      "side": "2*sqrt(10)",
+      "placements": [
+        {"x": "sqrt(10)/2", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "0", "y": "0", "turn": "sqrt(10)-3"},
+        {"x": "-sqrt(10)/2", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "0", "y": "-sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "-3*sqrt(10)/2", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "3*sqrt(10)/2", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)", "y": "0", "turn": "sqrt(10)-3"},
+        {"x": "-sqrt(10)", "y": "0", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2", "y": "-sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "2*sqrt(10)", "y": "0", "turn": "sqrt(10)-3"},
+        {"x": "-2*sqrt(10)", "y": "0", "turn": "sqrt(10)-3"},
+        {"x": "0", "y": "-2*sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "-sqrt(10)/2", "y": "-sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "5*sqrt(10)/2", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "5*sqrt(10)/2", "y": "-sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "3*sqrt(10)/2", "y": "-sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2", "y": "-3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2", "y": "-5*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "-sqrt(10)/2", "y": "-3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "-sqrt(10)/2", "y": "-5*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "-3*sqrt(10)/2", "y": "-sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "-5*sqrt(10)/2", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "-5*sqrt(10)/2", "y": "-sqrt(10)/2", "turn": "sqrt(10)-3"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

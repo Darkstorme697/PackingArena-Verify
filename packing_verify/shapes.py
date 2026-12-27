@@ -19,7 +19,7 @@ tan, legs 1                    centre of its 1 x 1 box    right angle at bottom-
 domino, 1 x 2                  centre                     long side horizontal
 l-tromino, three unit squares  centre of its 2 x 2 box    cells at bottom-left, bottom-right, top-left
 t-tetromino, four squares      middle of its bar          bar on top, like the letter
-cross, five unit squares       centre                     sides horizontal and vertical
+x-pentomino, five squares      centre                     sides horizontal and vertical
 
 The orientations of the triangle, the square, the pentagon, the tan, the domino
 and the L are those of MinMax Arena's certificates, so theirs can be read as
@@ -35,7 +35,7 @@ from .numbers import NotInFieldError
 
 H = Fraction(1, 2)
 
-SHAPES = ("circle", "triangle", "square", "pentagon", "hexagon", "heptagon", "octagon", "tan", "domino", "l-tromino", "t-tetromino", "cross")
+SHAPES = ("circle", "triangle", "square", "pentagon", "hexagon", "heptagon", "octagon", "tan", "domino", "l-tromino", "t-tetromino", "x-pentomino")
 PIECES = CONTAINERS = SHAPES
 
 
@@ -86,7 +86,7 @@ def piece_parts(piece, field):
         return [_polygon(field, [(-1, -H), (1, -H), (1, H), (-1, H)])]
     if piece == "l-tromino":
         return [_polygon(field, [(-1, -1), (1, -1), (1, 0), (-1, 0)]), _polygon(field, [(-1, 0), (0, 0), (0, 1), (-1, 1)])]
-    if piece in ("t-tetromino", "cross"):
+    if piece in ("t-tetromino", "x-pentomino"):
         bar = _polygon(field, [(-3 * H, -H), (3 * H, -H), (3 * H, H), (-3 * H, H)])
         below, above = (_polygon(field, [(-H, y), (H, y), (H, y + 1), (-H, y + 1)]) for y in (-3 * H, H))
         return [bar, below] if piece == "t-tetromino" else [bar, below, above]
@@ -129,7 +129,7 @@ def container_shape(container, size, field):
     if container == "t-tetromino":
         h = s / 2
         return [(-3 * h, -3 * h), (3 * h, -3 * h), (3 * h, h), (-3 * h, h)], [_square(x, -3 * h, s) for x in (-3 * h, h)]
-    if container == "cross":
+    if container == "x-pentomino":
         h = s / 2
         return _square(-3 * h, -3 * h, 3 * s), [_square(x, y, s) for x in (-3 * h, h) for y in (-3 * h, h)]
     raise ValueError("unknown container %r" % (container,))

@@ -1,0 +1,38 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "square",
+    "n": 166
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10-13",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/830.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 830},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "28.85908255338"
+    }
+  },
+  "best": {
+    "value": "67*sqrt(5)/5",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "67*sqrt(5)/5",
+      "first_of": 169,
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

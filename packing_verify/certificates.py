@@ -24,7 +24,7 @@ import urllib.request
 from pathlib import Path
 
 from . import lean
-from .records import DATE, check_case, check_keys
+from .records import DATE, check_case
 
 BUNDLE_TYPE = "application/vnd.dev.sigstore.bundle"
 CLAIM_TYPE = "https://github.com/Darkstorme697/PackingArena-Verify/lean-proof/v1"

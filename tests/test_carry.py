@@ -42,7 +42,7 @@ def carried(target, *others):
 class Cuts(unittest.TestCase):
     def test_the_pieces_are_made_of_these_ones(self):
         # They fill it, as a container of side 1.
-        cells = {"square": "a", "domino": "ab", "l-tromino": "abc", "t-tetromino": "defg", "cross": "defgh"}
+        cells = {"square": "a", "domino": "ab", "l-tromino": "abc", "t-tetromino": "defg", "x-pentomino": "defgh"}
         at = dict(a=("1/2", "1/2"), b=("3/2", "1/2"), c=("1/2", "3/2"), d=("0", "0"), e=("1", "0"), f=("-1", "0"), g=("0", "-1"), h=("0", "1"))
         six = [{"x": x, "y": y, "quarter": quarter} for x, y, quarter in (
             ("1/2", "sqrt(3)/6", 1), ("0", "sqrt(3)/3", 3), ("-1/2", "sqrt(3)/6", 1), ("-1/2", "-sqrt(3)/6", 3), ("0", "-sqrt(3)/3", 1), ("1/2", "-sqrt(3)/6", 3))]

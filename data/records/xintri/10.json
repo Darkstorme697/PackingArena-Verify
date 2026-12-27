@@ -1,0 +1,51 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "triangle",
+    "n": 10
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+      ],
+      "from": {"piece": "square", "container": "triangle", "n": 46},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "10+2/sqrt(3)"
+    }
+  },
+  "best": {
+    "value": "13.438537870400",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1544", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "13.438537870400",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "3.8093647296783", "y": "3.49817583997848", "turn": "-0.00139857994437", "quarter": 3},
+        {"x": "10.88024300680843", "y": "1.57965003466154", "turn": "-0.14008130619337", "quarter": 3},
+        {"x": "8.08068414822188", "y": "1.56474854787108", "turn": "-0.23723728862501", "quarter": 2},
+        {"x": "6.86234261727032", "y": "4.1371260359297", "turn": "0.2627761717705", "quarter": 1},
+        {"x": "5.77439865876736", "y": "1.55507986072835", "turn": "-0.25723671007198", "quarter": 2},
+        {"x": "5.02258481482409", "y": "5.83455790497486", "turn": "0.11823042263012", "quarter": 3},
+        {"x": "6.69367917459526", "y": "8.56910477226518", "turn": "-0.28175910673929", "quarter": 1},
+        {"x": "7.83188171885172", "y": "6.59768013630881", "turn": "-0.28175910673929", "quarter": 3},
+        {"x": "9.33105569559396", "y": "3.96664836990154", "turn": "0.15003092470834", "quarter": 2},
+        {"x": "2.65652145157697", "y": "1.50139270914272", "turn": "-0.00139857994437", "quarter": 2}
+      ]
+    }
+  }
+}

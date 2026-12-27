@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 2,
+    "piece": "octagon",
+    "container": "x-pentomino"
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1968",
+      "sources": [
+        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "x-pentomino", "container": "circle", "n": 1}
+      ],
+      "value": "1.526882723033"
+    }
+  },
+  "best": {
+    "value": "1+sqrt(2)",
+    "trivial": true,
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "1+sqrt(2)",
+      "placements": [
+        {"x": "-1-sqrt(2)", "y": "0"},
+        {"x": "-1-sqrt(2)+1*(1+sqrt(2))", "y": "0-1*sqrt(2)/2"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  }
+}

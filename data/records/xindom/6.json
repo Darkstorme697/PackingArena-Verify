@@ -1,0 +1,49 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "domino",
+    "n": 6
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Evan Daniel",
+      "date": "2026-09-28",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/60.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/s60"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 60},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "4"
+    }
+  },
+  "best": {
+    "value": "7*sqrt(2)/2",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1405", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "7*sqrt(2)/2",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "107/50-sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "251/50-sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "206/25-sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "206/25", "y": "sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "107/50", "y": "sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "251/50", "y": "sqrt(2)", "turn": "1-sqrt(2)"}
+      ]
+    }
+  }
+}

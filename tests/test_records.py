@@ -215,7 +215,7 @@ class Submissions(unittest.TestCase):
         self.assertIsNone(side)
 
     def test_a_container_that_is_far_too_large(self):
-        for shape, area in {"tan": 0.5, "square": 1, "domino": 2, "l-tromino": 3, "t-tetromino": 4, "cross": 5, "circle": 3.14159265, "triangle": 0.43301270,
+        for shape, area in {"tan": 0.5, "square": 1, "domino": 2, "l-tromino": 3, "t-tetromino": 4, "x-pentomino": 5, "circle": 3.14159265, "triangle": 0.43301270,
                             "pentagon": 1.72047740, "hexagon": 2.59807621, "heptagon": 3.63391244, "octagon": 4.82842712}.items():
             self.assertAlmostEqual(_area(shape), area, places=7)
         # One domino, of area 2, at the bottom left: at most an area of 20.

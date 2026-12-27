@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "triangle",
+    "n": 1
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
+      ],
+      "from": {"piece": "square", "container": "triangle", "n": 5},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "2+4/sqrt(3)"
+    }
+  },
+  "best": {
+    "value": "2*sqrt(2)+sqrt(6)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "2*sqrt(2)+sqrt(6)",
+      "placements": [
+        {"x": "3*sqrt(2)/2+sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/2", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)", "quarter": 3}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

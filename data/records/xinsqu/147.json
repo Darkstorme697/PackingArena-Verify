@@ -1,0 +1,43 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "square",
+    "n": 147
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-19",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/733.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 733},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "27.145"
+    }
+  },
+  "best": {
+    "value": "29.384608078306",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-27",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-21609", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "29.384608078306",
+      "first_of": 149
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  }
+}

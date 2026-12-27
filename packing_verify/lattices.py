@@ -1,10 +1,10 @@
 """The obvious packings cut out of a lattice: a container laid on the densest regular arrangement of a piece, one
-row of it along a side. For the circle and the regular polygons, the tan and the cross, in every container.
+row of it along a side. For the circle and the regular polygons, the tan and the X, in every container.
 The tan has two: with all the long sides parallel, and with four of them around each tilted square. Between walls at
 right angles, rows of both kinds go together (tan_rows.py).
 
 Pentagons and heptagons lie head to tail, as in the densest double lattice (G. and W. Kuperberg, 1990). The L, the T
-and the cross are also cut into rectangles that have an arrangement each.
+and the X are also cut into rectangles that have an arrangement each.
 
 Where the container lies on the arrangement is searched in floating point. For given pieces the least size is a
 linear program with three unknowns, or the least circle around them: the sides that hold them give it again exactly
@@ -24,16 +24,16 @@ from typing import NamedTuple
 from . import tan_rows, tilings
 from .numbers import FIELDS
 from .row_search import _quarter, text
-from .shapes import Disc, container_shape, piece_parts
+from .shapes import container_shape, piece_parts
 from .verify import rotation
 
 EPS = 1e-9
-PIECES = ("circle", "pentagon", "hexagon", "heptagon", "octagon", "tan", "cross")
+PIECES = ("circle", "pentagon", "hexagon", "heptagon", "octagon", "tan", "x-pentomino")
 # The containers that are not convex, as rectangles: (the convex container, where its corner lies, for the size 1).
 CUTS = {
     "l-tromino": ((("domino", (0, 0)), ("square", (0, 1))),),
     "t-tetromino": ((("bar", (F(-3, 2), F(-1, 2))), ("square", (F(-1, 2), F(-3, 2)))),),
-    "cross": ((("bar", (F(-3, 2), F(-1, 2))), ("square", (F(-1, 2), F(-3, 2))), ("square", (F(-1, 2), F(1, 2)))),),
+    "x-pentomino": ((("bar", (F(-3, 2), F(-1, 2))), ("square", (F(-1, 2), F(-3, 2))), ("square", (F(-1, 2), F(1, 2)))),),
 }
 GRID = 16  # places of the container on the arrangement, each way
 DIGITS = 40  # of the computations with decimals
@@ -108,7 +108,7 @@ def _outline(piece, numbers):
     """The corners of the piece, counterclockwise, or None for a circle."""
     if piece == "circle":
         return None
-    if piece == "cross":  # its hull
+    if piece == "x-pentomino":  # its hull
         h, t = F(1, 2), F(3, 2)
         corners = [(t, -h), (t, h), (h, t), (-h, t), (-t, h), (-t, -h), (-h, -t), (h, -t)]
     else:
@@ -154,7 +154,7 @@ def _lattice(piece, name, numbers):
     if piece == "octagon":
         root = numbers.sqrt(2)
         return (one + root, -root / 2), (-root / 2, one + root), [(zero, zero, 0)]
-    if piece == "cross":
+    if piece == "x-pentomino":
         return (2 * one, one), (-one, 2 * one), [(zero, zero, 0)]
     along, across, (x, y) = _head_to_tail(_outline(piece, numbers))
     return (along, zero), (zero, across), [(zero, zero, 0), (x, y, 2)]
@@ -178,7 +178,7 @@ def frames(piece, container):
         return [Frame("dense", *_angle(a % 180)) for a in base]
     if container == "circle":
         return [Frame(name, 0, None) for name in {"tan": ("square", "diamonds"), "circle": ("dense", "square"), "octagon": ("dense", "square")}.get(piece, ("dense",))]
-    if piece == "cross":
+    if piece == "x-pentomino":
         rows = [(0, None), *(_angle(math.degrees(math.atan(t)) % 90) for t in (-F(1, 2), F(1, 3)))]
         if container == "tan":
             rows += [(0, slanted), *(_angle((math.degrees(math.atan(t)) + 45) % 90) for t in (-F(1, 2), F(1, 3)))]
@@ -224,7 +224,7 @@ _NOTCHED = {
     "l-tromino": ([(0, 0), (2, 0), (2, 2), (0, 2)], (F(1, 2), F(1, 2)), [((1, 1), (1, 1))]),
     "t-tetromino": ([(F(-3, 2), F(-3, 2)), (F(3, 2), F(-3, 2)), (F(3, 2), F(1, 2)), (F(-3, 2), F(1, 2))], (0, F(0)),
                     [((F(x, 2), F(-1, 2)), (x, -1)) for x in (-1, 1)]),
-    "cross": ([(F(-3, 2), F(-3, 2)), (F(3, 2), F(-3, 2)), (F(3, 2), F(3, 2)), (F(-3, 2), F(3, 2))], (0, 0),
+    "x-pentomino": ([(F(-3, 2), F(-3, 2)), (F(3, 2), F(-3, 2)), (F(3, 2), F(3, 2)), (F(-3, 2), F(3, 2))], (0, 0),
               [((F(x, 2), F(y, 2)), (x, y)) for x in (-1, 1) for y in (-1, 1)]),
 }
 
@@ -575,7 +575,7 @@ def least(found):
 
 
 def knows(piece, container):
-    return piece in PIECES and not (piece == "cross" and tilings.knows(piece, container))
+    return piece in PIECES and not (piece == "x-pentomino" and tilings.knows(piece, container))
 
 
 def jobs(piece, container):

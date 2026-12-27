@@ -43,7 +43,7 @@ UNDERSTOOD = {
     "domino": lambda size: [SP + "Domino", size],
     "l-tromino": lambda size: [SP + "LTromino", size],
     "t-tetromino": lambda size: [SP + "TTetromino", size],
-    "cross": lambda size: [SP + "Cross", size],
+    "x-pentomino": lambda size: [SP + "XPentomino", size],
 }
 
 

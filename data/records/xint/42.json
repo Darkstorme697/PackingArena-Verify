@@ -1,0 +1,82 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "t-tetromino",
+    "n": 42
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Andrey Vlasenko",
+      "date": "2026-09-04",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/839.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/chelokot/square-packing-archive/blob/b22137f74663cbb55015ad54488c272db5474ae5/docs/nagamochi-compensation-proof.md"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 839},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "7.25"
+    }
+  },
+  "best": {
+    "value": "37*sqrt(5)/10",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "37*sqrt(5)/10",
+      "placements": [
+        {"x": "3*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "23*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-17*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "3*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "3*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-37*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "43*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "3*sqrt(5)/20", "y": "-37*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-17*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-57*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "43*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "23*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-37*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-57*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "63*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "63*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "3*sqrt(5)/20", "y": "-57*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-17*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-77*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-77*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-17*sqrt(5)/20", "y": "-37*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-17*sqrt(5)/20", "y": "-57*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "3*sqrt(5)/20", "y": "-77*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-17*sqrt(5)/20", "y": "-77*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "23*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "83*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "83*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "83*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "63*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "43*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-37*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-57*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-77*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "23*sqrt(5)/20", "y": "-37*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "23*sqrt(5)/20", "y": "-57*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "23*sqrt(5)/20", "y": "-77*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "23*sqrt(5)/20", "y": "-97*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "3*sqrt(5)/20", "y": "-97*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-17*sqrt(5)/20", "y": "-97*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-97*sqrt(5)/20", "y": "23*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-97*sqrt(5)/20", "y": "3*sqrt(5)/20", "turn": "sqrt(5)-2"},
+        {"x": "-97*sqrt(5)/20", "y": "-17*sqrt(5)/20", "turn": "sqrt(5)-2"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

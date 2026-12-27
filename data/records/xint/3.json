@@ -1,0 +1,49 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "t-tetromino",
+    "n": 3
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Evan Daniel",
+      "date": "2026-09-28",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/60.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/08e8a5faa54c0a7b0bb1cb0134c77d3565ce40c5/s12/certificates/s60"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 60},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "2"
+    }
+  },
+  "best": {
+    "value": "2*sqrt(2)",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "2*sqrt(2)",
+      "placements": [
+        {"x": "-1413/500", "y": "0", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "-1/500", "y": "-31/1000", "turn": "-1+sqrt(2)"},
+        {"x": "2823/1000", "y": "0", "turn": "1-sqrt(2)", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

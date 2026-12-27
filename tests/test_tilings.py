@@ -18,7 +18,7 @@ from packing_verify.rows import certificate  # noqa: E402
 from packing_verify.tilings import CONTAINERS, layouts, tilings, written  # noqa: E402
 from packing_verify.verify import check_certificate  # noqa: E402
 
-PIECES = ("square", "domino", "l-tromino", "t-tetromino", "cross")
+PIECES = ("square", "domino", "l-tromino", "t-tetromino", "x-pentomino")
 BOUND = {"name": "A", "value": "15"}
 
 
@@ -41,7 +41,7 @@ class Tilings(unittest.TestCase):
                     self.assertAlmostEqual(result.side, found[n][0], 9)
 
     def test_the_size_is_exact_and_needs_no_tightening(self):
-        for piece, container, n, side in (("cross", "square", 9, "17*sqrt(5)/5"), ("cross", "square", 36, "32*sqrt(5)/5"), ("cross", "square", 40, "5*sqrt(10)"),
+        for piece, container, n, side in (("x-pentomino", "square", 9, "17*sqrt(5)/5"), ("x-pentomino", "square", 36, "32*sqrt(5)/5"), ("x-pentomino", "square", 40, "5*sqrt(10)"),
                                           ("domino", "tan", 55, "11*sqrt(2)"), ("t-tetromino", "tan", 36, "25*sqrt(2)/2"), ("square", "tan", 121, "23*sqrt(2)/2"),
                                           ("domino", "square", 225, "31*sqrt(2)/2"), ("square", "square", 100, "10"), ("square", "t-tetromino", 21, "8/3")):
             self.assertEqual(written(piece, container, n, layouts(piece, container, n)[n])["side"], side)

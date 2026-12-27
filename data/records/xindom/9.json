@@ -1,0 +1,52 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "domino",
+    "n": 9
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/90.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 90},
+      "through": [
+        {"piece": "domino", "container": "square", "n": 2},
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "4.90472402"
+    }
+  },
+  "best": {
+    "value": "4*sqrt(2)",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1419", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "4*sqrt(2)",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "sqrt(2)", "y": "3*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "5*sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "sqrt(2)", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "4*sqrt(2)", "y": "3*sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "3*sqrt(2)", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "11*sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "-1+sqrt(2)"},
+        {"x": "5*sqrt(2)", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "7*sqrt(2)", "y": "3*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "7*sqrt(2)", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2}
+      ]
+    }
+  }
+}

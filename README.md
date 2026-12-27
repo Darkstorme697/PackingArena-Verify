@@ -65,7 +65,7 @@ in a domino: `tools/add_deposit.py` gives it to all the records that it says som
 Twelve shapes, each as a piece and as a container, so 144 families: circle,
 equilateral triangle, square, regular pentagon, hexagon, heptagon and octagon, tan (right
 isosceles triangle), domino (1 × 2 rectangle), L-tromino, T-tetromino (the letter T, four unit
-squares) and cross (five). The site covers n = 1 to 1000. Beyond the cases of the sources, a case has a
+squares) and X-pentomino (five). The site covers n = 1 to 1000. Beyond the cases of the sources, a case has a
 record when a proof about another case says something of it (`FORMAT.md` § 4), or when the pieces fill
 the container exactly. Nobody has to look for the second ones: no proof is accepted for them, and
 `tools/fill_containers.py` writes their records from the shapes alone, for a new family too. For pieces

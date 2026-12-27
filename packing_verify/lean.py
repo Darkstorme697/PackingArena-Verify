@@ -39,7 +39,7 @@ DEFINITION = re.compile(r"/--(?:(?!-/).)*-/\n(?:def|structure) (\w+) [^\n]*(?:\n
 KINDS = ("arrangement", "lower_bound", "optimal")
 
 # The size of a shape is the one of FORMAT.md: radius of a circle, leg of a tan,
-# short side of a domino, side of one of the squares of an L, a T or a cross, side otherwise.
+# short side of a domino, side of one of the squares of an L, a T or an X, side otherwise.
 SHAPES = {
     "circle": "Circle (Real.toNNReal %s)",
     "triangle": "RegularPolygon 3 %s",
@@ -52,7 +52,7 @@ SHAPES = {
     "domino": "Domino %s",
     "l-tromino": "LTromino %s",
     "t-tetromino": "TTetromino %s",
-    "cross": "Cross %s",
+    "x-pentomino": "XPentomino %s",
 }
 
 

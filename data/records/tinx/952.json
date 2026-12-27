@@ -1,0 +1,26 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 952,
+    "piece": "t-tetromino",
+    "container": "x-pentomino"
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  },
+  "best": {
+    "value": "28",
+    "trivial": true,
+    "certificate": {
+      "field": "Q",
+      "side": "28",
+      "first_of": 980,
+      "credit": {"name": "Packing Arena"}
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  }
+}

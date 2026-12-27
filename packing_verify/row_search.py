@@ -328,7 +328,7 @@ def _field(piece, container, frame):
 
 
 def knows(piece, container):
-    return piece in HEIGHTS and container not in ("l-tromino", "t-tetromino", "cross")
+    return piece in HEIGHTS and container not in ("l-tromino", "t-tetromino", "x-pentomino")
 
 
 def frames(container):
@@ -509,7 +509,7 @@ def written(piece, container, n, packing):
 
 def _quarter(piece, k):
     """The same look, with the least quarter turns."""
-    return k % {"square": 1, "cross": 1, "domino": 2}.get(piece, 4)
+    return k % {"square": 1, "x-pentomino": 1, "domino": 2}.get(piece, 4)
 
 
 def _runs(pieces):

@@ -1,0 +1,55 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "t-tetromino",
+    "n": 12
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/240.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 240},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "3.927479795"
+    }
+  },
+  "best": {
+    "value": "7*sqrt(2)/2",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1426", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "7*sqrt(2)/2",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "-7*sqrt(2)/4", "y": "3*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "-5467/1000+sqrt(2)/2", "y": "-3*sqrt(2)/4", "turn": "1-sqrt(2)"},
+        {"x": "-5467/1000", "y": "3*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "317/100", "y": "937/1000", "turn": "7/200", "quarter": 2},
+        {"x": "3*sqrt(2)/4", "y": "-11*sqrt(2)/4", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "sqrt(2)/4", "y": "-17*sqrt(2)/4", "turn": "1-sqrt(2)"},
+        {"x": "231/500", "y": "1007/1000", "turn": "369/1000"},
+        {"x": "523/100+sqrt(2)/2", "y": "3*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "-3*sqrt(2)/4", "y": "-9*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "1589/1000", "y": "-661/500", "turn": "-249/1000", "quarter": 3},
+        {"x": "-5*sqrt(2)/4", "y": "-3*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "523/100", "y": "-3*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 1}
+      ]
+    }
+  }
+}

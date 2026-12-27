@@ -1,0 +1,51 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "t-tetromino",
+    "n": 9
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/180.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 180},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "3.4161807325"
+    }
+  },
+  "best": {
+    "value": "4.360677281404",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1418", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "4.360677281404",
+      "placements": [
+        {"x": "5.01430162063933", "y": "-0.43836746357193", "turn": "0.317608761179", "quarter": 2},
+        {"x": "2.98713765184514", "y": "0.63186317720826", "turn": "0.325933242332", "quarter": 1},
+        {"x": "-4.99629255275945", "y": "-0.63561527135633", "turn": "0.05340827019829", "quarter": 3},
+        {"x": "0.63561527135633", "y": "-4.99629255275945", "turn": "0.05340827019829", "quarter": 3},
+        {"x": "1.36057018626712", "y": "-1.73640401360924", "turn": "0.044092137384", "quarter": 1},
+        {"x": "0.07310946907947", "y": "0.60755652752419", "turn": "0.059288179204", "quarter": 3},
+        {"x": "-1.77905828411222", "y": "-1.2320726308471", "turn": "0.05340827019829", "quarter": 1},
+        {"x": "-0.57172150637795", "y": "-3.11418259180327", "turn": "0.05340827019829", "quarter": 2},
+        {"x": "-3.12102702609208", "y": "0.63561527135633", "turn": "0.05340827019829", "quarter": 3}
+      ]
+    }
+  }
+}

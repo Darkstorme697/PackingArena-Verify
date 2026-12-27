@@ -1,0 +1,38 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "square",
+    "n": 92
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/457.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1228"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 457},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "21.50055370985"
+    }
+  },
+  "best": {
+    "value": "52*sqrt(5)/5",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "52*sqrt(5)/5",
+      "first_of": 100,
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "square",
+    "n": 28
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/138.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1290"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 138},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "12"
+    }
+  },
+  "best": {
+    "value": "39*sqrt(2)/4",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1586", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "39*sqrt(2)/4",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "117/50", "y": "123/10", "turn": "19/50", "quarter": 1},
+        {"x": "73/50", "y": "507/50", "turn": "19/50", "quarter": 1},
+        {"x": "21/10+9*sqrt(2)/4", "y": "35*sqrt(2)/4", "turn": "1-sqrt(2)"},
+        {"x": "42/25", "y": "21/50+5*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "193/50", "y": "-44/25+8*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "21/10+17*sqrt(2)/4", "y": "35*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "21/10+11*sqrt(2)/4", "y": "29*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "96/25", "y": "-87/50+6*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "sqrt(2)", "y": "21/10+2*sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "21/10+17*sqrt(2)/4", "y": "27*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "21/10+11*sqrt(2)/4", "y": "21*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "21/10+23*sqrt(2)/4", "y": "33*sqrt(2)/4", "turn": "1-sqrt(2)"},
+        {"x": "5*sqrt(2)/2", "y": "21/10+3*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "sqrt(2)", "y": "21/10", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "21/10+29*sqrt(2)/4", "y": "35*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-21/10+11*sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "29*sqrt(2)/4", "y": "-21/10+31*sqrt(2)/4", "turn": "1-sqrt(2)"},
+        {"x": "23*sqrt(2)/4", "y": "-21/10+25*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-21/10+4*sqrt(2)", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "35*sqrt(2)/4", "y": "-21/10+33*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-21/10+6*sqrt(2)", "y": "sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-21/10+7*sqrt(2)", "y": "3*sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "29*sqrt(2)/4", "y": "-21/10+23*sqrt(2)/4", "turn": "1-sqrt(2)"},
+        {"x": "35*sqrt(2)/4", "y": "-21/10+25*sqrt(2)/4", "turn": "-1+sqrt(2)"},
+        {"x": "-21/10+17*sqrt(2)/2", "y": "5*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "-21/10+8*sqrt(2)", "y": "sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "35*sqrt(2)/4", "y": "-21/10+17*sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-21/10+10*sqrt(2)", "y": "sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2}
+      ]
+    }
+  }
+}

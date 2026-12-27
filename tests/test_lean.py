@@ -89,7 +89,7 @@ class Definitions(unittest.TestCase):
 
     def test_only_those_of_the_case(self):
         needs = {"circle": ["Circle"], "tan": ["Tan"], "domino": ["Domino"], "l-tromino": ["LTromino"], "square": ["Square"],
-                 "cross": ["Cross"], "t-tetromino": ["Cross", "TTetromino"]}
+                 "x-pentomino": ["XPentomino"], "t-tetromino": ["XPentomino", "TTetromino"]}
         order = self.names(" ".join(re.findall(r"\w+", self.ALL)))
         for family in FAMILIES.values():
             expected = {name for key in ("piece", "container") for name in needs.get(family[key], ["RegularPolygon"])} | {"Packing"}
@@ -115,7 +115,7 @@ class Definitions(unittest.TestCase):
         self.assertEqual(changed(self.ALL + self.NEW), set())
         self.assertEqual(changed(self.ALL.replace("\n/-- A tan,", self.NEW + "\n/-- A tan,")), set())
         self.assertEqual(changed(self.ALL.replace("p 0 + p 1 < leg", "p 0 + p 1 ≤ leg")), about("tan"))
-        self.assertEqual(changed(self.ALL.replace("|p 0| < side / 2", "|p 0| < side / 3")), about("cross", "t-tetromino"))
+        self.assertEqual(changed(self.ALL.replace("|p 0| < side / 2", "|p 0| < side / 3")), about("x-pentomino", "t-tetromino"))
         self.assertEqual(changed(self.ALL.replace("Pairwise fun", "Pairwise  fun")), set(FAMILIES))
         # What Lean reads before the definitions may change them all, and so may a new one that takes a name they use.
         self.assertEqual(changed(self.ALL.replace("open scoped NNReal", "open scoped NNReal Real")), set(FAMILIES))

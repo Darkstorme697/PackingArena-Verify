@@ -167,7 +167,7 @@ def compare_values(a, b):
 
 
 # Areas of the unit shapes. Two shapes can only fill each other when their areas have a rational ratio.
-AREAS = {"square": (2, "tan"), "tan": (1, "tan"), "domino": (4, "tan"), "l-tromino": (6, "tan"), "t-tetromino": (8, "tan"), "cross": (10, "tan"), "triangle": (1, "triangle"),
+AREAS = {"square": (2, "tan"), "tan": (1, "tan"), "domino": (4, "tan"), "l-tromino": (6, "tan"), "t-tetromino": (8, "tan"), "x-pentomino": (10, "tan"), "triangle": (1, "triangle"),
          "hexagon": (6, "triangle"), "circle": (1, "circle"), "pentagon": (1, "pentagon"), "heptagon": (1, "heptagon"), "octagon": (1, "octagon")}
 
 
@@ -180,7 +180,7 @@ def fills(case, value):
 
 # The pieces that are made of smaller ones, all of side 1: a domino is two squares, or four tans.
 CUTS = {"square": {"tan": 2}, "domino": {"square": 2, "tan": 4}, "l-tromino": {"square": 3, "tan": 6}, "t-tetromino": {"square": 4, "tan": 8},
-        "cross": {"square": 5, "tan": 10}, "hexagon": {"triangle": 6}}
+        "x-pentomino": {"square": 5, "tan": 10}, "hexagon": {"triangle": 6}}
 
 
 MAX_SPACE = 10  # times the area of the pieces: the loosest record that a source has takes 3.5

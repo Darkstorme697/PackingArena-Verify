@@ -35,7 +35,7 @@ CONTAINERS = {
     "domino": {"area": 2, "box": (2, 1), "forms": [(H, 0), (0, 1)]},
     "l-tromino": {"area": 3, "box": (2, 2), "forms": [(H, 0), (0, H)], "notches": [(1, 1)]},
     "t-tetromino": {"area": 4, "box": (3, 2), "forms": [(F(2, 3), 0), (F(-2, 3), 0), (0, H)], "notches": [(H, 1), (-H, 1)], "steps": (F(1, 4), None)},
-    "cross": {"area": 5, "box": (3, 3), "forms": [(F(2, 3), 0), (F(-2, 3), 0), (0, F(2, 3)), (0, F(-2, 3))],
+    "x-pentomino": {"area": 5, "box": (3, 3), "forms": [(F(2, 3), 0), (F(-2, 3), 0), (0, F(2, 3)), (0, F(-2, 3))],
               "notches": [(H, H), (-H, H), (H, -H), (-H, -H)], "steps": (H, H)},
 }
 
@@ -159,7 +159,7 @@ def layouts(piece, container, n_max):
 def _directions(container):
     """The slopes, on both sides and with the quarter turns. The square looks the same from all of them."""
     out = [(a, s * b) for a, b in SLOPES for s in ((1, -1) if b else (1,))]
-    if container in ("square", "cross"):
+    if container in ("square", "x-pentomino"):
         return out
     return list(dict.fromkeys(d for a, b in out for d in ((a, b), (-b, a), (-a, -b), (b, -a))))
 
@@ -236,7 +236,7 @@ def written(piece, container, n, layout):
         x, y, q = x + u, y + v, own + quarter
         if container == "t-tetromino":
             x, y, q = -x, size / 2 - y, q + 2
-        pieces.append((F(x), F(y), q % 4 if piece not in ("square", "cross") else 0))
+        pieces.append((F(x), F(y), q % 4 if piece not in ("square", "x-pentomino") else 0))
     rows = [[_text(x, square), _text(y, square), q, count, step] for x, y, q, count, step in _runs(pieces)]
     return {"field": FIELD[square], "side": _text(size, square), **({} if square == 1 else {"along": [_text(1, square), "0"]}),
             **({"turn": turn} if turn else {}), "rows": rows}

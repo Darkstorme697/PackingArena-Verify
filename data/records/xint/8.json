@@ -1,0 +1,50 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "t-tetromino",
+    "n": 8
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-20",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/160.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1351"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 160},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "3.227375"
+    }
+  },
+  "best": {
+    "value": "4",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1413", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "4",
+      "placements": [
+        {"x": "-5/2", "y": "1/2"},
+        {"x": "9/2", "y": "1/2", "quarter": 1},
+        {"x": "5/2", "y": "-1/2", "quarter": 2},
+        {"x": "1/2", "y": "-5/2", "quarter": 2},
+        {"x": "1/2", "y": "1/2", "quarter": 1},
+        {"x": "-1/2", "y": "-9/2"},
+        {"x": "-9/2", "y": "-1/2", "quarter": 1},
+        {"x": "-3/2", "y": "-3/2"}
+      ]
+    }
+  }
+}

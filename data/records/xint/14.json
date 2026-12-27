@@ -1,0 +1,56 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "t-tetromino",
+    "n": 14
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/280.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 280},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "4.230830995"
+    }
+  },
+  "best": {
+    "value": "5.101374073303",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1435", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "5.101374073303",
+      "placements": [
+        {"x": "5.68236737138847", "y": "1.13647347427769", "turn": "-0.41421356237309", "quarter": 2},
+        {"x": "-5.6486474066841", "y": "1.08519987100547", "turn": "-0.36877197217585"},
+        {"x": "-3.01905653132497", "y": "1.08519987100547", "turn": "-0.36877197217585"},
+        {"x": "3.56104702782879", "y": "-0.98484686928201", "turn": "-0.41421356237306", "quarter": 1},
+        {"x": "-6.18657394430712", "y": "-1.08519987100547", "turn": "-0.36877197217585", "quarter": 2},
+        {"x": "-3.55698306894799", "y": "-1.08519987100547", "turn": "-0.36877197217585"},
+        {"x": "-0.17133400377387", "y": "1.12339372059591", "turn": "-0.404283242873", "quarter": 3},
+        {"x": "2.85394024664213", "y": "1.13647347427765", "turn": "-0.41421356237306", "quarter": 3},
+        {"x": "6.23784754757934", "y": "-1.13647347427769", "turn": "-0.4142135623731", "quarter": 1},
+        {"x": "-0.98484686928201", "y": "-6.23784754757934", "turn": "-0.4142135623731", "quarter": 2},
+        {"x": "1.32625389089943", "y": "-1.66611178592682", "turn": "-0.3900437041926"},
+        {"x": "1.13647347427769", "y": "-5.53074076639279", "turn": "-0.4142135623731", "quarter": 1},
+        {"x": "-1.13647347427769", "y": "-3.56104702782877", "turn": "0.41421356237309", "quarter": 3},
+        {"x": "-0.82264461403795", "y": "-1.04786004474194", "turn": "-0.3900437041926"}
+      ]
+    }
+  }
+}

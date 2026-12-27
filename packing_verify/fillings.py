@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from fractions import Fraction
 from functools import cache
 from itertools import islice, product
 from math import isqrt
@@ -330,7 +329,7 @@ def coordinates(piece, container, n, n_max):
         place = {"x": _text(x), "y": _text(y)}
         if s.sign():
             place["turn"] = _text(s / (1 + c))
-        if quarter and piece not in ("circle", "square", "cross"):
+        if quarter and piece not in ("circle", "square", "x-pentomino"):
             place["quarter"] = quarter
         out.append(place)
     return {"field": side.field.name, "side": _text(side), "placements": out, "credit": dict(AUTHOR)}

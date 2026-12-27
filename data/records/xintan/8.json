@@ -1,0 +1,50 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "tan",
+    "n": 8
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-20",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/160.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1351"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 160},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 5},
+        {"piece": "tan", "container": "square", "n": 4}
+      ],
+      "value": "9.128394991727"
+    }
+  },
+  "best": {
+    "value": "11.563703664639",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-25",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-1539", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "11.563703664639",
+      "placements": [
+        {"x": "8.02816975870545", "y": "1.41421356237319", "turn": "-0.41421356237309", "quarter": 3},
+        {"x": "3.7855290715859", "y": "1.41421356237319", "turn": "-0.4142135623731"},
+        {"x": "1.58095493908402", "y": "4.58225467967367", "turn": "-0.15446058149086", "quarter": 2},
+        {"x": "5.90684941514568", "y": "2.12132034355974", "turn": "0.41421356237309"},
+        {"x": "1.41920954106156", "y": "1.87793131296103", "turn": "-0.41005117657201", "quarter": 2},
+        {"x": "1.58113881180499", "y": "7.76892243129723", "turn": "-0.16235569235942", "quarter": 2},
+        {"x": "4.72510288857179", "y": "4.35523177843833", "turn": "-0.24993591397793"},
+        {"x": "3.16203719856389", "y": "6.18754319444616", "turn": "-0.16235569235942"}
+      ]
+    }
+  }
+}

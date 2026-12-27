@@ -590,8 +590,8 @@
       "links": {}
     },
     {
-      "id": "crossincir",
-      "piece": "cross",
+      "id": "xincir",
+      "piece": "x-pentomino",
       "container": "circle",
       "logo_n": 4,
       "links": {}
@@ -611,8 +611,8 @@
       "links": {}
     },
     {
-      "id": "crossintri",
-      "piece": "cross",
+      "id": "xintri",
+      "piece": "x-pentomino",
       "container": "triangle",
       "logo_n": 6,
       "links": {}
@@ -632,8 +632,8 @@
       "links": {}
     },
     {
-      "id": "crossinsqu",
-      "piece": "cross",
+      "id": "xinsqu",
+      "piece": "x-pentomino",
       "container": "square",
       "logo_n": 5,
       "links": {}
@@ -653,8 +653,8 @@
       "links": {}
     },
     {
-      "id": "crossinpen",
-      "piece": "cross",
+      "id": "xinpen",
+      "piece": "x-pentomino",
       "container": "pentagon",
       "logo_n": 4,
       "links": {}
@@ -674,8 +674,8 @@
       "links": {}
     },
     {
-      "id": "crossinhex",
-      "piece": "cross",
+      "id": "xinhex",
+      "piece": "x-pentomino",
       "container": "hexagon",
       "logo_n": 4,
       "links": {}
@@ -758,8 +758,8 @@
       "links": {}
     },
     {
-      "id": "crossinhep",
-      "piece": "cross",
+      "id": "xinhep",
+      "piece": "x-pentomino",
       "container": "heptagon",
       "logo_n": 4,
       "links": {}
@@ -779,8 +779,8 @@
       "links": {}
     },
     {
-      "id": "crossinoct",
-      "piece": "cross",
+      "id": "xinoct",
+      "piece": "x-pentomino",
       "container": "octagon",
       "logo_n": 5,
       "links": {}
@@ -800,8 +800,8 @@
       "links": {}
     },
     {
-      "id": "crossintan",
-      "piece": "cross",
+      "id": "xintan",
+      "piece": "x-pentomino",
       "container": "tan",
       "logo_n": 6,
       "links": {}
@@ -821,8 +821,8 @@
       "links": {}
     },
     {
-      "id": "crossindom",
-      "piece": "cross",
+      "id": "xindom",
+      "piece": "x-pentomino",
       "container": "domino",
       "logo_n": 8,
       "links": {}
@@ -842,8 +842,8 @@
       "links": {}
     },
     {
-      "id": "crossinl",
-      "piece": "cross",
+      "id": "xinl",
+      "piece": "x-pentomino",
       "container": "l-tromino",
       "logo_n": 6,
       "links": {}
@@ -926,93 +926,93 @@
       "links": {}
     },
     {
-      "id": "crossint",
-      "piece": "cross",
+      "id": "xint",
+      "piece": "x-pentomino",
       "container": "t-tetromino",
       "logo_n": 6,
       "links": {}
     },
     {
-      "id": "cirincross",
+      "id": "cirinx",
       "piece": "circle",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 8,
       "links": {"minmax": "https://minmaxarena.com/en/problems/circles-in-a-cross"}
     },
     {
-      "id": "triincross",
+      "id": "triinx",
       "piece": "triangle",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 7,
       "links": {}
     },
     {
-      "id": "squincross",
+      "id": "squinx",
       "piece": "square",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 8,
       "links": {}
     },
     {
-      "id": "penincross",
+      "id": "peninx",
       "piece": "pentagon",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 8,
       "links": {}
     },
     {
-      "id": "hexincross",
+      "id": "hexinx",
       "piece": "hexagon",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 8,
       "links": {}
     },
     {
-      "id": "hepincross",
+      "id": "hepinx",
       "piece": "heptagon",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 8,
       "links": {}
     },
     {
-      "id": "octincross",
+      "id": "octinx",
       "piece": "octagon",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 8,
       "links": {}
     },
     {
-      "id": "tanincross",
+      "id": "taninx",
       "piece": "tan",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 6,
       "links": {}
     },
     {
-      "id": "domincross",
+      "id": "dominx",
       "piece": "domino",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 4,
       "links": {}
     },
     {
-      "id": "lincross",
+      "id": "linx",
       "piece": "l-tromino",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 6,
       "links": {}
     },
     {
-      "id": "tincross",
+      "id": "tinx",
       "piece": "t-tetromino",
-      "container": "cross",
+      "container": "x-pentomino",
       "logo_n": 5,
       "links": {}
     },
     {
-      "id": "crossincross",
-      "piece": "cross",
-      "container": "cross",
+      "id": "xinx",
+      "piece": "x-pentomino",
+      "container": "x-pentomino",
       "logo_n": 6,
       "links": {}
     }

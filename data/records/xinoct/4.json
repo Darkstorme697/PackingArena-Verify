@@ -1,0 +1,44 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "octagon",
+    "n": 4
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Joost de Winter",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/20.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1227"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 20},
+      "through": [
+        {"piece": "octagon", "container": "square", "n": 1},
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "2.071067811865"
+    }
+  },
+  "best": {
+    "value": "2.467190868392",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "2.467190868392",
+      "placements": [
+        {"x": "-1.42886279095237", "y": "0.67701634000363", "turn": "-0.06043859089284"},
+        {"x": "-0.67701634000363", "y": "-1.42886279095237", "turn": "-0.06043859089284"},
+        {"x": "0.67701634000363", "y": "1.42886279095237", "turn": "-0.06043859089284"},
+        {"x": "1.42886279095237", "y": "-0.67701634000363", "turn": "-0.06043859089284"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  }
+}

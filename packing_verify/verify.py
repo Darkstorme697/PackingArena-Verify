@@ -5,7 +5,7 @@ A certificate is valid when, with exact arithmetic,
   2. any two pieces have disjoint interiors (contact is allowed).
 Pieces are cut into convex parts: polygons, or a disc. The container is a
 convex polygon or a disc, less its notches: one for an L, two for a T, four for
-a cross. FORMAT.md § 8 explains why the tests below are complete. No tolerance
+an X. FORMAT.md § 8 explains why the tests below are complete. No tolerance
 is used: a single overlap of 10**-30 is an overlap.
 """
 

@@ -46,9 +46,9 @@ class Fillings(unittest.TestCase):
                 ("tan", "domino", [4, 8, 16, 32, 36]), ("triangle", "hexagon", [6, 24, 54]),
                 ("l-tromino", "l-tromino", [k * k for k in range(1, 8)]),
                 ("l-tromino", "square", [12, 27, 48]),  # and not 3
-                ("l-tromino", "cross", [15, 60]), ("square", "cross", [5, 20, 45]), ("t-tetromino", "cross", [20]),
+                ("l-tromino", "x-pentomino", [15, 60]), ("square", "x-pentomino", [5, 20, 45]), ("t-tetromino", "x-pentomino", [20]),
                 ("t-tetromino", "square", [4, 16, 36]), ("t-tetromino", "t-tetromino", [1, 16]), ("domino", "t-tetromino", [8, 32]),
-                ("cross", "square", []), ("cross", "cross", [1]), ("circle", "square", []), ("circle", "circle", [1]), ("hexagon", "triangle", [])):
+                ("x-pentomino", "square", []), ("x-pentomino", "x-pentomino", [1]), ("circle", "square", []), ("circle", "circle", [1]), ("hexagon", "triangle", [])):
             self.assertEqual(filled(piece, container, N), numbers, (piece, container))
         # Sizes that are not made of smaller ones.
         self.assertTrue({31 ** 2, 29 ** 2, 23 ** 2} <= set(filled("l-tromino", "l-tromino", 1000)))
@@ -61,7 +61,7 @@ class NewFamily(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.data = Path(folder.name)
         doc = json.loads((ROOT / "data/families.json").read_text(encoding="utf-8"))
-        doc.update(n_max=20, families=[f for f in doc["families"] if f["id"] in ("squincross", "linl")])
+        doc.update(n_max=20, families=[f for f in doc["families"] if f["id"] in ("squinx", "linl")])
         (self.data / "families.json").write_text(json.dumps(doc), encoding="utf-8")
 
     def record(self, name):
@@ -71,16 +71,16 @@ class NewFamily(unittest.TestCase):
         self.assertIn("linl, n = 1, linl, n = 4", problems(self.data)[0])
         with redirect_stdout(io.StringIO()) as said:
             fill_containers.main(["--data", str(self.data)])
-        self.assertEqual(sorted(said.getvalue().split()), sorted("records/%s.json" % name for name in ("linl/1", "linl/4", "linl/9", "linl/16", "squincross/5", "squincross/20")))
+        self.assertEqual(sorted(said.getvalue().split()), sorted("records/%s.json" % name for name in ("linl/1", "linl/4", "linl/9", "linl/16", "squinx/5", "squinx/20")))
         self.assertEqual((problems(self.data), list(complete(self.data))), ([], []))
         for path in self.data.glob("records/*/*.json"):
             self.assertEqual(check_record(store.read(path)).errors, [])
-        five = self.record("squincross/5.json")["best"]
+        five = self.record("squinx/5.json")["best"]
         self.assertEqual((five["value"], five["trivial"], five["fills"], "found" in five), ("1", True, True, False))
 
     def test_what_a_record_says_stays_when_only_the_drawing_is_missing(self):
         source = [{"name": "Erich's Packing Center"}]
-        for name, best in (("linl/4", {"value": "2", "trivial": True, "fills": True, "sources": source}), ("squincross/5", {"value": "1.1+", "found": {"name": "Ada"}, "sources": source})):
+        for name, best in (("linl/4", {"value": "2", "trivial": True, "fills": True, "sources": source}), ("squinx/5", {"value": "1.1+", "found": {"name": "Ada"}, "sources": source})):
             family, n = name.split("/")
             piece, container = (lean.families()[family][k] for k in ("piece", "container"))
             path = self.data / "records" / (name + ".json")
@@ -89,7 +89,7 @@ class NewFamily(unittest.TestCase):
                                    "credits": {"first_lean_proof": None, "best_proof": None, "lower_bound": None}}), encoding="utf-8")
         with redirect_stdout(io.StringIO()):
             fill_containers.main(["--data", str(self.data)])
-        four, five = self.record("linl/4.json")["best"], self.record("squincross/5.json")["best"]
+        four, five = self.record("linl/4.json")["best"], self.record("squinx/5.json")["best"]
         self.assertEqual((four["sources"], len(four["certificate"]["placements"])), (source, 4))
         self.assertEqual((five["value"], "found" in five), ("1", False))  # a packing that leaves room is no record any more
 
