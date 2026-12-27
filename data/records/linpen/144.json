@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 144,
+    "piece": "l-tromino",
+    "container": "pentagon"
+  },
+  "best": {
+    "value": "-14+7*sqrt(5)+69*sqrt(10-2*sqrt(5))/5-23*sqrt(10+2*sqrt(5))/5",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-18075", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "-14+7*sqrt(5)+69*sqrt(10-2*sqrt(5))/5-23*sqrt(10+2*sqrt(5))/5",
+      "field": "Q(sin72)",
+      "first_of": 145
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
