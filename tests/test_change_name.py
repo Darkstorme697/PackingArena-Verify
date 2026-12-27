@@ -12,8 +12,6 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")]
 import change_name  # noqa: E402
 from packing_verify.records import check_record, dumps, record_path  # noqa: E402
 
-SQUARE = {"x": "1/2", "y": "1/2"}
-
 
 def record(n, found, source=None, credit=None, credit_source=None, value=None):
     """n unit squares in a row, in a square: the names on it, and the deposits that these come from."""

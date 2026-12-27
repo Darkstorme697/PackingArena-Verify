@@ -16,11 +16,9 @@ smallest container known for n identical pieces:
 * `lean/` — the same cases as Lean statements, for proofs checked by a program:
   the definitions, how a proof is judged, and how GitHub certifies it for you
   ([lean/README.md](lean/README.md)).
-* `sources/` and `tools/initial_import.py` — where the first data came from
-  (values shown on Erich's Packing Center, David Ellsworth's page and Packomania,
-  proofs and lower bounds listed by The Squares Project, certificates
-  published on MinMax Arena, a few exact constructions, and coordinates computed
-  by us for published values), and the script that built `data/`.
+* `sources/` — the tables of values published elsewhere that `tools/add_published.py` has put in
+  `data/` since the first import, of December 2026 (its script and its tables are in the history of
+  this repository).
 
 ## Use
 
@@ -98,7 +96,7 @@ it along a side of the container. Every case that nobody has worked on has one o
 * For squares in a square, the packings of n = 51 to 1000, recent proofs and the best lower bounds from
   [The Squares Project](https://squaremath.org) (Joshua Levy,
   [repository](https://github.com/jlevy/squares)), whose records are under CC BY 4.0, read on
-  2026-12-24 (`sources/squaremath`): many of these packings improve every day.
+  2026-12-24: many of these packings improve every day.
   Only what it lists as verified is taken. n dominoes are 2n unit squares, and n
   L-trominoes 3n: the same proofs settle some of these cases, whose records say so.
 * Certificates from [MinMax Arena](https://minmaxarena.com), published under

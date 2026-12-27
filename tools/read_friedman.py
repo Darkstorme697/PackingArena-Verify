@@ -1,16 +1,7 @@
-"""Reads pages of Erich's Packing Center into a table of facts.
+"""What the pages of Erich's Packing Center say, for tools/watch_friedman.py.
 
-    python tools/read_friedman.py FOLDER > sources/friedman/YYYY-MM-DD.tsv
-
-FOLDER holds the pages, one file per family, named after it (squintri.html). Only
-facts are taken: the value, who found or proved it, and when. A line per case, or
-per run of cases that share everything:
-
-    family  n (or a-b)  value  published decimal  found by  date  proved by  date  note
-
-The value is the exact expression of the page when it agrees with the decimal that
-the page shows, and that decimal otherwise. A trivial case has no name. What could
-not be read goes to stderr.
+Only facts are taken: the value, who found or proved it, and when. The value is the exact expression of the page
+when it agrees with the decimal that the page shows, and that decimal otherwise. A trivial case has no name.
 """
 
 import html
@@ -149,32 +140,3 @@ def half_shown(shown):
         digits -= 1
     whole = int(low * 10 ** digits)
     return "%d.%0*d+" % (whole // 10 ** digits, digits, whole % 10 ** digits)
-
-
-def rows(family, page):
-    """The lines of a family, runs of equal cases together."""
-    runs = []
-    for n, text in sorted(cases(page).items()):
-        columns, remark = fact(family, text)
-        if remark:
-            print("%s %d: %s" % (family, n, remark), file=sys.stderr)
-        if runs and runs[-1][1] == n - 1 and runs[-1][2] == columns:
-            runs[-1][1] = n
-        else:
-            runs.append([n, n, columns])
-    for first, last, columns in runs:
-        yield "\t".join([family, str(first) if first == last else "%d-%d" % (first, last)] + columns).rstrip()
-
-
-def main():
-    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
-    print("# Values shown on Erich's Packing Center (https://erich-friedman.github.io/packing/).")
-    print("# Facts only (value, credit, date); no picture or text of the pages is reproduced.")
-    print("# family\tn (or a-b)\tvalue (exact expression, or published decimal ending in +)\tpublished decimal\tfound by\tdate\tproved by\tdate\tnote")
-    for path in sorted(pathlib.Path(sys.argv[1]).glob("*.html")):
-        for row in rows(path.stem, path.read_text(encoding="utf-8", errors="replace")):
-            print(row)
-
-
-if __name__ == "__main__":
-    main()
