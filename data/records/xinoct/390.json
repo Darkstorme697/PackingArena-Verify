@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 390,
+    "piece": "x-pentomino",
+    "container": "octagon"
+  },
+  "best": {
+    "value": "20.917555288037",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-28501", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "20.917555288037",
+      "field": "Q(sqrt2)",
+      "first_of": 393
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
