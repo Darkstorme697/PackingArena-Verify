@@ -6,17 +6,23 @@
     "n": 97
   },
   "best": {
-    "value": "25",
-    "trivial": true,
+    "value": "22+2*sqrt(2)",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-16474", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "22+2*sqrt(2)",
+      "field": "Q(sqrt2)",
+      "first_of": 98
+    },
     "sources": [
       {"name": "Packing Arena"}
-    ],
-    "certificate": {
-      "field": "Q",
-      "side": "25",
-      "first_of": 100,
-      "credit": {"name": "Packing Arena"}
-    }
+    ]
   },
   "credits": {
     "first_lean_proof": null,
