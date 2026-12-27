@@ -6,20 +6,19 @@
     "n": 417
   },
   "best": {
-    "value": "14.941322437762",
+    "value": "14.859736360584",
     "found": {
-      "name": "Evan Daniel",
-      "date": "2026-12-05",
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true,
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/209.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1135"}
+        {"name": "Packing Arena", "id": "deposit-25737", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
+      "side": "14.859736360584",
       "field": "Q",
-      "side": "14.941322437762",
-      "first_of": 418,
-      "credit": {"name": "Packing Arena"}
+      "first_of": 419
     },
     "sources": [
       {"name": "Packing Arena"}

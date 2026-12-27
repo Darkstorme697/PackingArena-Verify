@@ -6,24 +6,23 @@
     "n": 305
   },
   "best": {
-    "value": "12.870013850406",
+    "value": "12.805047081888",
     "found": {
-      "name": "Mykhailo Polkovskyi",
-      "date": "2026-10-12",
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true,
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/153.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+        {"name": "Packing Arena", "id": "deposit-26488", "license": "CC BY 4.0"}
       ]
+    },
+    "certificate": {
+      "side": "12.805047081888",
+      "field": "Q",
+      "first_of": 309
     },
     "sources": [
       {"name": "Packing Arena"}
-    ],
-    "certificate": {
-      "field": "Q",
-      "side": "12.870013850406",
-      "first_of": 306,
-      "credit": {"name": "Packing Arena"},
-      "note": "2 squares in a domino, with 153 squares in each."
-    }
+    ]
   },
   "credits": {
     "first_lean_proof": null,

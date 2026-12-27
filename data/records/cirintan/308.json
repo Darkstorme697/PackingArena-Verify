@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 308,
+    "piece": "circle",
+    "container": "tan"
+  },
+  "best": {
+    "value": "48.015975189708",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-26492", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "48.015975189708",
+      "field": "Q",
+      "first_of": 309
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

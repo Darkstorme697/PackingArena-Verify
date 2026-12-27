@@ -6,25 +6,23 @@
     "n": 301
   },
   "best": {
-    "value": "12.822875655533",
+    "value": "12.805047081888",
     "found": {
-      "name": "David W. Cantrell",
-      "date": "2024-12",
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true,
       "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-24"},
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/151.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+        {"name": "Packing Arena", "id": "deposit-26488", "license": "CC BY 4.0"}
       ]
+    },
+    "certificate": {
+      "side": "12.805047081888",
+      "field": "Q",
+      "first_of": 309
     },
     "sources": [
       {"name": "Packing Arena"}
-    ],
-    "certificate": {
-      "field": "Q",
-      "side": "12.822875655533",
-      "first_of": 302,
-      "credit": {"name": "Packing Arena"},
-      "note": "2 squares in a domino, with 151 squares in each."
-    }
+    ]
   },
   "credits": {
     "first_lean_proof": null,

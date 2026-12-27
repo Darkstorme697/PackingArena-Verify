@@ -6,24 +6,23 @@
     "n": 357
   },
   "best": {
-    "value": "13.880960371557",
+    "value": "13.805252595564",
     "found": {
-      "name": "Joost de Winter",
-      "date": "2026-11-20",
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true,
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/179.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+        {"name": "Packing Arena", "id": "deposit-26118", "license": "CC BY 4.0"}
       ]
+    },
+    "certificate": {
+      "side": "13.805252595564",
+      "field": "Q",
+      "first_of": 361
     },
     "sources": [
       {"name": "Packing Arena"}
-    ],
-    "certificate": {
-      "field": "Q",
-      "side": "13.880960371557",
-      "first_of": 358,
-      "credit": {"name": "Packing Arena"},
-      "note": "2 squares in a domino, with 179 squares in each."
-    }
+    ]
   },
   "credits": {
     "first_lean_proof": null,
