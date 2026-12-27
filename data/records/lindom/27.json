@@ -6,15 +6,48 @@
     "n": 27
   },
   "best": {
-    "value": "4+2*sqrt(2)",
-    "published": "6.82842+",
+    "value": "23/4+3*sqrt(2)/4",
     "found": {
-      "name": "Maurizio Morandi",
-      "date": "2026-11"
+      "name": "August Zonkjer",
+      "date": "2026-12-27",
+      "ai": true
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lindom/", "accessed": "2026-12-22"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-21275", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "23/4+3*sqrt(2)/4",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "41/4+3*sqrt(2)/4", "y": "23/4+sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "10", "y": "5"},
+        {"x": "7", "y": "19/4+3*sqrt(2)/4", "quarter": 3},
+        {"x": "8", "y": "19/4+3*sqrt(2)/4", "quarter": 1},
+        {"x": "4", "y": "19/4+3*sqrt(2)/4"},
+        {"x": "5", "y": "19/4+3*sqrt(2)/4", "quarter": 2},
+        {"x": "1", "y": "19/4+3*sqrt(2)/4", "quarter": 3},
+        {"x": "2", "y": "19/4+3*sqrt(2)/4", "quarter": 1},
+        {"x": "9/2+3*sqrt(2)/2", "y": "11/4+3*sqrt(2)/4", "quarter": 2},
+        {"x": "4", "y": "11/4+3*sqrt(2)/4", "quarter": 3},
+        {"x": "17/4+3*sqrt(2)/4", "y": "2+sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "1", "y": "11/4+3*sqrt(2)/4", "quarter": 3},
+        {"x": "2", "y": "11/4+3*sqrt(2)/4", "quarter": 1},
+        {"x": "3/2+3*sqrt(2)/2", "y": "1", "quarter": 1},
+        {"x": "1", "y": "1"},
+        {"x": "5/4+3*sqrt(2)/4", "y": "7/4+sqrt(2)/4", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "9/2+3*sqrt(2)/2", "y": "1", "quarter": 1},
+        {"x": "21/2+3*sqrt(2)/2", "y": "1", "quarter": 1},
+        {"x": "17/2+3*sqrt(2)/2", "y": "1"},
+        {"x": "21/2+3*sqrt(2)/2", "y": "3", "quarter": 2},
+        {"x": "19/2+3*sqrt(2)/2", "y": "2", "quarter": 1},
+        {"x": "13/2+3*sqrt(2)/2", "y": "3", "quarter": 3},
+        {"x": "17/2+3*sqrt(2)/2", "y": "3", "quarter": 2},
+        {"x": "15/2+3*sqrt(2)/2", "y": "2", "quarter": 3},
+        {"x": "13/2+3*sqrt(2)/2", "y": "1"},
+        {"x": "7/2+3*sqrt(2)/2", "y": "1", "quarter": 3},
+        {"x": "21/2+3*sqrt(2)/2", "y": "5", "quarter": 1}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

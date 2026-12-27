@@ -6,15 +6,53 @@
     "n": 32
   },
   "best": {
-    "value": "3+15*sqrt(3)/2",
-    "published": "15.99038+",
+    "value": "5+19*sqrt(3)/3",
     "found": {
-      "name": "Maurizio Morandi",
-      "date": "2026-11"
+      "name": "August Zonkjer",
+      "date": "2026-12-27",
+      "ai": true
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintri/", "accessed": "2026-12-22"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-21358", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "5+19*sqrt(3)/3",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "311/100", "y": "683/500", "turn": "-267/1000", "quarter": 2},
+        {"x": "1679/200", "y": "-1/3+1879*sqrt(3)/600", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "1+14*sqrt(3)/3", "y": "1"},
+        {"x": "49*sqrt(3)/20", "y": "107/20", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "8611*sqrt(3)/3000", "y": "2611/1000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "259*sqrt(3)/120", "y": "179/40", "turn": "-2+sqrt(3)"},
+        {"x": "4739*sqrt(3)/3000", "y": "2739/1000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "10351*sqrt(3)/3000", "y": "4351/1000", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "4+14*sqrt(3)/3", "y": "1"},
+        {"x": "633/125", "y": "253/250", "turn": "-1/1000", "quarter": 1},
+        {"x": "283/40", "y": "203/200", "turn": "-1/1000"},
+        {"x": "169/100", "y": "229/250", "turn": "-27/100", "quarter": 3},
+        {"x": "5+1919*sqrt(3)/500", "y": "1743/500", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "2+14*sqrt(3)/3", "y": "1019/1000", "quarter": 2},
+        {"x": "5+1954*sqrt(3)/375", "y": "171/125", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "9/2+17*sqrt(3)/6", "y": "5/2+sqrt(3)/2", "turn": "2-sqrt(3)"},
+        {"x": "3741*sqrt(3)/1000", "y": "5223/1000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "863*sqrt(3)/200", "y": "589/200", "turn": "-2+sqrt(3)"},
+        {"x": "3029*sqrt(3)/1000", "y": "7087/1000", "turn": "-2+sqrt(3)"},
+        {"x": "11459*sqrt(3)/3000", "y": "7459/1000", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "5+4919*sqrt(3)/1000", "y": "2243/1000", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "4+10*sqrt(3)/3", "y": "3+sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "10919*sqrt(3)/3000", "y": "8919/1000", "turn": "-2+sqrt(3)"},
+        {"x": "5+217*sqrt(3)/50", "y": "199/50", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "3+10*sqrt(3)/3", "y": "3+2*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "2157/250", "y": "8707/1000", "turn": "67/250"},
+        {"x": "5+3759*sqrt(3)/1000", "y": "5723/1000", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "5+10403*sqrt(3)/3000", "y": "6597/1000", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "7603/1000", "y": "5221/500", "turn": "137/500"},
+        {"x": "5+8663*sqrt(3)/3000", "y": "8337/1000", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "899/100", "y": "10083/1000", "turn": "67/250", "quarter": 1},
+        {"x": "992/125", "y": "11863/1000", "turn": "137/500", "quarter": 1}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
