@@ -6,16 +6,40 @@
     "n": 20
   },
   "best": {
-    "value": "14",
-    "trivial": true,
+    "value": "11+2*sqrt(2)",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-27",
+      "ai": true
+    },
     "sources": [
-      {"name": "Packing Arena"}
+      {"name": "Packing Arena", "id": "deposit-17218", "license": "CC BY 4.0"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "14",
-      "first_of": 22,
-      "credit": {"name": "Packing Arena"}
+      "side": "11+2*sqrt(2)",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "813/100+3*sqrt(2)/2", "y": "287/100", "turn": "1-sqrt(2)"},
+        {"x": "159/20", "y": "61/20+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "359/50", "y": "191/50+3*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "501/100", "y": "599/100+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "54/25+3*sqrt(2)/2", "y": "221/25", "turn": "1-sqrt(2)"},
+        {"x": "107/50", "y": "443/50+sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "71/50", "y": "479/50+3*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "1/2", "y": "3/2", "quarter": 1},
+        {"x": "1/2", "y": "9/2", "quarter": 1},
+        {"x": "1/2", "y": "17/2", "quarter": 1},
+        {"x": "3/2", "y": "13/2", "quarter": 3},
+        {"x": "5/2", "y": "1/2", "quarter": 2},
+        {"x": "5/2", "y": "5/2", "quarter": 2},
+        {"x": "5/2", "y": "13/2", "quarter": 1},
+        {"x": "7/2", "y": "9/2", "quarter": 3},
+        {"x": "9/2", "y": "3/2", "quarter": 3},
+        {"x": "9/2", "y": "9/2", "quarter": 1},
+        {"x": "13/2", "y": "3/2"},
+        {"x": "13/2", "y": "5/2", "quarter": 2},
+        {"x": "17/2", "y": "1/2", "quarter": 2}
+      ]
     }
   },
   "credits": {

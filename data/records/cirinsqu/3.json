@@ -34,22 +34,19 @@
         ]
       },
       "note": "Coordinates of the source, tightened by Packing Arena."
+    },
+    "proved": {
+      "name": "CreadevOrg",
+      "date": "2026-12-27",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/ae664562907b258f4e6a3276fa0f35f172ab3cd8/threads/packing-arena/cirinsqu-3-optimal/Proof.lean"}
+      ],
+      "lean": {"sha256": "43cdb9ba3a3f236ac6a217f14483fedf9b60696c5c5607a449e2b8631dd6afbf", "bytes": 24468}
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "CreadevOrg",
-      "date": "2026-12-26",
-      "sources": [
-        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/859320dc8851c6e36692805be3023266e240f763/threads/packing-arena/cirindom-6-optimal/Proof.lean"}
-      ],
-      "from": {"piece": "circle", "container": "domino", "n": 6},
-      "through": [
-        {"piece": "square", "container": "domino", "n": 2}
-      ],
-      "value": "54/29+20*sqrt(7)/29"
-    }
+    "lower_bound": null
   }
 }

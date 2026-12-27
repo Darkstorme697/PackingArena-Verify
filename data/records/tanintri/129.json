@@ -6,19 +6,19 @@
     "container": "triangle"
   },
   "best": {
-    "value": "13.203084318840",
+    "value": "13.034195461259",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-26",
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-27",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-14516", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-17259", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "13.203084318840",
+      "side": "13.034195461259",
       "field": "Q(sqrt3)",
-      "first_of": 140
+      "first_of": 130
     },
     "sources": [
       {"name": "Packing Arena"}
