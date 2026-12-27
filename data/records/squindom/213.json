@@ -6,25 +6,22 @@
     "n": 213
   },
   "best": {
-    "value": "10.846667192845",
+    "value": "10.812336164918",
     "found": {
-      "name": "Joe DeVincentis",
-      "date": "2014-04",
+      "name": "Dmitry Kamenetsky",
+      "date": "2026-12-27",
+      "ai": true,
       "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-24"},
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/107.html", "license": "CC BY 4.0", "accessed": "2026-12-24"}
+        {"name": "Packing Arena", "id": "deposit-17191", "license": "CC BY 4.0"}
       ]
+    },
+    "certificate": {
+      "side": "10.812336164918",
+      "first_of": 216
     },
     "sources": [
       {"name": "Packing Arena"}
-    ],
-    "certificate": {
-      "field": "Q",
-      "side": "10.846667192845",
-      "first_of": 214,
-      "credit": {"name": "Packing Arena"},
-      "note": "2 squares in a domino, with 107 squares in each."
-    }
+    ]
   },
   "credits": {
     "first_lean_proof": null,
