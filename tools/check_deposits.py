@@ -52,6 +52,7 @@ BATCH = 10  # between two looks at what waits
 RUN_TIME_S = 600  # then what is valid is published, and the next run goes on
 USER_TIME_S = 300  # of a processor; then a user comes after all the other ones
 WORKERS = os.cpu_count() or 1
+IDLE_S = 60  # between GitHub and the database, a connection that says nothing for some minutes is lost, and nobody is told
 OPEN = threading.local()
 
 
@@ -61,6 +62,9 @@ def request(function, **body):
     headers = {"apikey": os.environ["SUPABASE_ANON_KEY"], "Content-Type": "application/json"}
     data = json.dumps(dict(body, key=os.environ["CHECK_KEY"])).encode()
     kept, OPEN.one = getattr(OPEN, "one", None), None
+    if kept and time.monotonic() - OPEN.used > IDLE_S:
+        kept.close()
+        kept = None
     while True:
         one = kept or (http.client.HTTPSConnection if site.scheme == "https" else http.client.HTTPConnection)(site.netloc, timeout=60)
         try:
@@ -73,7 +77,7 @@ def request(function, **body):
             if not kept or isinstance(e, TimeoutError):
                 raise
             kept = None  # the other side had closed it: what is asked here can be asked twice
-    OPEN.one = one
+    OPEN.one, OPEN.used = one, time.monotonic()
     if r.status >= 300:
         raise urllib.error.HTTPError(site.geturl() + function, r.status, r.reason, r.headers, io.BytesIO(said))
     return said

@@ -11,6 +11,7 @@ import sys
 import tempfile
 import textwrap
 import threading
+import time
 import unittest
 import urllib.error
 from decimal import Decimal
@@ -500,19 +501,22 @@ class Batch(Checkout):
 
 class Requests(unittest.TestCase):
     def test_a_connection_is_kept(self):
-        served = []  # the port that each request comes from, and what it says
+        served, lost = [], []  # the port that each request comes from, and what it says
 
         class Database(http.server.BaseHTTPRequestHandler):
             protocol_version = "HTTP/1.1"
 
             def do_POST(self):
                 body = self.rfile.read(int(self.headers["Content-Length"]))
+                if getattr(self, "lost", False):
+                    return lost.append(self.path)  # it never answers
                 served.append((self.client_address[1], self.path, self.headers["apikey"], json.loads(body)))
                 self.send_response(400 if "wrong" in self.path else 200)
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
                 self.close_connection = "last" in self.path  # without a word
+                self.lost = "idle" in self.path
 
             def log_message(self, *_):
                 pass
@@ -530,6 +534,12 @@ class Requests(unittest.TestCase):
                 ports = [port for port, *_ in served]
                 self.assertEqual([ports.index(port) for port in ports], [0, 0, 0, 3, 3, 3])
                 self.assertEqual(served[0][1:], ("/rest/v1/rpc/a", "public", {"i": 0, "key": "secret"}))
+                # One that says nothing for long is not used again.
+                check_deposits.ask("idle")
+                with mock.patch.object(check_deposits, "IDLE_S", 0):
+                    time.sleep(0.05)
+                    self.assertEqual(check_deposits.ask("e"), {"key": "secret"})
+                self.assertEqual((len({port for port, *_ in served}), lost), (3, []))
                 server.shutdown()
                 check_deposits.OPEN.one.close()
             server.server_close()
