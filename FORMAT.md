@@ -288,13 +288,14 @@ else rests on it: the exact check is the same.
 
 The server runs this verifier on it. A valid packing is then compared with the
 record of its case. A side larger than an exact value by at most 10⁻⁶ is the same value: rounding
-explains the difference. When only the first digits `"D+"` of a value are known, every side with
+explains the difference. When only the first digits `"D+"` of a value are known, or when the
+coordinates on file are of somebody else than the person who found the packing, every side with
 these digits is the same value: the person who found the packing may have had it, and keeps the
 credit. If the two cannot be told apart, a person decides:
 
 | outcome       | when                                                                               | effect                                       |
 |---------------|------------------------------------------------------------------------------------|----------------------------------------------|
-| `record`      | the side is smaller than the best value, by however little (10⁻⁹ covers the last decimals of the coordinates); when only digits D+ are known, it is below D | a new best entry, credited to the depositor  |
+| `record`      | the side is smaller than the best value, by however little (10⁻⁹ covers the last decimals of the coordinates); when only digits D+ are known of what the finder reached, it is below D | a new best entry, credited to the depositor  |
 | `coordinates` | same value, and the record has no certificate, or one whose side is larger by more than 10⁻⁹ | the certificate is added or replaced, and a value that is not exact becomes its side; who found the packing does not change |
 | `known`       | same value, and a certificate on file that it does not improve                     | none: a case shows one arrangement, and the site refuses this one |
 | `worse`       | none of these                                                                      | none: the site refuses it                    |
