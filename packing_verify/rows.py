@@ -81,9 +81,14 @@ def _lines(path, _changed):
     return out
 
 
+def path_of(folder):
+    """The file of the packings in rows of a family. folder: the one of its records."""
+    return folder.parents[1] / "rows" / ("%s.json" % folder.name)
+
+
 def _packing(path, n):
     """path: the one of the record."""
-    rows = path.parents[2] / "rows" / ("%s.json" % path.parent.name)
+    rows = path_of(path.parent)
     line = _lines(rows, rows.stat().st_mtime_ns).get(n) if rows.is_file() else None
     return line and json.loads(line)
 
