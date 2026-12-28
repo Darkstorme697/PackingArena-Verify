@@ -6,23 +6,50 @@
     "container": "triangle"
   },
   "best": {
-    "value": "3+26*sqrt(3)/3",
+    "value": "12+10*sqrt(3)/3",
     "found": {
       "name": "August Zonkjer",
       "date": "2026-12-28",
-      "ai": true,
-      "sources": [
-        {"name": "Packing Arena", "id": "deposit-40972", "license": "CC BY 4.0"}
-      ]
-    },
-    "certificate": {
-      "side": "3+26*sqrt(3)/3",
-      "field": "Q(sqrt3)",
-      "first_of": 30
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-63780", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "12+10*sqrt(3)/3",
+      "field": "Q(sqrt3)",
+      "placements": [
+        {"x": "12+59*sqrt(3)/24", "y": "13/8", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "12+1937*sqrt(3)/1500", "y": "2563/500", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "12347/1000", "y": "-4/3+4449*sqrt(3)/1000", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "45/4+19*sqrt(3)/12", "y": "1/4+3*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "12+4123*sqrt(3)/3000", "y": "2877/1000", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "11989/1000", "y": "-4/3+3663*sqrt(3)/1000", "turn": "2-sqrt(3)"},
+        {"x": "997/100", "y": "-4/3+1697*sqrt(3)/300", "turn": "2-sqrt(3)"},
+        {"x": "27/4+19*sqrt(3)/12", "y": "1/4+21*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "8903/1000", "y": "2531/1000", "turn": "1/500", "quarter": 3},
+        {"x": "8323/1000", "y": "2603/500", "turn": "-261/1000", "quarter": 2},
+        {"x": "14083*sqrt(3)/3000", "y": "11083/1000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "10097/1000", "y": "-4/3+13097*sqrt(3)/3000", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "6097/1000", "y": "7523/1000", "turn": "-269/1000", "quarter": 3},
+        {"x": "59/10", "y": "759/500"},
+        {"x": "4071/1000", "y": "1969/500", "turn": "-69/250", "quarter": 3},
+        {"x": "1401/200", "y": "119/25", "turn": "-139/500"},
+        {"x": "12-2269*sqrt(3)/3000", "y": "11269/1000", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "1847/1000", "y": "219/100", "turn": "-269/1000", "quarter": 1},
+        {"x": "3599*sqrt(3)/1000", "y": "9797/1000", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "1101/100", "y": "101/200", "turn": "1/1000", "quarter": 2},
+        {"x": "4953/500", "y": "627/250", "turn": "1/500", "quarter": 1},
+        {"x": "303/25", "y": "-4/3+178*sqrt(3)/75", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "487/125", "y": "503/1000", "quarter": 2},
+        {"x": "633/125", "y": "3569/1000", "turn": "-7/25", "quarter": 1},
+        {"x": "4201/1000", "y": "313/50", "turn": "-269/1000", "quarter": 1},
+        {"x": "791/100", "y": "511/1000", "turn": "1/500", "quarter": 2},
+        {"x": "1413/200", "y": "1777/250", "turn": "-63/250", "quarter": 1},
+        {"x": "6111/500", "y": "-4/3+8611*sqrt(3)/1500", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "7169*sqrt(3)/1500", "y": "6669/500", "turn": "-2+sqrt(3)", "quarter": 1}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
