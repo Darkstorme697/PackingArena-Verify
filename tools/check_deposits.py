@@ -171,12 +171,12 @@ class Tools:
         return answer
 
     def tightened(self, sent):
-        """The same packing in a smaller container, or with its exact form. None when there is
-        nothing to gain, and when anything goes wrong: what was sent is then checked alone."""
-        try:
-            return json.loads(self.tightener.ask(sent, TIGHTEN_LIMIT_S) or b"null")
-        except (OSError, TooLong, ValueError, RecursionError):
-            return None
+        """The same packing in a smaller container, or with its exact form. None when there is nothing to gain.
+        When the tool fails, so does the check, and the run says it: the deposit stays there."""
+        said = self.tightener.ask(sent, TIGHTEN_LIMIT_S)
+        if said is None:
+            raise RuntimeError("the tool that tightens packings has stopped")
+        return json.loads(said)
 
 
 def examine(tools, sent):

@@ -683,12 +683,19 @@ class Tightened(RealVerifier):
             tools.tightener.command = (sys.executable, "-c", code)
             return TIGHTENED(tools, b"{}")
 
-    def test_a_tool_that_does_not_answer(self):
+    def test_a_tool_that_fails(self):
         self.assertEqual(self.program("print('{\"gains\": true}')"), {"gains": True})
-        for code in ("print('null')", "print('not JSON')", "raise SystemExit(1)", "print('[' * 100000)"):
-            self.assertIsNone(self.program(code), code)
-        with mock.patch.object(check_deposits, "TIGHTEN_LIMIT_S", 0.5):
-            self.assertIsNone(self.program("import time; time.sleep(60)"))
+        self.assertIsNone(self.program("print('null')"))
+        for code, error in (("print('not JSON')", ValueError), ("print('[' * 100000)", RecursionError), ("raise SystemExit(1)", RuntimeError)):
+            with self.assertRaises(error, msg=code):
+                self.program(code)
+        with mock.patch.object(check_deposits, "TIGHTEN_LIMIT_S", 0.5), self.assertRaises(check_deposits.TooLong):
+            self.program("import time; time.sleep(60)")
+        # The deposit is not published as it was sent: it stays there, and the run is not a success.
+        self.tightened.side_effect = RuntimeError("the tool that tightens packings has stopped")
+        db = FakeDatabase(self.SENT)
+        self.check(db, 1)
+        self.assertEqual(db.rows[1]["status"], "pending")
 
     def test_the_programs_do_not_get_the_keys(self):
         names = {"SUPABASE_URL": "u", "SUPABASE_ANON_KEY": "k", "CHECK_KEY": "secret", "GH_TOKEN": "t", "A_PLAIN_VARIABLE": "1"}
