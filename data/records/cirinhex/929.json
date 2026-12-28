@@ -11,13 +11,21 @@
     "lower_bound": null
   },
   "best": {
-    "value": "35.70940009+",
+    "value": "35.709068688999",
     "found": {
-      "name": "Eckard Specht",
-      "date": "2026-12-14"
+      "name": "Yanis Gomes",
+      "date": "2026-12-28",
+      "sources": [
+        {"name": "Packing Arena", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "35.709068688999",
+      "first_of": 931
     },
     "sources": [
-      {"name": "Packomania", "url": "https://www.packomania.com/chx/chx936.html", "accessed": "2026-12-26"}
+      {"name": "Packing Arena"}
     ]
   }
 }
