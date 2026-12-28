@@ -6,16 +6,18 @@
     "container": "x-pentomino"
   },
   "best": {
-    "value": "5.696327360760",
+    "value": "18/5+6*sqrt(3)/5",
     "found": {
-      "name": "Dmitry Kamenetsky",
-      "date": "2026-12-27",
+      "name": "木南　木一(こなん　きいち)",
+      "date": "2026-12-28",
+      "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-21183", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-36494", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "5.696327360760",
+      "side": "18/5+6*sqrt(3)/5",
+      "field": "Q(sqrt3)",
       "first_of": 40
     },
     "sources": [

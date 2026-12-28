@@ -6,19 +6,19 @@
     "container": "pentagon"
   },
   "best": {
-    "value": "37-16*sqrt(5)+23*sqrt(10-2*sqrt(5))/5-sqrt(10+2*sqrt(5))/5",
+    "value": "11.272735976354",
     "found": {
       "name": "Chris Swenson",
-      "date": "2026-12-26",
+      "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-16113", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-35466", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "37-16*sqrt(5)+23*sqrt(10-2*sqrt(5))/5-sqrt(10+2*sqrt(5))/5",
+      "side": "11.272735976354",
       "field": "Q(sin72)",
-      "first_of": 200
+      "first_of": 201
     },
     "sources": [
       {"name": "Packing Arena"}
