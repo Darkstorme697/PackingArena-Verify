@@ -153,7 +153,7 @@ An **entry**:
 | `value`       | an exact value, a decimal value, or published digits: see below                                   |
 | `published`   | the decimal shown by the source, when it shows one (`"3.76776+"`): the value v satisfies 3.76776 ≤ v < 3.76777; checked against `value` |
 | `found`       | who found the packing: `{name, date, sources, ai}`; left out when the source names nobody             |
-| `proved`      | who proved it optimal: `{name, date, sources}`; left out when no proof is listed                  |
+| `proved`      | who proved it optimal: `{name, date, sources, ai}`; left out when no proof is listed              |
 | `trivial`     | `true` for an obvious construction, such as rows or a piece of a regular tiling, for which nobody is credited; it says nothing about a proof; left out otherwise |
 | `unnamed`     | `true` when the source gives the packing and does not say who found it; left out otherwise |
 | `fills`       | `true` when no proof is needed: the pieces have exactly the area of the container, or there is only one piece, and it or the container is a circle; left out otherwise. The verifier computes it and refuses a file that says something else |
@@ -222,7 +222,8 @@ The people of `found` and `proved` have a name; `date` (`YYYY`, `YYYY-MM` or
 `YYYY-MM-DD`, as precise as the source) and `sources` are optional: they are where
 that person's work is, when the sources of the entry do not say it. An entry has at
 least one of `found`, `proved`, `trivial` and `unnamed`, and only one of `found`, `trivial` and `unnamed`. `ai` is `true` when
-that person says that an AI helped them, and left out otherwise: the site then writes "Ada & AI".
+that person says that an AI helped them, also in the slots of `credits`, and left out otherwise: the
+site then writes "Ada & AI".
 
 Names (`name` of a person or of a credit) are on one line, without hidden characters,
 direction marks or more than four accents on one letter.

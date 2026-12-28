@@ -21,7 +21,7 @@ FAMILIES_FORMAT = "packing-arena-families-1"
 MAX_FILE_BYTES = 2_000_000
 
 CREDIT_SLOTS = ("first_lean_proof", "best_proof", "lower_bound")
-SLOT_KEYS = {"first_lean_proof": ("lean", "from", "through"), "best_proof": ("lean", "from", "through"), "lower_bound": ("value", "lean", "from", "through")}  # besides those of any credit
+SLOT_KEYS = {"first_lean_proof": ("ai", "lean", "from", "through"), "best_proof": ("ai", "lean", "from", "through"), "lower_bound": ("value", "ai", "lean", "from", "through")}  # besides those of any credit
 SHA256 = re.compile(r"[0-9a-f]{64}")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 
@@ -385,7 +385,7 @@ def _check_entry(rep, where, entry, case, fits):
             else:
                 if ok is not True:
                     rep.error(where, "value %s does not match the published %s" % (value, published))
-    for key, more_keys in (("found", ("ai",)), ("proved", ("lean", "from", "through"))):
+    for key, more_keys in (("found", ("ai",)), ("proved", ("ai", "lean", "from", "through"))):
         if key in entry:
             _check_credit(rep, "%s %s" % (where, key), entry[key], *more_keys)
     if isinstance(entry.get("proved"), dict):

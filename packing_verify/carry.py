@@ -168,7 +168,7 @@ def _with(record, bound, source, proof, sizes):
     exact = "(%s)/(%s)" % (value, "*".join("(%s)" % s for s in sizes)) if sizes else value
 
     def carried(credit):
-        new = {k: copy.deepcopy(credit[k]) for k in ("name", "date", "sources") if k in credit}
+        new = {k: copy.deepcopy(credit[k]) for k in ("name", "date", "sources", "ai") if k in credit}
         if "best" in source:
             new.setdefault("sources", copy.deepcopy(source["best"]["sources"]))
         new["from"] = source["case"]

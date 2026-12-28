@@ -78,6 +78,9 @@ class Carry(unittest.TestCase):
         self.assertEqual(new["best"]["proved"], {"name": "Ada", "date": "1999", "sources": [{"name": "Somewhere"}], "from": case("square", 14), "through": [case("square", 2, "domino")]})
         self.assertIsNone(new["credits"]["lower_bound"])
         self.assertTrue(check_record(new).ok)
+        fourteen["best"]["proved"]["ai"] = True
+        self.assertIs(carried(seven, fourteen)["best"]["proved"]["ai"], True)
+        del fourteen["best"]["proved"]["ai"]
         # The best proof is the best one of both.
         fourteen["credits"]["best_proof"] = {"name": "Eve", "sources": [{"name": "Elsewhere"}], "lean": {"sha256": "0" * 64, "bytes": 1}}
         new = carried(new, fourteen)
