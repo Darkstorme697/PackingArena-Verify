@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 177,
+    "piece": "square",
+    "container": "triangle"
+  },
+  "best": {
+    "value": "5+28*sqrt(3)/3",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-28",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-45822", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "5+28*sqrt(3)/3",
+      "field": "Q(sqrt3)",
+      "first_of": 178
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
