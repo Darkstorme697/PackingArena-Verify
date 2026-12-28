@@ -6,19 +6,18 @@
     "container": "heptagon"
   },
   "best": {
-    "value": "24.569790333061",
+    "value": "24.510763479422",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-27",
-      "ai": true,
+      "name": "Yanis Gomes",
+      "date": "2026-12-28",
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-24097", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "24.569790333061",
       "field": "Q(sin(pi/7))",
-      "first_of": 599
+      "side": "24.510763479422",
+      "first_of": 597
     },
     "sources": [
       {"name": "Packing Arena"}

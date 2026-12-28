@@ -1,0 +1,30 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 220,
+    "piece": "circle",
+    "container": "t-tetromino"
+  },
+  "best": {
+    "value": "14.303866508020",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-28",
+      "sources": [
+        {"name": "Packing Arena", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "14.303866508020",
+      "first_of": 221
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
