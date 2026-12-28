@@ -16,10 +16,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Git waits for ever for a server that says nothing, as GitHub did once, for ten minutes. After one minute it gives up, and
-  # actions/checkout tries again.
+  # Git waits for ever for a server that says nothing, as GitHub did once, for ten minutes. After five it gives up, and
+  # actions/checkout tries again. GitHub may need more than one minute to prepare so many files, and says nothing meanwhile.
   GIT_HTTP_LOW_SPEED_LIMIT: 1000
-  GIT_HTTP_LOW_SPEED_TIME: 60
+  GIT_HTTP_LOW_SPEED_TIME: 300
 
 jobs:
   check:
