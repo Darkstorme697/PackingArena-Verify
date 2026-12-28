@@ -7,8 +7,6 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from fnmatch import fnmatch
-from functools import partial
 from pathlib import Path
 from unittest import mock
 
@@ -20,7 +18,7 @@ import obvious_packings  # noqa: E402
 from packing_verify import row_search, rows, store  # noqa: E402
 from packing_verify.files import check_file, files_under  # noqa: E402
 from packing_verify.numbers import FIELDS  # noqa: E402
-from packing_verify.records import MAX_FILE_BYTES, SUBMISSION_FORMAT, check_record, is_exact, value_interval  # noqa: E402
+from packing_verify.records import MAX_FILE_BYTES, SUBMISSION_FORMAT, check_record, value_interval  # noqa: E402
 from packing_verify.row_search import descend, frames, knows, least, search, settle, written  # noqa: E402
 from packing_verify.verify import check_certificate  # noqa: E402
 
@@ -128,19 +126,21 @@ class Files(unittest.TestCase):
         self.assertEqual(status, 0, said)
         new = rows.on_file(data, CASE)
         self.assertEqual((new["best"]["found"]["name"], "trivial" in new["best"]), ("Ada", False))
+        # Its packing has left data/rows, and the other ones are as they were.
+        known = {int(path.stem) for path in data.glob("records/domincir/*.json")}
+        self.assertLess({8}, known)
+        self.assertEqual(json.loads(file.read_text(encoding="utf-8")), dict(doc, packings=[p for p in doc["packings"] if p["n"] not in known]))
         self.assertEqual(rows.problems(data), [])
 
-    def test_an_exact_form_is_not_rounded_again(self):
+    def test_the_file_goes_with_its_last_packing(self):
         data = self.folder()
-        on_file = json.loads((data / "rows/domincir.json").read_text(encoding="utf-8"))["packings"]
-        exact = {p["n"]: p for p in on_file if is_exact(p["side"])}
-        self.assertIn(4, exact)
-        for less, kept in ((0, exact), (1e-6, {})):  # the search finds the digits of the same size, then of a smaller one
-            sizes = {p["n"]: side_of(p["side"]) - less for p in on_file}
-            found = [(size, partial(dict, side="%.12f" % size, rows=[])) for size in (sizes.get(n, 0) for n in range(13))]
-            with mock.patch.object(obvious_packings.obvious, "packings", return_value=found):
-                new = obvious_packings._rows(data / "records/domincir", "domino", "circle", None, 12)["packings"]
-            self.assertEqual(new, [kept.get(n, {"n": n, **found[n][1]()}) for n in sizes])
+        file = data / "rows/domincir.json"
+        left = [p["n"] for p in json.loads(file.read_text(encoding="utf-8"))["packings"]]
+        for some in (left[1:], left[:1]):
+            self.assertTrue(file.exists())
+            store.write({data / ("records/domincir/%d.json" % n): rows.on_file(data, {**CASE, "n": n}) for n in some})
+            self.assertEqual(rows.problems(data), [])
+        self.assertFalse(file.exists())
 
     def test_a_lower_bound_alone_gets_the_packing(self):
         data = self.folder()
@@ -149,7 +149,7 @@ class Files(unittest.TestCase):
         self.assertEqual(rows.completed(data, bound)["credits"], bound["credits"])
         self.assertIsNone(rows.completed(data, None))
         store.write({data / "records/domincir/9.json": bound})
-        self.assertIn("no packing", rows.problems(data)[0])
+        self.assertIn("a record too", rows.problems(data)[0])
 
     def test_a_wrong_file_is_refused(self):
         data = self.folder()
@@ -173,17 +173,6 @@ class Files(unittest.TestCase):
         with mock.patch.object(rows, "MAX_BYTES", MAX_FILE_BYTES):
             self.assertIn("larger than", check_file(str(file)).errors[0])
             self.assertIn("larger than", rows.problems(file.parents[1])[0])
-
-    def test_github_checks_all_of_them(self):
-        workflow = (ROOT / ".github/workflows/rows.yml").read_text(encoding="utf-8")
-        patterns = []
-        for start, choices, end in re.findall(r'- "([^"{]*)(?:\{(.*)\})?([^"]*)"', workflow.split(" files:\n")[1].split(" steps:\n")[0]):
-            patterns += [start + choice + end for choice in choices.split(",")]
-        names = [path.stem for path in (ROOT / "data" / "rows").glob("*.json")]
-        for name in names:
-            self.assertEqual(sum(fnmatch(name, pattern) for pattern in patterns), 1, name)
-        # The command stops at a file that is not there.
-        self.assertEqual([pattern for pattern in patterns if not any(fnmatch(name, pattern) for name in names)], [])
 
 
 if __name__ == "__main__":

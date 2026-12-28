@@ -22,7 +22,6 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import carry_proofs  # noqa: E402
 from packing_verify import lattices, obvious, row_search, rows, store  # noqa: E402
-from packing_verify.records import is_exact, value_interval  # noqa: E402
 
 
 def _descend(pool, piece, container, n_max):
@@ -58,17 +57,10 @@ def _better(family, long, n_max):
 
 
 def _rows(folder, piece, container, long, n_max):
-    """The file of data/rows of a family: the cases that have no record. An exact form on file stays, when the search
-    only has the digits of the same size."""
-    found, path = obvious.packings(piece, container, n_max, long), rows.path_of(folder)
-    on_file = {p["n"]: p for p in json.loads(path.read_text(encoding="utf-8"))["packings"]} if path.is_file() else {}
-    packings = []
-    for n in range(1, n_max + 1):
-        if not (folder / ("%d.json" % n)).is_file():
-            new, old = {"n": n, **found[n][1]()}, on_file.get(n)
-            stays = old and is_exact(old["side"]) and not is_exact(new["side"]) and float(value_interval(old["side"])[1]) < found[n][0] + 1e-9
-            packings.append(old if stays else new)
-    return {"format": rows.ROWS_FORMAT, "piece": piece, "container": container, "packings": packings}
+    """The file of data/rows of a family: the cases that have no record."""
+    found = obvious.packings(piece, container, n_max, long)
+    left = [n for n in range(1, n_max + 1) if not (folder / ("%d.json" % n)).is_file()]
+    return {"format": rows.ROWS_FORMAT, "piece": piece, "container": container, "packings": [{"n": n, **found[n][1]()} for n in left]}
 
 
 def main(argv=None):
@@ -91,11 +83,7 @@ def main(argv=None):
                 break
         filled = [(*family, some, doc["n_max"]) for family, some in zip(families, long) if obvious.knows(*family[1:])]
         for (folder, *_rest), packings in zip(filled, pool.map(_rows, *zip(*filled)) if filled else ()):
-            path = rows.path_of(folder)
-            if packings["packings"]:
-                rows.write(path, packings)
-            else:  # every case has a record
-                path.unlink(missing_ok=True)
+            rows.write(store.rows_path(folder), packings)
     return status
 
 

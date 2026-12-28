@@ -3,11 +3,14 @@
 The packing of a case is often the one of a case of more pieces, without its last ones. Its file then has
 "first_of", the n of this other case, in place of the placements, so that they are written once (FORMAT.md § 4).
 Only this module knows it: the other ones read and write whole records.
+
+A case without a record may have an obvious packing in data/rows (rows.py). It leaves this file when the case gets a record.
 """
 
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -111,6 +114,29 @@ def shared(records):
     return out
 
 
+def rows_path(folder):
+    """The file of the packings in rows of a family. folder: the one of its records."""
+    return folder.parents[1] / "rows" / ("%s.json" % folder.name)
+
+
+def read_rows(path):
+    """The first line of a file of data/rows, and {n: the line of its packing}."""
+    head, *lines, _end = path.read_text(encoding="utf-8").splitlines()
+    out = {int(m[1]): line.rstrip(",") for line in lines if (m := re.match(r'\{"n":([0-9]+),', line))}
+    if len(out) != len(lines):
+        raise ValueError("%s: not one packing on each line" % path.name)
+    return head, out
+
+
+def write_rows(path, head, lines):
+    """There is no file when every case has a record."""
+    if lines:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(head + "\n" + ",\n".join(lines) + "\n]}\n", encoding="utf-8", newline="\n")
+    else:
+        path.unlink(missing_ok=True)
+
+
 def write(new):
     """new: {path: whole record, or None for a case that has no record any more}. The other files of these
     families change when their coordinates have to move."""
@@ -129,3 +155,8 @@ def write(new):
                 (folder / ("%d.json" % n)).write_bytes(text.encode("utf-8"))
         for n in files.keys() - records.keys():
             (folder / ("%d.json" % n)).unlink()
+        path, filled = rows_path(folder), {n for n, r in changed.items() if r and "best" in r}
+        if path.is_file():
+            head, lines = read_rows(path)
+            if filled & lines.keys():
+                write_rows(path, head, [line for n, line in lines.items() if n not in filled])

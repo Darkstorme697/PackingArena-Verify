@@ -22,51 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 12  # the deposits are checked meanwhile
       matrix:
-        # Each file of data/rows is in one of them (tests/test_rows.py): bash expands them.
-        files:
-          - "{squ,dom,l,t,tri}incir"
-          - "{squ,dom,l,t,tri}intri"
-          - "{squ,dom,l,t,tri}inpen"
-          - "{squ,dom,l,t,tri}inhex"
-          - "{squ,dom,l,t,tri}inhep"
-          - "{squ,dom,l,t,tri}inoct"
-          - "squin{dom,tan,l,t,x}"
-          - "domin{squ,dom,tan,l,t,x}"
-          - "lin{squ,dom,tan,l,t,x}"
-          - "tin{squ,dom,tan}"
-          - "tin{l,t,x}"
-          - "triin{squ,dom,tan}"
-          - "triin{l,t,x}"
-          - "xin{squ,dom,tan}"
-          - "xin{l,t}"
-          - "xinx"
-          - "cirin{tri,pen,oct}"
-          - "cirin{hep,tan,dom}"
-          - "cirin{l,t,x}"
-          - "xin{cir,tri,pen}"
-          - "xin{hex,hep,oct}"
-          - "penin{cir,tri,pen}"
-          - "penin{hex,hep,oct}"
-          - "penin{squ,dom,tan}"
-          - "penin{l,t,x}"
-          - "hexin{cir,tri,pen}"
-          - "hexin{hex,hep,oct}"
-          - "hexin{squ,dom,tan}"
-          - "hexin{l,t,x}"
-          - "hepin{cir,tri,pen}"
-          - "hepin{hex,hep,oct}"
-          - "hepin{squ,dom,tan}"
-          - "hepin{l,t,x}"
-          - "octin{cir,tri,pen}"
-          - "octin{hex,hep,oct}"
-          - "octin{squ,dom,tan}"
-          - "octin{l,t,x}"
-          - "tanin{cir,tri,pen}"
-          - "tanin{hex,hep,oct}"
-          - "tanin{squ,dom,tan}"
-          - "tanin{l,t,x}"
+        part: [1, 2, 3, 4, 5, 6, 7, 8]  # each one has as many files, from the largest one on
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -77,7 +34,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
         # The files that did not change were checked before, by the same verifier.
         run: |
-          files=$(ls data/rows/${{ matrix.files }}.json)
+          files=$(ls -S data/rows/*.json | awk 'NR % ${{ strategy.job-total }} == ${{ strategy.job-index }}')
           if git fetch -q --depth 1 origin "$BEFORE" && git diff --quiet "$BEFORE" -- packing_verify/{files,numbers,rows,shapes,verify}.py; then
             files=$(git diff --name-only "$BEFORE" -- $files)
           fi

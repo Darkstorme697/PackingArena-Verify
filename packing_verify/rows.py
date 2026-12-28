@@ -1,7 +1,7 @@
 """The packings in rows of data/rows: obvious ones, for the cases that nobody has worked on. There are thousands of
 them, and each one is a few rows, so they are written row by row, and not piece by piece (FORMAT.md § 4).
 
-A record comes first: a packing in rows is only there until somebody sends a smaller one.
+A packing in rows is only there until its case gets a record: store.write takes it out.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import store
 from .fillings import AUTHOR
-from .records import CREDIT_SLOTS, RECORD_FORMAT, record_path, value_interval
+from .records import CREDIT_SLOTS, RECORD_FORMAT, record_path
 
 ROWS_FORMAT = "packing-arena-rows-1"
 MAX_BYTES = 10_000_000  # of a file: it has all the cases of a family
@@ -73,22 +73,13 @@ def record_of(case, packing):
 
 @lru_cache(maxsize=None)
 def _lines(path, _changed):
-    """{n: the line of its packing}, as write() puts them: reading them all takes 50 ms, and one deposit needs one."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    out = {int(m[1]): line.rstrip(",") for line in lines[1:-1] if (m := re.match(r'\{"n":([0-9]+),', line))}
-    if len(out) != len(lines) - 2:
-        raise ValueError("%s: not one packing on each line" % path.name)
-    return out
-
-
-def path_of(folder):
-    """The file of the packings in rows of a family. folder: the one of its records."""
-    return folder.parents[1] / "rows" / ("%s.json" % folder.name)
+    """{n: the line of its packing}: reading them all takes 50 ms, and one deposit needs one."""
+    return store.read_rows(path)[1]
 
 
 def _packing(path, n):
     """path: the one of the record."""
-    rows = path_of(path.parent)
+    rows = store.rows_path(path.parent)
     line = _lines(rows, rows.stat().st_mtime_ns).get(n) if rows.is_file() else None
     return line and json.loads(line)
 
@@ -118,10 +109,8 @@ def completed(data, record):
 
 def write(path, doc):
     """One packing on each line."""
-    lines = [json.dumps(p, separators=(",", ":")) for p in doc["packings"]]
     head = {k: v for k, v in doc.items() if k != "packings"}
-    path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps(head)[:-1] + ', "packings": [\n' + ",\n".join(lines) + "\n]}\n", encoding="utf-8", newline="\n")
+    store.write_rows(path, json.dumps(head)[:-1] + ', "packings": [', [json.dumps(p, separators=(",", ":")) for p in doc["packings"]])
 
 
 def problems(data):
@@ -142,17 +131,6 @@ def problems(data):
         elif any(sum(row[3] for part in parts(p) for row in part["rows"]) != p["n"] for p in packings):
             out.append("%s: a packing has not its n pieces" % path.name)
         else:
-            out += ["%s, n = %d: %s" % (path.stem, p["n"], why) for p in packings for why in [_against(data, path.stem, p)] if why]
+            recorded = {int(record.stem) for record in data.glob("records/%s/*.json" % path.stem)}
+            out += ["%s, n = %d: there is a record too: run tools/obvious_packings.py" % (path.stem, n) for n in ns if n in recorded]
     return out
-
-
-def _against(data, family, packing):
-    path = data / "records" / family / ("%d.json" % packing["n"])
-    if not path.is_file():
-        return None
-    best = json.loads(path.read_text(encoding="utf-8")).get("best")
-    if best is None:
-        return "the record has no packing, and there is one in rows: run tools/obvious_packings.py"
-    if value_interval(best["value"])[0] > value_interval(packing["side"])[1] + 2e-9:
-        return "the record is larger than the packing in rows"
-    return None

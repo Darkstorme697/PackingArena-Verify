@@ -247,8 +247,8 @@ record with all its placements is valid too. A submission file always has them a
 ### Packings in rows
 
 `data/rows/<family>.json` has the obvious packings of thousands of cases that have no record: rows of
-pieces, one on the other. They stand for records with `trivial`, written in short; as soon as a case has a
-record file, only that one counts.
+pieces, one on the other. They stand for records with `trivial`, written in short. As soon as a case has a
+record, its packing leaves this file; there is no file when every case of the family has a record.
 
 ```json
 {"format": "packing-arena-rows-1", "piece": "domino", "container": "circle", "packings": [
