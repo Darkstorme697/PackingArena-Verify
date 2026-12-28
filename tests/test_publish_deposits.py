@@ -31,7 +31,7 @@ class Site(FakeDatabase):
         self.confirmed = {}  # the names that the owner has confirmed, by user
         self.named = []  # how many packings had a new name, each time
         self.publishes = self.builds = True
-        self.at_once, self.chosen = 2000, []
+        self.at_once, self.chosen = 6000, []
         for row in self.rows.values():
             row.update(status=status, created_at="2026-12-21T20:53:00+00:00", note=None, confirmed_name=None, ai=False, published_ai=False)
 
