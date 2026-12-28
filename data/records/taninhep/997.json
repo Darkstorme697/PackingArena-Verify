@@ -11,19 +11,19 @@
     "lower_bound": null
   },
   "best": {
-    "value": "11.940126897461",
+    "value": "11.884573511735",
     "found": {
-      "name": "木南　木一(こなん　きいち)",
+      "name": "Chris Swenson",
       "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-39857", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-55812", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "11.940126897461",
+      "side": "11.884573511735",
       "field": "Q(sin(pi/7))",
-      "first_of": 998
+      "first_of": 1000
     },
     "sources": [
       {"name": "Packing Arena"}

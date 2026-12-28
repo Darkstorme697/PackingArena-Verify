@@ -6,19 +6,19 @@
     "container": "heptagon"
   },
   "best": {
-    "value": "-21-42*cos(pi/7)+84*cos(pi/7)*cos(pi/7)-44*sin(pi/7)/7-32*sin(pi/7)*cos(pi/7)/7+96*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+    "value": "9.643238901892",
     "found": {
-      "name": "August Zonkjer",
+      "name": "Chris Swenson",
       "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-42547", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-58021", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "-21-42*cos(pi/7)+84*cos(pi/7)*cos(pi/7)-44*sin(pi/7)/7-32*sin(pi/7)*cos(pi/7)/7+96*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+      "side": "9.643238901892",
       "field": "Q(sin(pi/7))",
-      "first_of": 316
+      "first_of": 314
     },
     "sources": [
       {"name": "Packing Arena"}

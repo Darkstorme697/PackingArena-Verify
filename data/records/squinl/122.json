@@ -6,18 +6,18 @@
     "container": "l-tromino"
   },
   "best": {
-    "value": "7/3+19*sqrt(2)/6",
+    "value": "6.800000000011",
     "found": {
-      "name": "Dmitry Kamenetsky",
-      "date": "2026-12-27",
+      "name": "Chris Swenson",
+      "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-16665", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-52660", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "7/3+19*sqrt(2)/6",
-      "field": "Q(sqrt2)",
+      "side": "6.800000000011",
+      "field": "Q",
       "first_of": 123
     },
     "sources": [

@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "l-tromino",
+    "n": 736
+  },
+  "best": {
+    "value": "31.960768650221",
+    "found": {
+      "name": "Chris Swenson",
+      "date": "2026-12-28",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-58080", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "31.960768650221",
+      "field": "Q",
+      "first_of": 739
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

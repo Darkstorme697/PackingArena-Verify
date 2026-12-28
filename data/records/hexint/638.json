@@ -6,19 +6,19 @@
     "container": "t-tetromino"
   },
   "best": {
-    "value": "21.180828602986",
+    "value": "21.165527269262",
     "found": {
       "name": "Chris Swenson",
       "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-43581", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-61215", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "21.180828602986",
+      "side": "21.165527269262",
       "field": "Q(sqrt3)",
-      "first_of": 642
+      "first_of": 645
     },
     "sources": [
       {"name": "Packing Arena"}

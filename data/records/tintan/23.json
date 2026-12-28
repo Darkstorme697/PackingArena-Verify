@@ -6,41 +6,44 @@
     "n": 23
   },
   "best": {
-    "value": "12+2*sqrt(2)",
-    "trivial": true,
-    "certificate": {
-      "field": "Q(sqrt2)",
-      "side": "12+2*sqrt(2)",
-      "placements": [
-        {"x": "3/2", "y": "3/2"},
-        {"x": "11/2", "y": "3/2"},
-        {"x": "19/2", "y": "3/2"},
-        {"x": "7/2", "y": "1/2", "quarter": 2},
-        {"x": "15/2", "y": "1/2", "quarter": 2},
-        {"x": "23/2", "y": "1/2", "quarter": 2},
-        {"x": "3/2", "y": "7/2"},
-        {"x": "11/2", "y": "7/2"},
-        {"x": "7/2", "y": "5/2", "quarter": 2},
-        {"x": "15/2", "y": "5/2", "quarter": 2},
-        {"x": "3/2", "y": "9/2", "quarter": 2},
-        {"x": "11/2", "y": "9/2", "quarter": 2},
-        {"x": "7/2", "y": "11/2"},
-        {"x": "3/2", "y": "15/2"},
-        {"x": "7/2", "y": "13/2", "quarter": 2},
-        {"x": "5+15*sqrt(2)/4", "y": "7-9*sqrt(2)/4", "turn": "sqrt(2)-1", "quarter": 3},
-        {"x": "5+15*sqrt(2)/4-4*sqrt(2)/2", "y": "7-9*sqrt(2)/4+4*sqrt(2)/2", "turn": "sqrt(2)-1", "quarter": 3},
-        {"x": "5+15*sqrt(2)/4-8*sqrt(2)/2", "y": "7-9*sqrt(2)/4+8*sqrt(2)/2", "turn": "sqrt(2)-1", "quarter": 3},
-        {"x": "5+15*sqrt(2)/4-12*sqrt(2)/2", "y": "7-9*sqrt(2)/4+12*sqrt(2)/2", "turn": "sqrt(2)-1", "quarter": 3},
-        {"x": "5+9*sqrt(2)/4", "y": "7-7*sqrt(2)/4", "turn": "sqrt(2)-1", "quarter": 1},
-        {"x": "5+9*sqrt(2)/4-4*sqrt(2)/2", "y": "7-7*sqrt(2)/4+4*sqrt(2)/2", "turn": "sqrt(2)-1", "quarter": 1},
-        {"x": "5+9*sqrt(2)/4-8*sqrt(2)/2", "y": "7-7*sqrt(2)/4+8*sqrt(2)/2", "turn": "sqrt(2)-1", "quarter": 1},
-        {"x": "2-sqrt(2)/4", "y": "10-sqrt(2)/4", "turn": "sqrt(2)-1", "quarter": 3}
-      ],
-      "credit": {"name": "Packing Arena"}
+    "value": "9+4*sqrt(2)",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-28",
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-58386", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "9+4*sqrt(2)",
+      "field": "Q(sqrt2)",
+      "placements": [
+        {"x": "1/2", "y": "5/2", "quarter": 1},
+        {"x": "7/2", "y": "5/2", "quarter": 2},
+        {"x": "907/125", "y": "1507/1000"},
+        {"x": "-701/500+7*sqrt(2)/2", "y": "5201/500", "turn": "1-sqrt(2)"},
+        {"x": "177/125", "y": "9693/1000", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "891/250+3*sqrt(2)/2", "y": "1359/250", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "4647/500", "y": "503/1000", "quarter": 2},
+        {"x": "15/2", "y": "251/100", "quarter": 2},
+        {"x": "1179/125", "y": "-54/125+7*sqrt(2)/2", "turn": "1-sqrt(2)"},
+        {"x": "759/500", "y": "1/2", "quarter": 2},
+        {"x": "11/2", "y": "1757/500"},
+        {"x": "3/2", "y": "9/2", "quarter": 3},
+        {"x": "5/2", "y": "9/2", "quarter": 1},
+        {"x": "1777/500", "y": "2723/500+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "1419/1000", "y": "1566/125", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "1/2", "y": "13/2", "quarter": 1},
+        {"x": "1439/1000+7*sqrt(2)/2", "y": "7561/1000", "turn": "1-sqrt(2)"},
+        {"x": "29/40+5*sqrt(2)/2", "y": "331/40", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "7099/1000", "y": "543/100", "turn": "207/500"},
+        {"x": "177/50", "y": "3/2"},
+        {"x": "9+5*sqrt(2)/2", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 3},
+        {"x": "9+sqrt(2)", "y": "3*sqrt(2)/2", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "71/25", "y": "154/25+3*sqrt(2)/2", "turn": "1-sqrt(2)"}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
