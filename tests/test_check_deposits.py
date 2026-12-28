@@ -1,5 +1,6 @@
 """tools/check_deposits.py: the deposits that wait, against a database that the tests make up."""
 import contextlib
+import gzip
 import http.server
 import io
 import json
@@ -513,6 +514,9 @@ class Requests(unittest.TestCase):
                     return lost.append(self.path)  # it never answers
                 served.append((self.client_address[1], self.path, self.headers["apikey"], json.loads(body)))
                 self.send_response(400 if "wrong" in self.path else 200)
+                if "small" in self.path:
+                    body = gzip.compress(body)
+                    self.send_header("Content-Encoding", self.headers["Accept-Encoding"])
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
@@ -526,7 +530,7 @@ class Requests(unittest.TestCase):
             threading.Thread(target=server.serve_forever, daemon=True).start()
             env = {"SUPABASE_URL": "http://127.0.0.1:%d/" % server.server_port, "SUPABASE_ANON_KEY": "public", "CHECK_KEY": "secret"}
             with mock.patch.dict(os.environ, env), mock.patch.object(check_deposits, "OPEN", threading.local()):
-                self.assertEqual([check_deposits.ask(function, i=i) for i, function in enumerate(("a", "b", "last", "c"))],
+                self.assertEqual([check_deposits.ask(function, i=i) for i, function in enumerate(("a", "small", "last", "c"))],
                                  [{"i": i, "key": "secret"} for i in range(4)])
                 with self.assertRaisesRegex(urllib.error.HTTPError, "400") as wrong:
                     check_deposits.ask("wrong")

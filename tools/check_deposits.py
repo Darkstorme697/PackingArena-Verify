@@ -29,6 +29,7 @@ Environment:
 Standard library only, but for the signatures: requirements-certificates.txt.
 """
 
+import gzip
 import http.client
 import io
 import json
@@ -60,7 +61,7 @@ OPEN = threading.local()
 def request(function, **body):
     """The answer of a function of the database, as bytes. Each thread keeps its connection open: to open one takes several exchanges."""
     site = urllib.parse.urlsplit(os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/rpc/")
-    headers = {"apikey": os.environ["SUPABASE_ANON_KEY"], "Content-Type": "application/json"}
+    headers = {"apikey": os.environ["SUPABASE_ANON_KEY"], "Content-Type": "application/json", "Accept-Encoding": "gzip"}  # coordinates take a quarter
     data = json.dumps(dict(body, key=os.environ["CHECK_KEY"])).encode()
     kept, OPEN.one = getattr(OPEN, "one", None), None
     if kept and time.monotonic() - OPEN.used > IDLE_S:
@@ -72,6 +73,8 @@ def request(function, **body):
             one.request("POST", site.path + function, data, headers)
             r = one.getresponse()
             said = r.read()
+            if r.getheader("Content-Encoding") == "gzip":
+                said = gzip.decompress(said)
             break
         except (http.client.HTTPException, OSError) as e:
             one.close()
