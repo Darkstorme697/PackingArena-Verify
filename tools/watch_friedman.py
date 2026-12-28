@@ -58,6 +58,17 @@ SETTLED = {
     ("octintri", 14): ("14.23921+", "Aristotle Papowitz"),  # the same
     ("octintri", 17): ("16.06191+", "Bhavithran Ananthan"),  # the same
     ("peninsqu", 26): ("7.57344+", "Beppe Björkland"),  # MinMax Arena
+    ("dominoct", 29): ("3.73082+", "Jonathan Gunawan"),  # Packing Arena, 24 December 2026; there on the 27th
+    ("dominoct", 39): ("4.25847+", "Jonathan Gunawan"),  # the same
+    ("linpen", 26): ("7.27260+", "Jonathan Gunawan"),  # the same
+    ("lintri", 12): ("10.21346+", "Joshua Wolk"),  # smaller here
+    ("octintan", 47): ("23.93768+", "Jonathan Gunawan"),  # the packing of September, tightened here on 26 December
+    ("tanindom", 29): ("2.74705+", "Jonathan Gunawan"),  # Packing Arena, 24 December 2026; there on the 27th
+    ("taninsqu", 14): ("2.76245+", "Yanis Gomes"),  # MinMax Arena, 12 December 2026
+    ("taninsqu", 24): ("(2+11*sqrt(2))/5", "Yanis Gomes"),  # the same
+    ("taninsqu", 31): ("3.97549+", "Jonathan Gunawan"),  # Packing Arena, 22 December 2026; there on the 27th
+    ("tanintan", 37): ("6.12066+", "Yanis Gomes"),  # smaller here
+    ("tanintri", 28): ("5.94096+", "Jonathan Gunawan"),  # Packing Arena, 24 December 2026; there on the 27th
     ("triinpen", 13): ("2.017+", "Timo Berthold et al."),  # 2.01780 in their data
     ("linhex", 33): ("6.65006+", "Jaeseok Park"),  # here one day before
     ("linsqu", 35): ("8+2*sqrt(2)", "Jaeseok Park"),  # MinMax Arena, 12 days before

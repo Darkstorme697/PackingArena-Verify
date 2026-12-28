@@ -7,13 +7,18 @@
   },
   "best": {
     "value": "2/5+11*sqrt(2)/5",
-    "published": "3.51126+",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12"
+      "name": "Joost de Winter",
+      "date": "2026-12-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-26"}
+      {
+        "name": "MinMax Arena",
+        "url": "https://minmaxarena.com/en/problems/tans-in-square/p89-n24-v1",
+        "accessed": "2026-12-28",
+        "id": "p89-n24-v1",
+        "license": "CC BY 4.0"
+      }
     ],
     "certificate": {
       "field": "Q(sqrt2)",
@@ -43,8 +48,15 @@
         {"x": "-1/10+11*sqrt(2)/5", "y": "1/2", "quarter": 1},
         {"x": "sqrt(2)/2", "y": "0", "turn": "1-sqrt(2)", "quarter": 3},
         {"x": "1/2", "y": "-1/10+11*sqrt(2)/5", "quarter": 3}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Yanis Gomes",
+        "sources": [
+          {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-26"}
+        ]
+      }
+    },
+    "published": "3.51126+"
   },
   "credits": {
     "first_lean_proof": null,

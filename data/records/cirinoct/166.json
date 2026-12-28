@@ -11,22 +11,13 @@
     "lower_bound": null
   },
   "best": {
-    "value": "11.455521868826",
+    "value": "11.44535095+",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-27",
-      "ai": true,
-      "sources": [
-        {"name": "Packing Arena", "id": "deposit-27729", "license": "CC BY 4.0"}
-      ]
-    },
-    "certificate": {
-      "side": "11.455521868826",
-      "field": "Q(sqrt2)",
-      "first_of": 167
+      "name": "Eckard Specht",
+      "date": "2026-12-26"
     },
     "sources": [
-      {"name": "Packing Arena"}
+      {"name": "Packomania", "url": "https://www.packomania.com/coc/coc166.html", "accessed": "2026-12-28"}
     ]
   }
 }

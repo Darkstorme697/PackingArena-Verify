@@ -7,14 +7,63 @@
   },
   "best": {
     "value": "9+2*sqrt(2)",
-    "published": "11.82842+",
     "found": {
       "name": "Maurizio Morandi",
       "date": "2026-11"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-21"}
-    ]
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/linsqu/", "accessed": "2026-12-28"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "9+2*sqrt(2)",
+      "placements": [
+        {"x": "541/50", "y": "541/50", "quarter": 2},
+        {"x": "7", "y": "8+2*sqrt(2)", "quarter": 3},
+        {"x": "5", "y": "8+2*sqrt(2)", "quarter": 1},
+        {"x": "4", "y": "8+2*sqrt(2)", "quarter": 3},
+        {"x": "2", "y": "8+2*sqrt(2)", "quarter": 2},
+        {"x": "1", "y": "8+2*sqrt(2)"},
+        {"x": "89/10", "y": "89/10+sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "409/50", "y": "409/50+sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "1031/100", "y": "1031/100-sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "5", "y": "6+2*sqrt(2)", "quarter": 3},
+        {"x": "3", "y": "6+2*sqrt(2)", "quarter": 2},
+        {"x": "1", "y": "6+2*sqrt(2)", "quarter": 3},
+        {"x": "48/5", "y": "48/5-sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "204/25-sqrt(2)", "y": "204/25", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "2", "y": "5+2*sqrt(2)", "quarter": 3},
+        {"x": "743/100-sqrt(2)", "y": "743/100", "turn": "1-sqrt(2)"},
+        {"x": "163/20", "y": "163/20-sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "8+2*sqrt(2)", "y": "7", "quarter": 1},
+        {"x": "3", "y": "4+2*sqrt(2)", "quarter": 3},
+        {"x": "1", "y": "4+2*sqrt(2)"},
+        {"x": "6+sqrt(2)", "y": "6", "turn": "1-sqrt(2)"},
+        {"x": "291/50-sqrt(2)", "y": "291/50", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "509/100-sqrt(2)", "y": "509/100", "turn": "1-sqrt(2)"},
+        {"x": "8+2*sqrt(2)", "y": "5", "quarter": 1},
+        {"x": "7+2*sqrt(2)", "y": "5", "quarter": 3},
+        {"x": "1", "y": "2+2*sqrt(2)", "quarter": 3},
+        {"x": "439/100+sqrt(2)", "y": "439/100", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "5+2*sqrt(2)", "y": "4", "quarter": 1},
+        {"x": "367/100+sqrt(2)", "y": "367/100", "turn": "1-sqrt(2)"},
+        {"x": "56/25", "y": "56/25+sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "38/25", "y": "38/25+sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "8+2*sqrt(2)", "y": "3", "quarter": 2},
+        {"x": "6+2*sqrt(2)", "y": "3", "quarter": 1},
+        {"x": "91/25", "y": "91/25-sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "7+2*sqrt(2)", "y": "2", "quarter": 1},
+        {"x": "4+2*sqrt(2)", "y": "2", "quarter": 3},
+        {"x": "293/100", "y": "293/100-sqrt(2)", "turn": "1-sqrt(2)"},
+        {"x": "8+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "6+2*sqrt(2)", "y": "1"},
+        {"x": "4+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "2+2*sqrt(2)", "y": "1", "quarter": 1},
+        {"x": "101/100", "y": "101/100"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates read from the picture of the source, then tightened by Packing Arena."
+    }
   },
   "credits": {
     "first_lean_proof": null,

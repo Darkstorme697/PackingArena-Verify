@@ -8,11 +8,11 @@
   "best": {
     "value": "6.409869377378",
     "found": {
-      "name": "bouncycrab",
-      "date": "2026-12-28"
+      "name": "Jonathan Gunawan",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-40122", "license": "CC BY 4.0"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/dominhex/", "accessed": "2026-12-28"}
     ],
     "certificate": {
       "side": "6.409869377378",
@@ -66,8 +66,15 @@
         {"x": "-0.20498111614738", "y": "-5.05110971574826"},
         {"x": "1.75557752769165", "y": "5.05110971574826"},
         {"x": "-0.2444224723084", "y": "5.05110971574826"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "bouncycrab",
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-40122", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "note": "Published as 6.40987+, rounded up: its picture gives these coordinates."
   },
   "credits": {
     "first_lean_proof": null,

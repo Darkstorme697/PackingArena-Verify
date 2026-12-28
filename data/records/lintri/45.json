@@ -6,15 +6,67 @@
     "n": 45
   },
   "best": {
-    "value": "13+10/sqrt(3)",
-    "published": "18.77350+",
+    "value": "13+10*sqrt(3)/3",
     "found": {
       "name": "Maurizio Morandi",
       "date": "2026-10"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintri/", "accessed": "2026-12-22"}
-    ]
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintri/", "accessed": "2026-12-28"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "13+10*sqrt(3)/3",
+      "placements": [
+        {"x": "1/2+2*sqrt(3)/3", "y": "sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "1347/500", "y": "2/3+551*sqrt(3)/500", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "1+5*sqrt(3)/3", "y": "1", "quarter": 1},
+        {"x": "1583/500", "y": "2/3+2417*sqrt(3)/1500", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "3+5*sqrt(3)/3", "y": "1013/1000", "quarter": 3},
+        {"x": "522/125", "y": "2/3+326*sqrt(3)/125", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "2811/500", "y": "3243/1000", "turn": "-67/500"},
+        {"x": "4+5*sqrt(3)/3", "y": "251/250", "quarter": 1},
+        {"x": "4669/1000", "y": "2/3+9331*sqrt(3)/3000", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "6+5*sqrt(3)/3", "y": "1009/1000"},
+        {"x": "1689/250", "y": "4707/1000", "turn": "137/500"},
+        {"x": "7777/1000", "y": "2939/1000", "turn": "34/125", "quarter": 2},
+        {"x": "5657/1000", "y": "2/3+12343*sqrt(3)/3000", "turn": "-2+sqrt(3)"},
+        {"x": "3489/500", "y": "3173/500", "turn": "67/250", "quarter": 1},
+        {"x": "7+5*sqrt(3)/3", "y": "1011/1000", "quarter": 2},
+        {"x": "6187/1000", "y": "2/3+13813*sqrt(3)/3000", "turn": "-2+sqrt(3)", "quarter": 2},
+        {"x": "177/20", "y": "5113/1000", "turn": "67/250", "quarter": 3},
+        {"x": "1232/125", "y": "3377/1000", "turn": "267/1000", "quarter": 3},
+        {"x": "9+5*sqrt(3)/3", "y": "503/500"},
+        {"x": "6+2*sqrt(3)/3", "y": "6*sqrt(3)", "turn": "-2+sqrt(3)"},
+        {"x": "8199/1000", "y": "206/25", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "1843/200", "y": "812/125", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "5113/500", "y": "4749/1000", "turn": "67/250", "quarter": 2},
+        {"x": "2249/200", "y": "2983/1000", "turn": "27/100", "quarter": 2},
+        {"x": "10+5*sqrt(3)/3", "y": "26/25", "quarter": 2},
+        {"x": "12+5*sqrt(3)/3", "y": "1"},
+        {"x": "7+2*sqrt(3)/3", "y": "2+6*sqrt(3)", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "1141/125", "y": "4/3+672*sqrt(3)/125", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "241/25", "y": "4/3+122*sqrt(3)/25", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "5317/500", "y": "4/3+1939*sqrt(3)/500", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "1393/125", "y": "4/3+1268*sqrt(3)/375", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "607/50", "y": "4/3+119*sqrt(3)/50", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "12637/1000", "y": "4/3+1879*sqrt(3)/1000", "turn": "2-sqrt(3)"},
+        {"x": "25/2+2*sqrt(3)/3", "y": "2+sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "13-5891*sqrt(3)/3000", "y": "13891/1000", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "13-5021*sqrt(3)/3000", "y": "13021/1000", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "2773/250", "y": "11281/1000", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "5801/500", "y": "2083/200", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "6299/500", "y": "4339/500", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "2621/200", "y": "781/100", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "13+481*sqrt(3)/750", "y": "1519/250", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "13+931*sqrt(3)/1000", "y": "5207/1000", "turn": "2-sqrt(3)"},
+        {"x": "13+4529*sqrt(3)/3000", "y": "3471/1000", "turn": "2-sqrt(3)", "quarter": 2},
+        {"x": "13+2699*sqrt(3)/1500", "y": "1301/500", "turn": "2-sqrt(3)"},
+        {"x": "13+7133*sqrt(3)/3000", "y": "867/1000", "turn": "2-sqrt(3)", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates read from the picture of the source, then tightened by Packing Arena."
+    }
   },
   "credits": {
     "first_lean_proof": null,

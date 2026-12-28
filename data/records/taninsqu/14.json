@@ -7,13 +7,18 @@
   },
   "best": {
     "value": "2.762459543817",
-    "published": "2.76245+",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12"
+      "name": "Joost de Winter",
+      "date": "2026-12-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-26"}
+      {
+        "name": "MinMax Arena",
+        "url": "https://minmaxarena.com/en/problems/tans-in-square/p89-n14-v1",
+        "accessed": "2026-12-28",
+        "id": "p89-n14-v1",
+        "license": "CC BY 4.0"
+      }
     ],
     "certificate": {
       "side": "2.762459543817",
@@ -32,8 +37,15 @@
         {"x": "2.20433276133797", "y": "0.43415952676549", "turn": "0.06222361471693", "quarter": 2},
         {"x": "2.02788270795906", "y": "0.52728530264468", "turn": "0.02809624034944"},
         {"x": "0.73703381345321", "y": "0.01112533446956", "turn": "-0.4100250782625", "quarter": 3}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Yanis Gomes",
+        "sources": [
+          {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/taninsqu/", "accessed": "2026-12-26"}
+        ]
+      }
+    },
+    "published": "2.76245+"
   },
   "credits": {
     "first_lean_proof": null,

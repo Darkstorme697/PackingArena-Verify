@@ -8,12 +8,11 @@
   "best": {
     "value": "2.815072753787",
     "found": {
-      "name": "August Zonkjer",
-      "date": "2026-12-27",
-      "ai": true
+      "name": "Jonathan Gunawan",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-21499", "license": "CC BY 4.0"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/tanindom/", "accessed": "2026-12-28"}
     ],
     "certificate": {
       "side": "2.815072753787",
@@ -49,8 +48,16 @@
         {"x": "2.54653193343765", "y": "1.49497092215274", "turn": "0.00469950208791"},
         {"x": "0.00000000000004", "y": "2.10796597259932", "turn": "-0.4142135623731", "quarter": 2},
         {"x": "3.5683134300473", "y": "0.50886874293823", "turn": "0.00894954767851"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "August Zonkjer",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-21499", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "2.81507+"
   },
   "credits": {
     "first_lean_proof": null,

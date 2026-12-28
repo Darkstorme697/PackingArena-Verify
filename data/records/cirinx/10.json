@@ -8,12 +8,17 @@
   "best": {
     "value": "3.207767092783",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-25",
-      "ai": true
+      "name": "bowen2147483647",
+      "date": "2026-08-30"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-839", "license": "CC BY 4.0"}
+      {
+        "name": "MinMax Arena",
+        "url": "https://minmaxarena.com/en/problems/circles-in-a-cross/p10-n10-v2",
+        "accessed": "2026-12-28",
+        "id": "p10-n10-v2",
+        "license": "CC BY 4.0"
+      }
     ],
     "certificate": {
       "side": "3.207767092783",
@@ -28,8 +33,16 @@
         {"x": "3.81165063917255", "y": "0.60388354639082"},
         {"x": "0.60388354639082", "y": "3.81165063917255"},
         {"x": "-3.81165063917255", "y": "-0.60388354639082"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "Chris Swenson",
+        "ai": true,
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-839", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "3.20776+"
   },
   "credits": {
     "first_lean_proof": null,

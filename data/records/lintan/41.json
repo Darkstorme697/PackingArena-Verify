@@ -6,14 +6,64 @@
     "n": 41
   },
   "best": {
-    "value": "16.36396+",
+    "value": "10+9*sqrt(2)/2",
     "found": {
       "name": "Jaeseok Park",
       "date": "2026-12"
     },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintan/", "accessed": "2026-12-23"}
-    ]
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/Lintan/", "accessed": "2026-12-28"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "10+9*sqrt(2)/2",
+      "placements": [
+        {"x": "46461/5000+7*sqrt(2)/2", "y": "3539/5000", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "78707/10000+7*sqrt(2)/2", "y": "21293/10000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "10+sqrt(2)", "y": "sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "71559/10000+7*sqrt(2)/2", "y": "28441/10000", "turn": "1-sqrt(2)"},
+        {"x": "106467/10000", "y": "42611/10000", "turn": "1031/2500", "quarter": 2},
+        {"x": "13297/1250", "y": "27983/10000", "turn": "-199/500"},
+        {"x": "46151/5000", "y": "56819/10000", "turn": "827/2000", "quarter": 2},
+        {"x": "9", "y": "5041/5000", "quarter": 1},
+        {"x": "46119/5000", "y": "8517/2000", "turn": "827/2000", "quarter": 3},
+        {"x": "28773/10000+7*sqrt(2)/2", "y": "71227/10000", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "8", "y": "5083/5000", "quarter": 3},
+        {"x": "4017/500", "y": "7567/2500"},
+        {"x": "77909/10000", "y": "14157/2500", "turn": "2067/5000", "quarter": 3},
+        {"x": "3641/2500+7*sqrt(2)/2", "y": "21359/2500", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "5+sqrt(2)/2", "y": "5+sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "6", "y": "1"},
+        {"x": "6", "y": "2", "quarter": 2},
+        {"x": "60247/10000", "y": "4", "quarter": 1},
+        {"x": "4939/1000", "y": "85001/10000", "turn": "-1+sqrt(2)"},
+        {"x": "9893/2000", "y": "24833/2500", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "50129/10000", "y": "4", "quarter": 3},
+        {"x": "4", "y": "1", "quarter": 1},
+        {"x": "4", "y": "3"},
+        {"x": "4", "y": "6", "quarter": 1},
+        {"x": "-13939/10000+7*sqrt(2)/2", "y": "113939/10000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "35071/10000", "y": "99193/10000", "turn": "-1+sqrt(2)"},
+        {"x": "3", "y": "1", "quarter": 3},
+        {"x": "3", "y": "4", "quarter": 3},
+        {"x": "3", "y": "7", "quarter": 2},
+        {"x": "-1401/1000+5*sqrt(2)/2", "y": "11401/1000", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-14107/5000+7*sqrt(2)/2", "y": "64107/5000", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "2", "y": "2", "quarter": 3},
+        {"x": "2", "y": "6", "quarter": 1},
+        {"x": "2", "y": "8", "quarter": 3},
+        {"x": "1", "y": "1"},
+        {"x": "1", "y": "3", "quarter": 3},
+        {"x": "1", "y": "5"},
+        {"x": "1", "y": "7"},
+        {"x": "1", "y": "9", "quarter": 3},
+        {"x": "sqrt(2)/2", "y": "10+sqrt(2)", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "-21209/5000+7*sqrt(2)/2", "y": "71209/5000", "turn": "1-sqrt(2)", "quarter": 2}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates read from the picture of the source, then tightened by Packing Arena."
+    },
+    "published": "16.36396+"
   },
   "credits": {
     "first_lean_proof": null,

@@ -8,11 +8,11 @@
   "best": {
     "value": "6.917446443717",
     "found": {
-      "name": "bouncycrab",
-      "date": "2026-12-28"
+      "name": "Jonathan Gunawan",
+      "date": "2026-12"
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-40127", "license": "CC BY 4.0"}
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triintan/", "accessed": "2026-12-28"}
     ],
     "certificate": {
       "side": "6.917446443717",
@@ -68,8 +68,15 @@
         {"x": "3.84662853807903", "y": "0.28867513459487", "turn": "-0.26794919243112"},
         {"x": "0.28867513459487", "y": "0.5005318718482"},
         {"x": "4.84662853807912", "y": "0.28867513459487", "turn": "-0.26794919243112"}
-      ]
-    }
+      ],
+      "credit": {
+        "name": "bouncycrab",
+        "sources": [
+          {"name": "Packing Arena", "id": "deposit-40127", "license": "CC BY 4.0"}
+        ]
+      }
+    },
+    "published": "6.91744+"
   },
   "credits": {
     "first_lean_proof": null,

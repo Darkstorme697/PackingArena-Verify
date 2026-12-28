@@ -6,14 +6,26 @@
     "n": 3
   },
   "best": {
-    "value": "0.73651+",
+    "value": "0.736539668100",
     "found": {
       "name": "Ignacio Vallejo",
       "date": "2026-03"
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinoct/", "accessed": "2026-12-22"}
-    ]
+    ],
+    "note": "Published as 0.73651+; no packing checked here has these digits.",
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "0.736539668100",
+      "placements": [
+        {"x": "-0.31190085651767", "y": "0.38224225862108", "turn": "0.28096254110808", "quarter": 3},
+        {"x": "0.11528341393617", "y": "-0.37011073342053", "turn": "-0.30584370953871", "quarter": 1},
+        {"x": "0.31207682363001", "y": "0.3700744556094", "turn": "-0.03424624989044"}
+      ],
+      "credit": {"name": "Packing Arena"},
+      "note": "Coordinates read from the picture of the source, then tightened by Packing Arena."
+    }
   },
   "credits": {
     "first_lean_proof": null,
