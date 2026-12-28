@@ -8,7 +8,8 @@ Run by .github/workflows/deposits.yml, which the database of the site starts whe
   2. a packing is tightened, and its exact form looked for, by the tool that the site gives to all
      (/tighten.mjs): what the verifier accepts takes the place of what was sent. That is most of the work, and is
      done already for those of the Submit page and of this tool, which then only has a look;
-  3. the database gets the result: "rejected" when there are errors, else "verified".
+  3. the coordinates of a valid packing go to the storage (storage.py), where the publication finds them;
+  4. the database gets the result: "rejected" when there are errors, else "verified".
 What is valid is checked again and published by another run (publish_deposits.py).
 
 A run goes on for ten minutes, on all the processors, with the deposits that arrive meanwhile. The database says in
@@ -24,6 +25,7 @@ a deposit that waits, and to say what became of it.
 Environment:
   SUPABASE_URL, SUPABASE_ANON_KEY   the address of the database and the key that every visitor of the site has
   CHECK_KEY                         secret of this repository; without it a run does nothing
+  R2_BUCKET, R2_KEY, R2_SECRET      secrets of this repository: see storage.py
   TIGHTEN                           the file /tighten.mjs of the site
   VERIFY_REF                        commit of this repository, kept with each result
 Standard library only, but for the signatures: requirements-certificates.txt.
@@ -47,12 +49,15 @@ from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
 
+import storage
+
 CHECK_ONE = Path(__file__).resolve().with_name("check_one.py")
 TIME_LIMIT_S = 60  # per step; 1,000 pentagons take about 10 s
 TIGHTEN_LIMIT_S = 120  # the tool stops by itself before that
 BATCH = 10  # between two looks at what waits
 RUN_TIME_S = 600  # then what is valid is published, and the next run goes on
 USER_TIME_S = 300  # of a processor; then a user comes after all the other ones
+FILES_AT_ONCE = 10  # asked for together; those that a run does not write are lost for the month
 WORKERS = os.cpu_count() or 1
 IDLE_S = 60  # between GitHub and the database, a connection that says nothing for some minutes is lost, and nobody is told
 OPEN = threading.local()
@@ -98,7 +103,7 @@ class TooLong(RuntimeError):
 
 def without_keys(*others):
     # The deposits are texts of users, and the tool comes from the network: the keys are not for them.
-    return {name: value for name, value in os.environ.items() if name.upper() not in ("CHECK_KEY", *others) and not name.upper().startswith("SUPABASE_")}
+    return {name: value for name, value in os.environ.items() if name.upper() not in ("CHECK_KEY", *others) and not name.upper().startswith(("SUPABASE_", "R2_"))}
 
 
 class Child:
@@ -221,7 +226,22 @@ def beaten(tools, sent):
         return None
 
 
-def handle(row, tools):
+class Room:
+    """The files that a run may write in the storage. The database counts them: there is a number of them that costs nothing."""
+
+    def __init__(self):
+        self.left, self.lock = 0, threading.Lock()
+
+    def take(self):
+        with self.lock:
+            if not self.left:
+                if not ask("check_storage", files=FILES_AT_ONCE):
+                    raise RuntimeError("the storage has had all the files that a month has for nothing")
+                self.left = FILES_AT_ONCE
+            self.left -= 1
+
+
+def handle(row, tools, room):
     """The result of a deposit, or None for one that its user took back meanwhile."""
     def write(result, **more):
         return result if ask("check_write", deposit=row["id"], result=result, ref=os.environ.get("VERIFY_REF", ""), **more) else None
@@ -236,15 +256,24 @@ def handle(row, tools):
     if more := row.get("given"):
         return write("declined", note="your submission %d, with %d pieces, is not larger: without some of them, it is published for this case too, under your name"
                      % (more["id"], more["n"]))
-    rep, change = examine(tools, sent), {}
+    rep, certificate = examine(tools, sent), None
     # Contacts that were rounded are put right as well: a packing with an error may become a valid one.
     better = tools.tightened(sent) if "side" in rep else None
     if better:
         again = examine(tools, json.dumps({"payload": better["payload"]}).encode())
         if not again["errors"] and (rep["errors"] or better["gains"]):
             again["notes"].append("tightened by the site")
-            rep, change = again, {"certificate": better["payload"]["certificate"]}
-    return write("rejected" if rep["errors"] else "verified", report=rep, **change)
+            rep, certificate = again, better["payload"]["certificate"]
+    if rep["errors"]:
+        return write("rejected", report=rep)
+    if "side" not in rep:  # a proof stays in the database
+        return write("verified", report=rep)
+    certificate = certificate or json.loads(sent)["payload"]["certificate"]
+    storage.put(row["id"], certificate, room.take)
+    result = write("verified", report=rep, certificate={k: v for k, v in certificate.items() if k != "placements"})
+    if not result:
+        storage.delete(row["id"])
+    return result
 
 
 def gives(more, row):
@@ -304,13 +333,13 @@ class Queue:
             self.results[result] += 1
 
 
-def work(queue):
+def work(queue, room):
     """What each processor does."""
     with Tools() as tools:
         while row := queue.take():
             begun = time.monotonic()
             try:
-                result = handle(row, tools) or "taken back"
+                result = handle(row, tools, room) or "taken back"
             except Exception as e:  # whatever happens to one deposit, it stays there and the next ones are handled
                 result = "failed"
                 try:
@@ -330,9 +359,9 @@ def main():
     try:
         started("the verifier", verifier(), b"", b"")
         started("the tool that tightens packings", tightener(), b"null\n", b"null")
-        queue, stopped = Queue(), 0
+        queue, room, stopped = Queue(), Room(), 0
         with ThreadPoolExecutor(WORKERS) as pool:
-            ends = [pool.submit(work, queue) for _ in range(WORKERS)]
+            ends = [pool.submit(work, queue, room) for _ in range(WORKERS)]
         for end in ends:
             if e := end.exception():  # such as the database that does not answer: what is checked already can be published
                 stopped += 1

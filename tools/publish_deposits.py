@@ -6,8 +6,8 @@ Run by .github/workflows/publish.yml, which the database of the site starts when
     python tools/publish_deposits.py stop FILE WHY  instead, when they are not pushed: WHY is the file of what was said
     python tools/publish_deposits.py wait           until the site has these records
 
-prepare: check_deposits.py has found these deposits valid; add_deposit.py checks them again and changes the
-records, or says why not:
+prepare: check_deposits.py has found these deposits valid, and has put the coordinates of the packings in the storage
+(storage.py); add_deposit.py checks them again and changes the records, or says why not:
   * it is in the record now: "approved";
   * it brings nothing (larger than the record, already known...): "declined", with the reason;
   * a program cannot tell (a value below one that is proved, the name of somebody who is
@@ -17,7 +17,8 @@ stops on them, each half goes alone, down to the deposit that is the cause.
 Before them, the users who have changed their name, or what they say of AI: change_name.py puts
 it on all that they have published. When it cannot, the records keep the old name, and the reason goes to the last of these packings.
 settle: writes these decisions in the database, with the name under which a packing is published, which its user keeps from
-then on, and what the database refuses at once (limits.py). A run that stops before that is done again by the next one:
+then on, and what the database refuses at once (limits.py). The storage then forgets their coordinates; the database takes back
+those of a packing that is left to the owner, who looks there. A run that stops before that is done again by the next one:
 add_deposit.py knows what it has published. What could not be written is left to the next run too: it does not stop
 the rest, and the run fails at the end.
 The site is built from this repository, when it is behind it: also after a build that failed, or a change made here by hand.
@@ -42,12 +43,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import storage  # noqa: E402
 from check_deposits import ask, without_keys  # noqa: E402
 
 BUILT = "https://packingarena.pages.dev/data/commit.txt"  # the commit of this repository that the site was built from
 SITE_NEEDS = ("data", "lean/Definitions.lean")
 AGENT = "PackingArena-Verify (+https://github.com/Darkstorme697/PackingArena-Verify)"  # the site refuses the name that Python gives by itself
 TIME_LIMIT_S = 120
+FILES_AT_ONCE = 16  # each one waits for the network
+NO_ANSWER = "the storage does not answer"
 NAMES_AT_ONCE = 10  # the database reads each packing again, in the 8 seconds that a query has
 RUN_TIME_S = 900  # the deposits that are not checked by then are for the next run
 WAIT_S = 20 * 60  # a build takes two minutes, once the ones before it are done
@@ -116,6 +120,37 @@ def valid_deposits():
     return rows
 
 
+def stored(row):
+    """Are its coordinates in the storage? Those of a packing that was left to the owner are back in the database."""
+    return row["payload"]["format"] == "packing-arena-submission-1" and "placements" not in row["payload"]["certificate"]
+
+
+def complete(row):
+    """The payload with its coordinates. None when the storage has not those that were found valid."""
+    if not stored(row):
+        return row["payload"]
+    certificate = storage.get(row["id"])
+    if not certificate or {k: v for k, v in certificate.items() if k != "placements"} != row["payload"]["certificate"]:
+        problem("deposit %d: its coordinates are not in the storage" % row["id"])
+        return None
+    return dict(row["payload"], certificate=certificate)
+
+
+def payloads(rows):
+    """Those of the first rows, in their order: when the storage does not answer for one, it waits with all that came after it,
+    and the run fails once the first ones are published."""
+    with ThreadPoolExecutor(FILES_AT_ONCE) as pool:
+        asked, found = [pool.submit(complete, row) for row in rows], []
+        for row, one in zip(rows, asked):
+            try:
+                found.append(one.result())
+            except Exception as e:
+                problem("deposit %d: %s, %s: %s" % (row["id"], NO_ANSWER, type(e).__name__, e))
+                pool.shutdown(cancel_futures=True)
+                break
+    return found
+
+
 def change_names():
     decisions = []
     for row in ask("publish_names"):
@@ -132,14 +167,21 @@ def change_names():
 def prepare():
     end, decisions = time.monotonic() + RUN_TIME_S, change_names()
     published = [(d["who"], d["name"]) for d in decisions if d["status"] == "approved"]  # not in the database yet
-    rows = valid_deposits()
+    rows, whole = valid_deposits(), []
+    for row, payload in zip(rows, payloads(rows)):
+        if payload:
+            whole.append(dict(row, stored=stored(row), payload=payload))
+        else:
+            decisions.append({"id": row["id"], "status": "held", "reason": NOT_BY_ITSELF, "name": row["name"], "ai": row["ai"]})
+    rows = whole
     deposits = [{"id": row["id"], "created_at": row["created_at"], "payload": row["payload"], "display_name": row["name"], "user": row["who"], "ai": row["ai"],
                  "confirmed_names": row["names"] + [name for who, name in published if who == row["who"]]} for row in rows]
     for row, (status, reason) in zip(rows, add(deposits, end) if deposits else []):
         if status:
             # A proof has no name here, and what was there already may be older than the name of today.
             there = status == "approved" and reason.endswith(": already there")
-            decisions.append({"id": row["id"], "status": status, "reason": reason, "name": None if there else row["name"], "ai": row["ai"]})
+            back = {"certificate": row["payload"]["certificate"]} if row["stored"] and status == "held" else {}
+            decisions.append({"id": row["id"], "status": status, "reason": reason, "name": None if there else row["name"], "ai": row["ai"], "stored": row["stored"], **back})
     return decisions
 
 
@@ -151,12 +193,22 @@ def settle_name(d):
         ask("publish_name", name=d["name"], deposits=d["renamed"], kept=d["reason"] if d["reason"].startswith(NAME_KNOWN) else NAME_KEPT + d["reason"])
 
 
+def forget(deposit):
+    try:
+        storage.delete(deposit)
+    except Exception as e:  # it erases by itself what is a month old
+        problem("deposit %d: %s, %s: %s" % (deposit, NO_ANSWER, type(e).__name__, e))
+
+
 def settled(d):
     try:
         if d.get("renamed"):
             settle_name(d)
         else:
-            ask("publish_write", deposit=d["id"], result=d["status"], note=d["reason"], name=d["name"], ai=d["ai"])
+            back = {"certificate": d["certificate"]} if "certificate" in d else {}
+            ask("publish_write", deposit=d["id"], result=d["status"], note=d["reason"], name=d["name"], ai=d["ai"], **back)
+            if d.get("stored"):
+                forget(d["id"])
         return True
     except Exception as e:  # the next run does it again
         problem("deposit %d could not be written, %s: %s" % (d["id"], type(e).__name__, e))
@@ -237,7 +289,10 @@ def do_settle(file):
         print("The site is behind these records, and the database has not asked for a build.")
     if not written:
         print("Something could not be written in the database, which says what.")
-    return 0 if written and (build or not late) else 1
+    silent = any(NO_ANSWER in p for p in problems)
+    if silent:
+        print("The storage did not answer: valid deposits may still wait, or published ones be still there.")
+    return 0 if written and not silent and (build or not late) else 1
 
 
 def do_stop(file, why):

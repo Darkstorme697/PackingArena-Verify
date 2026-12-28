@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")]
 
 import check_deposits  # noqa: E402
+import storage  # noqa: E402
 from certified import claim_of, contribution  # noqa: E402
 
 from packing_verify.deposits import useless_from  # noqa: E402
@@ -135,10 +136,11 @@ def certified(kind="optimality", value="3", owner="ada-l", n=1, family="dominsqu
 
 class FakeDatabase:
     """The functions check_... of the database of the site, and the deposits, all pending. Payloads are kept as JSON text:
-    Python cannot read them all."""
+    Python cannot read them all. The files of the storage are here as well."""
 
     def __init__(self, *payloads):
         self.unwritable, self.begins, self.asked, self.order, self.failures, self.at_work = set(), True, [], [], {}, None
+        self.files, self.room, self.unstored = {}, 1000, set()
         self.rows = {i: {"id": i, "who": "u", "status": "pending", "payload": p if isinstance(p, str) else json.dumps(p)}
                      for i, p in enumerate(payloads, 1)}
 
@@ -173,8 +175,41 @@ class FakeDatabase:
             return False
         row.update(status=result, report=json.loads(json.dumps(report)), note=note, ref=ref)
         if certificate:
+            assert "placements" not in certificate, "coordinates for the database"
             row["payload"] = json.dumps(dict(json.loads(row["payload"]), certificate=certificate))
         return True
+
+    def check_storage(self, files):
+        self.room -= files
+        return self.room >= 0
+
+    def put(self, deposit, certificate, count):
+        count()
+        if deposit in self.unstored:
+            raise urllib.error.HTTPError("%d.json.gz" % deposit, 503, "Service Unavailable", {}, None)
+        self.files[deposit] = json.loads(json.dumps(certificate))
+
+    def get(self, deposit):
+        if deposit in self.unstored:
+            raise urllib.error.HTTPError("%d.json.gz" % deposit, 503, "Service Unavailable", {}, None)
+        return self.files.get(deposit)
+
+    def delete(self, deposit):
+        if deposit in self.unstored:
+            raise urllib.error.HTTPError("%d.json.gz" % deposit, 503, "Service Unavailable", {}, None)
+        self.files.pop(deposit, None)
+
+    def whole(self, deposit):
+        """The payload of a deposit, with the coordinates that are in the storage."""
+        payload = json.loads(self.rows[deposit]["payload"])
+        return dict(payload, certificate=self.files[deposit]) if deposit in self.files else payload
+
+    def patched(self):
+        """In place of the database and of the storage."""
+        stack = contextlib.ExitStack()
+        stack.enter_context(mock.patch.object(check_deposits, "request", self))
+        stack.enter_context(mock.patch.multiple(storage, put=self.put, get=self.get, delete=self.delete))
+        return stack
 
     def check_failed(self, deposit, why):
         self.failures[deposit] = why
@@ -220,7 +255,7 @@ class Checkout(unittest.TestCase):
     def check(self, database, expected=0, **more):
         """A run; the lines that it printed. It never leaves the database without a word."""
         env = {"SUPABASE_URL": "https://x.invalid", "SUPABASE_ANON_KEY": "k", "CHECK_KEY": "secret", "VERIFY_REF": "abc", **more}
-        with mock.patch.object(check_deposits, "request", database), mock.patch.dict(os.environ, env), contextlib.redirect_stdout(io.StringIO()) as out:
+        with database.patched(), mock.patch.dict(os.environ, env), contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(check_deposits.main(), expected)
         return out.getvalue().splitlines()
 
@@ -233,10 +268,10 @@ class Batch(Checkout):
         self.write_stub()
 
     def packing(self, comment):
-        return {"case": CASE, "comment": comment}
+        return packing(comment=comment)
 
     def test_reports(self):
-        db = FakeDatabase(self.packing("wrong " * 100), self.packing("valid"), dict(self.packing("valid"), case=dict(CASE, n=2)),
+        db = FakeDatabase(self.packing("wrong " * 100), self.packing("valid"), packing("3", comment="valid", case=dict(CASE, n=2)),
                           self.packing("crash later"))
         self.check(db)
         self.assertEqual([r["status"] for r in db.rows.values()], ["rejected", "verified", "verified", "verified"])
@@ -283,11 +318,11 @@ class Batch(Checkout):
 
     def test_the_verifier_does_not_get_the_key(self):
         db = FakeDatabase(self.packing("environment"))
-        with mock.patch.dict(os.environ, {"A_PLAIN_VARIABLE": "1"}, clear=True):
+        with mock.patch.dict(os.environ, {"A_PLAIN_VARIABLE": "1", "R2_KEY": "k", "R2_SECRET": "s", "R2_BUCKET": "b"}, clear=True):
             self.check(db)
         names = [name.upper() for name in db.rows[1]["report"]["errors"]]
         self.assertIn("A_PLAIN_VARIABLE", names)
-        self.assertFalse([name for name in names if "SUPABASE" in name])
+        self.assertFalse([name for name in names if "SUPABASE" in name or "R2_" in name])
 
     def test_time_limit(self):
         db = FakeDatabase(self.packing("hang"), self.packing("valid"))
@@ -302,6 +337,41 @@ class Batch(Checkout):
         self.assertEqual(self.check(db, expected=1), [COUNTS % (3, 2, 0, 0, 0, 1)])
         self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "pending", "verified"])
         self.assertEqual(db.failures, {2: "HTTPError: HTTP Error 400: Bad Request"})
+
+    def test_the_coordinates_of_a_valid_packing_go_to_the_storage(self):
+        db = FakeDatabase(self.packing("valid"), self.packing("wrong"), proof())
+        self.check(db)
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected", "verified"])
+        self.assertEqual(db.files, {1: packing()["certificate"]})
+        self.assertEqual(json.loads(db.rows[1]["payload"]), packing(comment="valid", certificate={"side": "2"}))
+        self.assertEqual(json.loads(db.rows[3]["payload"]), proof())
+
+    def test_a_packing_taken_back_during_its_check_leaves_no_file(self):
+        db, put = FakeDatabase(self.packing("valid")), FakeDatabase.put
+
+        def taken_back(deposit, certificate, count):
+            put(db, deposit, certificate, count)
+            db.rows[deposit]["status"] = "withdrawn"
+
+        db.put = taken_back
+        self.assertEqual(self.check(db), [COUNTS % (1, 0, 0, 0, 1, 0)])
+        self.assertEqual((db.files, db.rows[1]["status"]), ({}, "withdrawn"))
+
+    def test_a_storage_that_does_not_answer(self):
+        db = FakeDatabase(*[self.packing("valid")] * 3)
+        db.unstored = {2}
+        self.assertEqual(self.check(db, expected=1), [COUNTS % (3, 2, 0, 0, 0, 1)])
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "pending", "verified"])
+        self.assertEqual((sorted(db.files), db.failures), ([1, 3], {2: "HTTPError: HTTP Error 503: Service Unavailable"}))
+
+    def test_no_file_that_would_be_paid(self):
+        db = FakeDatabase(*[self.packing("valid")] * 14, self.packing("wrong"))
+        db.room = 10
+        self.assertEqual(self.check(db, expected=1), [COUNTS % (15, 10, 1, 0, 0, 4)])
+        self.assertEqual((len(db.files), set(db.failures.values())), (10, {"RuntimeError: the storage has had all the files that a month has for nothing"}))
+        db = FakeDatabase(*[self.packing("valid")] * 14)
+        self.check(db)
+        self.assertEqual([body for name, body in db.asked if name == "check_storage"], [{"files": 10}] * 2)
 
     def test_an_answer_that_is_not_a_deposit(self):
         """What is refused is erased: nothing is, for a fault of the database or of the way between them."""
@@ -351,15 +421,15 @@ class Batch(Checkout):
         """What is checked before that is published all the same."""
         db, asked = FakeDatabase(self.packing("valid"), self.packing("valid")), []
 
-        def request(function, **body):
-            if function == "check_next":
-                asked.append(body)
-                if len(asked) == 2:
-                    raise OSError("no network")
-            return db(function, **body)
+        def check_next(late, read=db.check_next):
+            asked.append(late)
+            if len(asked) == 2:
+                raise OSError("no network")
+            return read(late)
 
+        db.check_next = check_next
         with mock.patch.object(check_deposits, "BATCH", 1):
-            self.assertEqual(self.check(request, expected=1), ["The run stopped before its end: OSError", COUNTS % (1, 1, 0, 0, 0, 0)])
+            self.assertEqual(self.check(db, expected=1), ["The run stopped before its end: OSError", COUNTS % (1, 1, 0, 0, 0, 0)])
         self.assertEqual(([r["status"] for r in db.rows.values()], db.at_work), (["verified", "pending"], False))
 
     def test_several_processors(self):
@@ -454,12 +524,12 @@ class Batch(Checkout):
     def test_one_that_its_user_took_back(self):
         db = FakeDatabase(self.packing("valid"), self.packing("valid"))
 
-        def request(function, **body):
-            if function == "check_read":
-                db.rows[1]["status"] = "withdrawn"
-            return db(function, **body)
+        def check_read(deposit, read=db.check_read):
+            db.rows[1]["status"] = "withdrawn"
+            return read(deposit)
 
-        self.assertEqual(self.check(request), [COUNTS % (2, 1, 0, 0, 1, 0)])
+        db.check_read = check_read
+        self.assertEqual(self.check(db), [COUNTS % (2, 1, 0, 0, 1, 0)])
         self.assertEqual([r["status"] for r in db.rows.values()], ["withdrawn", "verified"])
 
     def test_a_verifier_that_does_not_start_rejects_nothing(self):
@@ -662,7 +732,7 @@ class Tightened(RealVerifier):
         self.tightened.return_value = better and {"payload": better, "gains": gains}
         db = FakeDatabase(sent)
         self.check(db)
-        return db.rows[1], json.loads(db.rows[1]["payload"])
+        return db.rows[1], db.whole(1)
 
     def test_a_tighter_packing(self):
         better = two("2", ("1/2", "1"), ("3/2", "1"))
@@ -738,7 +808,7 @@ class Workflows(unittest.TestCase):
             if path.name not in using:
                 self.assertNotIn("secrets.", text, path.name)
                 continue
-            self.assertEqual(set(re.findall(r"secrets\.(\w+)", text)), {"CHECK_KEY"})
+            self.assertEqual(set(re.findall(r"secrets\.(\w+)", text)), {"CHECK_KEY", "R2_BUCKET", "R2_KEY", "R2_SECRET"})
             self.assertNotIn("upload-artifact", text)
             self.assertNotIn("actions/cache", text)
             self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n\n")
@@ -755,6 +825,7 @@ class Workflows(unittest.TestCase):
             self.assertEqual(text.count("persist-credentials: false"), text.count("actions/checkout@"))
             if path.name == "publish.yml":
                 self.assertEqual([step.split("\n")[0] for step in steps if "github.token" in step], ["name: Publish them"])
+                self.assertEqual([step.split("\n")[0][6:] for step in steps if "secrets.R2_" in step], using[path.name][::2])
 
 
 if __name__ == "__main__":

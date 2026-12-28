@@ -51,6 +51,10 @@ jobs:
           SUPABASE_ANON_KEY: sb_publishable_whoZkiuXs32Dq7GXPBZPug_fN4sjwiv
           # Opens only the functions check_... and publish_... of the database.
           CHECK_KEY: ${{ secrets.CHECK_KEY }}
+          # Opens only the files of the storage (tools/storage.py).
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_KEY: ${{ secrets.R2_KEY }}
+          R2_SECRET: ${{ secrets.R2_SECRET }}
           # It can only read, and it is asked who owns the repository of a Lean proof.
           GH_TOKEN: ${{ github.token }}
         run: |

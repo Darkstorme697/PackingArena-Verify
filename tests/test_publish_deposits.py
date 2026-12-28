@@ -58,13 +58,15 @@ class Site(FakeDatabase):
                     "names": self.theirs(r["who"], name) if name else [r["confirmed_name"]] if r["confirmed_name"] else [], "ai": r["ai"]}
         return [of(r) for r in self.rows.values() if r["id"] in self.chosen and r["status"] == "verified" and r["note"] is None and r["id"] > after][:2]
 
-    def publish_write(self, deposit, result, note, name, ai):
+    def publish_write(self, deposit, result, note, name, ai, certificate=None):
         if deposit in self.unwritable:
             raise urllib.error.HTTPError("publish_write", 400, "Bad Request", {}, None)
         row = self.rows[deposit]
         if row["status"] != "verified":
             return
         if result == "held":
+            if certificate:
+                row["payload"] = json.dumps(dict(json.loads(row["payload"]), certificate=certificate))
             if name is None or not note.startswith(NAMES[0]) or name == self.name_of(row):
                 row["note"] = note
             return
@@ -119,7 +121,7 @@ class Publish(RealVerifier):
         out = self.dir / "output"
         out.write_text("")
         env = {"SUPABASE_URL": "https://x.invalid", "SUPABASE_ANON_KEY": "k", "CHECK_KEY": "secret", "GITHUB_OUTPUT": str(out), **more}
-        with mock.patch.object(check_deposits, "request", db), mock.patch.dict(os.environ, env), contextlib.redirect_stdout(io.StringIO()) as log:
+        with db.patched(), mock.patch.dict(os.environ, env), contextlib.redirect_stdout(io.StringIO()) as log:
             status = publish_deposits.main(argv)
         return status, log.getvalue(), dict(line.split("=") for line in out.read_text().splitlines())
 
@@ -141,6 +143,70 @@ class Publish(RealVerifier):
 
     def on_file(self):
         return json.loads(self.record_file.read_text(encoding="utf-8"))
+
+
+# Not smaller than the packings of one domino of these tests, which would come from it.
+TWO = {"side": "5/2", "placements": [{"x": "1", "y": "1/2"}, {"x": "1", "y": "3/2"}]}
+
+
+class Stored(Publish):
+    """The coordinates of the valid packings are in the storage, those of the others in the database."""
+
+    def site(self, *payloads):
+        """After their check."""
+        db = Site(*payloads)
+        self.check(db)
+        self.assertEqual({r["status"] for r in db.rows.values()}, {"verified"})
+        return db
+
+    def test_from_the_storage_to_the_records(self):
+        db = self.site(packing("2"), packing(case=dict(CASE, n=2), certificate=TWO))
+        self.assertEqual((sorted(db.files), "placements" in db.rows[1]["payload"]), ([1, 2], False))
+        self.assertEqual(self.publish(db), 0)
+        self.assertEqual([state for state, _ in self.states(db)], ["approved", "approved"])
+        self.assertEqual(self.on_file()["best"]["certificate"]["placements"], packing()["certificate"]["placements"])
+        self.assertEqual(db.files, {})
+
+    def test_nothing_is_erased_before_the_push(self):
+        db = self.site(packing("2"))
+        self.step(db, "prepare", str(self.dir / "decisions.json"))
+        self.assertEqual(sorted(db.files), [1])
+
+    def test_one_that_is_left_to_the_owner(self):
+        db = self.site(packing("2"))
+        db.names["u"] = "Bob"  # who has the record already
+        self.assertEqual(self.publish(db), 1)
+        self.assertEqual((db.rows[1]["status"], db.files), ("verified", {}))
+        self.assertRegex(db.rows[1]["note"], "^name already credited: ")
+        self.assertEqual(json.loads(db.rows[1]["payload"]), packing("2"))
+        db.confirmed["u"], db.rows[1]["note"] = ["Bob"], None  # the owner has confirmed the name
+        self.assertEqual(self.publish(db), 0)
+        self.assertEqual(db.rows[1]["status"], "approved")
+
+    def test_a_storage_that_does_not_answer(self):
+        """The first one that cannot be read waits, with all that came after it."""
+        db = self.site(packing("5/2"), packing(case=dict(CASE, n=2), certificate=TWO), packing("2"))
+        db.unstored = {2}
+        self.assertEqual(self.publish(db, expected=1), 0)
+        self.assertEqual([state for state, _ in self.states(db)], ["approved", "verified", "verified"])
+        self.assertEqual((self.on_file()["best"]["value"], self.problems), ("5/2", ["deposit 2: the storage does not answer, HTTPError: HTTP Error 503: Service Unavailable"]))
+        db.unstored = set()
+        self.assertEqual(self.publish(db), 0)
+        self.assertEqual(([state for state, _ in self.states(db)], db.files), (["approved"] * 3, {}))
+
+    def test_coordinates_that_are_not_those_found_valid(self):
+        for change in (lambda db: db.files.clear(), lambda db: db.files[1].update(side="1"), lambda db: db.files.update({1: {}})):
+            db = self.site(packing("2"))
+            change(db)
+            self.assertEqual(self.publish(db), 1)
+            self.assertEqual((self.on_file()["best"]["value"], db.rows[1]["status"], db.rows[1]["note"]), ("3", "verified", publish_deposits.NOT_BY_ITSELF))
+            self.assertEqual(self.problems, ["deposit 1: its coordinates are not in the storage"])
+
+    def test_a_file_that_cannot_be_erased(self):
+        db = self.site(packing("2"))
+        self.publish(db, meanwhile=lambda: db.unstored.add(1), expected=1)
+        self.assertEqual((db.rows[1]["status"], self.problems),
+                         ("approved", ["deposit 1: the storage does not answer, HTTPError: HTTP Error 503: Service Unavailable"]))
 
 
 class OneByOne(Publish):
