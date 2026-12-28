@@ -36,6 +36,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -100,13 +101,15 @@ def without_keys(*others):
 class Child:
     """A program that answers each line with a line. It stays from one deposit to the next, but for one that breaks it."""
 
-    def __init__(self, *command, env):
-        self.command, self.env, self.process = command, env, None
+    def __init__(self, what, *command, env):
+        self.what, self.command, self.env, self.process = what, command, env, None
+        self.error = ""  # why it has stopped, as it says it
 
     def ask(self, line, limit_s):
         """None when the program stops without an answer."""
         if not self.process:
-            self.process = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=self.env)
+            self.words = tempfile.TemporaryFile()
+            self.process = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.words, env=self.env)
         late = threading.Event()
         timer = threading.Timer(limit_s, lambda: (late.set(), self.process.kill()))
         timer.start()
@@ -123,7 +126,7 @@ class Child:
         if late.is_set() or not answer:
             self.stop()
         if late.is_set():
-            raise TooLong("the verification took longer than %d s" % limit_s)
+            raise TooLong("%s took longer than %d s" % (self.what, limit_s))
         return answer or None
 
     def stop(self):
@@ -131,6 +134,10 @@ class Child:
             self.process.kill()
             self.process.communicate()
             self.process = None
+            with self.words:
+                self.words.seek(0)
+                found = re.search(r"\w*Error: .*(\n.*)?", self.words.read(5000).decode(errors="replace"))
+            self.error = found[0] if found else "no message"
 
 
 def verifier():
@@ -152,8 +159,8 @@ class Tools:
     """The programs that one processor needs."""
 
     def __init__(self):
-        self.verifier = Child(*verifier(), env=without_keys())  # it asks GitHub who owns a proof, with GH_TOKEN
-        self.tightener = Child(*tightener(), env=without_keys("GH_TOKEN"))
+        self.verifier = Child("the verification", *verifier(), env=without_keys())  # it asks GitHub who owns a proof, with GH_TOKEN
+        self.tightener = Child("the tightening", *tightener(), env=without_keys("GH_TOKEN"))
 
     def __enter__(self):
         return self
@@ -175,7 +182,7 @@ class Tools:
         When the tool fails, so does the check, and the run says it: the deposit stays there."""
         said = self.tightener.ask(sent, TIGHTEN_LIMIT_S)
         if said is None:
-            raise RuntimeError("the tool that tightens packings has stopped")
+            raise RuntimeError("the tool that tightens packings has stopped: " + self.tightener.error)
         return json.loads(said)
 
 

@@ -380,7 +380,8 @@ class Batch(Checkout):
             self.check(db)
         self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected", "verified", "rejected", "verified"])
         # The first look at both programs, then one that stops once. What they complain of may quote a deposit: it never goes to the log.
-        self.assertEqual(started, [subprocess.PIPE] * 2 + [subprocess.DEVNULL] * 2)
+        self.assertEqual((len(started), started[:2]), (4, [subprocess.PIPE] * 2))
+        self.assertTrue(all(words.closed for words in started[2:]))
 
     def test_what_no_longer_beats_the_record(self):
         """The database refuses such a packing when it is sent: here the record came later."""
@@ -686,10 +687,11 @@ class Tightened(RealVerifier):
     def test_a_tool_that_fails(self):
         self.assertEqual(self.program("print('{\"gains\": true}')"), {"gains": True})
         self.assertIsNone(self.program("print('null')"))
-        for code, error in (("print('not JSON')", ValueError), ("print('[' * 100000)", RecursionError), ("raise SystemExit(1)", RuntimeError)):
-            with self.assertRaises(error, msg=code):
+        for code, error, why in (("print('not JSON')", ValueError, ""), ("print('[' * 100000)", RecursionError, ""), ("raise SystemExit(1)", RuntimeError, "stopped: no message"),
+                                 ("raise ValueError('at line 3')", RuntimeError, "stopped: ValueError: at line 3")):
+            with self.assertRaisesRegex(error, why, msg=code):
                 self.program(code)
-        with mock.patch.object(check_deposits, "TIGHTEN_LIMIT_S", 0.5), self.assertRaises(check_deposits.TooLong):
+        with mock.patch.object(check_deposits, "TIGHTEN_LIMIT_S", 0.5), self.assertRaisesRegex(check_deposits.TooLong, "the tightening took longer"):
             self.program("import time; time.sleep(60)")
         # The deposit is not published as it was sent: it stays there, and the run is not a success.
         self.tightened.side_effect = RuntimeError("the tool that tightens packings has stopped")
