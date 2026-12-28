@@ -182,6 +182,7 @@ class Mutations(unittest.TestCase):
 
     def test_a_lower_bound_says_more_than_the_areas(self):
         rec = load("squintri", 7)  # 28 / sqrt(3) = 4.0206725...²
+        rec["best"]["trivial"] = rec["best"].pop("proved") is not None
         for bound, ok in (("sqrt(28/sqrt(3))", False), ("4", False), ("4.020673", False), ("4.020674", True), ("5", True)):
             rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
             self.assertEqual(check_record(rec).errors, [] if ok else ["credits lower_bound: the areas alone give this bound"], bound)

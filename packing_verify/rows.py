@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import store
 from .fillings import AUTHOR
-from .records import CREDIT_SLOTS, RECORD_FORMAT, record_path
+from .records import CREDIT_SLOTS, RECORD_FORMAT, fills, record_path
 
 ROWS_FORMAT = "packing-arena-rows-1"
 MAX_BYTES = 10_000_000  # of a file: it has all the cases of a family
@@ -67,8 +67,8 @@ def _moved(x, k, along):
 def record_of(case, packing):
     """The record that a packing in rows stands for."""
     placed = certificate(packing)
-    return {"format": RECORD_FORMAT, "case": case, "best": {"value": placed["side"], "trivial": True, "sources": [dict(AUTHOR)], "certificate": placed},
-            "credits": dict.fromkeys(CREDIT_SLOTS)}
+    best = {"value": placed["side"], "trivial": True, **({"fills": True} if fills(case, placed["side"]) else {}), "sources": [dict(AUTHOR)], "certificate": placed}
+    return {"format": RECORD_FORMAT, "case": case, "best": best, "credits": dict.fromkeys(CREDIT_SLOTS)}
 
 
 @lru_cache(maxsize=None)
