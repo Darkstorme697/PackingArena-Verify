@@ -171,11 +171,25 @@ AREAS = {"square": (2, "tan"), "tan": (1, "tan"), "domino": (4, "tan"), "l-tromi
          "hexagon": (6, "triangle"), "circle": (1, "circle"), "pentagon": (1, "pentagon"), "heptagon": (1, "heptagon"), "octagon": (1, "octagon")}
 
 
+# The smallest circle around one piece, and the smallest container around one circle, which is then the largest circle inside it.
+AROUND = {"triangle": "1/sqrt(3)", "square": "1/sqrt(2)", "pentagon": "sqrt((5+sqrt(5))/10)", "hexagon": "1", "heptagon": "1/(2*sin(pi/7))",
+          "octagon": "sqrt(1+1/sqrt(2))", "tan": "1/sqrt(2)", "domino": "sqrt(5)/2", "l-tromino": "sqrt(2)", "t-tetromino": "sqrt(10)/2", "x-pentomino": "sqrt(10)/2"}
+INSIDE = {"triangle": "2*sqrt(3)", "square": "2", "pentagon": "2*sqrt(5-2*sqrt(5))", "hexagon": "2/sqrt(3)", "heptagon": "2*sin(pi/7)/cos(pi/7)",
+          "octagon": "2*sqrt(2)-2", "tan": "2+sqrt(2)", "domino": "2", "l-tromino": "1+1/sqrt(2)", "t-tetromino": "8/5", "x-pentomino": "sqrt(2)"}
+
+
 def fills(case, value):
-    """Do the pieces have exactly the area of the container? Then no smaller container can hold them."""
-    (piece, unit), (container, other) = AREAS[case["piece"]], AREAS[case["container"]]
-    return (unit == other and not is_truncated(value)
-            and compare_values(value, "sqrt(%d/%d)" % (case["n"] * piece, container)) == 0)
+    """Is it plain that no smaller container can hold the pieces? They have exactly its area, or there is only one, and it or the
+    container is a circle: its size is then measured, not searched."""
+    piece, container = case["piece"], case["container"]
+    if case["n"] == 1 and "circle" in (piece, container) and piece != container:
+        least = INSIDE[container] if piece == "circle" else AROUND[piece]
+    else:
+        (area, unit), (whole, other) = AREAS[piece], AREAS[container]
+        if unit != other:
+            return False
+        least = "sqrt(%d/%d)" % (case["n"] * area, whole)
+    return not is_truncated(value) and compare_values(value, least) == 0
 
 
 # The pieces that are made of smaller ones, all of side 1: a domino is two squares, or four tans.
@@ -387,7 +401,7 @@ def _check_entry(rep, where, entry, case, fits):
         rep.error(where, "an entry says who found the packing, who proved it optimal, that it is trivial, or that its source names nobody")
     full = fills(case, value)
     if entry.get("fills", False) is not full:
-        rep.error(where, "fills must be %s" % ("true: the pieces fill the container" if full else "left out: the container is not full"))
+        rep.error(where, "fills must be %s" % ("true: no smaller container can hold the pieces" if full else "left out: the container is not full"))
     sources = entry.get("sources")
     if not isinstance(sources, list) or not sources:
         rep.error(where, "sources must be a nonempty list")
@@ -476,6 +490,8 @@ def check_record(record, name="record", fits=False):
                 check_lower_bound(rep, where, credit.get("value"), best)
                 if rep.ok and not beats_area(case, credit["value"]):
                     rep.error(where, "the areas alone give this bound")
+                if rep.ok and best and "proved" in best:
+                    rep.error(where, "the best entry is proved optimal: a bound says nothing more")
             if slot == "best_proof" and "proved" not in (best if isinstance(best, dict) else {}):
                 rep.error(where, "the best entry does not say who proved it optimal")
     return rep

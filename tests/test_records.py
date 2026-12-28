@@ -142,7 +142,13 @@ class Mutations(unittest.TestCase):
             self.assertFalse(check_record(rec).ok, (family, n))
         for piece, container, n, value, full in (("tan", "square", 2, "1", True), ("square", "tan", 2, "2", True), ("l-tromino", "domino", 6, "3", True),
                                                  ("hexagon", "triangle", 1, "sqrt(6)", True), ("circle", "square", 4, "2", False),
-                                                 ("square", "square", 2, "sqrt(2)", True), ("square", "square", 2, "1.41421+", False)):
+                                                 ("square", "square", 2, "sqrt(2)", True), ("square", "square", 2, "1.41421+", False),
+                                                 # One piece alone: a circle in a container, or a piece in a circle.
+                                                 ("circle", "l-tromino", 1, "(2+sqrt(2))/2", True), ("circle", "l-tromino", 2, "2", False),
+                                                 ("circle", "heptagon", 1, "8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)", True),
+                                                 ("heptagon", "circle", 1, "2*sin(pi/7)/7+4*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", True),
+                                                 ("triangle", "circle", 1, "1/sqrt(3)", True), ("circle", "circle", 1, "1", True),
+                                                 ("circle", "square", 1, "2.1", False), ("pentagon", "square", 1, "(3*sqrt(2)+sqrt(10)+2*sqrt(5+sqrt(5)))/8", False)):
             self.assertIs(fills({"piece": piece, "container": container, "n": n}, value), full, (piece, container, n))
 
     def test_credits(self):
@@ -179,6 +185,8 @@ class Mutations(unittest.TestCase):
         for bound, ok in (("sqrt(28/sqrt(3))", False), ("4", False), ("4.020673", False), ("4.020674", True), ("5", True)):
             rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
             self.assertEqual(check_record(rec).errors, [] if ok else ["credits lower_bound: the areas alone give this bound"], bound)
+        rec["best"]["proved"] = {"name": "Eve"}
+        self.assertEqual(check_record(rec).errors, ["credits lower_bound: the best entry is proved optimal: a bound says nothing more"])
 
     def test_certificate_credit_is_checked_like_the_others(self):
         rec = load("taninsqu", 8)

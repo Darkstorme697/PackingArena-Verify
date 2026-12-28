@@ -87,6 +87,8 @@ class Carry(unittest.TestCase):
         # Larger than what is proved of the squares: a bound only.
         five = carried(record(case("domino", 5), "2+5*sqrt(2)/4"), record(case("square", 10), "3+sqrt(2)/2", proved="Ada"))
         self.assertEqual((five["credits"]["lower_bound"]["value"], "proved" in five["best"]), ("3+sqrt(2)/2", False))
+        # Its own bound has nothing more to say.
+        self.assertEqual(carried(record(case("domino", 7), "4", bound=("3.99", "Eve")), fourteen)["credits"], new["credits"])
         # A bound that the packing reaches is a proof.
         self.assertIn("proved", carried(seven, record(case("square", 14), "4", bound=("4", "Ada")))["best"])
 
@@ -138,6 +140,9 @@ class Carry(unittest.TestCase):
         self.assertIs(carried(nine, record(case("square", 18), "4.8", bound=("sqrt(18)", "Ada"))), nine)
         eight = record(case("domino", 8), "4", fills=True)
         self.assertIs(carried(eight, record(case("square", 16), "4", proved="Ada")), eight)
+        # Nor what is measured: one circle in a square, which nine of them in another one prove too.
+        one = record(case("circle", 1), "2", fills=True)
+        self.assertIs(carried(one, record(case("circle", 9), "6", proved="Ada"), record(case("square", 9), "3", certificate={})), one)
 
     def test_from_a_container_to_another(self):
         # Two dominoes make a square: 16 circles in it are 8 in each half.

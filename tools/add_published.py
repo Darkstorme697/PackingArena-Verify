@@ -34,11 +34,12 @@ from packing_verify.fillings import AUTHOR  # noqa: E402
 from packing_verify.numbers import enclose_expression, parse_published  # noqa: E402
 from packing_verify.records import CREDIT_SLOTS, RECORD_FORMAT, check_published, check_record, fills, is_exact, is_truncated, proved_value, record_path  # noqa: E402
 
-SITES = {"www.packomania.com": "Packomania", "minmaxarena.com": "MinMax Arena", "erich-friedman.github.io": "Erich's Packing Center"}
+SITES = {"www.packomania.com": "Packomania", "minmaxarena.com": "MinMax Arena", "erich-friedman.github.io": "Erich's Packing Center",
+         "squaremath.org": "The Squares Project"}
 # The work of one person or team, on a site that hosts others.
 WORKS = {"https://zenodo.org/records/7574070": "Paolo Amore",
          "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v2i1a1": "Graham and Lubachevsky"}
-LICENSES = {"MinMax Arena": "CC BY 4.0", "Paolo Amore": "CC BY 4.0"}
+LICENSES = {"MinMax Arena": "CC BY 4.0", "Paolo Amore": "CC BY 4.0", "The Squares Project": "CC BY 4.0"}
 # Two sides closer than this are the same packing, tightened by two programs.
 SAME = 1e-9
 NOTE = "Coordinates of the source, tightened by Packing Arena."
@@ -57,7 +58,7 @@ def published_entry(case, value, credit, page, certificate, day):
     """The best entry of a case, as the other site gives it."""
     source = {"name": WORKS.get(page) or SITES[page.split("/")[2]], "url": page, "accessed": day}
     if source["name"] in LICENSES:
-        source.update(id=page.rsplit("/", 1)[1], license=LICENSES[source["name"]])
+        source.update({} if page.endswith(".html") else {"id": page.rsplit("/", 1)[1]}, license=LICENSES[source["name"]])
     entry = {"value": value, **({"found": credit} if credit else {"unnamed": True}), "sources": [source]}
     if certificate:
         own = proved_value(certificate)

@@ -21,8 +21,8 @@ others, by their outcome (packing_verify.deposits.outcome):
   * known, worse: refused.
 A contribution (a Lean proof), credited to the account of GitHub that has it, as its certificate says:
   * optimality: says who proved the best entry optimal, if the record still has the
-    value that the proof is about. When somebody did already, it fills best_proof if it
-    is shorter, or the first one with a certificate;
+    value that the proof is about, and a bound has nothing more to say. When somebody did
+    already, it fills best_proof if it is shorter, or the first one with a certificate;
     Refused when it follows from the proof about another case: the shortest one is sent there;
   * lower_bound: fills lower_bound, if the best entry is not proved optimal and the bound is
     greater than the one on file, and than the one that the areas give, by more than
@@ -193,7 +193,7 @@ def merge_contribution(record, deposit):
             raise Refused("no proof is needed: it follows from the one about %s; a shorter one goes there" % name_of(best["proved"]["from"]))
         if "proved" in best:
             return merge_better_proof(record, credit)
-        return dict(record, best=dict(best, proved=credit)), "proof that %s is optimal by %s" % (payload["value"], name)
+        return dict(record, best=dict(best, proved=credit), credits=dict(credits, lower_bound=None)), "proof that %s is optimal by %s" % (payload["value"], name)
     bound, on_file = payload["bound"], credits["lower_bound"]
     what = "lower bound %s by %s" % (bound, name)
     if "proved" in best:

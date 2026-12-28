@@ -160,6 +160,8 @@ def carry(records, n_max=0):
 
 def _with(record, bound, source, proof, sizes):
     """The record with what this bound says of it."""
+    if "fills" in record.get("best", {}):
+        return record  # no proof is needed
     value, credit = proof
     best, credits = dict(record.get("best", {})), dict(record["credits"])
     sizes = [s for s in sizes if s != "1"]
@@ -183,6 +185,7 @@ def _with(record, bound, source, proof, sizes):
             for slot in ("first_lean_proof", "best_proof"):
                 if source["credits"].get(slot) and not credits[slot]:
                     credits[slot] = carried(source["credits"][slot])
+            credits["lower_bound"] = None
     elif "proved" not in best:
         value, old = _written(exact) if sizes else value, credits["lower_bound"]
         if beats_area(record["case"], value):

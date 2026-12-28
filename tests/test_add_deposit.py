@@ -206,6 +206,8 @@ class AddDeposit(unittest.TestCase):
         new, what = add_deposit.merge(SEVEN, seven)
         self.assertEqual(new, dict(SEVEN, best=dict(SEVEN["best"], proved=credit(seven))))
         self.assertEqual(what, "proof that 2 is optimal by ada-l")  # not by the depositor
+        bound = dict(SEVEN, credits=dict(SEVEN["credits"], lower_bound={"name": "Eve", "value": "1.99"}))
+        self.assertEqual(add_deposit.merge(bound, seven)[0], new)  # the bound has nothing more to say
         with self.assertRaisesRegex(add_deposit.Refused, "about the value 21/10, and the record is now 2"):  # improved since the proof was sent
             add_deposit.merge(SEVEN, proof(n=7, value="21/10"))
         without = proof(n=7)

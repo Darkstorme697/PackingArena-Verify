@@ -156,7 +156,7 @@ An **entry**:
 | `proved`      | who proved it optimal: `{name, date, sources}`; left out when no proof is listed                  |
 | `trivial`     | `true` for an obvious construction, such as rows or a piece of a regular tiling, for which nobody is credited; it says nothing about a proof; left out otherwise |
 | `unnamed`     | `true` when the source gives the packing and does not say who found it; left out otherwise |
-| `fills`       | `true` when the pieces fill the container exactly: the areas alone prove that the value is optimal; left out otherwise. The verifier computes it and refuses a file that says something else |
+| `fills`       | `true` when no proof is needed: the pieces have exactly the area of the container, or there is only one piece, and it or the container is a circle; left out otherwise. The verifier computes it and refuses a file that says something else |
 | `sources`     | list of `{name, url, id, license, accessed, note}` (name required)                                 |
 | `certificate` | the coordinates, when known (§ 3). Without it the site says "coordinates missing".               |
 | `note`        | free text                                                                                          |
@@ -180,7 +180,7 @@ A `value` is of one of three kinds, told apart by the way it is written:
 |-----------------------|-------------------------------------------------------------------|
 | `first_lean_proof`    | the author of the first Lean proof                                |
 | `best_proof`          | the author of the best proof, when it is not the one of `proved`  |
-| `lower_bound`         | the author of the best proved lower bound                         |
+| `lower_bound`         | the author of the best proved lower bound; none once `best` is `proved` |
 
 The best proof is the shortest Lean proof, in bytes, that has a certificate
 ([lean/README.md](lean/README.md)); until there is one, the proof that others have checked.
@@ -343,7 +343,7 @@ A Lean proof about the best value of one case, with the certificate made by `cer
   when the best value is already proved optimal.
 * Neither is accepted for what already follows from a proof about another case (`from`, § 4): a
   shorter proof is sent for that case.
-* Neither is accepted when the pieces fill the container (`fills`, § 4): no proof is needed.
+* Neither is accepted when no proof is needed (`fills`, § 4).
 * `certificate`: the content of the certificate, as it is; the case, the kind and the value or
   the bound must be those that it names.
 * `paper`: optional, the same proof on paper, a link as in § 4. It is shown beside the Lean
