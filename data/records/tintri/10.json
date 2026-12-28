@@ -22,29 +22,29 @@
     }
   },
   "best": {
-    "value": "7+7*sqrt(3)/3",
+    "value": "15/4+25*sqrt(3)/6",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-25",
+      "name": "August Zonkjer",
+      "date": "2026-12-28",
       "ai": true
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-1542", "license": "CC BY 4.0"}
+      {"name": "Packing Arena", "id": "deposit-41666", "license": "CC BY 4.0"}
     ],
     "certificate": {
-      "side": "7+7*sqrt(3)/3",
+      "side": "15/4+25*sqrt(3)/6",
       "field": "Q(sqrt3)",
       "placements": [
-        {"x": "3/2+7*sqrt(3)/6", "y": "1529/1000", "quarter": 1},
-        {"x": "501/100", "y": "219/40", "turn": "-287/1000"},
-        {"x": "3059/1000", "y": "4239/1000", "turn": "-13/50", "quarter": 1},
-        {"x": "5473/1000", "y": "6449/1000", "turn": "-33/125", "quarter": 2},
-        {"x": "25/4+23*sqrt(3)/12", "y": "1/4+3*sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 3},
-        {"x": "7/2+7*sqrt(3)/6", "y": "257/500", "quarter": 2},
-        {"x": "7/2+7*sqrt(3)/6", "y": "2567/1000", "quarter": 2},
-        {"x": "3921/500", "y": "441/100", "turn": "133/500", "quarter": 3},
-        {"x": "11/2+7*sqrt(3)/6", "y": "311/200", "quarter": 3},
-        {"x": "3/4+5*sqrt(3)/12", "y": "1/4+3*sqrt(3)/4", "turn": "-2+sqrt(3)", "quarter": 1}
+        {"x": "62*sqrt(3)/25", "y": "111/25", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "21/8+2*sqrt(3)", "y": "3/2+9*sqrt(3)/8", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "483/100", "y": "151/100"},
+        {"x": "15/4+99*sqrt(3)/50", "y": "89/25", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "15/4+142*sqrt(3)/75", "y": "291/50", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "141/50", "y": "51/100", "quarter": 2},
+        {"x": "11/4+5*sqrt(3)/2", "y": "1/2", "quarter": 2},
+        {"x": "7/2+13*sqrt(3)/4", "y": "7/4+sqrt(3)/4", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "13*sqrt(3)/5", "y": "34/5", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "7*sqrt(3)/5", "y": "16/5", "turn": "-2+sqrt(3)", "quarter": 1}
       ]
     }
   }

@@ -6,18 +6,19 @@
     "container": "t-tetromino"
   },
   "best": {
-    "value": "41/3",
+    "value": "27/2",
     "found": {
-      "name": "August Zonkjer",
-      "date": "2026-12-27",
+      "name": "木南　木一(こなん　きいち)",
+      "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-22895", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-39812", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "41/3",
-      "first_of": 357
+      "side": "27/2",
+      "field": "Q",
+      "first_of": 351
     },
     "sources": [
       {"name": "Packing Arena"}

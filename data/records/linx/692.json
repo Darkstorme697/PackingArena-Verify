@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 692,
+    "piece": "l-tromino",
+    "container": "x-pentomino"
+  },
+  "best": {
+    "value": "62/3",
+    "found": {
+      "name": "木南　木一(こなん　きいち)",
+      "date": "2026-12-28",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-38963", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "62/3",
+      "field": "Q",
+      "first_of": 693
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
