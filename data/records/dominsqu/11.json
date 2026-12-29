@@ -33,9 +33,9 @@
     "note": "11 dominoes are 22 unit squares.",
     "proved": {
       "name": "Wolfram Bentz",
-      "date": "2018-10",
+      "date": "2016-06-12",
       "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+        {"name": "arXiv", "url": "https://arxiv.org/abs/1606.03746"}
       ],
       "from": {"piece": "square", "container": "square", "n": 22},
       "through": [

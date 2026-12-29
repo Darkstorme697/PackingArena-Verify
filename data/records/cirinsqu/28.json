@@ -9,7 +9,10 @@
     "value": "10.675453694347",
     "proved": {
       "name": "Markót",
-      "date": "2004"
+      "date": "2004",
+      "sources": [
+        {"name": "Numerical Algorithms", "url": "https://doi.org/10.1023/B:NUMA.0000049472.75023.0a"}
+      ]
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}

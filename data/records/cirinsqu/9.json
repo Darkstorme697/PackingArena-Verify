@@ -10,7 +10,10 @@
     "published": "6",
     "proved": {
       "name": "Schaer",
-      "date": "1964"
+      "date": "1964",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1965-018-9"}
+      ]
     },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},

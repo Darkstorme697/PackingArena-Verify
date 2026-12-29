@@ -14,7 +14,10 @@
     "value": "10.377498203915",
     "proved": {
       "name": "Nurmela and Östergård",
-      "date": "1999"
+      "date": "1999",
+      "sources": [
+        {"name": "Discrete & Computational Geometry", "url": "https://doi.org/10.1007/PL00009472"}
+      ]
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}

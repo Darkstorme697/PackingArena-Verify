@@ -168,7 +168,7 @@ class Merging(unittest.TestCase):
         self.assertEqual(self.add(claim_of(n=10))[0], 0)
         fake = claim_of(owner="Frits-Gobel")
         five = record_of("squinsqu", 5)
-        five["best"]["proved"] = {"name": "Frits G\u00f6bel"}
+        self.assertEqual(five["best"]["proved"]["name"], "Frits G\u00f6bel")
         code, said, new = self.add(fake, record=five)
         self.assertEqual((code, new), (3, five))
         self.assertTrue(said.startswith("nothing changed: name already credited: Frits-Gobel. If it is yours, "), said)

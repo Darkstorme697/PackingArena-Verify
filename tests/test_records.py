@@ -11,6 +11,8 @@ from packing_verify.shapes import SHAPES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 
+SOURCES = [{"name": "arxiv.org", "url": "https://arxiv.org/abs/2601.00001"}]
+
 
 def load(family, n):
     return store.read(Path(DATA, "records", family, "%d.json" % n))
@@ -122,10 +124,10 @@ class Mutations(unittest.TestCase):
         self.assertEqual(check_record(rec).errors, ["credits best_proof: the best entry does not say who proved it optimal"])
 
     def test_who_found_and_who_proved(self):
-        ada, eve = {"name": "Ada", "date": "2026-12"}, {"name": "Eve", "sources": [{"name": "arxiv.org", "url": "https://arxiv.org/abs/2601.00001"}]}
+        ada, eve = {"name": "Ada", "date": "2026-12"}, {"name": "Eve", "sources": SOURCES}
         rec = load("taninsqu", 5)
         del rec["best"]["found"]
-        for people, ok in (({"found": ada}, True), ({"found": {**ada, "ai": True}}, True), ({"found": ada, "proved": eve}, True), ({"proved": eve}, True), ({"proved": {**eve, "ai": True}}, True), ({"trivial": True}, True),
+        for people, ok in (({"found": ada}, True), ({"found": ada, "proved": ada}, False), ({"found": {**ada, "ai": True}}, True), ({"found": ada, "proved": eve}, True), ({"proved": eve}, True), ({"proved": {**eve, "ai": True}}, True), ({"trivial": True}, True),
                            ({"trivial": True, "proved": eve}, True), ({"trivial": True, "found": ada}, False), ({}, False)):
             self.assertEqual(check_record(dict(rec, best=dict(rec["best"], **people))).ok, ok, people)
 
@@ -153,18 +155,17 @@ class Mutations(unittest.TestCase):
 
     def test_credits(self):
         rec = load("dominsqu", 27)  # 7.927354698427; 1000000000/126145485 = 7.9273546730...
-        src = [{"name": "arxiv.org", "url": "https://arxiv.org/abs/2601.00001"}]
         for slot, credit, ok in (
-                ("first_lean_proof", {"name": "Ada"}, True), ("first_lean_proof", {"name": "Ada", "sources": src}, True), ("first_lean_proof", None, True),
-                ("first_lean_proof", {"name": " "}, False), ("first_lean_proof", {"sources": src}, False), ("first_lean_proof", "Ada", False),
+                ("first_lean_proof", {"name": "Ada"}, False), ("first_lean_proof", {"name": "Ada", "sources": [{"name": "A book"}]}, False), ("first_lean_proof", {"name": "Ada", "sources": SOURCES}, True), ("first_lean_proof", None, True),
+                ("first_lean_proof", {"name": " "}, False), ("first_lean_proof", {"sources": SOURCES}, False), ("first_lean_proof", "Ada", False),
                 ("first_lean_proof", {"name": "Ada", "value": "7"}, False), ("regularization", {"name": "Ada"}, False), ("best_proof", {"name": "Ada", "url": "https://arxiv.org"}, False),
                 ("first_lean_proof", {"name": "Ada", "sources": {}}, False), ("first_lean_proof", {"name": "Ada", "sources": [{"url": "https://arxiv.org"}]}, False),
                 ("first_lean_proof", {"name": "Ada", "sources": [{"name": "x", "url": "http://arxiv.org"}]}, False),
-                ("lower_bound", {"name": "Ada", "sources": src, "value": "15/2"}, True), ("lower_bound", {"name": "Ada"}, False),
-                ("lower_bound", {"name": "Ada", "value": 7}, False), ("lower_bound", {"name": "Ada", "value": "7.9+"}, False),
-                ("lower_bound", {"name": "Ada", "value": "7", "bound": "7"}, False),
-                ("lower_bound", {"name": "Ada", "value": "1000000000/126145485"}, True), ("lower_bound", {"name": "Ada", "value": "7.92735473590160389730"}, False),
-                ("lower_bound", {"name": "Ada", "value": "1" + "0" * 40 + "*sqrt(2)-14142135623730950488016887242096980785689"}, False)):
+                ("lower_bound", {"name": "Ada", "sources": SOURCES, "value": "15/2"}, True), ("lower_bound", {"name": "Ada"}, False),
+                ("lower_bound", {"name": "Ada", "value": "15/2"}, False), ("lower_bound", {"name": "Ada", "sources": SOURCES, "value": 7}, False),
+                ("lower_bound", {"name": "Ada", "sources": SOURCES, "value": "7.9+"}, False), ("lower_bound", {"name": "Ada", "sources": SOURCES, "value": "7", "bound": "7"}, False),
+                ("lower_bound", {"name": "Ada", "sources": SOURCES, "value": "1000000000/126145485"}, True), ("lower_bound", {"name": "Ada", "sources": SOURCES, "value": "7.92735473590160389730"}, False),
+                ("lower_bound", {"name": "Ada", "sources": SOURCES, "value": "1" + "0" * 40 + "*sqrt(2)-14142135623730950488016887242096980785689"}, False)):
             new = copy.deepcopy(rec)
             new["credits"][slot] = credit
             self.assertEqual(check_record(new).ok, ok, (slot, credit, check_record(new).errors))
@@ -172,21 +173,21 @@ class Mutations(unittest.TestCase):
     def test_lower_bound_against_the_packing_on_file(self):
         rec = load("dominsqu", 27)
         for bound, ok in (("7.927", True), (rec["best"]["value"], True), ("7.92735474", False), ("7.95", False)):
-            rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
+            rec["credits"]["lower_bound"] = {"name": "Ada", "sources": SOURCES, "value": bound}
             self.assertEqual(check_record(rec).ok, ok, (bound, check_record(rec).errors))
         rec["best"].update(value=rec["best"].pop("published", "7.9+"))
         del rec["best"]["certificate"]
         for bound, ok in ((rec["best"]["value"][:-1], True), ("8", False)):
-            rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
+            rec["credits"]["lower_bound"] = {"name": "Ada", "sources": SOURCES, "value": bound}
             self.assertEqual(check_record(rec).ok, ok, (bound, check_record(rec).errors))
 
     def test_a_lower_bound_says_more_than_the_areas(self):
         rec = load("squintri", 7)  # 28 / sqrt(3) = 4.0206725...²
         rec["best"]["trivial"] = rec["best"].pop("proved") is not None
         for bound, ok in (("sqrt(28/sqrt(3))", False), ("4", False), ("4.020673", False), ("4.020674", True), ("5", True)):
-            rec["credits"]["lower_bound"] = {"name": "Ada", "value": bound}
+            rec["credits"]["lower_bound"] = {"name": "Ada", "sources": SOURCES, "value": bound}
             self.assertEqual(check_record(rec).errors, [] if ok else ["credits lower_bound: the areas alone give this bound"], bound)
-        rec["best"]["proved"] = {"name": "Eve"}
+        rec["best"]["proved"] = {"name": "Eve", "sources": SOURCES}
         self.assertEqual(check_record(rec).errors, ["credits lower_bound: the best entry is proved optimal: a bound says nothing more"])
 
     def test_certificate_credit_is_checked_like_the_others(self):

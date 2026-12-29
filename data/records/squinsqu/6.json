@@ -10,7 +10,10 @@
     "published": "3",
     "proved": {
       "name": "Michael Kearney and Peter Shiu",
-      "date": "2001-06"
+      "date": "2001-06",
+      "sources": [
+        {"name": "The Electronic Journal of Combinatorics", "url": "https://doi.org/10.37236/1631"}
+      ]
     },
     "sources": [
       {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}

@@ -10,7 +10,10 @@
     "published": "2",
     "proved": {
       "name": "Frits Göbel",
-      "date": "1979"
+      "date": "1979",
+      "sources": [
+        {"name": "Packing and covering in combinatorics", "url": "https://ir.cwi.nl/pub/10189"}
+      ]
     },
     "sources": [
       {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}

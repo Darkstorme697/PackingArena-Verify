@@ -26,13 +26,16 @@ def case(piece, n, container="square"):
     return {"piece": piece, "container": container, "n": n}
 
 
+SOURCES = [{"name": "arXiv", "url": "https://arxiv.org/abs/2601.00001"}]
+
+
 def record(shapes, value, proved=None, bound=None, dates=("1999", "2003"), **best):
     """bound: (value, name); dates: of the proof and of the bound."""
     best = {"value": value, "found": {"name": "Bob"}, "sources": [{"name": "Somewhere"}], **best}
     if proved:
-        best["proved"] = {"name": proved, "date": dates[0]}
+        best["proved"] = {"name": proved, "date": dates[0], "sources": SOURCES}
     return {"format": "packing-arena-record-1", "case": shapes, "best": best,
-            "credits": {"first_lean_proof": None, "best_proof": None, "lower_bound": bound and {"name": bound[1], "date": dates[1], "value": bound[0]}}}
+            "credits": {"first_lean_proof": None, "best_proof": None, "lower_bound": bound and {"name": bound[1], "date": dates[1], "sources": SOURCES, "value": bound[0]}}}
 
 
 def carried(target, *others):
@@ -60,7 +63,7 @@ class Carry(unittest.TestCase):
     def test_a_bound(self):
         six, twelve = record(case("domino", 6), "4"), record(case("square", 12), "4", bound=("9929/2500", "Ada"))
         new = carried(six, twelve)
-        self.assertEqual(new["credits"]["lower_bound"], {"name": "Ada", "date": "2003", "sources": [{"name": "Somewhere"}], "value": "9929/2500", "from": case("square", 12), "through": [case("square", 2, "domino")]})
+        self.assertEqual(new["credits"]["lower_bound"], {"name": "Ada", "date": "2003", "sources": SOURCES, "value": "9929/2500", "from": case("square", 12), "through": [case("square", 2, "domino")]})
         self.assertNotIn("proved", new["best"])
         self.assertTrue(check_record(new).ok, check_record(new).errors)
         self.assertIs(carried(new, twelve), new)
@@ -75,16 +78,16 @@ class Carry(unittest.TestCase):
     def test_a_proof(self):
         seven, fourteen = record(case("domino", 7), "4"), record(case("square", 14), "4", proved="Ada")
         new = carried(seven, fourteen)
-        self.assertEqual(new["best"]["proved"], {"name": "Ada", "date": "1999", "sources": [{"name": "Somewhere"}], "from": case("square", 14), "through": [case("square", 2, "domino")]})
+        self.assertEqual(new["best"]["proved"], {"name": "Ada", "date": "1999", "sources": SOURCES, "from": case("square", 14), "through": [case("square", 2, "domino")]})
         self.assertIsNone(new["credits"]["lower_bound"])
         self.assertTrue(check_record(new).ok)
         fourteen["best"]["proved"]["ai"] = True
         self.assertIs(carried(seven, fourteen)["best"]["proved"]["ai"], True)
         del fourteen["best"]["proved"]["ai"]
         # The best proof is the best one of both.
-        fourteen["credits"]["best_proof"] = {"name": "Eve", "sources": [{"name": "Elsewhere"}], "lean": {"sha256": "0" * 64, "bytes": 1}}
+        fourteen["credits"]["best_proof"] = {"name": "Eve", "sources": SOURCES, "lean": {"sha256": "0" * 64, "bytes": 1}}
         new = carried(new, fourteen)
-        self.assertEqual(new["credits"]["best_proof"], {"name": "Eve", "sources": [{"name": "Elsewhere"}], "from": case("square", 14), "through": [case("square", 2, "domino")]})
+        self.assertEqual(new["credits"]["best_proof"], {"name": "Eve", "sources": SOURCES, "from": case("square", 14), "through": [case("square", 2, "domino")]})
         self.assertTrue(check_record(new).ok)
         self.assertEqual(carried(new), seven)
         # Larger than what is proved of the squares: a bound only.
@@ -129,10 +132,6 @@ class Carry(unittest.TestCase):
         twelve["credits"]["lower_bound"]["from"] = case("tan", 24)
         six = record(case("domino", 6), "4")
         self.assertIs(carried(six, twelve), six)
-        # Its own sources, when it has some, are the ones of the proof.
-        twelve = record(case("square", 12), "4", bound=("3.9", "Ada"))
-        twelve["credits"]["lower_bound"]["sources"] = [{"name": "Elsewhere"}]
-        self.assertEqual(carried(six, twelve)["credits"]["lower_bound"]["sources"], [{"name": "Elsewhere"}])
         # The optimum may be below a decimal value: only the digits of the source are sure.
         three = record(case("domino", 3, "circle"), "sqrt(13)/2")
         self.assertIs(carried(three, record(case("square", 6, "circle"), "1.688542968203", proved="Ada")), three)

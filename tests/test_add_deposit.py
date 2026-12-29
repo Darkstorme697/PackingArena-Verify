@@ -21,6 +21,7 @@ from packing_verify.records import check_record, check_submission, fills, proved
 TANS = store.read(ROOT / "data/records/taninsqu/8.json")
 SEVEN = dict(TANS, case=dict(TANS["case"], n=7), best={"value": "2", "trivial": True, "sources": [{"name": "Somewhere"}]})
 SOURCE = {"name": "Packing Arena", "id": "deposit-7", "license": "CC BY 4.0"}
+EVE = {"name": "Eve", "sources": [{"name": "arXiv", "url": "https://arxiv.org/abs/2601.00001"}]}  # and her proofs
 
 
 def deposit(**changes):
@@ -113,7 +114,7 @@ class AddDeposit(unittest.TestCase):
         self.assertEqual((new["best"]["value"], new["best"].get("published"), new["best"]["found"]["name"]), ("2.0003999", None, "Ada"))
         self.assertNotIn("credit", new["best"]["certificate"])
         self.assertIn("was 2.0004", what)
-        rec["best"]["proved"] = {"name": "Eve"}
+        rec["best"]["proved"] = EVE
         with self.assertRaisesRegex(add_deposit.Unclear, "proved optimal by Eve"):
             add_deposit.merge(rec, scaled("2.0003999"))
 
@@ -133,16 +134,16 @@ class AddDeposit(unittest.TestCase):
         overlap = deposit()
         overlap["payload"]["certificate"]["placements"] = [{"x": "1/2", "y": "1/2"}] * 8
         proved = record("2.1+")
-        proved["best"]["proved"] = {"name": "Eve"}
+        proved["best"]["proved"] = EVE
         for rec, dep in ((TANS, deposit()), (record("1.9+"), deposit()), (record("2.1+"), overlap),
                          (record("2.1+"), deposit(display_name=" ")), (record("2.1+"), deposit(display_name="Ada\x1b[2J\n\u202ex")), (proved, deposit()), 
-                         (record("2.2+", lower_bound={"name": "Eve", "value": "2.01"}), deposit())):
+                         (record("2.2+", lower_bound=dict(EVE, value="2.01")), deposit())):
             with self.assertRaises(add_deposit.Refused):
                 add_deposit.merge(rec, dep)
 
     def test_credits_of_an_improved_record(self):
-        bound = {"name": "Eve", "value": "2.01"}
-        rec = record("2.1+", lower_bound=bound, best_proof={"name": "Max"})
+        bound = dict(EVE, value="2.01")
+        rec = record("2.1+", lower_bound=bound, best_proof=dict(EVE, name="Max"))
         before = copy.deepcopy(rec)
         new, what = add_deposit.merge(rec, scaled("2.05"))
         self.assertEqual({k: v for k, v in new["credits"].items() if v}, {"lower_bound": bound})
@@ -171,7 +172,7 @@ class AddDeposit(unittest.TestCase):
         # An exact value as well: here 2.00000049999994.
         rec = record("sqrt(4000002)/1000")
         self.assertEqual(add_deposit.merge(rec, deposit())[0]["best"]["found"]["name"], "Ada")
-        rec["best"]["proved"] = {"name": "Eve"}
+        rec["best"]["proved"] = EVE
         with self.assertRaisesRegex(add_deposit.Unclear, "proved optimal by Eve"):
             add_deposit.merge(rec, deposit())
 
@@ -187,7 +188,7 @@ class AddDeposit(unittest.TestCase):
     def test_what_a_person_must_look_at(self):
         # Below a value that is proved; not just below the digits of a source, even by less than the last one.
         proved = record("2.1+")
-        proved["best"]["proved"] = {"name": "Eve"}
+        proved["best"]["proved"] = EVE
         with self.assertRaisesRegex(add_deposit.Unclear, "proved optimal"):
             add_deposit.merge(proved, deposit())
         for value, side in (("2.05+", "2"), ("2.005+", "2"), ("2.1+", "2.05"), ("2.00001+", "2.000009999")):
@@ -206,7 +207,7 @@ class AddDeposit(unittest.TestCase):
         new, what = add_deposit.merge(SEVEN, seven)
         self.assertEqual(new, dict(SEVEN, best=dict(SEVEN["best"], proved=credit(seven))))
         self.assertEqual(what, "proof that 2 is optimal by ada-l")  # not by the depositor
-        bound = dict(SEVEN, credits=dict(SEVEN["credits"], lower_bound={"name": "Eve", "value": "1.99"}))
+        bound = dict(SEVEN, credits=dict(SEVEN["credits"], lower_bound=dict(EVE, value="1.99")))
         self.assertEqual(add_deposit.merge(bound, seven)[0], new)  # the bound has nothing more to say
         with self.assertRaisesRegex(add_deposit.Refused, "about the value 21/10, and the record is now 2"):  # improved since the proof was sent
             add_deposit.merge(SEVEN, proof(n=7, value="21/10"))
@@ -219,9 +220,9 @@ class AddDeposit(unittest.TestCase):
 
     def test_the_first_lean_proof_is_better_than_one_on_paper(self):
         rec = copy.deepcopy(SEVEN)
-        rec["best"]["proved"] = {"name": "Eve"}
+        rec["best"]["proved"] = EVE
         new, what = add_deposit.merge(rec, proof(n=7))
-        self.assertEqual((new["best"]["proved"], new["credits"]["best_proof"]), ({"name": "Eve"}, credit(proof(n=7))))
+        self.assertEqual((new["best"]["proved"], new["credits"]["best_proof"]), (EVE, credit(proof(n=7))))
         self.assertTrue(what.startswith("best proof that 2 is optimal by ada-l, was by Eve"), what)
 
     def test_no_proof_when_the_pieces_fill_the_container(self):
@@ -256,7 +257,7 @@ class AddDeposit(unittest.TestCase):
 
     def test_no_bound_when_the_record_is_proved(self):
         proved = record("5/2")
-        proved["best"]["proved"] = {"name": "Max"}
+        proved["best"]["proved"] = dict(EVE, name="Max")
         for rec, value, why in ((proved, "5/2", "no bound is needed: 5/2 is already proved optimal"), (TANS, "2", "the pieces fill the container")):
             with self.assertRaisesRegex(add_deposit.Refused, why):
                 add_deposit.merge(rec, proof("lower_bound", bound=value))
@@ -422,7 +423,7 @@ class Names(unittest.TestCase):
         self.assertTrue(self.path(8).is_file())
 
     def test_a_record_takes_the_place_of_larger_ones_of_fewer_pieces(self):
-        bound = {"name": "Eve", "value": "19/10"}
+        bound = dict(EVE, value="19/10")
         for n, value, credits in ((8, "2.1+", {}), (7, "2.05+", {}), (6, "2.01+", {"lower_bound": bound}), (5, "1.9+", {}), (4, "2.5+", {})):
             old = record(value, **credits)
             self.path(n).write_text(json.dumps(dict(old, case=dict(old["case"], n=n))), encoding="utf-8")

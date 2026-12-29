@@ -401,7 +401,7 @@ class FromDepositToRecord(Publish):
             return packing(case=dict(CASE, n=2), certificate={"side": side, "placements": [{"x": "1", "y": "1/2"}, {"x": "1", "y": "3/2"}]})
 
         record = self.on_file()
-        record["credits"]["lower_bound"] = {"name": "Bob", "value": "1.45"}
+        record["credits"]["lower_bound"] = {"name": "Bob", "sources": [{"name": "arXiv", "url": "https://arxiv.org/abs/2601.00001"}], "value": "1.45"}
         self.record_file.write_text(json.dumps(record), encoding="utf-8")
         db = Site(packing("2.5"), packing("2.4"), packing("2.3"), two("2.2"), certified("lower_bound", "3/2", owner="Bob"), status="verified")
         for i, who in ((2, "v"), (3, "w"), (4, "v"), (5, "w")):  # 1 is of Ada, whom nobody knows yet
@@ -517,7 +517,7 @@ class FromDepositToRecord(Publish):
 
     def test_better_than_a_proved_value(self):
         record = self.on_file()
-        record["best"]["proved"] = {"name": "Eve"}
+        record["best"]["proved"] = {"name": "Eve", "sources": [{"name": "arXiv", "url": "https://arxiv.org/abs/2601.00001"}]}
         self.record_file.write_text(json.dumps(record), encoding="utf-8")
         before = self.record_file.read_bytes()
         db = Site(packing("2"), status="verified")

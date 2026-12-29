@@ -169,8 +169,6 @@ def _with(record, bound, source, proof, sizes):
 
     def carried(credit):
         new = {k: copy.deepcopy(credit[k]) for k in ("name", "date", "sources", "ai") if k in credit}
-        if "best" in source:
-            new.setdefault("sources", copy.deepcopy(source["best"]["sources"]))
         new["from"] = source["case"]
         if bound.steps:
             new["through"] = [case_of(s) for s in bound.steps]

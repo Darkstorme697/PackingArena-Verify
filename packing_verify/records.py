@@ -21,7 +21,6 @@ FAMILIES_FORMAT = "packing-arena-families-1"
 MAX_FILE_BYTES = 2_000_000
 
 CREDIT_SLOTS = ("first_lean_proof", "best_proof", "lower_bound")
-SLOT_KEYS = {"first_lean_proof": ("ai", "lean", "from", "through"), "best_proof": ("ai", "lean", "from", "through"), "lower_bound": ("value", "ai", "lean", "from", "through")}  # besides those of any credit
 SHA256 = re.compile(r"[0-9a-f]{64}")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 
@@ -324,6 +323,15 @@ def _check_credit(rep, where, credit, *more_keys):
         rep.error(where, "ai is true or left out")
 
 
+def _check_proof(rep, where, credit, case, *more_keys):
+    """The credit of a proof, or of a bound. The site has a link beside each of them."""
+    _check_credit(rep, where, credit, "ai", "lean", "from", "through", *more_keys)
+    if isinstance(credit, dict):
+        _check_from(rep, where, credit, case)
+    if rep.ok and not any(source.get("url") for source in credit.get("sources", [])):
+        rep.error(where, "a proof has a source with a url: its publication, or else a page that says whose it is")
+
+
 def check_lower_bound(rep, where, bound, best=None):
     """A lower bound is a positive exact number, not above the value of the best
     entry, nor above the side of its certificate."""
@@ -385,11 +393,10 @@ def _check_entry(rep, where, entry, case, fits):
             else:
                 if ok is not True:
                     rep.error(where, "value %s does not match the published %s" % (value, published))
-    for key, more_keys in (("found", ("ai",)), ("proved", ("ai", "lean", "from", "through"))):
-        if key in entry:
-            _check_credit(rep, "%s %s" % (where, key), entry[key], *more_keys)
-    if isinstance(entry.get("proved"), dict):
-        _check_from(rep, where + " proved", entry["proved"], case)
+    if "found" in entry:
+        _check_credit(rep, where + " found", entry["found"], "ai")
+    if "proved" in entry:
+        _check_proof(rep, where + " proved", entry["proved"], case)
     said = {"trivial", "unnamed", "found"} & set(entry)
     if any(entry.get(key, True) is not True for key in ("trivial", "unnamed")):
         rep.error(where, "trivial and unnamed are true or left out")
@@ -483,9 +490,7 @@ def check_record(record, name="record", fits=False):
             if credit is None:
                 continue
             where = "credits %s" % slot
-            _check_credit(rep, where, credit, *SLOT_KEYS.get(slot, ()))
-            if isinstance(credit, dict):
-                _check_from(rep, where, credit, case)
+            _check_proof(rep, where, credit, case, *(["value"] if slot == "lower_bound" else []))
             if slot == "lower_bound" and rep.ok:
                 check_lower_bound(rep, where, credit.get("value"), best)
                 if rep.ok and not beats_area(case, credit["value"]):

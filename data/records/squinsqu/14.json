@@ -10,7 +10,10 @@
     "published": "4",
     "proved": {
       "name": "Erich Friedman",
-      "date": "1999"
+      "date": "1999",
+      "sources": [
+        {"name": "The Electronic Journal of Combinatorics", "url": "https://doi.org/10.37236/28"}
+      ]
     },
     "sources": [
       {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
