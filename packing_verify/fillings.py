@@ -29,6 +29,8 @@ Q = FIELDS["Q"]
 AUTHOR = {"name": "Packing Arena"}
 
 BASES = {
+    ("semicircle", "circle", 2): {"side": "1", "placements": [{"x": "0", "y": "0"}, {"x": "0", "y": "0", "quarter": 2}]},
+    ("quarter-circle", "semicircle", 2): {"side": "1", "placements": [{"x": "0", "y": "0"}, {"x": "0", "y": "0", "quarter": 1}]},
     ("tan", "tan", 2): {"field": "Q(sqrt2)", "side": "sqrt(2)", "placements": [
         {"x": "sqrt(2)/2", "y": "0", "quarter": 2, "turn": "sqrt(2)-1"}, {"x": "0", "y": "sqrt(2)/2", "quarter": 1, "turn": "sqrt(2)-1"}]},
     ("tan", "square", 2): {"side": "1", "placements": [{"x": "1/2", "y": "1/2"}, {"x": "1/2", "y": "1/2", "quarter": 2}]},

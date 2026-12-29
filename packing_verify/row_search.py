@@ -1,5 +1,6 @@
 """The obvious packings in rows: straight rows of pieces, one on the other, from one side of the container
 to the other. For pieces made of unit squares, and for triangles, in a convex container.
+In a half or a quarter of a circle, the first row lies on a straight side.
 
 A row can always slide until it is where it has the most room, so a packing is only the place of the first
 row, and what each row holds. In a band of two to four rows, the L's and the T's enter each other: the most
@@ -21,14 +22,14 @@ from math import ceil, floor
 
 from .fillings import _cells, _turned
 from .numbers import FIELDS, NotInFieldError
-from .shapes import Disc, container_shape
+from .shapes import Disc, Sector, container_shape
 from .verify import rotation
 
 EPS = 1e-9
 RISE = math.sqrt(3) / 2  # of a row of triangles
 HEIGHTS = {"square": (1,), "domino": (1, 2, 3), "l-tromino": (2, 3), "t-tetromino": (2, 3, 4), "triangle": (1,)}
 # How the rows lie, as the quarter and the turn of their direction: along the sides of the container, up to its symmetries.
-FRAMES = {"square": [(0, None)], "octagon": [(0, None)], "circle": [(0, None)], "tan": [(0, None), (1, "sqrt(2)-1")]}
+FRAMES = {"square": [(0, None)], "octagon": [(0, None)], "circle": [(0, None)], "tan": [(0, None), (1, "sqrt(2)-1")], "quarter-circle": [(0, None)]}
 STARTS, PLACES = 8, 101  # of the first row: a few for all the numbers of pieces at once, then many for each one
 
 
@@ -131,7 +132,10 @@ class Rows:
         if notches:
             raise ValueError("the %s is not convex" % container)
         self.round = isinstance(hull, Disc)
-        self.even = self.round  # is its left the mirror image of its right?
+        # Seen along the rows, does a half or a quarter of a circle have a straight side below, and one on the left?
+        corner = isinstance(hull, Sector) and container == "quarter-circle"
+        self.floor, self.wall = (corner or isinstance(hull, Sector) and not frame[0], corner or isinstance(hull, Sector) and bool(frame[0]))
+        self.even = self.round and not self.wall  # is its left the mirror image of its right?
         if self.round:
             return
         c, s = self._turn()
@@ -153,9 +157,9 @@ class Rows:
     def _chords(self, size, start):
         """What the container offers on the lines between the rows: from side to side."""
         if self.round:
-            first = math.ceil((-size - start) / self.rise - EPS)
+            first = 0 if self.floor else math.ceil((-size - start) / self.rise - EPS)
             ys = [start + self.rise * i for i in range(first, first + int(2 * size / self.rise) + 2)]
-            return first, [(-w, w) for w in (math.sqrt(max(0., size * size - y * y)) for y in ys if y <= size + EPS)]
+            return first, [(0. if self.wall else -w, w) for w in (math.sqrt(max(0., size * size - y * y)) for y in ys if y <= size + EPS)]
         low, top = float(self.low) * size, float(self.top) * size
         ys = [low + start + self.rise * i for i in range(int((top - start) / self.rise + EPS) + 1)]
         left, right = self.walls
@@ -260,11 +264,13 @@ class Rows:
     def size(self, limits, start):
         """The least size for these limits, at this start."""
         if self.round:
-            return math.sqrt(max(_slide([(x, (start + self.rise * line) ** 2) for line, a, b in band for x in (a, b)])[0] for band in limits))
+            return math.sqrt(max(self.slide([(x, (start + self.rise * line) ** 2) for line, a, b in band for x in (a, b)])[0] for band in limits))
         return max(p + q * start for p, q, _how in limits if q is not None)
 
     def tighten(self, limits):
         """(size, start, the two limits that meet there): the least size for these limits."""
+        if self.floor:
+            return self.size(limits, 0.), 0., None
         if self.round:
             a, b, ratio = -1., 1., (math.sqrt(5) - 1) / 2
             c, d = b - ratio * (b - a), a + ratio * (b - a)
@@ -288,6 +294,14 @@ class Rows:
             t, _slope, line = min(((max(start, (l[0] - p) / (q - l[1])), -l[1], l) for l in limits if l[1] > q + EPS), key=lambda c: c[:2])
             start, held, (p, q, how) = t, how, line
         return p + q * start, start, (how, held)
+
+
+    def slide(self, points):
+        """What _slide gives, or the place against the wall."""
+        if not self.wall:
+            return _slide(points)
+        slide = -min(x for x, _y2 in points)
+        return max((x + slide) ** 2 + y2 for x, y2 in points), slide
 
 
 @cache
@@ -339,6 +353,8 @@ def descend(piece, container, n_max, frame, k):
     """[(size, frame, start)], with n as the index: the least sizes for 1 to n_max pieces with the rows in this direction,
     when the first one starts at k of the STARTS places."""
     rows, best = Rows(piece, container, frame), [(math.inf, frame, 0.)] * (n_max + 1)
+    if rows.floor and k:  # its first row has one place only
+        return best
     size, start = 2., rows.rise * k / STARTS
     while rows.fill(size, start)[0] < n_max:
         size *= 1.1
@@ -370,6 +386,8 @@ def settle(piece, container, found):
 def finer(piece, container, sizes, frame, k):
     """{n: packing}: what is smaller than these sizes when the first row starts at k of the PLACES, in this direction."""
     rows, out, n = _rows(piece, container, frame), {}, len(sizes) - 1
+    if rows.floor:
+        return out
     start = rows.rise * k / PLACES
     while n > 0:
         size = sizes[n] * (1 - 1e-7)
@@ -595,7 +613,7 @@ def _in_decimals(rows, corners, limits, start, field):
 def _in_circle(rows, corners, start, field):
     """The square of the size is a fraction when each row has its middle on the axis; decimals otherwise."""
     spread = [{(a, b) for _line, a, b in band} for band in corners]
-    if rows.rise == 1 and all(len(s) == 1 for s in spread):
+    if rows.rise == 1 and all(len(s) == 1 for s in spread) and not (rows.floor or rows.wall):
         reach = [(F(b - a) ** 2 / 4 + F(line) ** 2, line) for band in corners for line, a, b in band]  # reach + 2 * line * start + start²
         value = [float(c + 2 * line * F(start)) for c, line in reach]
         held = [r for r, v in zip(reach, value) if v > max(value) - 1e-6]
@@ -605,8 +623,8 @@ def _in_circle(rows, corners, start, field):
         return _root(square), field(exact), [field(-F(a + b) / 2) for ((a, b),) in spread]
     found = []
     for near in (3e-8, 1e-12):  # a short number, if it is as good
-        first = _simple(start - near, start + near)
-        slides = [_simple(x - 1e-12, x + 1e-12) for x in (_slide([(x, (float(first) + rows.rise * line) ** 2) for line, a, b in band for x in (a, b)])[1] for band in corners)]
+        first = F(0) if rows.floor else _simple(start - near, start + near)
+        slides = [_simple(x - 1e-12, x + 1e-12) for x in (rows.slide([(x, (float(first) + rows.rise * line) ** 2) for line, a, b in band for x in (a, b)])[1] for band in corners)]
         size = max(math.hypot(float(slide) + x, float(first) + rows.rise * line) for band, slide in zip(corners, slides) for line, a, b in band for x in (a, b))
         found.append((size, first, slides))
     size, first, slides = found[found[0][0] > found[1][0] + 1e-12]

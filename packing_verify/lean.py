@@ -38,10 +38,12 @@ NAMESPACE = "\nnamespace SquarePacking\n\n"
 DEFINITION = re.compile(r"/--(?:(?!-/).)*-/\n(?:def|structure) (\w+) [^\n]*(?:\n [^\n]*)*", re.S)
 KINDS = ("arrangement", "lower_bound", "optimal")
 
-# The size of a shape is the one of FORMAT.md: radius of a circle, leg of a tan,
+# The size of a shape is the one of FORMAT.md: radius of a circle, of a half or a quarter of one, leg of a tan,
 # short side of a domino, side of one of the squares of an L, a T or an X, side otherwise.
 SHAPES = {
     "circle": "Circle (Real.toNNReal %s)",
+    "semicircle": "Semicircle (Real.toNNReal %s)",
+    "quarter-circle": "QuarterCircle (Real.toNNReal %s)",
     "triangle": "RegularPolygon 3 %s",
     "square": "Square %s",
     "pentagon": "RegularPolygon 5 %s",
@@ -113,7 +115,7 @@ def statement(family, n, kind, value):
             raise ValueError("%s: the size of a container is positive" % value)
     number, strength = write(tree)
     alone = number if strength == 3 else "(%s)" % number
-    piece = "Circle 1" if family["piece"] == "circle" else SHAPES[family["piece"]] % 1
+    piece = SHAPES[family["piece"]].replace("(Real.toNNReal %s)", "%s") % 1
     packing = "Nonempty (Packing %d (%s) (%s))"
     if kind == "arrangement":
         claim = packing % (n, piece, SHAPES[family["container"]] % alone)

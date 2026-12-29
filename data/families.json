@@ -1015,6 +1015,370 @@
       "container": "x-pentomino",
       "logo_n": 6,
       "links": {}
+    },
+    {
+      "id": "cirinsemcir",
+      "piece": "circle",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {"packomania": "https://www.packomania.com/csc/csc.html"}
+    },
+    {
+      "id": "semcirinsemcir",
+      "piece": "semicircle",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirinsemcir",
+      "piece": "quarter-circle",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "triinsemcir",
+      "piece": "triangle",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "squinsemcir",
+      "piece": "square",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "peninsemcir",
+      "piece": "pentagon",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "hexinsemcir",
+      "piece": "hexagon",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "hepinsemcir",
+      "piece": "heptagon",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "octinsemcir",
+      "piece": "octagon",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "taninsemcir",
+      "piece": "tan",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "dominsemcir",
+      "piece": "domino",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "linsemcir",
+      "piece": "l-tromino",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "tinsemcir",
+      "piece": "t-tetromino",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "xinsemcir",
+      "piece": "x-pentomino",
+      "container": "semicircle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "cirinquacir",
+      "piece": "circle",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {"packomania": "https://www.packomania.com/ccq/ccq.html"}
+    },
+    {
+      "id": "semcirinquacir",
+      "piece": "semicircle",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirinquacir",
+      "piece": "quarter-circle",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "triinquacir",
+      "piece": "triangle",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "squinquacir",
+      "piece": "square",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "peninquacir",
+      "piece": "pentagon",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "hexinquacir",
+      "piece": "hexagon",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "hepinquacir",
+      "piece": "heptagon",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "octinquacir",
+      "piece": "octagon",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "taninquacir",
+      "piece": "tan",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "dominquacir",
+      "piece": "domino",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "linquacir",
+      "piece": "l-tromino",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "tinquacir",
+      "piece": "t-tetromino",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "xinquacir",
+      "piece": "x-pentomino",
+      "container": "quarter-circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirincir",
+      "piece": "semicircle",
+      "container": "circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirintri",
+      "piece": "semicircle",
+      "container": "triangle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirinsqu",
+      "piece": "semicircle",
+      "container": "square",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirinpen",
+      "piece": "semicircle",
+      "container": "pentagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirinhex",
+      "piece": "semicircle",
+      "container": "hexagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirinhep",
+      "piece": "semicircle",
+      "container": "heptagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirinoct",
+      "piece": "semicircle",
+      "container": "octagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirintan",
+      "piece": "semicircle",
+      "container": "tan",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirindom",
+      "piece": "semicircle",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirinl",
+      "piece": "semicircle",
+      "container": "l-tromino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirint",
+      "piece": "semicircle",
+      "container": "t-tetromino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "semcirinx",
+      "piece": "semicircle",
+      "container": "x-pentomino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirincir",
+      "piece": "quarter-circle",
+      "container": "circle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirintri",
+      "piece": "quarter-circle",
+      "container": "triangle",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirinsqu",
+      "piece": "quarter-circle",
+      "container": "square",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirinpen",
+      "piece": "quarter-circle",
+      "container": "pentagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirinhex",
+      "piece": "quarter-circle",
+      "container": "hexagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirinhep",
+      "piece": "quarter-circle",
+      "container": "heptagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirinoct",
+      "piece": "quarter-circle",
+      "container": "octagon",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirintan",
+      "piece": "quarter-circle",
+      "container": "tan",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirindom",
+      "piece": "quarter-circle",
+      "container": "domino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirinl",
+      "piece": "quarter-circle",
+      "container": "l-tromino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirint",
+      "piece": "quarter-circle",
+      "container": "t-tetromino",
+      "logo_n": 8,
+      "links": {}
+    },
+    {
+      "id": "quacirinx",
+      "piece": "quarter-circle",
+      "container": "x-pentomino",
+      "logo_n": 8,
+      "links": {}
     }
   ]
 }

@@ -62,7 +62,7 @@ in a domino: `tools/add_deposit.py` gives it to all the records that it says som
 
 ## Families
 
-Twelve shapes, each as a piece and as a container, so 144 families: circle,
+Fourteen shapes, each as a piece and as a container, so 196 families: circle, half and quarter of a circle,
 equilateral triangle, square, regular pentagon, hexagon, heptagon and octagon, tan (right
 isosceles triangle), domino (1 × 2 rectangle), L-tromino, T-tetromino (the letter T, four unit
 squares) and X-pentomino (five). The site covers n = 1 to 1000. Beyond the cases of the sources, a case has a

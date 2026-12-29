@@ -167,14 +167,17 @@ def compare_values(a, b):
 
 # Areas of the unit shapes. Two shapes can only fill each other when their areas have a rational ratio.
 AREAS = {"square": (2, "tan"), "tan": (1, "tan"), "domino": (4, "tan"), "l-tromino": (6, "tan"), "t-tetromino": (8, "tan"), "x-pentomino": (10, "tan"), "triangle": (1, "triangle"),
-         "hexagon": (6, "triangle"), "circle": (1, "circle"), "pentagon": (1, "pentagon"), "heptagon": (1, "heptagon"), "octagon": (1, "octagon")}
+         "hexagon": (6, "triangle"), "circle": (4, "quarter-circle"), "semicircle": (2, "quarter-circle"), "quarter-circle": (1, "quarter-circle"),
+         "pentagon": (1, "pentagon"), "heptagon": (1, "heptagon"), "octagon": (1, "octagon")}
 
 
 # The smallest circle around one piece, and the smallest container around one circle, which is then the largest circle inside it.
 AROUND = {"triangle": "1/sqrt(3)", "square": "1/sqrt(2)", "pentagon": "sqrt((5+sqrt(5))/10)", "hexagon": "1", "heptagon": "1/(2*sin(pi/7))",
-          "octagon": "sqrt(1+1/sqrt(2))", "tan": "1/sqrt(2)", "domino": "sqrt(5)/2", "l-tromino": "sqrt(2)", "t-tetromino": "sqrt(10)/2", "x-pentomino": "sqrt(10)/2"}
+          "octagon": "sqrt(1+1/sqrt(2))", "tan": "1/sqrt(2)", "domino": "sqrt(5)/2", "l-tromino": "sqrt(2)", "t-tetromino": "sqrt(10)/2", "x-pentomino": "sqrt(10)/2",
+          "semicircle": "1", "quarter-circle": "1/sqrt(2)"}
 INSIDE = {"triangle": "2*sqrt(3)", "square": "2", "pentagon": "2*sqrt(5-2*sqrt(5))", "hexagon": "2/sqrt(3)", "heptagon": "2*sin(pi/7)/cos(pi/7)",
-          "octagon": "2*sqrt(2)-2", "tan": "2+sqrt(2)", "domino": "2", "l-tromino": "1+1/sqrt(2)", "t-tetromino": "8/5", "x-pentomino": "sqrt(2)"}
+          "octagon": "2*sqrt(2)-2", "tan": "2+sqrt(2)", "domino": "2", "l-tromino": "1+1/sqrt(2)", "t-tetromino": "8/5", "x-pentomino": "sqrt(2)",
+          "semicircle": "2", "quarter-circle": "1+sqrt(2)"}
 
 
 def fills(case, value):
@@ -193,7 +196,7 @@ def fills(case, value):
 
 # The pieces that are made of smaller ones, all of side 1: a domino is two squares, or four tans.
 CUTS = {"square": {"tan": 2}, "domino": {"square": 2, "tan": 4}, "l-tromino": {"square": 3, "tan": 6}, "t-tetromino": {"square": 4, "tan": 8},
-        "x-pentomino": {"square": 5, "tan": 10}, "hexagon": {"triangle": 6}}
+        "x-pentomino": {"square": 5, "tan": 10}, "hexagon": {"triangle": 6}, "circle": {"semicircle": 2, "quarter-circle": 4}, "semicircle": {"quarter-circle": 2}}
 
 
 MAX_SPACE = 10  # times the area of the pieces: the loosest record that a source has takes 3.5
@@ -202,7 +205,7 @@ MAX_SPACE = 10  # times the area of the pieces: the loosest record that a source
 def _area(shape):
     count, unit = AREAS[shape]
     k = {"triangle": 3, "pentagon": 5, "heptagon": 7, "octagon": 8}.get(unit)
-    return count * (0.5 if unit == "tan" else math.pi if unit == "circle" else k / (4 * math.tan(math.pi / k)))
+    return count * (0.5 if unit == "tan" else math.pi / 4 if unit == "quarter-circle" else k / (4 * math.tan(math.pi / k)))
 
 
 def area_side(case, times=1):

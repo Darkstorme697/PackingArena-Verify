@@ -1,10 +1,11 @@
 """The obvious packings cut out of a lattice: a container laid on the densest regular arrangement of a piece, one
-row of it along a side. For the circle and the regular polygons, the tan and the X, in every container.
+row of it along a side. For the circle, its half and its quarter, the regular polygons, the tan and the X, in every container.
 The tan has two: with all the long sides parallel, and with four of them around each tilted square. Between walls at
 right angles, rows of both kinds go together (tan_rows.py).
 
 Pentagons and heptagons lie head to tail, as in the densest double lattice (G. and W. Kuperberg, 1990). The L, the T
-and the X are also cut into rectangles that have an arrangement each.
+and the X are also cut into rectangles that have an arrangement each. Halves and quarters of a disc have such a double
+lattice too, whose rows go up at 54 degrees; they also make whole discs, or stand in a box each.
 
 Where the container lies on the arrangement is searched in floating point. For given pieces the least size is a
 linear program with three unknowns, or the least circle around them: the sides that hold them give it again exactly
@@ -23,18 +24,20 @@ from typing import NamedTuple
 
 from . import tan_rows, tilings
 from .numbers import FIELDS
-from .row_search import _quarter, text
+from .row_search import _quarter, _slide, text
 from .shapes import container_shape, piece_parts
 from .verify import rotation
 
 EPS = 1e-9
-PIECES = ("circle", "pentagon", "hexagon", "heptagon", "octagon", "tan", "x-pentomino")
+PIECES = ("circle", "semicircle", "quarter-circle", "pentagon", "hexagon", "heptagon", "octagon", "tan", "x-pentomino")
 # The containers that are not convex, as rectangles: (the convex container, where its corner lies, for the size 1).
 CUTS = {
     "l-tromino": ((("domino", (0, 0)), ("square", (0, 1))),),
     "t-tetromino": ((("bar", (F(-3, 2), F(-1, 2))), ("square", (F(-1, 2), F(-3, 2)))),),
     "x-pentomino": ((("bar", (F(-3, 2), F(-1, 2))), ("square", (F(-1, 2), F(-3, 2))), ("square", (F(-1, 2), F(1, 2)))),),
 }
+SECTORS = {"semicircle": 2, "quarter-circle": 1}  # how many quarters of a disc
+FLOORS = {"semicircle": ((0, 1),), "quarter-circle": ((0, 1), (1, 0))}  # as a container: its straight sides, by their inner normals
 GRID = 16  # places of the container on the arrangement, each way
 DIGITS = 40  # of the computations with decimals
 SPREAD = Decimal("1.00000000000002")  # between pieces with rounded places
@@ -75,11 +78,12 @@ class Numbers:
 
     def __init__(self, piece, container, turned):
         needs = {"circle": 3, "triangle": 3, "hexagon": 3, "octagon": 2, "pentagon": 5, "heptagon": 7}
-        roots = {needs[s] for s in (piece, container) if s in needs and (s != "circle" or s == piece)} | ({2} if turned == "sqrt(2)-1" or (piece, container) == ("circle", "tan") or piece == "tan" and (container in CUTS or container in tan_rows.CONTAINERS) else set())
+        roots = {needs[s] for s in (piece, container) if s in needs and (s != "circle" or s == piece and container not in SECTORS)} | ({2} if turned == "sqrt(2)-1" or (piece, container) == ("circle", "tan") or piece == "tan" and (container in CUTS or container in tan_rows.CONTAINERS) else set())
         names = {2: "sqrt2", 3: "sqrt3", 5: "sin72", 7: "sin(pi/7)"}
+        self.optional = "octagon" not in (piece, container)  # is the field only for the packings with a root of 2 in their numbers?
         self.field = FIELDS["Q(%s)" % ",".join(names[r] for r in sorted(roots)) if roots else "Q"]
         # A circle around circles has its centre at an irrational point.
-        self.exact = not roots & {5, 7} and turned in (None, "sqrt(2)-1") and (piece, container) != ("circle", "circle")
+        self.exact = not roots & {5, 7} and turned in (None, "sqrt(2)-1") and (piece, container) != ("circle", "circle") and not {piece, container} & set(SECTORS)
 
     def __call__(self, x):
         """A number of the field, or a fraction."""
@@ -100,14 +104,21 @@ class Numbers:
 # arrangements
 
 
+def _faces(arc, a, b):
+    """Is the direction (a, b) one of this arc? arc: its two ends, or None for a whole circle."""
+    return arc is None or arc[0][0] * b - arc[0][1] * a >= 0 and a * arc[1][1] - b * arc[1][0] >= 0
+
+
 def _turned(points, c, s):
     return [(c * x - s * y, s * x + c * y) for x, y in points]
 
 
 def _outline(piece, numbers):
-    """The corners of the piece, counterclockwise, or None for a circle."""
+    """The corners of the piece, counterclockwise: none for a circle."""
     if piece == "circle":
-        return None
+        return []
+    if piece in SECTORS:
+        return [(numbers(x), numbers(y)) for x, y in ((1, 0), (0, 1), (-1, 0))[:SECTORS[piece] + 1] + ((0, 0),) * (piece == "quarter-circle")]
     if piece == "x-pentomino":  # its hull
         h, t = F(1, 2), F(3, 2)
         corners = [(t, -h), (t, h), (h, t), (-h, t), (-t, h), (-t, -h), (-h, -t), (h, -t)]
@@ -138,9 +149,28 @@ def _head_to_tail(corners):
     raise AssertionError("no chord of half the length")
 
 
+def _sectors(piece, name, numbers):
+    """The arrangements of halves or quarters of a disc: the least area for a double lattice, whole discs, or a box for each one."""
+    one, zero = numbers(1), numbers(0)
+    if name == "boxes":
+        return (one * SECTORS[piece], zero), (zero, one), [(zero, zero, 0)]
+    if name != "dense":
+        whole = [(zero, zero, k) for k in range(0, 4, SECTORS[piece])]
+        return (2 * one, zero), (one, numbers.sqrt(3)) if name == "discs" else (zero, 2 * one), whole
+    root = numbers.sqrt(5)
+    sine, cosine = numbers.sqrt(10 - 2 * root) / 4, (1 + root) / 4  # of 36 degrees
+    if piece == "semicircle":  # each one touches the arc of two others, at 30 and at 126 degrees
+        x, y = numbers.sqrt(3), one
+        return ((root - 1) * sine, (root - 1) * cosine), (-2 * sine - x, 2 * cosine - y), [(zero, zero, 0), (x, y, 2)]
+    # The straight side on the left is against the one of another, and the arc touches a third one at 54 degrees.
+    return ((1 - root) * sine, (root - 1) * cosine), (-2 * sine, 1 - 2 * cosine), [(zero, zero, 0), (zero, one, 2)]
+
+
 def _lattice(piece, name, numbers):
     """(first step, second step, [(x, y, quarter)]): the pieces of one cell."""
     one, zero = numbers(1), numbers(0)
+    if piece in SECTORS:
+        return _sectors(piece, name, numbers)
     if name == "square":
         side = {"circle": 2, "tan": 1}.get(piece) or 1 + numbers.sqrt(2)
         return (side * one, zero), (zero, side * one), [(zero, zero, 0)] + ([(zero, zero, 2)] if piece == "tan" else [])
@@ -164,6 +194,15 @@ def _lattice(piece, name, numbers):
 def frames(piece, container):
     """The ways to lay the arrangements, up to the symmetries of the container and theirs."""
     slanted = "sqrt(2)-1"
+    if piece in SECTORS:
+        # A line of the arrangement is along a side of the container; between walls that are not alike, along each of them.
+        walls = {"tan": (0, 45, 90), **dict.fromkeys(("domino", "bar", "l-tromino", "t-tetromino", "quarter-circle"), (0, 90))}.get(container, (0,))
+        first, second, _cell = _lattice(piece, "dense", Numbers(piece, container, None))
+        lines = sorted({0., *(math.degrees(math.atan2(i * first[1] + j * second[1], i * first[0] + j * second[0])) % 180 for i, j in ((1, 0), (0, 1), (1, 1), (1, -1)))})
+        if container == "circle":
+            return [Frame(name, 0, None) for name in ("dense", "discs", "square", "boxes")]
+        return [Frame("dense", *_angle((wall - line) % 180)) for wall in walls for line in lines] + [
+            Frame(name, *_angle(wall)) for name in ("discs", "square", "boxes") for wall in walls] + ([Frame("boxes", *_angle(45))] if 45 not in walls else [])
     if piece in ("pentagon", "heptagon"):
         k = 5 if piece == "pentagon" else 7
         base = [90 + F(180 * i, k) for i in range(k)] + [F(0)]
@@ -252,8 +291,14 @@ class Laid:
             first, second, cell = _lattice(piece, frame.lattice, numbers)
             (self.first, self.second), places = _turned([first, second], c, s), _turned([p[:2] for p in cell], c, s)
             self.cell = [(x, y, k) for (x, y), (_x, _y, k) in zip(places, cell)]
-            outline = _outline(piece, numbers)
-            self.outlines = [outline and _turned(outline, *((c, s), (-s, c), (-c, -s), (s, -c))[k]) for _x, _y, k in cell]
+            outline, turns = _outline(piece, numbers), ((c, s), (-s, c), (-c, -s), (s, -c))
+            self.outlines = [_turned(outline, *turns[k]) for _x, _y, k in cell]
+            # The arc of each piece of the cell: its two ends, in directions, or None for a whole circle. No arc: an empty list.
+            self.arcs = [None] * len(cell) if piece == "circle" else [(some[0], some[SECTORS[piece]]) for some in self.outlines] if piece in SECTORS else []
+            self.floors = [(numbers(a), numbers(b)) for a, b in FLOORS.get(container, ())]
+            if self.floors:
+                self.round = True
+                self.under = [[-self._reach(-a, -b)[k] for a, b in self.floors] for k in range(len(cell))]  # where each piece begins, from its place
             if self.round:
                 self.centre, self.limits, self.notches = (numbers(0), numbers(0)), [], []
             elif container in _NOTCHED:
@@ -277,12 +322,13 @@ class Laid:
         self.uses = [[(t, w) for t, w in self.bases if i in t] for i in range(len(self.rough))]
         self.steps = [tuple(map(float, step)) for step in (self.first, self.second)]
         self.places = [(float(x), float(y)) for x, y, _k in self.cell]
-        self.points = [[(float(x), float(y)) for x, y in outline or ()] for outline in self.outlines]
+        self.points = [[(float(x), float(y)) for x, y in outline] for outline in self.outlines]
+        self.ends = [arc and [(float(x), float(y)) for x, y in arc] for arc in self.arcs]
 
     def _reach(self, a, b):
-        if self.piece == "circle":
-            return (self.numbers.sqrt(a * a + b * b),) * len(self.outlines)
-        return tuple(max(a * x + b * y for x, y in outline) for outline in self.outlines)
+        """How far each piece of the cell goes in this direction."""
+        return tuple(self.numbers.sqrt(a * a + b * b) if self.arcs and _faces(self.arcs[k], a, b) else max(a * x + b * y for x, y in outline)
+                     for k, outline in enumerate(self.outlines))
 
     def _sides(self, corners):
         out = []
@@ -300,6 +346,9 @@ class Laid:
             found = [(one, zero), (tall, half), (half, tall), (zero, one)]
             return [(x * way[0], y * way[1]) for x, y in found]
         found = [(one * way[0], zero), (zero, one * way[1])]
+        if self.arcs:
+            half, tall = one / 2, numbers.sqrt(3) / 2
+            found += [(tall * way[0], half * way[1]), (half * way[0], tall * way[1])]
         for outline in self.outlines:
             for (ax, ay), (bx, by) in zip(outline, outline[1:] + outline[:1]):
                 a, b = by - ay, ax - bx
@@ -358,9 +407,16 @@ class Laid:
         [(size, place, what holds it)], to the first size with this many pieces."""
         out = []
         if self.round:
-            more = 1. if self.piece == "circle" else 0.
+            floors = [(float(a), float(b), [float(under[t]) for under in self.under]) for t, (a, b) in enumerate(self.floors)]
             for p, corners in values:
-                out.append((math.sqrt(max([(u + x) ** 2 + (v + y) ** 2 for u, v in corners])) + more, p, corners))
+                u, v = p[3] + x, p[4] + y
+                if any(a * u + b * v + under[p[2]] < -EPS for a, b, under in floors):
+                    continue
+                if self.arcs and _faces(self.ends[p[2]], u, v):
+                    size = math.hypot(u, v) + 1
+                else:
+                    size = math.sqrt(max([(u + x) ** 2 + (v + y) ** 2 for u, v in corners]))
+                out.append((size, p, corners))
         else:
             slides = [(a * x + b * y, 1 / room) for a, b, room, _r in self.rough]
             sides, notches = slides[:self.sides], [(known, [slides[i] for i in known]) for known in self.notches]
@@ -419,13 +475,68 @@ class Laid:
                 spots.append((x, y))
         return size, basis, pairs, spots
 
-    def better_place(self, order):
-        """Where the origin lies when the container is the least one for these pieces."""
-        if self.round:
-            x, y, _r, _who = _least_circle([c for _size, _p, corners in order for c in corners])
-            return -x, -y
-        _size, _basis, _pairs, spots = self.held(self.most(order)[0])
-        return tuple(sum(p[i] for p in spots) / len(spots) for i in (0, 1)) if spots else None
+    def better_place(self, order, x, y):
+        """Where the origin lies when the container is the least one for these pieces, which are in order for the place (x, y)."""
+        if not self.round:
+            _size, _basis, _pairs, spots = self.held(self.most(order)[0])
+            return tuple(sum(p[i] for p in spots) / len(spots) for i in (0, 1)) if spots else None
+        u, v, k = x, y, 32
+        for t, (a, b) in enumerate(self.floors):  # against the straight sides
+            low = min(float(a) * (p[3] + u) + float(b) * (p[4] + v) + float(self.under[p[2]][t]) for _size, p, _c in order)
+            u, v = u - float(a) * low, v - float(b) * low
+        while len(self.floors) < 2:
+            c, d, size = self._least(order[-k:], u, v)
+            # The pieces left out are nearer to the middle: far enough inside, once the container has moved by this much?
+            if k >= len(order) or order[-k - 1][0] + math.hypot(c - x, d - y) <= size:
+                return c, d
+            k *= 4
+        return u, v
+
+    def _least(self, order, x, y):
+        """(x, y, size): the same for the arc alone, and y stays above a straight side."""
+        points = [c for _size, _p, corners in order for c in corners]
+        if self.piece not in SECTORS:
+            if self.floors:
+                square, x = _slide([(a, (b + y) ** 2) for a, b in points])
+                return x, y, math.sqrt(square) + (self.piece == "circle")
+            a, b, size, _who = _least_circle(points)
+            return -a, -b, size + (self.piece == "circle")
+        best, seen = (math.inf, x, y), set()
+        while True:  # an arc only counts when it faces outwards: those that do from one place give the next one, until they come again
+            ends = [i for i, (_s, p, _c) in enumerate(order) if _faces(self.ends[p[2]], p[3] + x, p[4] + y)]
+            if seen:
+                size = max(*(math.hypot(u + x, v + y) for u, v in points), *(math.hypot(order[i][1][3] + x, order[i][1][4] + y) + 1 for i in ends))
+                best = min(best, (size, x, y))
+            if tuple(ends) in seen:
+                return *best[1:], best[0]
+            seen.add(tuple(ends))
+            a, b, _size = _least_around([(u, v, 0) for u, v in points] + [(order[i][1][3], order[i][1][4], 1) for i in ends], -y if self.floors else None)
+            x, y = -a, -b
+
+    def near(self, x, y):
+        """The same place on the arrangement, less than a cell away from its origin: other pieces are then around it."""
+        (a, b), (c, d) = self.steps
+        det = a * d - b * c
+        i, j = round((x * d - y * c) / det), round((a * y - b * x) / det)
+        return x - i * a - j * c, y - i * b - j * d
+
+    def starts(self):
+        """Where to look for the best places: all over a cell of the arrangement, or with a piece against each straight side."""
+        (a, b), (c, d) = self.steps
+        if not self.floors:
+            return [((i * a + j * c) / GRID, (i * b + j * d) / GRID) for i in range(GRID) for j in range(GRID)]
+        out = []
+        for k, (x, y) in enumerate(self.places):  # this piece is on the floor
+            y += float(self.under[k][0])
+            if len(self.floors) == 1:
+                out += [self.near(-x - i * math.hypot(a, b) * 2 / GRID ** 2, -y) for i in range(GRID ** 2 // 2)]
+                continue
+            sides = {}
+            for _i, _j, m, u, v in sorted(self.pieces(2 * GRID), key=lambda p: math.hypot(p[3], p[4])):  # and this one against the wall
+                if v - y + float(self.under[m][0]) > -EPS:
+                    sides.setdefault(round(u + float(self.under[m][1]), 9), None)
+            out += [self.near(-u, -y) for u in list(sides)[:GRID ** 2 // 4]]
+        return out
 
 
 def _least_circle(points):
@@ -458,6 +569,47 @@ def _least_circle(points):
         circle = min((c for c in found if c and not any(outside(c, q) for q in some)), key=lambda c: c[2])
 
 
+def _least_around(discs, line=None):
+    """(x, y, radius) of the least circle around discs (x, y, their radius); line: the height where its centre must be, if any."""
+    def around(some):
+        """The circles that touch all of these from outside."""
+        (a, b, r), rest = some[0], [(x - some[0][0], y - some[0][1], s) for x, y, s in some[1:]]
+        # From the centre (x, y) to each disc: the radius less its own. The difference of two such equations is a line.
+        lines = [(c, d, (c * c + d * d - s * s + r * r) / 2, s - r) for c, d, s in rest]
+        if line is not None:
+            lines.append((0., 1., line - b, 0.))
+        if not lines:
+            return [(a, b, r)]
+        if len(lines) == 1:  # the centre is between the two
+            (c, d, _k, _m), far = lines[0], math.hypot(*lines[0][:2])
+            size = r if line is not None and not rest else (far + r + rest[0][2]) / 2
+            if line is not None and not rest:
+                return [(a, line, r + abs(line - b))]
+            return [(a + (size - r) * c / far, b + (size - r) * d / far, size)] if far > abs(rest[0][2] - r) else []
+        (c, d, k, m), (e, f, q, n) = lines[:2]
+        det = c * f - d * e
+        if abs(det) < 1e-12:
+            return []
+        x, y, u, v = (k * f - q * d) / det, (c * q - e * k) / det, (m * f - n * d) / det, (c * n - e * m) / det  # x + u * size, y + v * size
+        g, h, i = u * u + v * v - 1, u * x + v * y + r, x * x + y * y - r * r
+        roots = [-i / (2 * h)] if abs(g) < 1e-12 and h else [(-h + sign * math.sqrt(max(h * h - g * i, 0))) / g for sign in (1, -1)] if g and h * h - g * i > -1e-12 else []
+        return [(a + x + u * size, b + y + v * size, size) for size in roots if size >= max(s for _x, _y, s in some) - 1e-12]
+
+    def sticks(circle, disc):
+        return math.hypot(disc[0] - circle[0], disc[1] - circle[1]) + disc[2] - circle[2]
+
+    most = 3 if line is None else 2  # discs that hold a circle
+    circle, held = around(discs[:1])[0], discs[:1]
+    while True:  # each step has a larger circle, the least one around those that hold the last one and one more
+        out = max(discs, key=lambda disc: sticks(circle, disc))
+        if sticks(circle, out) <= 1e-12 or out in held:
+            return circle
+        some = [(size, x, y, [out, *also]) for k in range(most) for also in combinations(held, k) for x, y, size in around([out, *also])
+                if all(sticks((x, y, size), disc) < 1e-11 for disc in held)]
+        size, x, y, held = min(some, key=lambda one: one[0])
+        circle = x, y, size
+
+
 def _corners(points):
     """The corners of the hull of these points."""
     points = sorted(set(points))
@@ -488,7 +640,8 @@ def _reach(laid, n_max):
     (a, b), (c, d) = laid.steps
     cell = abs(a * d - b * c) / len(laid.cell)
     if laid.round:
-        return math.sqrt(n_max * cell / math.pi) + math.hypot(a, b) + math.hypot(c, d)
+        parts = SECTORS.get(laid.container, 4)
+        return math.sqrt(n_max * cell * 4 / parts / math.pi) + (4 / parts) * (math.hypot(a, b) + math.hypot(c, d))
     size = 1.
     while len([1 for one in laid.order(laid.values(_far(laid, size)), .1, .1, 10 ** 6) if one[0] <= size]) < n_max + 1:
         size *= 1.08
@@ -525,10 +678,8 @@ def explore(piece, container, n_max, frame, part=0, parts=1):
         return [(size, how and Way(frame, how, None)) for size, how in tan_rows.search(container, n_max)]
     laid = _laid(piece, container, frame)
     values, best = _around_it(piece, container, frame, n_max.bit_length()), [(math.inf, None)] * (n_max + 1)
-    (a, b), (c, d) = laid.steps
-    for g in range(part, GRID * GRID, parts):
-        i, j = divmod(g, GRID)
-        _improve(laid, values, best, (i * a + j * c) / GRID, (i * b + j * d) / GRID)
+    for x, y in laid.starts()[part::parts]:
+        _improve(laid, values, best, x, y)
     return _polish(laid, values, best)
 
 
@@ -541,10 +692,10 @@ def _improve(laid, values, best, x, y):
     return new
 
 
-def _polish(laid, values, best, rounds=3):
-    """From the place of each best packing to the one that its own container asks for."""
+def _polish(laid, values, best):
+    """From the place of each best packing to the one that its own container asks for, until there is no better one."""
     seen = set()
-    for _ in range(rounds):
+    while True:
         places = {way for size, way in best[1:] if way and (way.x, way.y) not in seen}
         if not places:
             break
@@ -557,8 +708,9 @@ def _polish(laid, values, best, rounds=3):
             seen.add((way.x, way.y))
             order = laid.order(values, way.x, way.y, len(best) - 1)
             for n in some:
-                spot = laid.better_place(order[:n])
+                spot = laid.better_place(order[:n], way.x, way.y)
                 if spot:
+                    spot = laid.near(*spot) if laid.round else spot
                     new.add((round(spot[0], 10), round(spot[1], 10)))
         for x, y in new - seen:
             _improve(laid, values, best, x, y)
@@ -642,7 +794,7 @@ def _document(numbers, size, parts):
     side = size if isinstance(size, str) else numbers.write(size, True)
     found = {"side": side, **(out[0] if len(out) == 1 else {"parts": out})}
     name = numbers.field.name
-    return found if name == "Q" or name == "Q(sqrt2)" and "sqrt" not in str(found) else {"field": name, **found}
+    return found if name == "Q" or numbers.optional and name == "Q(sqrt2)" and "sqrt" not in str(found) else {"field": name, **found}
 
 
 def _factor(word):
@@ -668,12 +820,17 @@ def _write(piece, container, n, way):
         if piece == "tan" and not numbers.exact:  # the middle of each one of a pair moves, not that of their square
             gaps = _turned([(x * (wide - 1) / 6, y * (wide - 1) / 6) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], *laid.turning)
             cell = [tuple(p + d for p, d in zip(place, gaps[laid.cell[k][2]])) for k, place in enumerate(cell)]
+        if piece in SECTORS:  # the same: a point inside each piece is what moves, for sides that touch to come apart
+            cell = [tuple(p + (wide - 1) * sum(q[t] for q in outline) / 4 for t, p in enumerate(place)) for place, outline in zip(cell, laid.outlines)]
 
         def place(p):
             i, j, k = p[:3]
             return tuple(i * first[t] + j * second[t] + cell[k][t] for t in (0, 1))
 
-        size, x, y = _around(laid, order, place) if laid.round else _between(laid, order, place)
+        if laid.floors or laid.round and piece in SECTORS:
+            size, x, y = _with_arcs(laid, order, place, way)
+        else:
+            size, x, y = _around(laid, order, place) if laid.round else _between(laid, order, place)
         shown = size
         if not laid.round:
             x, y = x + size * laid.centre[0], y + size * laid.centre[1]
@@ -727,6 +884,24 @@ def _between(laid, order, place):
         size = max((limit.a * x + limit.b * y + asked[i]) / limit.room for i, limit in enumerate(laid.limits) if i in asked)
         size = Decimal(laid.numbers.write(size + Decimal("1e-14"), True))
     return size, x, y
+
+
+def _with_arcs(laid, order, place, way):
+    """(size, x, y) with decimals: in a half or a quarter of a circle, or for pieces with an arc in a circle."""
+    x, y = map(Decimal, laid.better_place(order, way.x, way.y))
+    if laid.floors:  # just above each side
+        low = [min(a * u + b * v + laid.under[p[2]][t] for _size, p, _c in order for u, v in [place(p)]) for t, (a, b) in enumerate(laid.floors)]
+        y = Decimal("1e-14") - low[0]
+        x = Decimal("1e-14") - low[1] if len(low) > 1 else x
+    square, more = Decimal(0), 0
+    for _size, p, _corners in order:
+        u, v = place(p)
+        u, v = u + x, v + y
+        if laid.arcs and _faces(laid.arcs[p[2]], u, v):
+            more = max(more, (u * u + v * v).sqrt() + 1)
+        else:
+            square = max(square, *((u + a) ** 2 + (v + b) ** 2 for a, b in laid.outlines[p[2]]))
+    return "{:f}".format((max(more, square.sqrt()) + Decimal("1e-13")).quantize(Decimal("1e-12"), ROUND_CEILING)), x, y
 
 
 def _around(laid, order, place):

@@ -1,4 +1,4 @@
-"""The twelve pieces in the twelve containers: exact contacts, and random placements
+"""The fourteen pieces in the fourteen containers: exact contacts, and random placements
 compared with a second computation that shares nothing with the verifier (points
 sampled on the pieces, in floating point)."""
 
@@ -49,6 +49,7 @@ class Contacts(unittest.TestCase):
                 ("triangle", "2*sqrt(3)", "sqrt(3)", "1", None), ("square", "2", "1", "1", None),
                 ("pentagon", "2*sqrt(10-2*sqrt(5))/(1+sqrt(5))", "0", "0", None),  # 2 tan 36
                 ("hexagon", "2/sqrt(3)", "0", "0", None), ("octagon", "2*sqrt(2)-2", "0", "0", None),
+                ("semicircle", "2", "0", "1", None), ("quarter-circle", "1+sqrt(2)", "1", "1", "Q(sqrt2)"),
                 ("tan", "2+sqrt(2)", "1", "1", "Q(sqrt2)"), ("domino", "2", "3/2", "1", None),
                 ("heptagon", "2*sin(pi/7)/cos(pi/7)", "0", "0", None),
                 ("l-tromino", "1+sqrt(2)/2", "1", "1", "Q(sqrt2)"),  # against the inner corner
@@ -72,6 +73,30 @@ class Contacts(unittest.TestCase):
         self.tight("tan", "circle", "sqrt(2)/2", [zero], "Q(sqrt2)")
         self.assertEqual(check("x-pentomino", "circle", "sqrt(10)/2", [zero]).errors, [])  # read by its square
         self.assertFalse(check("x-pentomino", "circle", "1.58113883008418966599944677221635926685977756966260", [zero]).valid)
+
+    def test_halves_and_quarters_of_a_disc(self):
+        zero, up, right = {"x": "0", "y": "0"}, {"x": "0", "y": "0", "quarter": 1}, {"x": "0", "y": "0", "quarter": 3}
+        self.tight("quarter-circle", "semicircle", "1", [zero, up])
+        self.tight("semicircle", "circle", "1", [zero, dict(zero, quarter=2)])
+        self.tight("quarter-circle", "circle", "1", [dict(zero, quarter=q) for q in range(4)])
+        self.tight("quarter-circle", "square", "1", [zero])
+        self.tight("quarter-circle", "circle", "sqrt(2)/2", [{"x": "-1/2", "y": "-1/2"}], "Q(sqrt2)")  # on its three corners
+        self.tight("quarter-circle", "tan", "sqrt(2)", [zero], "Q(sqrt2)")  # on the middle of the arc
+        self.tight("semicircle", "square", "1+sqrt(2)/2", [{"x": "sqrt(2)/2", "y": "sqrt(2)/2", "turn": "1-sqrt(2)"}], "Q(sqrt2)")
+        self.tight("semicircle", "domino", "1", [{"x": "1", "y": "0"}])
+        self.tight("semicircle", "triangle", "4/sqrt(3)", [{"x": "2/sqrt(3)", "y": "0"}])  # the arc on two sides
+        self.assertEqual(check("square", "semicircle", "sqrt(5)/2", [{"x": "0", "y": "1/2"}]).errors, [])  # read by its square
+        self.assertFalse(check("square", "semicircle", "sqrt(5)/2", [{"x": "0", "y": "1/2-" + TINY}]).valid)  # under the straight side
+        self.assertFalse(check("square", "semicircle", "1.11803398874989484820458683436563811772030917980576", [{"x": "0", "y": "1/2"}]).valid)
+        # One beside the other, then 1e-40 nearer: straight sides, arcs, an arc on a side, an end of a side on an arc.
+        for piece, a, b, axis in (("semicircle", zero, dict(zero, quarter=2), "y"), ("semicircle", right, {"x": "2", "y": "0", "quarter": 1}, "x"),
+                                  ("semicircle", {"x": "0", "y": "0", "quarter": 2}, {"x": "0", "y": "-1", "quarter": 2}, "y"),
+                                  ("quarter-circle", zero, {"x": "4/5", "y": "3/5"}, "x"), ("quarter-circle", zero, {"x": "3/5", "y": "4/5"}, "y")):
+            sign = "+" if (b["x"], b["y"], b.get("quarter")) in (("0", "0", 2), ("0", "-1", 2)) else "-"
+            places = [dict(p, x="9+(%s)" % p["x"], y="9+(%s)" % p["y"]) for p in (a, b)]
+            self.assertEqual(check(piece, "square", "20", places).errors, [], (piece, a, b))
+            places[1][axis] += sign + TINY
+            self.assertEqual(check(piece, "square", "20", places).errors, ["pieces 1 and 2 overlap"], (piece, a, b))
 
     def test_the_inner_corner_of_the_l(self):
         # Two dominoes, one in each arm; and a square turned by 45 degrees whose side leans on the inner corner.
@@ -152,12 +177,17 @@ def ring(k, first=0.0):
     return [(r * cos(first + 2 * pi * i / k), r * sin(first + 2 * pi * i / k)) for i in range(k)]
 
 
-CONVEX = {"triangle": [ring(3)], "square": [ring(4, pi / 4)], "pentagon": [ring(5)], "hexagon": [ring(6)], "octagon": [ring(8, pi / 8)],
+def sector(parts):
+    """A quarter of a disc, or two: the straight pieces of the arc are at most 0.0022 inside of it."""
+    return [(cos(pi / 24 * k), sin(pi / 24 * k)) for k in range(12 * parts + 1)] + [(0, 0)] * (parts == 1)
+
+
+CONVEX = {"semicircle": [sector(2)], "quarter-circle": [sector(1)], "triangle": [ring(3)], "square": [ring(4, pi / 4)], "pentagon": [ring(5)], "hexagon": [ring(6)], "octagon": [ring(8, pi / 8)],
           "heptagon": [ring(7)], "x-pentomino": [[(-1.5, -.5), (1.5, -.5), (1.5, .5), (-1.5, .5)], [(-.5, -1.5), (.5, -1.5), (.5, 1.5), (-.5, 1.5)]],
           "t-tetromino": [[(-1.5, -.5), (1.5, -.5), (1.5, .5), (-1.5, .5)], [(-.5, -1.5), (.5, -1.5), (.5, .5), (-.5, .5)]],
           "tan": [[(-.5, -.5), (.5, -.5), (-.5, .5)]], "domino": [[(-1, -.5), (1, -.5), (1, .5), (-1, .5)]],
           "l-tromino": [[(-1, -1), (1, -1), (1, 0), (-1, 0)], [(-1, -1), (0, -1), (0, 1), (-1, 1)]]}
-FRAME = {"heptagon": [ring(7, pi / 2)], "x-pentomino": CONVEX["x-pentomino"], "t-tetromino": CONVEX["t-tetromino"], "triangle": [[(0, 0), (1, 0), (.5, sqrt(3) / 2)]], "square": [[(0, 0), (1, 0), (1, 1), (0, 1)]],
+FRAME = {"semicircle": [sector(2)], "quarter-circle": [sector(1)], "heptagon": [ring(7, pi / 2)], "x-pentomino": CONVEX["x-pentomino"], "t-tetromino": CONVEX["t-tetromino"], "triangle": [[(0, 0), (1, 0), (.5, sqrt(3) / 2)]], "square": [[(0, 0), (1, 0), (1, 1), (0, 1)]],
          "pentagon": [ring(5, pi / 2)], "hexagon": [ring(6)], "octagon": [ring(8, pi / 8)], "tan": [[(0, 0), (1, 0), (0, 1)]],
          "domino": [[(0, 0), (2, 0), (2, 1), (0, 1)]], "l-tromino": [[(0, 0), (2, 0), (2, 1), (0, 1)], [(0, 0), (1, 0), (1, 2), (0, 2)]]}
 

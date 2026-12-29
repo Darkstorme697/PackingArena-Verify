@@ -12,7 +12,7 @@ import re
 from collections import defaultdict
 from math import isqrt
 
-from .shapes import Disc
+from .shapes import Disc, Sector
 
 DIGITS = 30
 ONE = 10 ** DIGITS
@@ -48,7 +48,8 @@ class Sieve:
     """The pieces of one packing, added one after the other."""
 
     def __init__(self, unit_parts, unit, hull, notches):
-        """unit_parts, hull, notches: as shapes.py gives them, unit: a Num."""
+        """unit_parts, hull, notches: as shapes.py gives them, unit: a Num.
+        A piece that is a sector counts as its whole disc: more room than it needs, so a "yes" stays a proof."""
         self.near = []  # by piece: (x, y, parts, rounded), or None when only the exact numbers can tell
         self.disc = isinstance(unit_parts[0], Disc)
         errors = [0]
@@ -65,15 +66,17 @@ class Sieve:
             self.parts = [[(number(unit * x), number(unit * y)) for x, y in part] for part in unit_parts]
             reach = max(isqrt(x * x + y * y) for part in self.parts for x, y in part) + 2
         self.sharp = not errors[0]  # the piece is written without any rounding
+        self.round, walls = None, []  # a sector has both: its arc, and its two radii, from its centre to one end and back from the other
         if isinstance(hull, Disc):
-            self.walls = None
             r2 = fixed(hull.r2, ONE * ONE)[0]
-            self.round = isqrt(r2), r2
-            span = self.round[0] + 1
+            self.round = radius, _ = isqrt(r2), r2
+            span = radius + 1
+            if isinstance(hull, Sector):
+                walls = [(0, 0, *(sign * number(c) * radius // ONE for c in end)) for sign, end in ((1, hull.a), (-1, hull.b))]
         else:
-            self.round, corners = None, [(number(x), number(y)) for x, y in hull]
+            corners = [(number(x), number(y)) for x, y in hull]
             span = max(abs(c) for p in corners for c in p)
-            self.walls = [(ax, ay, bx - ax, by - ay) for (ax, ay), (bx, by) in zip(corners, corners[1:] + corners[:1])]
+            walls = [(ax, ay, bx - ax, by - ay) for (ax, ay), (bx, by) in zip(corners, corners[1:] + corners[:1])]
         self.notches = [[(number(x), number(y)) for x, y in notch] for notch in notches]
         # A turned corner is x + c * u - s * v. Any number loses 2 at most here: a product loses 2 for u, 2 * size for c,
         # less than 1 for both, the last division 1, and x 2.
@@ -85,8 +88,7 @@ class Sieve:
         self.span = self.limit + self.reach  # for the corners
         # The error of (b - a) x (v - a), between points whose coordinates have an error of self.lost.
         self.blur = 16 * self.lost * self.span + 8 * self.lost ** 2
-        if self.walls:
-            self.walls = [(ax, ay, dx, dy, self._length(dx, dy)) for ax, ay, dx, dy in self.walls]
+        self.walls = [(ax, ay, dx, dy, self._length(dx, dy)) for ax, ay, dx, dy in walls]
 
     def _length(self, dx, dy):
         """The length of an edge, rounded up."""
@@ -133,15 +135,14 @@ class Sieve:
 
     def _polygon_in(self, x, y, parts, rounded):
         blur, reach = self.blur if rounded or not self.sharp_hull else 0, self.reach
-        if self.walls:
-            for ax, ay, dx, dy, length in self.walls:
-                if dx * (y - ay) - dy * (x - ax) >= reach * length + blur:
-                    continue
-                for part in parts:
-                    for u, v in part:
-                        if dx * (v - ay) - dy * (u - ax) < blur:
-                            return False
-        else:
+        for ax, ay, dx, dy, length in self.walls:
+            if dx * (y - ay) - dy * (x - ax) >= reach * length + blur:
+                continue
+            for part in parts:
+                for u, v in part:
+                    if dx * (v - ay) - dy * (u - ax) < blur:
+                        return False
+        if self.round:
             radius, r2 = self.round
             lost = self.lost if rounded else 0
             if x * x + y * y > (radius - reach - 2 * lost) ** 2 or radius < reach + 2 * lost:
@@ -160,11 +161,10 @@ class Sieve:
     def _disc_in(self, x, y, rounded):
         lost = self.lost if rounded or not self.sharp_hull else 0
         radius = self.radius + (0 if self.sharp else 2)
-        if self.walls:
-            blur = self.blur if lost else 0
-            if any(dx * (y - ay) - dy * (x - ax) < radius * length + blur for ax, ay, dx, dy, length in self.walls):
-                return False
-        else:
+        blur = self.blur if lost else 0
+        if any(dx * (y - ay) - dy * (x - ax) < radius * length + blur for ax, ay, dx, dy, length in self.walls):
+            return False
+        if self.round:
             room = self.round[0] - radius
             if room < 0 or (abs(x) + lost) ** 2 + (abs(y) + lost) ** 2 > room * room:
                 return False

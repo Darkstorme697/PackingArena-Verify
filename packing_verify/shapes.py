@@ -1,6 +1,6 @@
 """Pieces and containers, exactly.
 
-The same twelve shapes serve as pieces and as containers. A piece has the unit
+The same fourteen shapes serve as pieces and as containers. A piece has the unit
 size; a container is the unit shape enlarged by the value of the packing.
 
 Each piece is given in its own frame, around a reference point, in its rest
@@ -9,6 +9,8 @@ turns the piece about it. Vertices are listed counterclockwise.
 
 Shape                          reference point            rest orientation
 circle, radius 1               centre                     none: every turn gives the same circle
+semicircle, radius 1           centre of the circle       straight side at the bottom
+quarter-circle, radius 1       centre of the circle       right angle at bottom-left
 triangle, side 1               centre                     one vertex pointing right (+x), one side vertical
 square, side 1                 centre                     sides horizontal and vertical
 pentagon, side 1               centre                     one vertex pointing right (+x), one side vertical
@@ -35,8 +37,9 @@ from .numbers import NotInFieldError
 
 H = Fraction(1, 2)
 
-SHAPES = ("circle", "triangle", "square", "pentagon", "hexagon", "heptagon", "octagon", "tan", "domino", "l-tromino", "t-tetromino", "x-pentomino")
+SHAPES = ("circle", "semicircle", "quarter-circle", "triangle", "square", "pentagon", "hexagon", "heptagon", "octagon", "tan", "domino", "l-tromino", "t-tetromino", "x-pentomino")
 PIECES = CONTAINERS = SHAPES
+ROUND = ("circle", "semicircle", "quarter-circle")
 
 
 class Disc:
@@ -49,15 +52,47 @@ class Disc:
         self.x, self.y, self.r, self.r2 = x, y, r, r * r if r2 is None else r2
 
 
+class Sector(Disc):
+    """What is left of a disc between two radii, of directions a and b (unit vectors), counterclockwise from a to b
+    by 180 degrees at most: half of a disc, or a quarter."""
+
+    __slots__ = ("a", "b")
+
+    def __init__(self, x, y, r, a, b, r2=None):
+        super().__init__(x, y, r, r2)
+        self.a, self.b = a, b
+
+    def corners(self):
+        """The ends of its arc, and its centre: a corner too, or a point of its straight side."""
+        return [(self.x + self.r * u, self.y + self.r * v) for u, v in (self.a, self.b)] + [(self.x, self.y)]
+
+    def normals(self):
+        """The outer normals of its two radii."""
+        (au, av), (bu, bv) = self.a, self.b
+        return [(av, -au), (-bv, bu)]
+
+    def faces(self, u, v):
+        """Is (u, v) a normal of the arc? The point of the sector that is the furthest in this direction is then on the arc."""
+        return (self.a[0] * v - self.a[1] * u).sign() >= 0 and (u * self.b[1] - v * self.b[0]).sign() >= 0
+
+
+def _sector(field, shape, radius, r2=None):
+    """Half of a disc above its centre, or the quarter of it that is above and on the right."""
+    zero, one = field(0), field(1)
+    return Sector(zero, zero, radius, (one, zero), (-one, zero) if shape == "semicircle" else (zero, one), r2)
+
+
 def _polygon(field, coords):
     return [(field(x), field(y)) for x, y in coords]
 
 
 def piece_parts(piece, field):
     """The unit piece, with numbers in field: convex polygons without common
-    interior points whose union is the piece, or one disc."""
+    interior points whose union is the piece, or one disc or sector."""
     if piece == "circle":
         return [Disc(field(0), field(0), field(1))]
+    if piece in ("semicircle", "quarter-circle"):
+        return [_sector(field, piece, field(1))]
     if piece == "triangle":
         # Circumradius 1/sqrt(3); vertices at 0, 120 and 240 degrees.
         r3 = _need_sqrt(field, 3, piece)
@@ -93,15 +128,18 @@ def piece_parts(piece, field):
     raise ValueError("unknown piece %r" % (piece,))
 
 
-def container_shape(container, size, field):
+def container_shape(container, size, field, size2=None):
     """The container of the given size (the unit shape enlarged size times), as
-    (hull, notches): a convex polygon or a disc, and the convex polygons that are cut
+    (hull, notches): a convex polygon, a disc or a sector, and the convex polygons that are cut
     out of it. Its points are those of the hull that are not in the interior of a
-    notch, nor on the sides that the notch shares with the hull."""
-    s = field(size)
+    notch, nor on the sides that the notch shares with the hull.
+    size2: the square of the size of a round container, in place of size when only this one is in the field."""
+    s = None if size is None else field(size)
     z = field(0)
     if container == "circle":
-        return Disc(z, z, s), []
+        return Disc(z, z, s, size2), []
+    if container in ("semicircle", "quarter-circle"):
+        return _sector(field, container, s, size2), []
     if container == "triangle":
         r3 = _need_sqrt(field, 3, "triangle container")
         return [(z, z), (s, z), (s / 2, s * r3 / 2)], []

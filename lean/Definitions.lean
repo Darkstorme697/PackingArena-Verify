@@ -48,6 +48,15 @@ but a circle internal to another shape is a subset of that shape.
 def Circle (r : ℝ≥0) : Set ℝ² :=
   {p : ℝ² | p 0 ^ 2 + p 1 ^ 2 < (r : ℝ) ^ 2}
 
+/-- A semicircle, the half of a circle around the origin that is above it, without its border. -/
+def Semicircle (r : ℝ≥0) : Set ℝ² :=
+  {p : ℝ² | p ∈ Circle r ∧ 0 < p 1}
+
+/-- A quarter circle, the part of a circle around the origin where both coordinates are positive,
+without its border. -/
+def QuarterCircle (r : ℝ≥0) : Set ℝ² :=
+  {p : ℝ² | p ∈ Circle r ∧ 0 < p 0 ∧ 0 < p 1}
+
 /-- A domino, the rectangle of sides `2 * side` and `side`, without its border. -/
 def Domino (side : ℝ) : Set ℝ² :=
   {p : ℝ² | 0 < p 0 ∧ p 0 < 2 * side ∧ 0 < p 1 ∧ p 1 < side}

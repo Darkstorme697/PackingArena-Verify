@@ -42,7 +42,8 @@ class Statements(unittest.TestCase):
     def test_the_shapes(self):
         for family, words in (("cirincir", "(Circle 1) (Circle (Real.toNNReal 2))"), ("triinpen", "(RegularPolygon 3 1) (RegularPolygon 5 2)"),
                               ("hexinoct", "(RegularPolygon 6 1) (RegularPolygon 8 2)"), ("taninl", "(Tan 1) (LTromino 2)"),
-                              ("lindom", "(LTromino 1) (Domino 2)"), ("domintan", "(Domino 1) (Tan 2)")):
+                              ("lindom", "(LTromino 1) (Domino 2)"), ("domintan", "(Domino 1) (Tan 2)"),
+                              ("semcirinquacir", "(Semicircle 1) (QuarterCircle (Real.toNNReal 2))"), ("quacirincir", "(QuarterCircle 1) (Circle (Real.toNNReal 2))")):
             self.assertEqual(claim(family, 3, "arrangement", "2"), "Nonempty (Packing 3 %s)" % words)
         self.assertEqual({f[key] for f in FAMILIES.values() for key in ("piece", "container")}, set(lean.SHAPES))
 
@@ -88,7 +89,7 @@ class Definitions(unittest.TestCase):
         return re.findall(r"^(?:def|structure) (\w+)", lean.definitions(theorem, text), re.M)
 
     def test_only_those_of_the_case(self):
-        needs = {"circle": ["Circle"], "tan": ["Tan"], "domino": ["Domino"], "l-tromino": ["LTromino"], "square": ["Square"],
+        needs = {"circle": ["Circle"], "semicircle": ["Circle", "Semicircle"], "quarter-circle": ["Circle", "QuarterCircle"], "tan": ["Tan"], "domino": ["Domino"], "l-tromino": ["LTromino"], "square": ["Square"],
                  "x-pentomino": ["XPentomino"], "t-tetromino": ["XPentomino", "TTetromino"]}
         order = self.names(" ".join(re.findall(r"\w+", self.ALL)))
         for family in FAMILIES.values():

@@ -29,10 +29,13 @@ from packing_verify.records import is_exact  # noqa: E402
 BOUND = "3/2-sqrt(2)/3"     # any number will do: the statement of a lower bound, once per family
 SP = "SquarePacking."
 ONE = ["OfNat.ofNat", "Real", "1"]
+ROUND = {"circle": "Circle", "semicircle": "Semicircle", "quarter-circle": "QuarterCircle"}  # their radius is not a Real
 
 # Written again here, on purpose: name in the data -> what Lean must have understood.
 UNDERSTOOD = {
     "circle": lambda size: [SP + "Circle", ["Real.toNNReal", size]],
+    "semicircle": lambda size: [SP + "Semicircle", ["Real.toNNReal", size]],
+    "quarter-circle": lambda size: [SP + "QuarterCircle", ["Real.toNNReal", size]],
     "triangle": lambda size: [SP + "RegularPolygon", ["OfNat.ofNat", "Nat", "3"], size],
     "square": lambda size: [SP + "Square", size],
     "pentagon": lambda size: [SP + "RegularPolygon", ["OfNat.ofNat", "Nat", "5"], size],
@@ -124,7 +127,7 @@ def expected_number(value):
 
 def problem(term, family, n, kind, value):
     """What is wrong with a statement as Lean read it, or None."""
-    piece = [SP + "Circle", ["OfNat.ofNat", "NNReal", "1"]] if family["piece"] == "circle" else UNDERSTOOD[family["piece"]](ONE)
+    piece = [SP + ROUND[family["piece"]], ["OfNat.ofNat", "NNReal", "1"]] if family["piece"] in ROUND else UNDERSTOOD[family["piece"]](ONE)
 
     def packing(size):
         return ["Nonempty", [SP + "Packing", ["OfNat.ofNat", "Nat", str(n)], piece, UNDERSTOOD[family["container"]](size)]]
@@ -132,7 +135,7 @@ def problem(term, family, n, kind, value):
     if kind == "arrangement":
         # The size is the only free part: take it out, then compare all the rest.
         shape = term[1][3]
-        size = shape[1][1] if family["container"] == "circle" else shape[-1]
+        size = shape[1][1] if family["container"] in ROUND else shape[-1]
         rest = packing(size)
     else:
         sizes = ["Set.ofPred", "Real", ["fun", "Real", packing("#0")]]

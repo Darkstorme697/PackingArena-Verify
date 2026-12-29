@@ -3,8 +3,8 @@
 A certificate is valid when, with exact arithmetic,
   1. every piece lies in the closed container, and
   2. any two pieces have disjoint interiors (contact is allowed).
-Pieces are cut into convex parts: polygons, or a disc. The container is a
-convex polygon or a disc, less its notches: one for an L, two for a T, four for
+Pieces are cut into convex parts: polygons, or a disc or a sector of one. The container is a
+convex polygon, a disc or a sector, less its notches: one for an L, two for a T, four for
 an X. FORMAT.md § 8 explains why the tests below are complete. No tolerance
 is used: a single overlap of 10**-30 is an overlap.
 """
@@ -15,7 +15,7 @@ from fractions import Fraction
 from math import sqrt
 
 from .numbers import FIELDS, NotInFieldError, ParseError, UndecidedError, compare, evaluate, evaluate_square, keeps_its_value
-from .shapes import CONTAINERS, PIECES, Disc, container_shape, piece_parts
+from .shapes import CONTAINERS, PIECES, ROUND, Disc, Sector, container_shape, piece_parts
 from .sieve import Sieve, plain
 
 MAX_PIECES = 2000
@@ -59,12 +59,17 @@ def place(part, x, y, c, s, unit):
     def move(u, v):
         return x + unit * (c * u - s * v), y + unit * (s * u + c * v)
 
+    if isinstance(part, Sector):
+        a, b = ((c * u - s * v, s * u + c * v) for u, v in (part.a, part.b))
+        return Sector(*move(part.x, part.y), unit * part.r, a, b)
     if isinstance(part, Disc):
         return Disc(*move(part.x, part.y), unit * part.r)
     return [move(u, v) for u, v in part]
 
 
 def _moved(part, x, y):
+    if isinstance(part, Sector):
+        return Sector(part.x + x, part.y + y, part.r, part.a, part.b, part.r2)
     if isinstance(part, Disc):
         return Disc(part.x + x, part.y + y, part.r, part.r2)
     return [(u + x, v + y) for u, v in part]
@@ -109,64 +114,87 @@ def distance2(a, b):
     return dx * dx + dy * dy
 
 
-def inside(part, hull):
-    """Is a convex part (a polygon or a disc) in a closed convex polygon or disc?"""
-    if isinstance(hull, Disc):
-        centre = (hull.x, hull.y)
-        if isinstance(part, Disc):
-            room = hull.r - part.r
-            return room.sign() >= 0 and distance2((part.x, part.y), centre) <= room * room
-        return all(distance2(v, centre) <= hull.r2 for v in part)
+def corners(part):
     if isinstance(part, Disc):
-        c, r2 = (part.x, part.y), part.r2
-        for a, b in edges(hull):
-            d = cross(a, b, c)  # distance from c to the edge line, times the length of the edge
-            if d.sign() < 0 or d * d < r2 * distance2(a, b):
-                return False
-        return True
-    return all(turn(a, b, v) >= 0 for a, b in edges(hull) for v in part)
+        return part.corners() if isinstance(part, Sector) else []
+    return part
+
+
+def normals(part):
+    """The outer normals of its straight sides."""
+    if isinstance(part, Disc):
+        return part.normals() if isinstance(part, Sector) else []
+    return [(b[1] - a[1], a[0] - b[0]) for a, b in edges(part)]
+
+
+def reach(part, u, v):
+    """How far a convex part goes in the direction (u, v), as (d, r): the largest product of (u, v) and one
+    of its points is d + r * |(u, v)|. r is the radius when this point is on an arc, 0 when it is a corner."""
+    if isinstance(part, Disc) and (not isinstance(part, Sector) or part.faces(u, v)):
+        return part.x * u + part.y * v, part.r
+    return max(x * u + y * v for x, y in corners(part)), 0
+
+
+def _beyond(room, r, u, v):
+    """Is room >= r * |(u, v)|? No root is taken."""
+    return room.sign() >= 0 and (not r or room * room >= r * r * (u * u + v * v))
+
+
+def inside(part, hull):
+    """Is a convex part (a polygon, a disc or a sector) in a closed convex polygon, disc or sector?"""
+    if not isinstance(hull, Disc):
+        if not isinstance(part, Disc):
+            return all(turn(a, b, v) >= 0 for a, b in edges(hull) for v in part)
+        return all(_within(part, a, normal) for a, normal in zip(hull, normals(hull)))
+    if isinstance(hull, Sector) and not all(_within(part, (hull.x, hull.y), normal) for normal in hull.normals()):
+        return False
+    centre = (hull.x, hull.y)
+    if isinstance(part, Disc) and (not isinstance(part, Sector) or part.faces(part.x - hull.x, part.y - hull.y)):
+        room = hull.r - part.r  # its furthest point from the centre is on its arc
+        return room.sign() >= 0 and distance2((part.x, part.y), centre) <= room * room
+    return all(distance2(v, centre) <= hull.r2 for v in corners(part))
+
+
+def _within(part, a, normal):
+    """Is a part on the inner side of the line through a that has this outer normal?"""
+    d, r = reach(part, *normal)
+    return _beyond(a[0] * normal[0] + a[1] * normal[1] - d, r, *normal)
 
 
 def separated(p, q):
-    """Do two convex parts (polygons, counterclockwise, or discs) have disjoint interiors?"""
+    """Do two convex parts (polygons, counterclockwise, discs or sectors) have disjoint interiors?"""
+    if not isinstance(p, Disc) and not isinstance(q, Disc):
+        return any(all(turn(a, b, v) <= 0 for v in other) for one, other in ((p, q), (q, p)) for a, b in edges(one))
+    return any(_parts(p, q, u, v) for u, v in _directions(p, q)) or any(_parts(q, p, u, v) for u, v in _directions(q, p))
+
+
+def _directions(p, q):
+    """If a line has p on one side and q on the other one, one of these directions, or of those from q to p, goes from p to q
+    and is a normal of such a line (FORMAT.md, section 8)."""
+    yield from normals(p)
+    if isinstance(p, Sector):
+        yield from (p.a, p.b)
     if isinstance(p, Disc):
-        if isinstance(q, Disc):
-            r = p.r + q.r
-            return distance2((p.x, p.y), (q.x, q.y)) >= r * r
-        return _disc_apart(p, q)
-    if isinstance(q, Disc):
-        return _disc_apart(q, p)
-    return any(all(turn(a, b, v) <= 0 for v in other) for one, other in ((p, q), (q, p)) for a, b in edges(one))
+        for x, y in corners(q) + ([(q.x, q.y)] if isinstance(q, Disc) else []):
+            yield x - p.x, y - p.y
 
 
-def _disc_apart(disc, polygon):
-    """Is the centre of the disc out of the polygon, and no nearer to it than the radius?"""
-    c, r2 = (disc.x, disc.y), disc.r2
-    out = False
-    for a, b in edges(polygon):
-        d = cross(a, b, c)
-        out = out or d.sign() < 0
-        # The point of the edge nearest to c is a, b, or the foot of the perpendicular.
-        # When it is a, the edge that ends there decides: every corner is seen once.
-        length2 = distance2(a, b)
-        along = (c[0] - a[0]) * (b[0] - a[0]) + (c[1] - a[1]) * (b[1] - a[1])
-        if along >= length2:
-            near = distance2(b, c) < r2
-        else:
-            near = along.sign() > 0 and d * d < r2 * length2
-        if near:
-            return False
-    return out
+def _parts(p, q, u, v):
+    """Is there a line of normal (u, v) with p behind it and q ahead?"""
+    if u.sign() == 0 and v.sign() == 0:
+        return False
+    (d, r), (e, s) = reach(p, u, v), reach(q, -u, -v)
+    return _beyond(-e - d, r + s, u, v)
 
 
 def _box(part):
     """Integers (left, right, bottom, top) around the part enlarged 2**64 times."""
     if isinstance(part, Disc):
-        corners = [(part.x - part.r, part.y - part.r), (part.x + part.r, part.y + part.r)]
+        ends = [(part.x - part.r, part.y - part.r), (part.x + part.r, part.y + part.r)]
     else:
-        corners = part
-    xs = [v[0].bounds() for v in corners]
-    ys = [v[1].bounds() for v in corners]
+        ends = part
+    xs = [v[0].bounds() for v in ends]
+    ys = [v[1].bounds() for v in ends]
     return (min(x[0] for x in xs), max(x[1] for x in xs), min(y[0] for y in ys), max(y[1] for y in ys))
 
 
@@ -231,9 +259,9 @@ def _check(case, cert, res, fits):
     if unit < MIN_UNIT:
         raise CertificateError("unit must be at least 0.000001")
     scale = float(unit)
-    # A polygon is in a circle when its corners are: that takes the square of the radius
+    # A polygon is in a circle, or in a part of one, when its corners are: that takes the square of the radius
     # only, and sqrt(65)/2 is a side for rational coordinates.
-    squared = container == "circle" and piece != "circle"
+    squared = container in ROUND and piece not in ROUND
     side = _read(cert.get("side"), field, "side", scale, squared)
     if side.sign() <= 0 or squared and compare(cert["side"], "0") != 1:
         raise CertificateError("side must be positive")
@@ -243,7 +271,7 @@ def _check(case, cert, res, fits):
 
     try:
         unit_parts = piece_parts(piece, field)
-        hull, notches = (Disc(field(0), field(0), None, side), []) if squared else container_shape(container, side, field)
+        hull, notches = container_shape(container, None, field, side) if squared else container_shape(container, side, field)
     except NotInFieldError as e:
         raise CertificateError(str(e)) from None
 

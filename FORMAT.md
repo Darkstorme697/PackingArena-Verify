@@ -10,7 +10,7 @@ case, who found it, where it was published, and the coordinates (the
 
 ## 1. Conventions
 
-The same twelve shapes serve as pieces and as containers. Pieces have unit size,
+The same fourteen shapes serve as pieces and as containers. Pieces have unit size,
 as on Erich's Packing Center. The container is the unit shape enlarged s times,
 and s is the **value** of the packing: the radius of a circle, the side of a
 regular polygon, the leg of a tan, the short side of a domino, the side of the
@@ -19,6 +19,8 @@ squares of an L, a T or an X. Smaller is better.
 | shape        | unit size                          | reference point            | rest orientation (rotation 0)                     |
 |--------------|------------------------------------|----------------------------|---------------------------------------------------|
 | `circle`     | radius 1                           | centre                     | none: a rotation is allowed and changes nothing   |
+| `semicircle` | half of a disc of radius 1         | centre of the disc         | straight side at the bottom                       |
+| `quarter-circle` | quarter of a disc of radius 1  | centre of the disc         | right angle at bottom-left                        |
 | `triangle`   | equilateral, side 1                | centre                     | one vertex pointing right (+x), one side vertical |
 | `square`     | side 1                             | centre                     | sides horizontal and vertical                     |
 | `pentagon`   | regular, side 1                    | centre                     | one vertex pointing right (+x), one side vertical |
@@ -34,6 +36,8 @@ squares of an L, a T or an X. Smaller is better.
 | container   | for the value s                                                              |
 |-------------|------------------------------------------------------------------------------|
 | `circle`    | centre (0, 0), radius s                                                      |
+| `semicircle` | the part of this disc where y ≥ 0                                           |
+| `quarter-circle` | the part of this disc where x ≥ 0 and y ≥ 0                             |
 | `triangle`  | (0, 0), (s, 0), (s/2, s·√3/2)                                                |
 | `square`    | (0, 0), (s, 0), (s, s), (0, s)                                               |
 | `pentagon`  | centre (0, 0), side s, bottom side horizontal                                |
@@ -56,7 +60,7 @@ remaining angle (default `"0"`). With a rational `turn`, cos and sin are
 rational: cos = (1 − t²)/(1 + t²), sin = 2t/(1 + t²). This is the format of
 MinMax Arena, and the rest orientations of the six pieces that they have are
 theirs, so their certificates are read as they are (§ 7). Pieces are never
-mirrored: all twelve are symmetric.
+mirrored: all fourteen are symmetric.
 
 Pieces may touch each other and the container. Their interiors must be
 disjoint and they must lie in the closed container.
@@ -433,10 +437,19 @@ parts:
   every edge proves an overlap.
 * Two circles have disjoint interiors if and only if their centres are at least
   the sum of the radii apart.
-* A circle and a convex polygon have disjoint interiors if and only if the
-  centre is not inside the polygon and no edge is nearer to it than the radius.
+* When one of them is a circle, or a half or a quarter of one, a line that separates
+  them is looked for too: P is behind it and Q ahead. For a direction u, let H(u) be
+  how far P goes along u, less where Q begins; such a line is one with H(u) ≤ 0. The
+  directions of the sides of P and Q, and those of the ends of their arcs, cut
+  the turn into intervals. Inside one, H(u) = m·u + r, where r is the sum of the radii
+  of the arcs that face each other there (0 for two corners), and m goes from the corner of Q,
+  or the centre of its arc, to that of P. So if H(u) ≤ 0 somewhere in the interval, this is
+  also so at one of its two ends, or at the lowest point of H, the direction opposite to
+  m; for two corners an interval is shorter than a half turn, and one of its ends is
+  enough. The program tries all of these: the sides, the ends of the arcs, and the
+  directions between the centre of an arc and each corner, or the other centre.
 
-Distances are compared through their squares, so no root is taken. Boxes around
+Lengths are compared through their squares, so no root is taken. Boxes around
 the parts, with exact rational bounds, skip pairs that are far apart; strictly
 separated boxes are a proof of disjointness by themselves.
 
@@ -444,7 +457,9 @@ separated boxes are a proof of disjointness by themselves.
 a circle, if and only if its vertices do. A circle lies in a convex polygon if
 and only if its centre is inside, at least the radius away from the line of each
 edge; it lies in a circle of radius R if and only if the centres are at most
-R − r apart, with r ≤ R. Three containers are not convex: the L is a
+R − r apart, with r ≤ R. For a half or a quarter of a circle, the point that goes the
+furthest is on its arc when the arc faces that way, and is one of its three corners otherwise.
+A half or a quarter of a circle as the container is this circle and one or two sides. Three containers are not convex: the L is a
 square without a smaller one, its notch, the X a square without one at each
 corner, and the T a rectangle without two. A part that lies in the whole square or
 rectangle lies in the closed container if and only if its
