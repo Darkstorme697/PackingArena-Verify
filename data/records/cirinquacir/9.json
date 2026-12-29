@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "quarter-circle",
+    "n": 9
+  },
+  "best": {
+    "value": "7.17210355+",
+    "found": {
+      "name": "Eckard Specht"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq9.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Tomohiro Harayama",
+      "date": "2000",
+      "sources": [
+        {"name": "JAIST", "url": "https://jaist.repo.nii.ac.jp/records/2007221"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 9},
+      "through": [
+        {"piece": "quarter-circle", "container": "tan", "n": 1}
+      ],
+      "value": "6.414213562373"
+    }
+  }
+}

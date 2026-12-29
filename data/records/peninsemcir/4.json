@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "semicircle",
+    "n": 4
+  },
+  "best": {
+    "value": "2.843433844505",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "2.843433844505",
+      "placements": [
+        {"x": "-1.836010009677986", "y": "0.809016994374957"},
+        {"x": "-1.836010009677986+1*1.53884176858765748", "y": "0.809016994374957+1*0.00000000000000000"},
+        {"x": "-1.836010009677986+2*1.53884176858765748", "y": "0.809016994374957+2*0.00000000000000000"},
+        {"x": "0.522455497175058", "y": "2.022542485937403", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_penindom4.lean"}
+      ],
+      "from": {"piece": "pentagon", "container": "domino", "n": 4},
+      "through": [
+        {"piece": "semicircle", "container": "domino", "n": 1}
+      ],
+      "value": "-305/199-59*sqrt(5)/199+90*sqrt(10-2*sqrt(5))/199+363*sqrt(10+2*sqrt(5))/398"
+    }
+  }
+}

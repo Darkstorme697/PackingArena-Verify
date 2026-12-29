@@ -1,0 +1,44 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "quarter-circle",
+    "n": 6
+  },
+  "best": {
+    "value": "6.667269710353",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "6.667269710353",
+      "placements": [
+        {"x": "1.038260698286178", "y": "1.123489801858744"},
+        {"x": "1.038260698286178+1*2.19064313376745535", "y": "1.123489801858744+1*0.00000000000000000"},
+        {"x": "1.038260698286178+2*2.19064313376745535", "y": "1.123489801858744+2*0.00000000000000000"},
+        {"x": "1.038260698286178", "y": "4.839969943250066"},
+        {"x": "2.228581444326425", "y": "2.981729872554405", "quarter": 2},
+        {"x": "2.228581444326425+1*2.19064313376745535", "y": "2.981729872554405+1*0.00000000000000000", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1963",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1965-018-9"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 6},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "5.532061875006"
+    }
+  }
+}

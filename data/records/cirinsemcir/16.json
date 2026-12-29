@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "semicircle",
+    "n": 16
+  },
+  "best": {
+    "value": "6.58279205+",
+    "found": {
+      "name": "David A. Paterson",
+      "date": "2009-07-23"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csc/csc16.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Markót",
+      "date": "2021",
+      "sources": [
+        {"name": "Journal of Global Optimization", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8550790/"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 32},
+      "through": [
+        {"piece": "semicircle", "container": "square", "n": 2}
+      ],
+      "value": "5.69099121"
+    }
+  }
+}

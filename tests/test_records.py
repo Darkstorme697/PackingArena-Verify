@@ -4,7 +4,7 @@ import os
 import unittest
 from pathlib import Path
 
-from packing_verify import store
+from packing_verify import rows, store
 from packing_verify.records import _area, check_families, check_record, check_submission, compare_values, fills, is_exact, is_name, record_path
 from packing_verify.shapes import SHAPES
 
@@ -23,15 +23,16 @@ class DataFiles(unittest.TestCase):
     def test_one_record_per_case(self):
         with open(os.path.join(DATA, "families.json"), encoding="utf-8") as f:
             doc = json.load(f)
-        self.assertEqual({fam["id"] for fam in doc["families"]}, set(os.listdir(os.path.join(DATA, "records"))))
+        folders = set(os.listdir(os.path.join(DATA, "records")))
+        self.assertLessEqual(folders, {fam["id"] for fam in doc["families"]})
         self.assertEqual({(fam["piece"], fam["container"]) for fam in doc["families"]}, {(p, c) for p in SHAPES for c in SHAPES})
         for fam in doc["families"]:
-            for name in os.listdir(os.path.join(DATA, "records", fam["id"])):
+            for name in os.listdir(os.path.join(DATA, "records", fam["id"])) if fam["id"] in folders else ():
                 n = int(name[:-len(".json")])
                 self.assertTrue(1 <= n <= doc["n_max"])
                 rec = load(fam["id"], n)
                 self.assertEqual(rec["case"], {"piece": fam["piece"], "container": fam["container"], "n": n})
-            logo = load(fam["id"], fam["logo_n"])
+            logo = rows.on_file(DATA, {"piece": fam["piece"], "container": fam["container"], "n": fam["logo_n"]})
             self.assertIn("certificate", logo["best"], fam["id"])
 
     def test_record_path(self):

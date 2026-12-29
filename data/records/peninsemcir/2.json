@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "semicircle",
+    "n": 2
+  },
+  "best": {
+    "value": "1.928958191697",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "1.928958191697",
+      "placements": [
+        {"x": "-0.663118960624632", "y": "0.85065080835205", "turn": "-0.32491969623290629", "quarter": 1},
+        {"x": "0.800406530937818", "y": "0.800447954380492", "turn": "-0.32491969623290629", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Nicolas Campailla",
+      "date": "2026-05",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/NicolasCampailla/Packing-Records/tree/6b04e576737e57ff28aee205a58d0b36d7b0cc7b/Radical%20Solutions/2%20Pentagons%20in%20a%20Triangle%20(Proof,%20Record)"}
+      ],
+      "from": {"piece": "pentagon", "container": "triangle", "n": 2},
+      "through": [
+        {"piece": "semicircle", "container": "triangle", "n": 1}
+      ],
+      "value": "1.736716898027"
+    }
+  }
+}

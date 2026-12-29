@@ -1,0 +1,37 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "quarter-circle",
+    "n": 1
+  },
+  "best": {
+    "value": "sqrt(13)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "side": "sqrt(13)",
+      "placements": [
+        {"x": "3/2", "y": "3/2"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "aigsodjkd821",
+      "date": "2026-12-29",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/aigsodjkd821/packing-beviser/blob/1e1fca3a1c3f629ce1f516bbf3b3d07932e321be/X_i_kvadrat.lean"}
+      ],
+      "from": {"piece": "x-pentomino", "container": "square", "n": 1},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "2*sqrt(2)"
+    }
+  }
+}

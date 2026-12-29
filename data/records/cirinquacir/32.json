@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "quarter-circle",
+    "n": 32
+  },
+  "best": {
+    "value": "12.83683854+",
+    "found": {
+      "name": "David A. Paterson",
+      "date": "2010-10-25"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq32.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Oler/Groemer",
+      "date": "1961",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
+      ],
+      "from": {"piece": "circle", "container": "hexagon", "n": 127},
+      "through": [
+        {"piece": "quarter-circle", "container": "hexagon", "n": 4}
+      ],
+      "value": "11.392304845413"
+    }
+  }
+}

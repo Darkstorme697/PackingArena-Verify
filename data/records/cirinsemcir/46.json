@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "semicircle",
+    "n": 46
+  },
+  "best": {
+    "value": "10.78558550+",
+    "found": {
+      "name": "Claudia Lopez Soto",
+      "date": "2011-02-28"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csc/csc46.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Oler/Groemer",
+      "date": "1961",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
+      ],
+      "from": {"piece": "circle", "container": "hexagon", "n": 91},
+      "through": [
+        {"piece": "semicircle", "container": "hexagon", "n": 2}
+      ],
+      "value": "9.660254037844"
+    }
+  }
+}

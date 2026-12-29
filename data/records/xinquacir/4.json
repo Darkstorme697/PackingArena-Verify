@@ -1,0 +1,30 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "quarter-circle",
+    "n": 4
+  },
+  "best": {
+    "value": "sqrt(170)/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin72)",
+      "side": "sqrt(170)/2",
+      "placements": [
+        {"x": "3*sqrt(10)/2", "y": "sqrt(10)/2", "turn": "-3+sqrt(10)"},
+        {"x": "sqrt(10)/2", "y": "sqrt(10)/2", "turn": "-3+sqrt(10)"},
+        {"x": "sqrt(10)", "y": "sqrt(10)", "turn": "-3+sqrt(10)"},
+        {"x": "sqrt(10)/2", "y": "3*sqrt(10)/2", "turn": "-3+sqrt(10)"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

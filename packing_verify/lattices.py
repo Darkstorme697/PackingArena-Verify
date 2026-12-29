@@ -789,7 +789,7 @@ def _document(numbers, size, parts):
     out = []
     for frame, along, lines in parts:
         rows = [[numbers.write(x), numbers.write(y), quarter, count, 1 if count > 1 else 0] for x, y, quarter, count in lines]
-        out.append({"along": [_factor(numbers.write(a)) if numbers.exact else _factor("%.17f" % a) for a in along],
+        out.append({"along": [_factor(numbers.write(a)) if numbers.exact else _factor("{:.17f}".format(a)) for a in along],
                     **({"turn": frame.turn} if frame.turn else {}), "rows": rows})
     side = size if isinstance(size, str) else numbers.write(size, True)
     found = {"side": side, **(out[0] if len(out) == 1 else {"parts": out})}

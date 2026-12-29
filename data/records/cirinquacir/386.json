@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "quarter-circle",
+    "n": 386
+  },
+  "best": {
+    "value": "42.36628447+",
+    "found": {
+      "name": "Antonio Guastella",
+      "date": "2026-12-27"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq386.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

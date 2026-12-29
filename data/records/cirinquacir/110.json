@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "quarter-circle",
+    "n": 110
+  },
+  "best": {
+    "value": "23.11840613+",
+    "found": {
+      "name": "Zeeshan Tariq",
+      "date": "2026-12-27"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq110.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

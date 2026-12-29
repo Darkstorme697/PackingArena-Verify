@@ -1,0 +1,44 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "hexagon",
+    "container": "quarter-circle",
+    "n": 6
+  },
+  "best": {
+    "value": "3*sqrt(13)/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3*sqrt(13)/2",
+      "placements": [
+        {"x": "101/100", "y": "sqrt(3)/2"},
+        {"x": "101/100", "y": "3*sqrt(3)/2"},
+        {"x": "1", "y": "5*sqrt(3)/2"},
+        {"x": "63/25", "y": "173/100"},
+        {"x": "253/100", "y": "87/25"},
+        {"x": "81/20", "y": "22/25"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1963",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1965-018-9"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 6},
+      "through": [
+        {"piece": "circle", "container": "hexagon", "n": 1},
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "4.61435757606"
+    }
+  }
+}

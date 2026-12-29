@@ -1,0 +1,37 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "semicircle",
+    "container": "domino",
+    "n": 1
+  },
+  "best": {
+    "value": "1",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "side": "1",
+      "placements": [
+        {"x": "1", "y": "0"}
+      ]
+    },
+    "proved": {
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/1f96b84e0b08378e87772cadf27449b9f78a7dcd/threads/packing-arena/cirindom-1-optimal/Proof.lean"}
+      ],
+      "from": {"piece": "circle", "container": "domino", "n": 1},
+      "through": [
+        {"piece": "circle", "container": "semicircle", "n": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

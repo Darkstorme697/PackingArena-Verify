@@ -1,0 +1,38 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "quarter-circle",
+    "n": 9
+  },
+  "best": {
+    "value": "sqrt(17)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "sqrt(17)",
+      "first_of": 10
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Mira Cult",
+      "date": "2026-11-20",
+      "sources": [
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/18.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
+        {"name": "GitHub", "url": "https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 18},
+      "through": [
+        {"piece": "tan", "container": "square", "n": 2},
+        {"piece": "quarter-circle", "container": "tan", "n": 1}
+      ],
+      "value": "3.410288080846"
+    }
+  }
+}

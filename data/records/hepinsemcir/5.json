@@ -1,0 +1,43 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "semicircle",
+    "n": 5
+  },
+  "best": {
+    "value": "4.306752905058",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "4.306752905058",
+      "placements": [
+        {"x": "-2.335359298049718", "y": "1.123489801858744"},
+        {"x": "-2.335359298049718+1*2.19064313376745535", "y": "1.123489801858744+1*0.00000000000000000"},
+        {"x": "-2.335359298049718+2*2.19064313376745535", "y": "1.123489801858744+2*0.00000000000000000"},
+        {"x": "-1.145038552009472", "y": "2.981729872554405", "quarter": 2},
+        {"x": "-1.145038552009472+1*2.19064313376745535", "y": "2.981729872554405+1*0.00000000000000000", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Pirl",
+      "date": "1969",
+      "sources": [
+        {"name": "Mathematische Nachrichten", "url": "https://doi.org/10.1002/mana.19690400110"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 10},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ],
+      "value": "3.958888042565"
+    }
+  }
+}

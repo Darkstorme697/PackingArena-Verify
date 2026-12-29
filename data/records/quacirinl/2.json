@@ -1,0 +1,38 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "l-tromino",
+    "n": 2
+  },
+  "best": {
+    "value": "1",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "side": "1",
+      "placements": [
+        {"x": "1/25", "y": "19/50"},
+        {"x": "197/100", "y": "1", "turn": "1/100", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-an-l-n6-n8", "license": "CC BY 4.0", "accessed": "2026-12-29"}
+      ],
+      "from": {"piece": "circle", "container": "l-tromino", "n": 6},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 3}
+      ],
+      "value": "0.770731859313"
+    }
+  }
+}

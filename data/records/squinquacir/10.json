@@ -1,0 +1,47 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "quarter-circle",
+    "n": 10
+  },
+  "best": {
+    "value": "sqrt(17)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "sqrt(17)",
+      "placements": [
+        {"x": "1/2", "y": "1/2"},
+        {"x": "3/2", "y": "1/2"},
+        {"x": "5/2", "y": "1/2"},
+        {"x": "7/2", "y": "1/2"},
+        {"x": "1/2", "y": "3/2"},
+        {"x": "3/2", "y": "3/2"},
+        {"x": "5/2", "y": "3/2"},
+        {"x": "1/2", "y": "5/2"},
+        {"x": "3/2", "y": "5/2"},
+        {"x": "1/2", "y": "7/2"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Walter Stromquist",
+      "date": "2003",
+      "sources": [
+        {"name": "The Electronic Journal of Combinatorics", "url": "https://doi.org/10.37236/1701"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 10},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "3+sqrt(2)/2"
+    }
+  }
+}

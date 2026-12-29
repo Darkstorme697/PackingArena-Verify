@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "semicircle",
+    "n": 96
+  },
+  "best": {
+    "value": "15.34969643+",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2009-09-17"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csc/csc96.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

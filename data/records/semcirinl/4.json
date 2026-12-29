@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "semicircle",
+    "container": "l-tromino",
+    "n": 4
+  },
+  "best": {
+    "value": "1.997260947685",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.997260947685",
+      "placements": [
+        {"x": "1.994521895368714", "y": "1.958063177550653", "turn": "-0.05240777928304121", "quarter": 2},
+        {"x": "1.994521895368714-1*0.82709091528521834", "y": "1.958063177550653-1*0.91857752141729524", "turn": "-0.05240777928304121", "quarter": 2},
+        {"x": "0.994521895368695", "y": "2.063167412816342", "turn": "-0.05240777928304121"},
+        {"x": "2.994521895368735", "y": "0.226012369981751", "turn": "-0.05240777928304121"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-an-l-n6-n8", "license": "CC BY 4.0", "accessed": "2026-12-29"}
+      ],
+      "from": {"piece": "circle", "container": "l-tromino", "n": 8},
+      "through": [
+        {"piece": "circle", "container": "semicircle", "n": 2}
+      ],
+      "value": "1.473771854923"
+    }
+  }
+}

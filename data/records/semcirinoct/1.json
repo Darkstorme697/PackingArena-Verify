@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "semicircle",
+    "container": "octagon",
+    "n": 1
+  },
+  "best": {
+    "value": "0.8193755646",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "0.8193755646",
+      "placements": [
+        {"x": "0.010926199633097", "y": "-0.125003335043862", "turn": "0.10510423526567647"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "sinkomr",
+      "date": "2026-12-06",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/Disks/Two.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/disks-two.md", "note": "paper proof"}
+      ],
+      "from": {"piece": "circle", "container": "octagon", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "semicircle", "n": 2}
+      ],
+      "value": "0.660169433574"
+    }
+  }
+}

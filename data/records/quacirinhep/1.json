@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "heptagon",
+    "n": 1
+  },
+  "best": {
+    "value": "0.638567681713",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "0.638567681713",
+      "placements": [
+        {"x": "-0.565847581781841", "y": "-0.197658599922307", "turn": "-0.24684810915932789"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "sinkomr",
+      "date": "2026-12-06",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/Disks/Two.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/disks-two.md", "note": "paper proof"}
+      ],
+      "from": {"piece": "circle", "container": "heptagon", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "octagon", "container": "quarter-circle", "n": 2}
+      ],
+      "value": "0.501481228944"
+    }
+  }
+}

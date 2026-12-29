@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "domino",
+    "n": 4
+  },
+  "best": {
+    "value": "1.61032773823",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.61032773823",
+      "placements": [
+        {"x": "2.632870224167388", "y": "0.511271242968765", "turn": "-0.32491969623290629", "quarter": 1},
+        {"x": "2.632870224167388-1*1.23606797749981442", "y": "0.511271242968765-1*0.00000000000000008", "turn": "-0.32491969623290629", "quarter": 1},
+        {"x": "1.823853229792426", "y": "1.099056495261235", "turn": "-0.32491969623290629", "quarter": 3},
+        {"x": "1.823853229792426-1*1.23606797749981442", "y": "1.099056495261235-1*0.00000000000000008", "turn": "-0.32491969623290629", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/859320dc8851c6e36692805be3023266e240f763/threads/packing-arena/cirindom-4-optimal/Proof.lean"}
+      ],
+      "from": {"piece": "circle", "container": "domino", "n": 4},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 1}
+      ],
+      "value": "1.363228122675"
+    }
+  }
+}

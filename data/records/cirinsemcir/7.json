@@ -1,0 +1,35 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "semicircle",
+    "n": 7
+  },
+  "best": {
+    "value": "4.36409224+",
+    "found": {
+      "name": "David A. Paterson",
+      "date": "2009-07-23"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csc/csc7.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "F. Fodor",
+      "date": "2003",
+      "sources": [
+        {"name": "Studies of the University of Žilina, Mathematical Series"},
+        {"name": "Italian Journal of Pure and Applied Mathematics", "url": "https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 14},
+      "through": [
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ],
+      "value": "4.328"
+    }
+  }
+}

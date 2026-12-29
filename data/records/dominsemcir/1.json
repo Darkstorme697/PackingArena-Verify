@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "semicircle",
+    "n": 1
+  },
+  "best": {
+    "value": "sqrt(2)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "sqrt(2)",
+      "placements": [
+        {"x": "0", "y": "1/2"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "International Math Summer Camp",
+      "date": "2026",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
+      ],
+      "from": {"piece": "square", "container": "circle", "n": 4},
+      "through": [
+        {"piece": "semicircle", "container": "circle", "n": 2},
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "sqrt(2)"
+    }
+  }
+}

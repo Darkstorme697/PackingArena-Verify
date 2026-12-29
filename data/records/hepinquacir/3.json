@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "quarter-circle",
+    "n": 3
+  },
+  "best": {
+    "value": "4.726903619677",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "4.726903619677",
+      "placements": [
+        {"x": "1.685234702788122", "y": "3.072503482716573", "turn": "0.11267293990011104"},
+        {"x": "1.123489801858744", "y": "1.038260698286178", "turn": "0.11267293990011104", "quarter": 2},
+        {"x": "1.123489801858744+1*2.13571913673935258", "y": "1.038260698286178+1*0.48746395609092151", "turn": "0.11267293990011104", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "F. Fodor",
+      "date": "2000",
+      "sources": [
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://ftp.gwdg.de/pub/misc/EMIS/journals/BAG/vol.41/no.2/9.html"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 12},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "quarter-circle", "container": "circle", "n": 4}
+      ],
+      "value": "4.183152353394"
+    }
+  }
+}

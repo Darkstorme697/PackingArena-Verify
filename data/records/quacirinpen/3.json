@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "pentagon",
+    "n": 3
+  },
+  "best": {
+    "value": "1.453085056011",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "1.453085056011",
+      "placements": [
+        {"x": "0.000000000000005", "y": "0.000000000000004"},
+        {"x": "-0.000000000000005", "y": "0.000000000000004", "quarter": 1},
+        {"x": "-0.000000000000005", "y": "-0.000000000000006", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-18",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/three-disks-pentagon-octagon", "license": "CC BY 4.0", "accessed": "2026-12-29"}
+      ],
+      "from": {"piece": "circle", "container": "pentagon", "n": 3},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 1}
+      ],
+      "value": "1.249211140749"
+    }
+  }
+}

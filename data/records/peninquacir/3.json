@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "quarter-circle",
+    "n": 3
+  },
+  "best": {
+    "value": "3.344497188901",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "3.344497188901",
+      "placements": [
+        {"x": "0.809016994374957", "y": "0.688190960235597", "quarter": 1},
+        {"x": "0.809016994374957+1*0.00000000000000000", "y": "0.688190960235597+1*1.53884176858765748", "quarter": 1},
+        {"x": "2.022542485937403", "y": "1.507814698500983", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "F. Fodor",
+      "date": "2000",
+      "sources": [
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://ftp.gwdg.de/pub/misc/EMIS/journals/BAG/vol.41/no.2/9.html"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 12},
+      "through": [
+        {"piece": "circle", "container": "pentagon", "n": 1},
+        {"piece": "quarter-circle", "container": "circle", "n": 4}
+      ],
+      "value": "2.772721378789"
+    }
+  }
+}

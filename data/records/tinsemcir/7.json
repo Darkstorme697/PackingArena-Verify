@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "semicircle",
+    "n": 7
+  },
+  "best": {
+    "value": "sqrt(205)/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "side": "sqrt(205)/3",
+      "placements": [
+        {"x": "-19/6", "y": "1/2", "quarter": 2},
+        {"x": "5/6", "y": "1/2", "quarter": 2},
+        {"x": "-7/6", "y": "153/100"},
+        {"x": "17/6", "y": "3/2"},
+        {"x": "-203/100", "y": "127/50", "quarter": 2},
+        {"x": "51/25", "y": "253/100", "quarter": 2},
+        {"x": "0", "y": "357/100"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

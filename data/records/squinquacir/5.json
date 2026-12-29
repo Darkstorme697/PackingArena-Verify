@@ -1,0 +1,36 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "quarter-circle",
+    "n": 5
+  },
+  "best": {
+    "value": "sqrt(10)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "sqrt(10)",
+      "first_of": 6
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Frits Göbel",
+      "date": "1979",
+      "sources": [
+        {"name": "Packing and covering in combinatorics", "url": "https://ir.cwi.nl/pub/10189"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 5},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "2+sqrt(2)/2"
+    }
+  }
+}

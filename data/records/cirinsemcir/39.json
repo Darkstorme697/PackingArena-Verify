@@ -1,0 +1,23 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "semicircle",
+    "n": 39
+  },
+  "best": {
+    "value": "9.94874331+",
+    "found": {
+      "name": "David A. Paterson",
+      "date": "2009-07-23"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csc/csc39.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

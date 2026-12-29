@@ -1,0 +1,43 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "hexagon",
+    "container": "semicircle",
+    "n": 5
+  },
+  "best": {
+    "value": "sqrt(13)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "sqrt(13)",
+      "placements": [
+        {"x": "-101/50", "y": "171/100"},
+        {"x": "-49/100", "y": "sqrt(3)/2"},
+        {"x": "-1/2", "y": "3*sqrt(3)/2"},
+        {"x": "44*sqrt(3)/75", "y": "44/25"},
+        {"x": "5/2", "y": "sqrt(3)/2"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Pirl",
+      "date": "1969",
+      "sources": [
+        {"name": "Mathematische Nachrichten", "url": "https://doi.org/10.1002/mana.19690400110"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 10},
+      "through": [
+        {"piece": "circle", "container": "hexagon", "n": 1},
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ],
+      "value": "3.30215486463"
+    }
+  }
+}

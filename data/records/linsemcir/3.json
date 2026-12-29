@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "semicircle",
+    "n": 3
+  },
+  "best": {
+    "value": "sqrt(221)/5",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "sqrt(221)/5",
+      "placements": [
+        {"x": "-9/5", "y": "1", "quarter": 1},
+        {"x": "1/5", "y": "1"},
+        {"x": "6/5", "y": "1", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-12-14",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/blob/e2c24cabb4c599878e75315a4e96ab9d556e2cb8/problems/domino/lean/width/DomFinal.lean"}
+      ],
+      "from": {"piece": "square", "container": "domino", "n": 9},
+      "through": [
+        {"piece": "semicircle", "container": "domino", "n": 1},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "2+sqrt(2)/3"
+    }
+  }
+}

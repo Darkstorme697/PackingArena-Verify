@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "quarter-circle",
+    "n": 2
+  },
+  "best": {
+    "value": "4.004362988865",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "4.004362988865",
+      "placements": [
+        {"x": "1.123489801858744", "y": "2.585039526625651", "turn": "0.11267293990011104"},
+        {"x": "2.697464037668718", "y": "1.038260698286178", "turn": "0.11267293990011104", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Yinfeng Xu",
+      "date": "1996",
+      "sources": [
+        {"name": "Acta Mathematicae Applicatae Sinica", "url": "https://doi.org/10.1007/BF02007736"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "quarter-circle", "container": "tan", "n": 1}
+      ],
+      "value": "3.544843757367"
+    }
+  }
+}

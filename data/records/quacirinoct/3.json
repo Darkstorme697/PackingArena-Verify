@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "octagon",
+    "n": 3
+  },
+  "best": {
+    "value": "0.828427124747",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "0.828427124747",
+      "placements": [
+        {"x": "0.000000000000005", "y": "0.000000000000005"},
+        {"x": "-0.000000000000005", "y": "0.000000000000005", "quarter": 1},
+        {"x": "-0.000000000000005", "y": "-0.000000000000005", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_octinoct3.lean"}
+      ],
+      "from": {"piece": "octagon", "container": "octagon", "n": 3},
+      "through": [
+        {"piece": "octagon", "container": "quarter-circle", "n": 1}
+      ],
+      "value": "0.734434540305"
+    }
+  }
+}

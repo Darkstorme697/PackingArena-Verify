@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "pentagon",
+    "n": 2
+  },
+  "best": {
+    "value": "-2+sqrt(5)-sqrt(10-2*sqrt(5))/5+2*sqrt(10+2*sqrt(5))/5",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "-2+sqrt(5)-sqrt(10-2*sqrt(5))/5+2*sqrt(10+2*sqrt(5))/5",
+      "placements": [
+        {"x": "0", "y": "2*sqrt(5)/5+sqrt(10-2*sqrt(5))/10-sqrt(10+2*sqrt(5))/5", "quarter": 2},
+        {"x": "0", "y": "2*sqrt(5)/5+sqrt(10-2*sqrt(5))/10-sqrt(10+2*sqrt(5))/5", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "sinkomr",
+      "date": "2026-12-06",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/Disks/Two.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/disks-two.md", "note": "paper proof"}
+      ],
+      "from": {"piece": "circle", "container": "pentagon", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 1}
+      ],
+      "value": "1.113883657776"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "hexagon",
+    "container": "quarter-circle",
+    "n": 10
+  },
+  "best": {
+    "value": "3*sqrt(21)/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3*sqrt(21)/2",
+      "placements": [
+        {"x": "1", "y": "sqrt(3)/2"},
+        {"x": "1", "y": "3*sqrt(3)/2"},
+        {"x": "1", "y": "87/20"},
+        {"x": "251/100", "y": "43/25"},
+        {"x": "9/2-347*sqrt(3)/300", "y": "347/100"},
+        {"x": "251/100", "y": "523/100"},
+        {"x": "403/100", "y": "sqrt(3)/2"},
+        {"x": "201/50", "y": "3*sqrt(3)/2"},
+        {"x": "4", "y": "5*sqrt(3)/2"},
+        {"x": "277/50", "y": "173/100"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "De Groot",
+      "date": "1990",
+      "sources": [
+        {"name": "Lecture Notes in Control and Information Sciences", "url": "https://doi.org/10.1007/BFb0113271"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 10},
+      "through": [
+        {"piece": "circle", "container": "hexagon", "n": 1},
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "5.843073399333"
+    }
+  }
+}

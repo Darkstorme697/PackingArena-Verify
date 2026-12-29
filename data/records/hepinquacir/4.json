@@ -1,0 +1,42 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "quarter-circle",
+    "n": 4
+  },
+  "best": {
+    "value": "5.595023657934",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "5.595023657934",
+      "placements": [
+        {"x": "1.351453301853643", "y": "1.863060178637766", "turn": "0.34991513394697266"},
+        {"x": "1.351453301853643+1*1.71271376883182016", "y": "1.863060178637766+1*1.36584365341586581", "turn": "0.34991513394697266"},
+        {"x": "3.440677268826737", "y": "1.152382435481253", "turn": "0.34991513394697266", "quarter": 2},
+        {"x": "1.123489801858744", "y": "4.058043613988224", "turn": "0.34991513394697266", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Peleg Michael",
+      "date": "2026-10-10",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 16},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "quarter-circle", "container": "circle", "n": 4}
+      ],
+      "value": "4.79157312259"
+    }
+  }
+}

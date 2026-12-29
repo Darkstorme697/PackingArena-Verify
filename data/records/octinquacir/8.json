@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "octagon",
+    "container": "quarter-circle",
+    "n": 8
+  },
+  "best": {
+    "value": "sqrt(71/2+24*sqrt(2))",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "sqrt(71/2+24*sqrt(2))",
+      "placements": [
+        {"x": "61/50", "y": "61/50"},
+        {"x": "73/20", "y": "1/2+sqrt(2)/2"},
+        {"x": "152/25", "y": "1/2+sqrt(2)/2"},
+        {"x": "1/2+sqrt(2)/2", "y": "73/20"},
+        {"x": "3/2+3*sqrt(2)/2", "y": "3/2+3*sqrt(2)/2"},
+        {"x": "5/2+5*sqrt(2)/2", "y": "3/2+3*sqrt(2)/2"},
+        {"x": "1/2+sqrt(2)/2", "y": "152/25"},
+        {"x": "3/2+3*sqrt(2)/2", "y": "5/2+5*sqrt(2)/2"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Tomohiro Harayama",
+      "date": "2000",
+      "sources": [
+        {"name": "JAIST", "url": "https://jaist.repo.nii.ac.jp/records/2007221"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 8},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "quarter-circle", "container": "tan", "n": 1}
+      ],
+      "value": "7.419197399922"
+    }
+  }
+}

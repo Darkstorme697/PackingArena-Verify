@@ -1,0 +1,22 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "quarter-circle",
+    "n": 95
+  },
+  "best": {
+    "value": "21.53054963+",
+    "found": {
+      "name": "Eckard Specht"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq95.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

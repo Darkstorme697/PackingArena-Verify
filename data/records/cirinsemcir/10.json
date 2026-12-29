@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "semicircle",
+    "n": 10
+  },
+  "best": {
+    "value": "5.31172593+",
+    "found": {
+      "name": "David A. Paterson",
+      "date": "2009-07-23"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/csc/csc10.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "F. Fodor",
+      "date": "1999",
+      "sources": [
+        {"name": "Geometriae Dedicata", "url": "https://doi.org/10.1023/A:1005091317243"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 19},
+      "through": [
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ],
+      "value": "1+sqrt(2)+sqrt(6)"
+    }
+  }
+}

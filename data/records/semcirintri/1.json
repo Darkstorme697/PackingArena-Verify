@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "semicircle",
+    "container": "triangle",
+    "n": 1
+  },
+  "best": {
+    "value": "4*sqrt(3)/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "4*sqrt(3)/3",
+      "placements": [
+        {"x": "2*sqrt(3)/3", "y": "0"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/b7f7b6d72d1ad2e03b5e2b77e2f6b523f43be69c/threads/packing-arena/cirintri-2-optimal/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirintri-2.html", "note": "paper proof"}
+      ],
+      "from": {"piece": "circle", "container": "triangle", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "semicircle", "n": 2}
+      ],
+      "value": "2.263304995174"
+    }
+  }
+}

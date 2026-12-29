@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "quarter-circle",
+    "n": 3
+  },
+  "best": {
+    "value": "sqrt(13)/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "sqrt(13)/2",
+      "placements": [
+        {"x": "1/2", "y": "sqrt(3)/6", "quarter": 1},
+        {"x": "1", "y": "sqrt(3)/3", "quarter": 3},
+        {"x": "1/2", "y": "2*sqrt(3)/3", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Omer Zalman",
+      "date": "2026-10",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/ChungusLord123/three-triangles-in-a-square/tree/1f93f3c04b01a32cfbefbfe1244b0237409d3b03"}
+      ],
+      "from": {"piece": "triangle", "container": "square", "n": 3},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "sqrt(3)/2+sqrt(6)/4"
+    }
+  }
+}

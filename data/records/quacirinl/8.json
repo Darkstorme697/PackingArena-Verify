@@ -1,0 +1,45 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "l-tromino",
+    "n": 8
+  },
+  "best": {
+    "value": "1.732050807569",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.732050807569",
+      "placements": [
+        {"x": "0.232050807568926", "y": "0.000000000000046"},
+        {"x": "0.232050807568926+1*2.00000000000004000", "y": "0.000000000000046+1*0.00000000000000000"},
+        {"x": "2.232050807568956", "y": "0.000000000000046", "quarter": 1},
+        {"x": "1.232050807568936", "y": "1.732050807568958", "quarter": 1},
+        {"x": "1.232050807568936", "y": "1.732050807568948", "quarter": 2},
+        {"x": "1.232050807568936+1*2.00000000000004000", "y": "1.732050807568948+1*0.00000000000000000", "quarter": 2},
+        {"x": "1.232050807568946", "y": "1.732050807568948", "quarter": 3},
+        {"x": "0.232050807568926", "y": "3.46410161513786", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "59.27%",
+      "date": "2026-12-12",
+      "sources": [
+        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-an-l-n6-n8", "license": "CC BY 4.0", "accessed": "2026-12-29"}
+      ],
+      "from": {"piece": "circle", "container": "l-tromino", "n": 8},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 1}
+      ],
+      "value": "1.473771854923"
+    }
+  }
+}

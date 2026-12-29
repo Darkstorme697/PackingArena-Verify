@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "octagon",
+    "container": "quarter-circle",
+    "n": 1
+  },
+  "best": {
+    "value": "sqrt(9/2+3*sqrt(2))",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "sqrt(9/2+3*sqrt(2))",
+      "placements": [
+        {"x": "1/2+sqrt(2)/2", "y": "1/2+sqrt(2)/2", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1968",
+      "sources": [
+        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 4},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "quarter-circle", "container": "circle", "n": 4}
+      ],
+      "value": "2.914213562373"
+    }
+  }
+}

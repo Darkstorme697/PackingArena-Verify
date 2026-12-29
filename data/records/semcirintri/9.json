@@ -1,0 +1,35 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "semicircle",
+    "container": "triangle",
+    "n": 9
+  },
+  "best": {
+    "value": "4+4*sqrt(3)/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "4+4*sqrt(3)/3",
+      "placements": [
+        {"x": "2*sqrt(3)/3", "y": "0"},
+        {"x": "2+2*sqrt(3)/3", "y": "0"},
+        {"x": "4+2*sqrt(3)/3", "y": "0"},
+        {"x": "1+2*sqrt(3)/3", "y": "sqrt(3)"},
+        {"x": "3+2*sqrt(3)/3", "y": "sqrt(3)"},
+        {"x": "2+2*sqrt(3)/3", "y": "2*sqrt(3)"},
+        {"x": "1+2*sqrt(3)/3", "y": "sqrt(3)", "quarter": 2},
+        {"x": "3+2*sqrt(3)/3", "y": "sqrt(3)", "quarter": 2},
+        {"x": "2+2*sqrt(3)/3", "y": "2*sqrt(3)", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

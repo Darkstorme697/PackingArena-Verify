@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "quarter-circle",
+    "n": 2
+  },
+  "best": {
+    "value": "sqrt(13)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "sqrt(13)",
+      "placements": [
+        {"x": "1", "y": "1"},
+        {"x": "2", "y": "1", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Michael Kearney and Peter Shiu",
+      "date": "2001-06",
+      "sources": [
+        {"name": "The Electronic Journal of Combinatorics", "url": "https://doi.org/10.37236/1631"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 6},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1},
+        {"piece": "square", "container": "l-tromino", "n": 3}
+      ],
+      "value": "3"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "quarter-circle",
+    "n": 10
+  },
+  "best": {
+    "value": "10",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "10",
+      "placements": [
+        {"x": "4171/500", "y": "789/500", "turn": "-59/250"},
+        {"x": "609/100", "y": "787/500", "turn": "-59/250"},
+        {"x": "3049/500", "y": "3847/1000", "turn": "-59/250"},
+        {"x": "767/200", "y": "157/100", "turn": "-59/250"},
+        {"x": "959/250", "y": "957/250", "turn": "-59/250"},
+        {"x": "3841/1000", "y": "609/100", "turn": "-59/250"},
+        {"x": "7*sqrt(5)/10", "y": "7*sqrt(5)/10", "turn": "2-sqrt(5)"},
+        {"x": "7*sqrt(5)/10", "y": "17*sqrt(5)/10", "turn": "2-sqrt(5)"},
+        {"x": "7*sqrt(5)/10", "y": "27*sqrt(5)/10", "turn": "2-sqrt(5)"},
+        {"x": "7*sqrt(5)/10", "y": "37*sqrt(5)/10", "turn": "2-sqrt(5)"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

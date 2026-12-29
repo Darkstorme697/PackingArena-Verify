@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "quarter-circle",
+    "n": 4
+  },
+  "best": {
+    "value": "3.887507225677",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "3.887507225677",
+      "placements": [
+        {"x": "1.309016994374968", "y": "0.85065080835205", "turn": "-0.32491969623290629", "quarter": 1},
+        {"x": "1.309016994374968+1*0.90450849718749172", "y": "0.85065080835205+1*1.24494914244141509", "turn": "-0.32491969623290629", "quarter": 1},
+        {"x": "2.772542485937418", "y": "0.800447954380492", "turn": "-0.32491969623290629", "quarter": 3},
+        {"x": "0.809016994374957", "y": "2.227032728823251", "turn": "-0.32491969623290629", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_penintan4.lean"}
+      ],
+      "from": {"piece": "pentagon", "container": "tan", "n": 4},
+      "through": [
+        {"piece": "quarter-circle", "container": "tan", "n": 1}
+      ],
+      "value": "3.276301546083"
+    }
+  }
+}

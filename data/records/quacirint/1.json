@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "t-tetromino",
+    "n": 1
+  },
+  "best": {
+    "value": "2/3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "2/3",
+      "placements": [
+        {"x": "0", "y": "-2/3", "turn": "1-sqrt(2)", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "CreadevOrg",
+      "date": "2026-12-26",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/859320dc8851c6e36692805be3023266e240f763/threads/packing-arena/cirindom-4-optimal/Proof.lean"}
+      ],
+      "from": {"piece": "circle", "container": "domino", "n": 4},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 1},
+        {"piece": "t-tetromino", "container": "domino", "n": 4}
+      ],
+      "value": "0.454409374225"
+    }
+  }
+}

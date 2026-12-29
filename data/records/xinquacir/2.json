@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "quarter-circle",
+    "n": 2
+  },
+  "best": {
+    "value": "5.099019513593",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "5.099019513593",
+      "placements": [
+        {"x": "3.162277660168421", "y": "1.5811388300842", "turn": "0.16227766016837933"},
+        {"x": "1.5811388300842", "y": "3.162277660168421", "turn": "0.16227766016837933"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Walter Stromquist",
+      "date": "2003",
+      "sources": [
+        {"name": "The Electronic Journal of Combinatorics", "url": "https://doi.org/10.37236/1701"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 10},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1},
+        {"piece": "square", "container": "x-pentomino", "n": 5}
+      ],
+      "value": "3+sqrt(2)/2"
+    }
+  }
+}

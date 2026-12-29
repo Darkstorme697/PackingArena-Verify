@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "semicircle",
+    "container": "square",
+    "n": 3
+  },
+  "best": {
+    "value": "2.823853229793",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "2.823853229793",
+      "placements": [
+        {"x": "1.178808190078245", "y": "1.005189971820689", "turn": "0.32491969623290629", "quarter": 1},
+        {"x": "1.823853229792644", "y": "1.818663257972311", "turn": "0.32491969623290629", "quarter": 3},
+        {"x": "1.823853229792644-1*1.23606797749981442", "y": "1.818663257972311+1*0.00000000000000008", "turn": "0.32491969623290629", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1963",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1965-018-9"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 6},
+      "through": [
+        {"piece": "circle", "container": "semicircle", "n": 2}
+      ],
+      "value": "2.207013190711"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "semicircle",
+    "n": 6
+  },
+  "best": {
+    "value": "2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "2",
+      "placements": [
+        {"x": "-1", "y": "0"},
+        {"x": "1", "y": "0"},
+        {"x": "-1", "y": "0", "quarter": 1},
+        {"x": "1", "y": "0", "quarter": 1},
+        {"x": "0", "y": "sqrt(3)", "quarter": 2},
+        {"x": "0", "y": "sqrt(3)", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

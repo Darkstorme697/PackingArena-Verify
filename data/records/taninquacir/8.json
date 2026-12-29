@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "tan",
+    "container": "quarter-circle",
+    "n": 8
+  },
+  "best": {
+    "value": "2*sqrt(2)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "side": "2*sqrt(2)",
+      "placements": [
+        {"x": "1/2", "y": "1/2"},
+        {"x": "38/25", "y": "1/2"},
+        {"x": "1/2", "y": "151/100"},
+        {"x": "3/2", "y": "3/2"},
+        {"x": "51/100", "y": "1/2", "quarter": 2},
+        {"x": "77/50", "y": "1/2", "quarter": 2},
+        {"x": "1/2", "y": "153/100", "quarter": 2},
+        {"x": "3/2", "y": "3/2", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

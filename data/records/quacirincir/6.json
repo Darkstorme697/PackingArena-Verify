@@ -1,0 +1,43 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "circle",
+    "n": 6
+  },
+  "best": {
+    "value": "1.521480872677",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.521480872677",
+      "placements": [
+        {"x": "0.224513988289798", "y": "0.309016994374952"},
+        {"x": "-0.224513988289797", "y": "-1.309016994374975"},
+        {"x": "-0.224513988289797-1*0.72654252800537542", "y": "-1.309016994374975+1*1.00000000000002000"},
+        {"x": "0.951056516295163", "y": "0.309016994374942", "quarter": 2},
+        {"x": "0.951056516295163-1*0.72654252800537542", "y": "0.309016994374942+1*1.00000000000002000", "quarter": 2},
+        {"x": "-0.224513988289807", "y": "-0.309016994374965", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1968",
+      "sources": [
+        {"name": "The American Mathematical Monthly", "url": "https://doi.org/10.2307/2315913"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 6},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 1}
+      ],
+      "value": "1.242640687119"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "quarter-circle",
+    "n": 7
+  },
+  "best": {
+    "value": "6.965552876928",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "6.965552876928",
+      "placements": [
+        {"x": "2.981729872554405", "y": "2.152704823208462", "quarter": 1},
+        {"x": "2.981729872554405+1*0.00000000000000000", "y": "2.152704823208462+1*2.19064313376745535", "quarter": 1},
+        {"x": "4.839969943250066", "y": "1.152382435481253", "quarter": 3},
+        {"x": "4.839969943250066+1*0.00000000000000000", "y": "1.152382435481253+1*2.19064313376745535", "quarter": 3},
+        {"x": "1.123489801858744", "y": "1.152382435481253", "quarter": 3},
+        {"x": "1.123489801858744+1*0.00000000000000000", "y": "1.152382435481253+1*2.19064313376745535", "quarter": 3},
+        {"x": "1.123489801858744+2*0.00000000000000000", "y": "1.152382435481253+2*2.19064313376745535", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Yinfeng Xu",
+      "date": "1996",
+      "sources": [
+        {"name": "Acta Mathematicae Applicatae Sinica", "url": "https://doi.org/10.1007/BF02007736"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 7},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1},
+        {"piece": "quarter-circle", "container": "tan", "n": 1}
+      ],
+      "value": "6.006172616833"
+    }
+  }
+}

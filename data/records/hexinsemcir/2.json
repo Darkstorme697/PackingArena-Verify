@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "hexagon",
+    "container": "semicircle",
+    "n": 2
+  },
+  "best": {
+    "value": "sqrt(21)/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "sqrt(21)/2",
+      "placements": [
+        {"x": "sqrt(3)/2", "y": "1", "quarter": 1},
+        {"x": "-sqrt(3)/2", "y": "1", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Kiaelen",
+      "date": "2026-12-27",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/arena/hexincir-4.lean"},
+        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/four-hexagons/paper/main.pdf", "note": "paper proof"}
+      ],
+      "from": {"piece": "hexagon", "container": "circle", "n": 4},
+      "through": [
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ],
+      "value": "(21-sqrt(145))/4"
+    }
+  }
+}

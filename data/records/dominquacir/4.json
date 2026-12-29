@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "quarter-circle",
+    "n": 4
+  },
+  "best": {
+    "value": "sqrt(13)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "sqrt(13)",
+      "placements": [
+        {"x": "1", "y": "3/2"},
+        {"x": "1", "y": "1/2"},
+        {"x": "5/2", "y": "1", "quarter": 1},
+        {"x": "1", "y": "5/2"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/PackAudit/C_domintan4.lean"}
+      ],
+      "from": {"piece": "domino", "container": "tan", "n": 4},
+      "through": [
+        {"piece": "quarter-circle", "container": "tan", "n": 1}
+      ],
+      "value": "3.414213562373"
+    }
+  }
+}

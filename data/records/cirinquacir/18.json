@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "quarter-circle",
+    "n": 18
+  },
+  "best": {
+    "value": "9.76261132+",
+    "found": {
+      "name": "Eckard Specht"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq18.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Peikert",
+      "date": "1991",
+      "sources": [
+        {"name": "Lecture Notes in Control and Information Sciences", "url": "https://doi.org/10.1007/BFb0113271"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 18},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "2+24/sqrt(13)"
+    }
+  }
+}

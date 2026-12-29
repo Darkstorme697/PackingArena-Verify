@@ -1,0 +1,44 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "square",
+    "n": 7
+  },
+  "best": {
+    "value": "3.000000000001",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "3.000000000001",
+      "placements": [
+        {"x": "1.951056516295673", "y": "1.618033988750407"},
+        {"x": "1.502028539716078", "y": "0.00000000000048"},
+        {"x": "1.502028539716078-1*0.72654252800537542", "y": "0.00000000000048+1*1.00000000000002000"},
+        {"x": "1.502028539716078-2*0.72654252800537542", "y": "0.00000000000048+2*1.00000000000002000"},
+        {"x": "2.677599044301038", "y": "1.618033988750397", "quarter": 2},
+        {"x": "2.677599044301038-1*0.72654252800537542", "y": "1.618033988750397+1*1.00000000000002000", "quarter": 2},
+        {"x": "1.502028539716068", "y": "1.00000000000049", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Schaer",
+      "date": "1964",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1965-018-9"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 7},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 1}
+      ],
+      "value": "2.374293184706"
+    }
+  }
+}

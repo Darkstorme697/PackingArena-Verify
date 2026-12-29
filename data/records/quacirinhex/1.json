@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "hexagon",
+    "n": 1
+  },
+  "best": {
+    "value": "0.743540578515",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "0.743540578515",
+      "placements": [
+        {"x": "0.558985796142697", "y": "-0.319658259847452", "turn": "0.13618387658367703", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "CreadevOrg",
+      "date": "2026-12-27",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/29e80db415323cbd47c4be5e9bcf40a79dff5d00/threads/packing-arena/cirinhex-2-optimal/Proof.lean"}
+      ],
+      "from": {"piece": "circle", "container": "hexagon", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "octagon", "container": "quarter-circle", "n": 2}
+      ],
+      "value": "0.583057764176"
+    }
+  }
+}

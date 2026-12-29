@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "semicircle",
+    "n": 3
+  },
+  "best": {
+    "value": "3",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3",
+      "placements": [
+        {"x": "sqrt(3)", "y": "1"},
+        {"x": "0", "y": "2"},
+        {"x": "-sqrt(3)", "y": "1"}
+      ]
+    },
+    "proved": {
+      "name": "Graham",
+      "date": "1968",
+      "sources": [
+        {"name": "The American Mathematical Monthly", "url": "https://doi.org/10.2307/2315913"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 6},
+      "through": [
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

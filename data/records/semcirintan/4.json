@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "semicircle",
+    "container": "tan",
+    "n": 4
+  },
+  "best": {
+    "value": "4.414213562374",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "4.414213562374",
+      "placements": [
+        {"x": "1.000000000000216", "y": "0.000000000000216"},
+        {"x": "1.000000000000216+1*2.00000000000004000", "y": "0.000000000000216+1*0.00000000000000000"},
+        {"x": "1.000000000000216", "y": "2.000000000000256"},
+        {"x": "1.000000000000216", "y": "2.000000000000246", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Tomohiro Harayama",
+      "date": "2000",
+      "sources": [
+        {"name": "JAIST", "url": "https://jaist.repo.nii.ac.jp/records/2007221"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 8},
+      "through": [
+        {"piece": "circle", "container": "semicircle", "n": 2}
+      ],
+      "value": "3.600398309981"
+    }
+  }
+}

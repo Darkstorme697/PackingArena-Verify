@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "quarter-circle",
+    "n": 8
+  },
+  "best": {
+    "value": "5.291358569308",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "5.291358569308",
+      "placements": [
+        {"x": "3.236067977499848", "y": "1.569868838674321", "quarter": 1},
+        {"x": "3.236067977499848+1*0.00000000000000000", "y": "1.569868838674321+1*1.53884176858765748", "quarter": 1},
+        {"x": "0.809016994374957", "y": "1.569868838674321", "quarter": 1},
+        {"x": "0.809016994374957+1*0.00000000000000000", "y": "1.569868838674321+1*1.53884176858765748", "quarter": 1},
+        {"x": "4.449593469062294", "y": "0.85065080835205", "quarter": 3},
+        {"x": "2.022542485937403", "y": "0.85065080835205", "quarter": 3},
+        {"x": "2.022542485937403+1*0.00000000000000000", "y": "0.85065080835205+1*1.53884176858765748", "quarter": 3},
+        {"x": "2.022542485937403+2*0.00000000000000000", "y": "0.85065080835205+2*1.53884176858765748", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Tomohiro Harayama",
+      "date": "2000",
+      "sources": [
+        {"name": "JAIST", "url": "https://jaist.repo.nii.ac.jp/records/2007221"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 8},
+      "through": [
+        {"piece": "circle", "container": "pentagon", "n": 1},
+        {"piece": "quarter-circle", "container": "tan", "n": 1}
+      ],
+      "value": "4.229803578612"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "quarter-circle",
+    "n": 5
+  },
+  "best": {
+    "value": "4.333664129315",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "4.333664129315",
+      "placements": [
+        {"x": "0.688190960235597", "y": "2.022542485937403"},
+        {"x": "0.688190960235597+1*1.53884176858765748", "y": "2.022542485937403+1*0.00000000000000000"},
+        {"x": "1.507814698500983", "y": "0.809016994374957", "quarter": 2},
+        {"x": "1.507814698500983+1*1.53884176858765748", "y": "0.809016994374957+1*0.00000000000000000", "quarter": 2},
+        {"x": "1.507814698500983", "y": "3.236067977499848", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Yinfeng Xu",
+      "date": "1996",
+      "sources": [
+        {"name": "Acta Mathematicae Applicatae Sinica", "url": "https://doi.org/10.1007/BF02007736"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 5},
+      "through": [
+        {"piece": "circle", "container": "pentagon", "n": 1},
+        {"piece": "quarter-circle", "container": "tan", "n": 1}
+      ],
+      "value": "3.477547288257"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "square",
+    "container": "quarter-circle",
+    "n": 7
+  },
+  "best": {
+    "value": "sqrt(13)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "sqrt(13)",
+      "placements": [
+        {"x": "1/2", "y": "1/2"},
+        {"x": "3/2", "y": "1/2"},
+        {"x": "5/2", "y": "1/2"},
+        {"x": "1/2", "y": "3/2"},
+        {"x": "3/2", "y": "3/2"},
+        {"x": "5/2", "y": "3/2"},
+        {"x": "1/2", "y": "5/2"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Erich Friedman",
+      "date": "1999",
+      "sources": [
+        {"name": "The Electronic Journal of Combinatorics", "url": "https://doi.org/10.37236/28"}
+      ],
+      "from": {"piece": "square", "container": "square", "n": 7},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "3"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "quarter-circle",
+    "n": 21
+  },
+  "best": {
+    "value": "10.48857446+",
+    "found": {
+      "name": "David A. Paterson",
+      "date": "2010-10-25"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq21.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Nurmela and Östergård",
+      "date": "1999",
+      "sources": [
+        {"name": "Discrete & Computational Geometry", "url": "https://doi.org/10.1007/PL00009472"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 21},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "9.358"
+    }
+  }
+}

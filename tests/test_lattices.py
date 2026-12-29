@@ -55,6 +55,9 @@ class Lattices(unittest.TestCase):
         found = search("pentagon", "pentagon", 111)
         for n in (108, 111):
             self.check("pentagon", "pentagon", n, found)
+        # A row of 42 pieces, whose step is written with as many digits as it has.
+        way = lattices.Way(lattices.Frame("dense", 1, "0.33042684519803101"), 0.1545008545037203, -1.3563235556539903)
+        self.check("semicircle", "tan", 873, {873: (55.48821310252892, way)})
 
     def test_the_least_circle_around_discs(self):
         """No place near its centre asks for less: this size is convex."""

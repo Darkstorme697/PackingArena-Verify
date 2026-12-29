@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "semicircle",
+    "n": 3
+  },
+  "best": {
+    "value": "1.412214747708",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "1.412214747708",
+      "placements": [
+        {"x": "-0.000000000000001", "y": "0.412214747707539", "turn": "-0.32491969623290629", "quarter": 1},
+        {"x": "0.427050983124852", "y": "1.00000000000001", "turn": "-0.32491969623290629", "quarter": 3},
+        {"x": "0.427050983124852-1*1.23606797749981442", "y": "1.00000000000001-1*0.00000000000000008", "turn": "-0.32491969623290629", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Graham",
+      "date": "1968",
+      "sources": [
+        {"name": "The American Mathematical Monthly", "url": "https://doi.org/10.2307/2315913"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 6},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 1},
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ],
+      "value": "1.242640687119"
+    }
+  }
+}

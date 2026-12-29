@@ -12,7 +12,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 Nobody has to trust that `Definitions.lean` means what it should: this file proves it.
 
-* `isShape_*`: each of the twelve shapes grows with its size, keeps its form, is empty for a
+* `isShape_*`: each of the fourteen shapes grows with its size, keeps its form, is empty for a
   size that is not positive, is bounded, and is the interior of the closed shape.
 * `packing_iff_closed`: so packing the shapes without their borders is the same as packing the
   closed shapes with disjoint interiors, touching allowed.
@@ -41,7 +41,7 @@ structure IsShape (S : ℝ → Set ℝ²) : Prop where
   bounded : ∃ R, ∀ p ∈ S 1, ‖p‖ ≤ R
   regular : ∀ s, interior (closure (S s)) = S s
 
-/-! ## The twelve shapes -/
+/-! ## The fourteen shapes -/
 
 theorem continuous_coord (i : Fin 2) : Continuous fun p : ℝ² => p i := by fun_prop
 
@@ -58,6 +58,14 @@ theorem regular_of_convex {S : Set ℝ²} (hc : Convex ℝ S) (ho : IsOpen S) :
   rcases S.eq_empty_or_nonempty with h | h
   · simp [h]
   · rw [hc.interior_closure_eq_interior_of_nonempty_interior (by rwa [ho.interior_eq]), ho.interior_eq]
+
+/-- The common part of two open sets that are the interior of their closure is one too. -/
+theorem regular_inter {S T : Set ℝ²} (hS : interior (closure S) = S) (hT : interior (closure T) = T) :
+    interior (closure (S ∩ T)) = S ∩ T :=
+  Subset.antisymm
+    (subset_inter ((interior_mono (closure_mono inter_subset_left)).trans hS.subset)
+      ((interior_mono (closure_mono inter_subset_right)).trans hT.subset))
+    (interior_maximal subset_closure ((hS ▸ isOpen_interior).inter (hT ▸ isOpen_interior)))
 
 /-- The points where a linear form is less than a number: open and convex. -/
 theorem isOpen_halfPlane (a b c : ℝ) : IsOpen {p : ℝ² | a * p 0 + b * p 1 < c} :=
@@ -248,17 +256,10 @@ theorem isShape_tTetromino : IsShape TTetromino where
     constructor <;> rintro ⟨h, h'⟩ <;> exact ⟨h, by nlinarith⟩
   bounded := isShape_xPentomino.bounded.imp fun _ h p hp => h p hp.1
   regular s := by
-    -- The common part of two open shapes that are the interior of their closure is one too.
-    let H : Set ℝ² := {p | 0 * p 0 + 1 * p 1 < s / 2}
-    have hH : interior (closure H) = H := regular_of_convex (convex_halfPlane _ _ _) (isOpen_halfPlane _ _ _)
-    have hC := isShape_xPentomino.regular s
-    have h : TTetromino s = XPentomino s ∩ H := by
-      ext p; simp only [TTetromino, H, mem_inter_iff, mem_ofPred_eq, zero_mul, one_mul, zero_add]
-    have hopen : IsOpen (XPentomino s ∩ H) := (hC ▸ isOpen_interior).inter (isOpen_halfPlane _ _ _)
+    have h : TTetromino s = XPentomino s ∩ {p | 0 * p 0 + 1 * p 1 < s / 2} := by
+      ext p; simp only [TTetromino, mem_inter_iff, mem_ofPred_eq, zero_mul, one_mul, zero_add]
     rw [h]
-    refine Subset.antisymm (subset_inter ?_ ?_) (interior_maximal subset_closure hopen)
-    · exact (interior_mono (closure_mono inter_subset_left)).trans hC.subset
-    · exact (interior_mono (closure_mono inter_subset_right)).trans hH.subset
+    exact regular_inter (isShape_xPentomino.regular s) (regular_of_convex (convex_halfPlane _ _ _) (isOpen_halfPlane _ _ _))
 
 /-- A T is made of a horizontal bar and of a vertical one below its middle. -/
 theorem tTetromino_iff_bars {side : ℝ} (hs : 0 < side) (p : ℝ²) : p ∈ TTetromino side ↔
@@ -308,6 +309,42 @@ theorem isShape_circle : IsShape fun r => Circle (Real.toNNReal r) where
     change interior (closure (Circle (Real.toNNReal s))) = Circle (Real.toNNReal s)
     rw [h]
     exact regular_of_convex (convex_ball _ _) Metric.isOpen_ball
+
+theorem isShape_semicircle : IsShape fun r => Semicircle (Real.toNNReal r) where
+  mono s t h p hp := ⟨isShape_circle.mono h hp.1, hp.2⟩
+  empty s hs := by
+    ext p; simp only [Semicircle, mem_ofPred_eq, mem_empty_iff_false, iff_false]
+    exact fun hp => (isShape_circle.empty s hs).subset hp.1
+  nonempty s hs := ⟨!₂[0, s / 2], by simp [Semicircle, Circle, hs, hs.le]; nlinarith⟩
+  similar s hs p := by
+    simp only [Semicircle, mem_ofPred_eq, PiLp.smul_apply, smul_eq_mul, mul_pos_iff_of_pos_left hs]
+    exact and_congr (isShape_circle.similar s hs p) Iff.rfl
+  bounded := isShape_circle.bounded.imp fun _ h p hp => h p hp.1
+  regular s := by
+    have h : Semicircle (Real.toNNReal s) = Circle (Real.toNNReal s) ∩ {p | 0 * p 0 + -1 * p 1 < 0} := by
+      ext p; simp [Semicircle]
+    change interior (closure (Semicircle (Real.toNNReal s))) = Semicircle (Real.toNNReal s)
+    rw [h]
+    exact regular_inter (isShape_circle.regular s) (regular_of_convex (convex_halfPlane _ _ _) (isOpen_halfPlane _ _ _))
+
+theorem isShape_quarterCircle : IsShape fun r => QuarterCircle (Real.toNNReal r) where
+  mono s t h p hp := ⟨isShape_circle.mono h hp.1, hp.2⟩
+  empty s hs := by
+    ext p; simp only [QuarterCircle, mem_ofPred_eq, mem_empty_iff_false, iff_false]
+    exact fun hp => (isShape_circle.empty s hs).subset hp.1
+  nonempty s hs := ⟨!₂[s / 2, s / 2], by simp [QuarterCircle, Circle, hs, hs.le]; nlinarith⟩
+  similar s hs p := by
+    simp only [QuarterCircle, mem_ofPred_eq, PiLp.smul_apply, smul_eq_mul, mul_pos_iff_of_pos_left hs]
+    exact and_congr (isShape_circle.similar s hs p) Iff.rfl
+  bounded := isShape_circle.bounded.imp fun _ h p hp => h p hp.1
+  regular s := by
+    have h : QuarterCircle (Real.toNNReal s) = Circle (Real.toNNReal s) ∩
+        ({p | -1 * p 0 + 0 * p 1 < 0} ∩ {p | 0 * p 0 + -1 * p 1 < 0}) := by
+      ext p; simp [QuarterCircle]; tauto
+    change interior (closure (QuarterCircle (Real.toNNReal s))) = QuarterCircle (Real.toNNReal s)
+    rw [h]
+    exact regular_inter (isShape_circle.regular s) (regular_of_convex
+      ((convex_halfPlane _ _ _).inter (convex_halfPlane _ _ _)) ((isOpen_halfPlane _ _ _).inter (isOpen_halfPlane _ _ _)))
 
 /-! ## Regular polygons -/
 
@@ -529,6 +566,8 @@ end SquarePacking
 
 #print axioms SquarePacking.isShape_square
 #print axioms SquarePacking.isShape_circle
+#print axioms SquarePacking.isShape_semicircle
+#print axioms SquarePacking.isShape_quarterCircle
 #print axioms SquarePacking.isShape_domino
 #print axioms SquarePacking.isShape_tan
 #print axioms SquarePacking.isShape_lTromino

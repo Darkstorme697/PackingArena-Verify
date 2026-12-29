@@ -1,0 +1,43 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "octagon",
+    "container": "semicircle",
+    "n": 5
+  },
+  "best": {
+    "value": "4.926541919052",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "4.926541919052",
+      "placements": [
+        {"x": "2.414213562373143", "y": "1.207106781186558", "turn": "sqrt(2)-1", "quarter": 1},
+        {"x": "2.414213562373143-1*1.20710678118657167", "y": "1.207106781186558+1*2.20710678118659167", "turn": "sqrt(2)-1", "quarter": 1},
+        {"x": "0", "y": "1.207106781186558", "turn": "sqrt(2)-1", "quarter": 1},
+        {"x": "0-1*1.20710678118657167", "y": "1.207106781186558+1*2.20710678118659167", "turn": "sqrt(2)-1", "quarter": 1},
+        {"x": "-2.414213562373143", "y": "1.207106781186558", "turn": "sqrt(2)-1", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Pirl",
+      "date": "1969",
+      "sources": [
+        {"name": "Mathematische Nachrichten", "url": "https://doi.org/10.1002/mana.19690400110"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 10},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ],
+      "value": "4.602698156664"
+    }
+  }
+}

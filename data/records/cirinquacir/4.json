@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "quarter-circle",
+    "n": 4
+  },
+  "best": {
+    "value": "4.86370330+",
+    "found": {
+      "name": "David A. Paterson",
+      "date": "2010-10-25"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq4.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Peleg Michael",
+      "date": "2026-10-10",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 16},
+      "through": [
+        {"piece": "quarter-circle", "container": "circle", "n": 4}
+      ],
+      "value": "4.615"
+    }
+  }
+}

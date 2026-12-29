@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "semicircle",
+    "n": 7
+  },
+  "best": {
+    "value": "3.360107918617",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "3.360107918617",
+      "placements": [
+        {"x": "-2.365790004536163", "y": "0.809016994374957"},
+        {"x": "-2.365790004536163+1*1.53884176858765748", "y": "0.809016994374957+1*0.00000000000000000"},
+        {"x": "-2.365790004536163+2*1.53884176858765748", "y": "0.809016994374957+2*0.00000000000000000"},
+        {"x": "-2.365790004536163+3*1.53884176858765748", "y": "0.809016994374957+3*0.00000000000000000"},
+        {"x": "-1.546166266270776", "y": "2.022542485937403", "quarter": 2},
+        {"x": "-1.546166266270776+1*1.53884176858765748", "y": "2.022542485937403+1*0.00000000000000000", "quarter": 2},
+        {"x": "-1.546166266270776+2*1.53884176858765748", "y": "2.022542485937403+2*0.00000000000000000", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "F. Fodor",
+      "date": "2003",
+      "sources": [
+        {"name": "Studies of the University of Žilina, Mathematical Series"},
+        {"name": "Italian Journal of Pure and Applied Mathematics", "url": "https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 14},
+      "through": [
+        {"piece": "circle", "container": "pentagon", "n": 1},
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ],
+      "value": "2.978490475899"
+    }
+  }
+}

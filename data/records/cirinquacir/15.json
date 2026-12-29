@@ -1,0 +1,34 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "quarter-circle",
+    "n": 15
+  },
+  "best": {
+    "value": "9.07342012+",
+    "found": {
+      "name": "David A. Paterson",
+      "date": "2010-10-25"
+    },
+    "sources": [
+      {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq15.html", "accessed": "2026-12-29"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Peikert",
+      "date": "1991",
+      "sources": [
+        {"name": "Lecture Notes in Control and Information Sciences", "url": "https://doi.org/10.1007/BFb0113271"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 15},
+      "through": [
+        {"piece": "quarter-circle", "container": "square", "n": 1}
+      ],
+      "value": "4+sqrt(2)+sqrt(6)"
+    }
+  }
+}
