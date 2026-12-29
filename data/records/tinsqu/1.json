@@ -8,18 +8,7 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "😰",
-      "date": "2026-09-22",
-      "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/square-container-diameter", "license": "CC BY 4.0", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "tan", "container": "square", "n": 1},
-      "through": [
-        {"piece": "tan", "container": "t-tetromino", "n": 1}
-      ],
-      "value": "2.121320343559"
-    }
+    "lower_bound": null
   },
   "best": {
     "value": "2*sqrt(2)",
@@ -34,6 +23,14 @@
         {"x": "sqrt(2)", "y": "sqrt(2)", "turn": "sqrt(2)-1"}
       ],
       "credit": {"name": "Packing Arena"}
+    },
+    "proved": {
+      "name": "aigsodjkd821",
+      "date": "2026-12-29",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/aigsodjkd821/packing-beviser/blob/1e1fca3a1c3f629ce1f516bbf3b3d07932e321be/T_i_kvadrat.lean"}
+      ],
+      "lean": {"sha256": "39dabe95f15ff387d93380a272833d653488977d66c3aeaba95b45caac9189cf", "bytes": 8198}
     }
   }
 }

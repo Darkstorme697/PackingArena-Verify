@@ -9,16 +9,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Jaeseok Park",
-      "date": "2026-12-25",
+      "name": "aigsodjkd821",
+      "date": "2026-12-29",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/PackAudit/C_octinl4.lean"}
+        {"name": "GitHub", "url": "https://github.com/aigsodjkd821/packing-beviser/blob/1e1fca3a1c3f629ce1f516bbf3b3d07932e321be/T_i_kvadrat.lean"}
       ],
-      "from": {"piece": "octagon", "container": "l-tromino", "n": 4},
+      "from": {"piece": "t-tetromino", "container": "square", "n": 1},
       "through": [
-        {"piece": "octagon", "container": "t-tetromino", "n": 4}
+        {"piece": "l-tromino", "container": "square", "n": 1}
       ],
-      "value": "1.353553390593"
+      "value": "1.414213562373"
     }
   },
   "best": {
