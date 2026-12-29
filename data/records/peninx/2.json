@@ -24,25 +24,22 @@
     }
   },
   "best": {
-    "value": "sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4",
+    "value": "1.498722687031",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12-24",
-      "sources": [
-        {"name": "Packing Arena"}
-      ]
+      "name": "Lam Yik Kit",
+      "date": "2026-12-29",
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
+      {"name": "Packing Arena", "id": "deposit-109229", "license": "CC BY 4.0"}
     ],
     "certificate": {
+      "side": "1.498722687031",
       "field": "Q(sin72)",
-      "side": "sqrt(10-2*sqrt(5))/4+sqrt(10+2*sqrt(5))/4",
       "placements": [
-        {"x": "-1/10", "y": "-39/100", "turn": "-29/100"},
-        {"x": "149/100", "y": "3*sqrt(10-2*sqrt(5))/40-sqrt(10+2*sqrt(5))/40", "turn": "3*sqrt(10-2*sqrt(5))/10-sqrt(10+2*sqrt(5))/10", "quarter": 1}
-      ],
-      "credit": {"name": "Packing Arena"}
+        {"x": "-0.03636387872857", "y": "-0.80819933525607", "turn": "0.25993320500396", "quarter": 3},
+        {"x": "0.03636387872857", "y": "0.80819933525607", "turn": "-0.39248713533461", "quarter": 1}
+      ]
     }
   }
 }

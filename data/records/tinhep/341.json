@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 341,
+    "piece": "t-tetromino",
+    "container": "heptagon"
+  },
+  "best": {
+    "value": "36+48*cos(pi/7)-96*cos(pi/7)*cos(pi/7)+656*sin(pi/7)/7-984*sin(pi/7)*cos(pi/7)/7+656*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-29",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-108173", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "field": "Q(sin(pi/7))",
+      "side": "36+48*cos(pi/7)-96*cos(pi/7)*cos(pi/7)+656*sin(pi/7)/7-984*sin(pi/7)*cos(pi/7)/7+656*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
+      "first_of": 343
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

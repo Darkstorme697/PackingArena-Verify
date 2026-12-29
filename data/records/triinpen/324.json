@@ -6,19 +6,18 @@
     "container": "pentagon"
   },
   "best": {
-    "value": "9.269354682019",
+    "value": "9.217910526662",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-28",
-      "ai": true,
+      "name": "Sangyeop Woo",
+      "date": "2026-12-29",
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-54451", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-103245", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "9.269354682019",
       "field": "Q(sqrt3,sin72)",
-      "first_of": 326
+      "side": "9.217910526662",
+      "first_of": 325
     },
     "sources": [
       {"name": "Packing Arena"}
