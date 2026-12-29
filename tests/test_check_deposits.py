@@ -15,6 +15,7 @@ import threading
 import time
 import unittest
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
 from unittest import mock
@@ -253,11 +254,21 @@ class Checkout(unittest.TestCase):
         self.record_file.write_text(json.dumps(self.record), encoding="utf-8")
 
     def check(self, database, expected=0, **more):
-        """A run; the lines that it printed. It never leaves the database without a word."""
-        env = {"SUPABASE_URL": "https://x.invalid", "SUPABASE_ANON_KEY": "k", "CHECK_KEY": "secret", "VERIFY_REF": "abc", **more}
+        """A run, with its machines one after the other; the lines that they printed. It never leaves the database without a word."""
+        output = self.dir / "output"
+        env = {"SUPABASE_URL": "https://x.invalid", "SUPABASE_ANON_KEY": "k", "CHECK_KEY": "secret", "VERIFY_REF": "abc", "GITHUB_OUTPUT": str(output), **more}
         with database.patched(), mock.patch.dict(os.environ, env), contextlib.redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(check_deposits.main(), expected)
+            try:
+                self.assertEqual(check_deposits.main("begin"), 0)
+                self.machines = json.loads(output.read_text(encoding="utf-8").splitlines()[-1].removeprefix("machines="))
+                self.assertEqual(max([0, *(self.machine(i) for i in self.machines)]), expected)
+            finally:  # as the workflow does
+                self.assertEqual(check_deposits.main("end"), 0)
         return out.getvalue().splitlines()
+
+    def machine(self, number):
+        with mock.patch.dict(os.environ, {"MACHINE": str(number), "MACHINES": str(len(self.machines))}):
+            return check_deposits.main("check")
 
 
 class Batch(Checkout):
@@ -423,7 +434,7 @@ class Batch(Checkout):
 
         def check_next(late, read=db.check_next):
             asked.append(late)
-            if len(asked) == 2:
+            if len(asked) == 3:  # the first time was to count the machines
                 raise OSError("no network")
             return read(late)
 
@@ -444,6 +455,28 @@ class Batch(Checkout):
         with mock.patch.object(check_deposits, "WORKERS", 2), mock.patch.object(check_deposits, "handle", together):
             self.assertEqual(sorted(self.order(db)), [1, 2, 3, 4, 5, 6])
         self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected"] * 3)
+
+    def test_several_machines(self):
+        """As many as what waits is worth, at the same time, and each deposit is for one of them: a second one would erase its coordinates."""
+        for waiting, worth in ((0, 0), (1, 1), (3, 1), (4, 2), (7, 3), (30, 4)):
+            db = FakeDatabase(*[self.packing("valid")] * waiting)
+            with mock.patch.multiple(check_deposits, A_MACHINE_FOR=3, MOST_MACHINES=4), mock.patch.object(self, "machine", return_value=0):
+                self.check(db)
+            self.assertEqual(self.machines, list(range(worth)))
+        db = FakeDatabase(*[self.packing("valid"), self.packing("wrong")] * 5)
+        together = threading.Barrier(3, timeout=30)
+
+        def work(machine):
+            queue = check_deposits.Queue(machine, 3)
+            together.wait()
+            check_deposits.work(queue, check_deposits.Room())
+            return queue.seen
+
+        with db.patched(), mock.patch.dict(os.environ, {"CHECK_KEY": "secret"}), ThreadPoolExecutor(3) as pool:
+            seen = list(pool.map(work, range(3)))
+        self.assertEqual(seen, [{3, 6, 9}, {1, 4, 7, 10}, {2, 5, 8}])
+        self.assertEqual((sorted(db.order), sorted(db.files)), (list(range(1, 11)), [1, 3, 5, 7, 9]))
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected"] * 5)
 
     def test_a_program_for_many_deposits(self):
         db, started = FakeDatabase(*[self.packing(c) for c in ("valid", "crash", "valid", "silent crash", "valid")]), []
@@ -563,11 +596,11 @@ class Batch(Checkout):
         db = FakeDatabase(self.packing("valid"))
         db.begins = False
         self.assertEqual(self.check(db, GITHUB_EVENT_NAME="schedule"), ["The database starts the runs itself: nothing to do."])
-        self.assertEqual((db.order, len(db.asked)), ([], 1))
+        self.assertEqual((db.order, [function for function, _body in db.asked]), ([], ["check_begin", "check_end"]))
 
     def test_without_the_key(self):
         db = FakeDatabase(self.packing("valid"))
-        self.assertEqual(self.check(db, CHECK_KEY=""), ["There is no key: nothing to do."])
+        self.assertEqual(self.check(db, CHECK_KEY=""), ["There is no key: nothing to do."] * 2)
         self.assertEqual(db.asked, [])
 
 
@@ -798,7 +831,7 @@ class Workflows(unittest.TestCase):
     """What could give a key of this repository to somebody else, or a deposit to the public."""
 
     def test_the_keys_are_for_the_steps_that_need_them(self):
-        using = {"deposits.yml": ["Check what waits"], "publish.yml": ["Put the valid deposits in the records", "Publish them", "Tell the depositors, and have the site built",
+        using = {"deposits.yml": ["See what waits", "Check what waits", "Say that it is over"], "publish.yml": ["Put the valid deposits in the records", "Publish them", "Tell the depositors, and have the site built",
                                                              "Tell the database that nothing is published"]}
         for path in (ROOT / ".github" / "workflows").glob("*.yml"):
             text = path.read_text(encoding="utf-8")
@@ -819,7 +852,7 @@ class Workflows(unittest.TestCase):
             self.assertNotRegex(head, r"secrets\.|github\.token")
             self.assertEqual([re.match("name: (.*)", step)[1] for step in steps if re.search(r"secrets\.|github\.token", step)], using[path.name])
             for step in steps:  # nothing is written in a script by GitHub
-                self.assertNotIn("${{", step.partition("run:")[2])
+                self.assertNotIn("${{", re.split(r"(?m)^  \w+:$", step.partition("run:")[2])[0])  # then comes another job
             # Only what is published writes here, and not in the step that reads the texts of users.
             self.assertEqual(re.findall(r"(?m)^ *(.*): write$", text), ["contents"] if path.name == "publish.yml" else [])
             self.assertEqual(text.count("persist-credentials: false"), text.count("actions/checkout@"))

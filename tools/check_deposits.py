@@ -12,11 +12,14 @@ Run by .github/workflows/deposits.yml, which the database of the site starts whe
   4. the database gets the result: "rejected" when there are errors, else "verified".
 What is valid is checked again and published by another run (publish_deposits.py).
 
-A run goes on for ten minutes, on all the processors, with the deposits that arrive meanwhile. The database says in
-which order: the users take turns, the packings that are tight already come first, and those of a user from the
-most pieces to the fewest. One that is no smaller than a valid one of more pieces is that one without some
-pieces: it is declined unchecked, since add_deposit.py publishes it by itself. A deposit that could
-not be checked stays there, for another run.
+A run has three steps: "begin" says how many machines what waits is worth, "check" is what each of them does, and "end"
+lets the database start what comes next. A machine goes on for ten minutes, on all its processors, with the deposits
+that arrive meanwhile. Each one has its own deposits, by their numbers: one that two machines had would lose its
+coordinates, as the second one would find it decided, and take back what it stored. The database says in which order:
+the users take turns, the packings that are tight already come first, and those of a user from the most pieces to the
+fewest. One that is no smaller than a valid one of more pieces is that one without some pieces: it is declined
+unchecked, since add_deposit.py publishes it by itself. A deposit that could not be checked stays there, for another
+run.
 
 This repository is public, and so are the logs: they say how many deposits, and nothing of any of them. Why one could not be
 checked goes to the database. The key below opens nothing but the functions check_... and publish_... of the database: to read
@@ -28,6 +31,7 @@ Environment:
   R2_BUCKET, R2_KEY, R2_SECRET      secrets of this repository: see storage.py
   TIGHTEN                           the file /tighten.mjs of the site
   VERIFY_REF                        commit of this repository, kept with each result
+  MACHINE, MACHINES                 for "check": which one this is, from 0, and how many there are
 Standard library only, but for the signatures: requirements-certificates.txt.
 """
 
@@ -59,6 +63,8 @@ RUN_TIME_S = 600  # then what is valid is published, and the next run goes on
 USER_TIME_S = 300  # of a processor; then a user comes after all the other ones
 FILES_AT_ONCE = 10  # asked for together; those that a run does not write are lost for the month
 WORKERS = os.cpu_count() or 1
+MOST_MACHINES = 8  # of the 20 that GitHub gives at once, which the other runs of the account need too
+A_MACHINE_FOR = 100  # deposits that wait: the largest ones take ten minutes of four processors
 IDLE_S = 60  # between GitHub and the database, a connection that says nothing for some minutes is lost, and nobody is told
 OPEN = threading.local()
 
@@ -288,7 +294,8 @@ def gives(more, row):
 class Queue:
     """What waits, for several threads."""
 
-    def __init__(self):
+    def __init__(self, machine=0, machines=1):
+        self.machine, self.machines = machine, machines
         self.end, self.spent, self.seen, self.next = time.monotonic() + RUN_TIME_S, Counter(), set(), []
         self.begun, self.valid = [], []  # what the processors are at, and what they have found valid
         self.results, self.lock = Counter(), threading.Lock()
@@ -303,7 +310,7 @@ class Queue:
         late = self._late()
         for users in ([late] if late else []) + [[]]:
             self.alone = bool(late) and not users
-            self.next = [row for row in ask("check_next", late=users) if row["id"] not in self.seen][:BATCH]
+            self.next = [row for row in ask("check_next", late=users) if row["id"] % self.machines == self.machine and row["id"] not in self.seen][:BATCH]
             if self.next:
                 break
 
@@ -349,29 +356,43 @@ def work(queue, room):
             queue.done(row, time.monotonic() - begun, result)
 
 
-def main():
-    if not os.environ.get("CHECK_KEY"):
-        print("There is no key: nothing to do.")
-        return 0
+def begin():
+    """The machines that the run needs: none when nothing waits, or when the run is not for now."""
     if not ask("check_begin", scheduled=os.environ.get("GITHUB_EVENT_NAME") == "schedule"):
         print("The database starts the runs itself: nothing to do.")
-        return 0
-    try:
-        started("the verifier", verifier(), b"", b"")
-        started("the tool that tightens packings", tightener(), b"null\n", b"null")
-        queue, room, stopped = Queue(), Room(), 0
-        with ThreadPoolExecutor(WORKERS) as pool:
-            ends = [pool.submit(work, queue, room) for _ in range(WORKERS)]
-        for end in ends:
-            if e := end.exception():  # such as the database that does not answer: what is checked already can be published
-                stopped += 1
-                print("The run stopped before its end: %s" % type(e).__name__)
-        print("%d deposits: %d valid, %d refused, %d no smaller than another one, %d taken back meanwhile, %d to try again" % (
-            len(queue.seen), *(queue.results[k] for k in ("verified", "rejected", "declined", "taken back", "failed"))))
-        return 1 if stopped or queue.results["failed"] else 0
-    finally:
+        return []
+    waiting = len(ask("check_next", late=[]))
+    return list(range(min(MOST_MACHINES, -(-waiting // A_MACHINE_FOR))))
+
+
+def check():
+    started("the verifier", verifier(), b"", b"")
+    started("the tool that tightens packings", tightener(), b"null\n", b"null")
+    queue, room, stopped = Queue(int(os.environ["MACHINE"]), int(os.environ["MACHINES"])), Room(), 0
+    with ThreadPoolExecutor(WORKERS) as pool:
+        ends = [pool.submit(work, queue, room) for _ in range(WORKERS)]
+    for end in ends:
+        if e := end.exception():  # such as the database that does not answer: what is checked already can be published
+            stopped += 1
+            print("The run stopped before its end: %s" % type(e).__name__)
+    print("%d deposits: %d valid, %d refused, %d no smaller than another one, %d taken back meanwhile, %d to try again" % (
+        len(queue.seen), *(queue.results[k] for k in ("verified", "rejected", "declined", "taken back", "failed"))))
+    return 1 if stopped or queue.results["failed"] else 0
+
+
+def main(step):
+    key = os.environ.get("CHECK_KEY")
+    if not key:
+        print("There is no key: nothing to do.")
+    if step == "begin":
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            print("machines=%s" % json.dumps(begin() if key else []), file=out)
+    elif key and step == "check":
+        return check()
+    elif key and step == "end":
         ask("check_end")
+    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(*sys.argv[1:]))

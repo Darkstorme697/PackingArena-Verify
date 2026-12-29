@@ -20,11 +20,37 @@ env:
   # actions/checkout tries again. GitHub may need more than one minute to prepare so many files, and says nothing meanwhile.
   GIT_HTTP_LOW_SPEED_LIMIT: 1000
   GIT_HTTP_LOW_SPEED_TIME: 300
+  # What every visitor of the site has (https://packingarena.pages.dev/agents.md).
+  SUPABASE_URL: https://xmdxifmetlunjegcxihx.supabase.co
+  SUPABASE_ANON_KEY: sb_publishable_whoZkiuXs32Dq7GXPBZPug_fN4sjwiv
 
 jobs:
-  check:
+  begin:
     # Not in a copy of this repository, which has no key.
     if: github.repository == 'Darkstorme697/PackingArena-Verify' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      machines: ${{ steps.begin.outputs.machines }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: See what waits
+        id: begin
+        env:
+          CHECK_KEY: ${{ secrets.CHECK_KEY }}
+        run: python3 tools/check_deposits.py begin
+
+  check:
+    needs: begin
+    if: needs.begin.outputs.machines != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: ${{ fromJSON(needs.begin.outputs.machines) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -46,9 +72,6 @@ jobs:
         run: curl --fail --silent --show-error --retry 5 --output "$RUNNER_TEMP/tighten.mjs" https://packingarena.pages.dev/tighten.mjs
       - name: Check what waits
         env:
-          # What every visitor of the site has (https://packingarena.pages.dev/agents.md).
-          SUPABASE_URL: https://xmdxifmetlunjegcxihx.supabase.co
-          SUPABASE_ANON_KEY: sb_publishable_whoZkiuXs32Dq7GXPBZPug_fN4sjwiv
           # Opens only the functions check_... and publish_... of the database.
           CHECK_KEY: ${{ secrets.CHECK_KEY }}
           # Opens only the files of the storage (tools/storage.py).
@@ -57,6 +80,25 @@ jobs:
           R2_SECRET: ${{ secrets.R2_SECRET }}
           # It can only read, and it is asked who owns the repository of a Lean proof.
           GH_TOKEN: ${{ github.token }}
+          MACHINE: ${{ strategy.job-index }}
+          MACHINES: ${{ strategy.job-total }}
         run: |
           export TIGHTEN="$RUNNER_TEMP/tighten.mjs" VERIFY_REF="$(git rev-parse HEAD)"
-          python tools/check_deposits.py
+          python tools/check_deposits.py check
+
+  # Whatever becomes of the machines: without it, the database would wait for an hour.
+  end:
+    needs: [begin, check]
+    if: always() && github.repository == 'Darkstorme697/PackingArena-Verify' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: Say that it is over
+        env:
+          CHECK_KEY: ${{ secrets.CHECK_KEY }}
+        run: python3 tools/check_deposits.py end
