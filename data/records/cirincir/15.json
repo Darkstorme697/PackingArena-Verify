@@ -13,10 +13,10 @@
       "date": "1967"
     },
     "proved": {
-      "name": "Peleg Michael",
-      "date": "2026",
+      "name": "ziifave",
+      "date": "2026-10-09",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139"}
+        {"name": "GitHub", "url": "https://github.com/ziifave/unequal-circle-proof/tree/b6f286e093452afb1a68c32d62bf296a8bd205df/problems/packing-15-equal-disks-in-a-circle"}
       ]
     },
     "sources": [
@@ -61,7 +61,13 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "Peleg Michael",
+      "date": "2026-10-10",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139"}
+      ]
+    },
     "lower_bound": null
   }
 }

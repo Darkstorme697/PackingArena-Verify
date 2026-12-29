@@ -54,9 +54,10 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Ekanayake and LaFountain",
-      "date": "2024",
+      "name": "F. Fodor",
+      "date": "2003",
       "sources": [
+        {"name": "Studies of the University of Žilina, Mathematical Series"},
         {"name": "Italian Journal of Pure and Applied Mathematics", "url": "https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf"}
       ],
       "from": {"piece": "circle", "container": "circle", "n": 14},

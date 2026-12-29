@@ -56,10 +56,10 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Lean and Mathlib",
-      "date": "2026",
+      "name": "nor",
+      "date": "2026-10-11",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139"}
+        {"name": "nor's blog", "url": "https://nor-blog.pages.dev/posts/2026-10-11-circle-in-circle-packing-15-20/"}
       ],
       "from": {"piece": "circle", "container": "circle", "n": 18},
       "through": [

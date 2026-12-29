@@ -19,7 +19,7 @@ from packing_verify.tilings import CONTAINERS, layouts, tilings, written  # noqa
 from packing_verify.verify import check_certificate  # noqa: E402
 
 PIECES = ("square", "domino", "l-tromino", "t-tetromino", "x-pentomino")
-BOUND = {"name": "A", "value": "15"}
+BOUND = {"name": "A", "sources": [{"name": "arXiv", "url": "https://arxiv.org/abs/2601.00001"}], "value": "15"}
 
 
 def record(piece, container, n, **best):

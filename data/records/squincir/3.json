@@ -9,10 +9,10 @@
     "value": "5*sqrt(17)/16",
     "published": "1.28847+",
     "proved": {
-      "name": "The-Anh Vu-Le",
-      "date": "2026-09",
+      "name": "Tiago Montanher et al.",
+      "date": "2018-10-03",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/vltanh/lean4-squares-in-circles/tree/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0"}
+        {"name": "Journal of Global Optimization", "url": "https://doi.org/10.1007/s10898-018-0711-5"}
       ]
     },
     "sources": [
@@ -43,7 +43,13 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "The-Anh Vu-Le",
+      "date": "2026-09",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/vltanh/lean4-squares-in-circles/tree/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0"}
+      ]
+    },
     "lower_bound": null
   }
 }
