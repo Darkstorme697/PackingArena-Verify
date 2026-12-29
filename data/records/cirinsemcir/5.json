@@ -6,14 +6,27 @@
     "n": 5
   },
   "best": {
-    "value": "3.82842712+",
+    "value": "1+2*sqrt(2)",
     "found": {
       "name": "David A. Paterson",
       "date": "2009-07-23"
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/csc/csc5.html", "accessed": "2026-12-29"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin(pi/7))",
+      "side": "1+2*sqrt(2)",
+      "placements": [
+        {"x": "0", "y": "1"},
+        {"x": "-2*sin(pi/7)+2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "5/2"},
+        {"x": "4*sin(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "1"},
+        {"x": "2*sin(pi/7)-2*sin(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "5/2"},
+        {"x": "-4*sin(pi/7)+4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "y": "1"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "published": "3.82842712+"
   },
   "credits": {
     "first_lean_proof": null,

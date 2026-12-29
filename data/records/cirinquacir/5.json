@@ -6,14 +6,26 @@
     "n": 5
   },
   "best": {
-    "value": "5.52606687+",
+    "value": "5.526066876909",
     "found": {
       "name": "David A. Paterson",
       "date": "2010-10-25"
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq5.html", "accessed": "2026-12-29"}
-    ]
+    ],
+    "certificate": {
+      "side": "5.526066876909",
+      "placements": [
+        {"x": "3.36521588125295", "y": "3.00376739678129"},
+        {"x": "4.41421356237321", "y": "1.00000000000004"},
+        {"x": "1.00000000000004", "y": "4.41421356237321"},
+        {"x": "1.00000000000004", "y": "2.41421356237317"},
+        {"x": "2.41421356237317", "y": "1.00000000000004"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "published": "5.52606687+"
   },
   "credits": {
     "first_lean_proof": null,

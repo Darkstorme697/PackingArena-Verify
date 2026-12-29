@@ -23,14 +23,14 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "😰",
-      "date": "2026-09-22",
+      "name": "Frits Göbel",
+      "date": "1979",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/square-container-diameter", "license": "CC BY 4.0", "accessed": "2026-12-22"}
+        {"name": "Packing and covering in combinatorics", "url": "https://ir.cwi.nl/pub/10189"}
       ],
-      "from": {"piece": "tan", "container": "square", "n": 1},
+      "from": {"piece": "square", "container": "square", "n": 2},
       "through": [
-        {"piece": "tan", "container": "semicircle", "n": 1}
+        {"piece": "square", "container": "semicircle", "n": 2}
       ],
       "value": "1.414213562373"
     }

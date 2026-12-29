@@ -24,15 +24,14 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "CreadevOrg",
-      "date": "2026-12-24",
+      "name": "Frits Göbel",
+      "date": "1979",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/ed80355c5e90ae8eb5712f8fd2c7614a65c3e9e5/threads/packing-arena/cirinsqu-2-optimal/Proof.lean"},
-        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirinsqu-2.html", "note": "paper proof"}
+        {"name": "Packing and covering in combinatorics", "url": "https://ir.cwi.nl/pub/10189"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 2},
+      "from": {"piece": "square", "container": "square", "n": 2},
       "through": [
-        {"piece": "circle", "container": "quarter-circle", "n": 1}
+        {"piece": "square", "container": "quarter-circle", "n": 1}
       ],
       "value": "1.414213562373"
     }

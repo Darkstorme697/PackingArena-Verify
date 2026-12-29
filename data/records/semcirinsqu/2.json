@@ -23,16 +23,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Graham",
-      "date": "1963",
+      "name": "Frits Göbel",
+      "date": "1979",
       "sources": [
-        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1965-018-9"}
+        {"name": "Packing and covering in combinatorics", "url": "https://ir.cwi.nl/pub/10189"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 6},
+      "from": {"piece": "square", "container": "square", "n": 2},
       "through": [
-        {"piece": "circle", "container": "semicircle", "n": 3}
+        {"piece": "square", "container": "semicircle", "n": 1}
       ],
-      "value": "1.776067059117"
+      "value": "1.788854381999"
     }
   }
 }

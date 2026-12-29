@@ -6,14 +6,26 @@
     "n": 4
   },
   "best": {
-    "value": "4.86370330+",
+    "value": "1+sqrt(2)+sqrt(6)",
     "found": {
       "name": "David A. Paterson",
       "date": "2010-10-25"
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/ccq/ccq4.html", "accessed": "2026-12-29"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "1+sqrt(2)+sqrt(6)",
+      "placements": [
+        {"x": "51/50", "y": "77/50"},
+        {"x": "1", "y": "2+sqrt(3)"},
+        {"x": "1+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "2+sqrt(3)", "y": "1"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "published": "4.86370330+"
   },
   "credits": {
     "first_lean_proof": null,

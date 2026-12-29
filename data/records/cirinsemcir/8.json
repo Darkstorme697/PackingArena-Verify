@@ -6,14 +6,30 @@
     "n": 8
   },
   "best": {
-    "value": "4.86370330+",
+    "value": "1+sqrt(2)+sqrt(6)",
     "found": {
       "name": "David A. Paterson",
       "date": "2009-07-23"
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/csc/csc8.html", "accessed": "2026-12-29"}
-    ]
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "1+sqrt(2)+sqrt(6)",
+      "placements": [
+        {"x": "-1-sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "-sqrt(3)", "y": "1"},
+        {"x": "2+sqrt(3)", "y": "1"},
+        {"x": "0", "y": "2"},
+        {"x": "-1", "y": "2+sqrt(3)"},
+        {"x": "221/100", "y": "77/25"},
+        {"x": "-2-sqrt(3)", "y": "1"},
+        {"x": "sqrt(3)", "y": "1"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "published": "4.86370330+"
   },
   "credits": {
     "first_lean_proof": null,

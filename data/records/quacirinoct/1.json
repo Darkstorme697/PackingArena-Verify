@@ -31,10 +31,9 @@
       ],
       "from": {"piece": "circle", "container": "octagon", "n": 2},
       "through": [
-        {"piece": "circle", "container": "octagon", "n": 1},
-        {"piece": "octagon", "container": "quarter-circle", "n": 2}
+        {"piece": "circle", "container": "quarter-circle", "n": 2}
       ],
-      "value": "0.431276466226"
+      "value": "0.441111112921"
     }
   }
 }

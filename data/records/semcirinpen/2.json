@@ -24,16 +24,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-20",
+      "name": "sinkomr",
+      "date": "2026-12-06",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/pentagon-four-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/TwoPieces/SquaresInPentagon.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/two-pieces-4-5.md", "note": "paper proof"}
       ],
-      "from": {"piece": "circle", "container": "pentagon", "n": 4},
+      "from": {"piece": "square", "container": "pentagon", "n": 2},
       "through": [
-        {"piece": "circle", "container": "semicircle", "n": 2}
+        {"piece": "square", "container": "semicircle", "n": 1}
       ],
-      "value": "1.372703745704"
+      "value": "1.373613662808"
     }
   }
 }

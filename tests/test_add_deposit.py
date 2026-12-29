@@ -451,10 +451,10 @@ class Names(unittest.TestCase):
         deposits[1] = dict(scaled("2.1"), id=8, display_name="Eve", user="v")
         real, before = add_deposit.carry, self.folder()
 
-        def carry(records, n_max):
+        def carry(records, *others):
             if any(r.get("best", {}).get("found", {}).get("name") == "Eve" and r["best"]["value"] == "2.1" for r in records.values()):
                 raise add_deposit.Contradiction("two proofs")
-            return real(records, n_max)
+            return real(records, *others)
 
         with mock.patch.object(add_deposit, "carry", carry):
             status, said = self.many(*deposits)

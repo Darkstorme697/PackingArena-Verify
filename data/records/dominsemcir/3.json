@@ -19,12 +19,8 @@
         {"x": "1", "y": "1/2"},
         {"x": "0", "y": "3/2"}
       ]
-    }
-  },
-  "credits": {
-    "first_lean_proof": null,
-    "best_proof": null,
-    "lower_bound": {
+    },
+    "proved": {
       "name": "Kiaelen",
       "date": "2026-12-27",
       "sources": [
@@ -35,8 +31,12 @@
       "through": [
         {"piece": "semicircle", "container": "circle", "n": 2},
         {"piece": "square", "container": "domino", "n": 2}
-      ],
-      "value": "sqrt(5)"
+      ]
     }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
   }
 }

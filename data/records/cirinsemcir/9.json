@@ -6,19 +6,32 @@
     "n": 9
   },
   "best": {
-    "value": "4.86370330+",
+    "value": "1+sqrt(2)+sqrt(6)",
     "found": {
       "name": "David A. Paterson",
       "date": "2009-07-23"
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/csc/csc9.html", "accessed": "2026-12-29"}
-    ]
-  },
-  "credits": {
-    "first_lean_proof": null,
-    "best_proof": null,
-    "lower_bound": {
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "1+sqrt(2)+sqrt(6)",
+      "placements": [
+        {"x": "1", "y": "2+sqrt(3)"},
+        {"x": "-1", "y": "2+sqrt(3)"},
+        {"x": "-2-sqrt(3)", "y": "1"},
+        {"x": "2+sqrt(3)", "y": "1"},
+        {"x": "0", "y": "2"},
+        {"x": "-sqrt(3)", "y": "1"},
+        {"x": "sqrt(3)", "y": "1"},
+        {"x": "-1-sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "1+sqrt(3)", "y": "1+sqrt(3)"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "published": "4.86370330+",
+    "proved": {
       "name": "nor",
       "date": "2026-10-11",
       "sources": [
@@ -27,8 +40,22 @@
       "from": {"piece": "circle", "container": "circle", "n": 18},
       "through": [
         {"piece": "semicircle", "container": "circle", "n": 2}
-      ],
-      "value": "1+sqrt(2)+sqrt(6)"
+      ]
     }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": {
+      "name": "Peleg Michael",
+      "date": "2026-10-11",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 18},
+      "through": [
+        {"piece": "semicircle", "container": "circle", "n": 2}
+      ]
+    },
+    "lower_bound": null
   }
 }

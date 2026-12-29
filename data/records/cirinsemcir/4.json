@@ -6,14 +6,25 @@
     "n": 4
   },
   "best": {
-    "value": "3.61312592+",
+    "value": "3.613125929754",
     "found": {
       "name": "David A. Paterson",
       "date": "2009-07-23"
     },
     "sources": [
       {"name": "Packomania", "url": "https://www.packomania.com/csc/csc4.html", "accessed": "2026-12-29"}
-    ]
+    ],
+    "certificate": {
+      "side": "3.613125929754",
+      "placements": [
+        {"x": "2.41421356237315", "y": "1.00000000000004"},
+        {"x": "1.00000000000002", "y": "2.41421356237316"},
+        {"x": "-2.41421356237315", "y": "1.00000000000004"},
+        {"x": "-0.41421356237311", "y": "1.00000000000004"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    },
+    "published": "3.61312592+"
   },
   "credits": {
     "first_lean_proof": null,

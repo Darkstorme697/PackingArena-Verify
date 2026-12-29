@@ -18,12 +18,8 @@
         {"x": "-1/2", "y": "1/2"},
         {"x": "1/2", "y": "1/2"}
       ]
-    }
-  },
-  "credits": {
-    "first_lean_proof": null,
-    "best_proof": null,
-    "lower_bound": {
+    },
+    "proved": {
       "name": "International Math Summer Camp",
       "date": "2026",
       "sources": [
@@ -32,8 +28,12 @@
       "from": {"piece": "square", "container": "circle", "n": 4},
       "through": [
         {"piece": "semicircle", "container": "circle", "n": 2}
-      ],
-      "value": "sqrt(2)"
+      ]
     }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
   }
 }

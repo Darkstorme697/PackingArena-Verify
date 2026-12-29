@@ -17,12 +17,8 @@
       "placements": [
         {"x": "0", "y": "1/2"}
       ]
-    }
-  },
-  "credits": {
-    "first_lean_proof": null,
-    "best_proof": null,
-    "lower_bound": {
+    },
+    "proved": {
       "name": "The-Anh Vu-Le",
       "date": "2026-09",
       "sources": [
@@ -31,8 +27,12 @@
       "from": {"piece": "square", "container": "circle", "n": 2},
       "through": [
         {"piece": "semicircle", "container": "circle", "n": 2}
-      ],
-      "value": "sqrt(5)/2"
+      ]
     }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
   }
 }

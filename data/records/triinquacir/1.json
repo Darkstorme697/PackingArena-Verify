@@ -31,10 +31,9 @@
       ],
       "from": {"piece": "triangle", "container": "heptagon", "n": 1},
       "through": [
-        {"piece": "square", "container": "heptagon", "n": 1},
-        {"piece": "quarter-circle", "container": "square", "n": 1}
+        {"piece": "quarter-circle", "container": "heptagon", "n": 1}
       ],
-      "value": "0.799353019052"
+      "value": "0.829796432732"
     }
   }
 }

@@ -17,12 +17,8 @@
       "placements": [
         {"x": "1", "y": "1"}
       ]
-    }
-  },
-  "credits": {
-    "first_lean_proof": null,
-    "best_proof": null,
-    "lower_bound": {
+    },
+    "proved": {
       "name": "Kiaelen",
       "date": "2026-12-27",
       "sources": [
@@ -33,8 +29,12 @@
       "through": [
         {"piece": "quarter-circle", "container": "circle", "n": 4},
         {"piece": "square", "container": "l-tromino", "n": 3}
-      ],
-      "value": "sqrt(5)"
+      ]
     }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
   }
 }

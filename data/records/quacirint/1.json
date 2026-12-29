@@ -23,17 +23,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "CreadevOrg",
-      "date": "2026-12-26",
+      "name": "Hiroaki Hosono",
+      "date": "2026-12-14",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/859320dc8851c6e36692805be3023266e240f763/threads/packing-arena/cirindom-4-optimal/Proof.lean"}
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/blob/e2c24cabb4c599878e75315a4e96ab9d556e2cb8/problems/domino/lean/four/D4Final.lean"}
       ],
-      "from": {"piece": "circle", "container": "domino", "n": 4},
+      "from": {"piece": "square", "container": "domino", "n": 4},
       "through": [
-        {"piece": "circle", "container": "quarter-circle", "n": 1},
+        {"piece": "square", "container": "quarter-circle", "n": 1},
         {"piece": "t-tetromino", "container": "domino", "n": 4}
       ],
-      "value": "0.454409374225"
+      "value": "0.454905362563"
     }
   }
 }
