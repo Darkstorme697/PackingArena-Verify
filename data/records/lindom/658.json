@@ -1,0 +1,31 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 658,
+    "piece": "l-tromino",
+    "container": "domino"
+  },
+  "best": {
+    "value": "31.994478359345",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-29",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-94489", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "31.994478359345",
+      "first_of": 659
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

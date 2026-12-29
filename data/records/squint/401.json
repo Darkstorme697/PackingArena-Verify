@@ -6,18 +6,19 @@
     "container": "t-tetromino"
   },
   "best": {
-    "value": "31/3",
+    "value": "10.326525093932",
     "found": {
-      "name": "Dmitry Kamenetsky",
-      "date": "2026-12-27",
+      "name": "Chris Swenson",
+      "date": "2026-12-29",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-16761", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-94825", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "31/3",
-      "first_of": 410
+      "side": "10.326525093932",
+      "field": "Q",
+      "first_of": 404
     },
     "sources": [
       {"name": "Packing Arena"}
