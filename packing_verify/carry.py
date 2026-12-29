@@ -209,5 +209,5 @@ def n_max(data):
 
 
 def load(data, see=None):
-    """{key: record}: all the records of the folder data (a Path). see: gets the text of each file."""
-    return {key_of(r["case"]): r for folder in sorted(data.glob("records/*")) for _n, r in sorted(store.read_folder(folder, see).items())}
+    """{key: record}: all the records of the folder data (a Path), without their coordinates (store.outlines)."""
+    return {key_of(r["case"]): r for folder in sorted(data.glob("records/*")) for _n, r in sorted(store.outlines(folder, see).items())}

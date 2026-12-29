@@ -78,24 +78,41 @@ def read(path):
     return whole(path, json.loads(path.read_text(encoding="utf-8")))
 
 
-def _folder(folder, see=None):
-    """{n: record as in its file}. see: gets the text of each file."""
-    out = {}
-    for path in folder.glob("*.json"):
-        text = path.read_text(encoding="utf-8")
-        if see:
-            see(text)
-        out[int(path.stem)] = json.loads(text)
-    return out
+def _folder(folder):
+    """{n: record as in its file}."""
+    return {int(path.stem): json.loads(path.read_text(encoding="utf-8")) for path in folder.glob("*.json")}
 
 
 def _completed(files):
     return {n: completed(r, files.get(certificate_of(r)["first_of"], {})) if "first_of" in certificate_of(r) else r for n, r in files.items()}
 
 
-def read_folder(folder, see=None):
+def read_folder(folder):
     """{n: whole record}: the records of a family."""
-    return _completed(_folder(folder, see))
+    return _completed(_folder(folder))
+
+
+def outlines(folder, see=None):
+    """{n: record without its coordinates}: they are nearly all that there is in memory once all the families are read.
+    see: gets the text of each file."""
+    out = {}
+    for path in folder.glob("*.json"):
+        text = path.read_text(encoding="utf-8")
+        if see:
+            see(text)
+        record = json.loads(text)
+        for key in ("placements", "first_of"):
+            certificate_of(record).pop(key, None)
+        out[int(path.stem)] = record
+    return out
+
+
+def filled_in(path, record):
+    """A record made from one of outlines(), with the coordinates that its file has. A whole one stays as it is."""
+    cert = certificate_of(record)
+    if not cert or "placements" in cert:
+        return record
+    return dict(record, best=dict(record["best"], certificate=certificate_of(read(path))))
 
 
 def shared(records):

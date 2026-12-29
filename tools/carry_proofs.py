@@ -24,7 +24,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Give the records what the proofs about other cases say of them.")
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     data = ap.parse_args(argv).data
-    new = {record_path(data, case_of(key)): completed(data, record) for key, record in carry(load(data), n_max(data)).items()}
+    new = {}
+    for key, record in carry(load(data), n_max(data)).items():
+        path = record_path(data, case_of(key))
+        new[path] = store.filled_in(path, completed(data, record))
     store.write(new)
     for path in new:
         print(path.relative_to(data).as_posix())

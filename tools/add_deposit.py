@@ -278,7 +278,7 @@ class Batch:
 
     def __init__(self, data):
         self.data, self.credited = data, Credited(None)
-        self.records = load(data, self.credited.add)
+        self.records = load(data, self.credited.add)  # those that change are whole, as in self.files
         self.files, self.certificates = {}, {}  # the records and the certificates to write, by path and by name: None for a file to delete
         self.late = set()  # cases that have changed since the last look at what the proofs say of the other ones
         self.held, self.names = [], defaultdict(set)  # cases to try again, names of each user
@@ -302,7 +302,7 @@ class Batch:
 
     def _add(self, deposit, case, path, errors):
         key, proof = key_of(case), is_proof(deposit)
-        record = self.records.get(key) or rows.in_rows(path, case)
+        record = store.filled_in(path, self.records[key]) if key in self.records else rows.in_rows(path, case)
         new, what = merge(record, deposit, errors)
         if proof:
             certificates.check_signature(deposit["payload"]["certificate"])
@@ -360,7 +360,8 @@ class Batch:
         except Contradiction as e:
             raise Unclear("%s: one of the two is wrong" % e) from None
         for key, record in changed.items():
-            path, record = record_path(self.data, case_of(key)), rows.completed(self.data, record)
+            path = record_path(self.data, case_of(key))
+            record = store.filled_in(path, rows.completed(self.data, record))
             if record is None:
                 del self.records[key]
             else:

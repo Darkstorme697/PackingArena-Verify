@@ -54,6 +54,10 @@ class Store(unittest.TestCase):
             self.assertEqual(dumps(store.read(self.path(r["case"]["n"]))), dumps(r))
         self.assertEqual({n: dumps(r) for n, r in store.read_folder(self.folder).items()}, {r["case"]["n"]: dumps(r) for r in records})
         self.assertEqual(len(load(self.data)), 7)
+        for n, outline in store.outlines(self.folder).items():
+            path = self.folder / ("%d.json" % n)
+            self.assertNotIn("placements", store.certificate_of(outline))
+            self.assertEqual(dumps(store.filled_in(path, outline)), dumps(store.read(path)))
         self.assertNotIn("placements", self.path(14).read_text(encoding="utf-8"))
 
     def test_they_move_when_their_file_changes(self):
