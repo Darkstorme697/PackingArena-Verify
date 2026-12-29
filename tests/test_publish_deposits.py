@@ -388,7 +388,7 @@ class FromDepositToRecord(Publish):
         # The name of a packing is kept, and the one of a proof is not the one of its depositor.
         self.assertEqual([db.rows[i]["confirmed_name"] for i in (1, 2, 3, 7, 8)], ["Ada", "Ada", None, "Ada", None])
         # From now on, the database refuses at once what does not beat these records.
-        self.assertEqual(sorted(db.limits), [["domino", "square", 1, "1.999999999002", "2", False], ["domino", "square", 2, "1.999999999002", "2", True]])
+        self.assertEqual(sorted(db.limits), [["domino", "square", {"1": ["1.999999999002", "2", False], "2": ["1.999999999002", "2", True]}]])
         self.assertLess({"Ada", "ada-l"}, set(db.credited))
         record = self.on_file()
         best = record["best"]

@@ -822,8 +822,9 @@ class Limits(RealVerifier):
         (self.data / "records" / "dominsqu" / "3.json").write_text(json.dumps({"case": dict(CASE, n=3)}), encoding="utf-8")
         r = subprocess.run([sys.executable, str(self.dir / "tools" / "limits.py")], capture_output=True, check=True)
         known = json.loads(r.stdout)
-        self.assertEqual(sorted(known["limits"], key=lambda row: row[2])[0], ["domino", "square", 1, "3.000001000002", "3", False])
-        self.assertEqual([(row[2], row[4], row[5]) for row in sorted(known["limits"], key=lambda row: row[2])], [(1, "3", False), (2, "2", True)])
+        [[piece, container, cases]] = known["limits"]
+        self.assertEqual((piece, container, cases["1"]), ("domino", "square", ["3.000001000002", "3", False]))
+        self.assertEqual({n: case[1:] for n, case in cases.items()}, {"1": ["3", False], "2": ["2", True]})
         self.assertIn("Bob", known["names"])
 
 
