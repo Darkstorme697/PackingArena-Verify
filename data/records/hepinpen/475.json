@@ -6,19 +6,19 @@
     "container": "pentagon"
   },
   "best": {
-    "value": "34.456699586673",
+    "value": "34.414568502264",
     "found": {
-      "name": "Chris Swenson",
+      "name": "August Zonkjer",
       "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-40400", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-88185", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "34.456699586673",
       "field": "Q(sin72,sin(pi/7))",
-      "first_of": 477
+      "side": "34.414568502264",
+      "first_of": 476
     },
     "sources": [
       {"name": "Packing Arena"}

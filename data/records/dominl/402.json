@@ -6,19 +6,18 @@
     "container": "l-tromino"
   },
   "best": {
-    "value": "16.970562748484",
+    "value": "16.923471701846",
     "found": {
-      "name": "Chris Swenson",
+      "name": "August Zonkjer",
       "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-52387", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-80889", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "16.970562748484",
-      "field": "Q",
-      "first_of": 408
+      "side": "16.923471701846",
+      "first_of": 404
     },
     "sources": [
       {"name": "Packing Arena"}
