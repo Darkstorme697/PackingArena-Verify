@@ -28,7 +28,6 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from add_deposit import Batch  # noqa: E402
-from packing_verify import rows  # noqa: E402
 from packing_verify.carry import key_of  # noqa: E402
 from packing_verify.fillings import AUTHOR  # noqa: E402
 from packing_verify.numbers import enclose_expression, parse_published  # noqa: E402
@@ -103,7 +102,7 @@ def add(batch, family, n, new):
     """What happens to this case: "new", "better", "same", "smaller" or "there"."""
     case = {"piece": family["piece"], "container": family["container"], "n": n}
     path, key = record_path(batch.data, case), key_of(case)
-    record = batch.records.get(key) or rows.in_rows(path, case) or {"format": RECORD_FORMAT, "case": case, "credits": dict.fromkeys(CREDIT_SLOTS)}
+    record = batch.record(path, case) or {"format": RECORD_FORMAT, "case": case, "credits": dict.fromkeys(CREDIT_SLOTS)}
     old, credits = record.get("best"), record["credits"]
     if old is None:
         best, what = new, "new"

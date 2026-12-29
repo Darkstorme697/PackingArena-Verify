@@ -283,6 +283,11 @@ class Batch:
         self.late = set()  # cases that have changed since the last look at what the proofs say of the other ones
         self.held, self.names = [], defaultdict(set)  # cases to try again, names of each user
 
+    def record(self, path, case):
+        """The whole record of a case, or its packing in rows, or None. self.records may be without its coordinates."""
+        key = key_of(case)
+        return store.filled_in(path, self.records[key]) if key in self.records else rows.in_rows(path, case)
+
     def add(self, deposit, errors=None):
         """(exit status, what is said of this deposit). errors: see merge."""
         case = deposit["payload"]["case"]
@@ -302,7 +307,7 @@ class Batch:
 
     def _add(self, deposit, case, path, errors):
         key, proof = key_of(case), is_proof(deposit)
-        record = store.filled_in(path, self.records[key]) if key in self.records else rows.in_rows(path, case)
+        record = self.record(path, case)
         new, what = merge(record, deposit, errors)
         if proof:
             certificates.check_signature(deposit["payload"]["certificate"])
