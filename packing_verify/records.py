@@ -11,7 +11,7 @@ from fractions import Fraction
 
 from .numbers import (FIELDS, MAX_BITS, NotInFieldError, ParseError, enclose_expression, evaluate, evaluate_square, keeps_its_value, parse,
                       parse_published, rational)
-from .shapes import CONTAINERS, PIECES
+from .shapes import CONTAINERS, FREE, PIECES
 from .verify import MAX_PIECES, check_certificate
 
 RECORD_FORMAT = "packing-arena-record-1"
@@ -180,11 +180,20 @@ INSIDE = {"triangle": "2*sqrt(3)", "square": "2", "pentagon": "2*sqrt(5-2*sqrt(5
           "semicircle": "2", "quarter-circle": "1+sqrt(2)"}
 
 
+# The area of a free container is its value, times pi for an ellipse. The pieces that can fill it, and the area of their unit in AREAS.
+FILLED = {"any-ellipse": {"quarter-circle": "1/4"}, "any-triangle": {"tan": "1/2", "triangle": "sqrt(3)/4"}}
+
+
 def fills(case, value):
     """Is it plain that no smaller container can hold the pieces? They have exactly its area, or there is only one, and it or the
     container is a circle: its size is then measured, not searched."""
     piece, container = case["piece"], case["container"]
-    if case["n"] == 1 and "circle" in (piece, container) and piece != container:
+    if container in FREE:
+        count, unit = AREAS[piece]
+        if unit not in FILLED[container]:
+            return False
+        least = "%d*%s" % (case["n"] * count, FILLED[container][unit])
+    elif case["n"] == 1 and "circle" in (piece, container) and piece != container:
         least = INSIDE[container] if piece == "circle" else AROUND[piece]
     else:
         (area, unit), (whole, other) = AREAS[piece], AREAS[container]
@@ -210,6 +219,8 @@ def _area(shape):
 
 def area_side(case, times=1):
     """The side, in double precision, of the container that has so many times the area of the pieces."""
+    if case["container"] in FREE:
+        return times * case["n"] * _area(case["piece"]) / (math.pi if case["container"] == "any-ellipse" else 1)
     return math.sqrt(times * case["n"] * _area(case["piece"]) / _area(case["container"]))
 
 

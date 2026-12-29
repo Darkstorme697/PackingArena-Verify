@@ -50,6 +50,19 @@ squares of an L, a T or an X. Smaller is better.
 | `t-tetromino` | the X without its upper square: y at most s/2                              |
 | `x-pentomino` | centre (0, 0), sides horizontal and vertical: |x| and |y| at most 3s/2, one of them at most s/2 |
 
+Two more containers, never pieces, have a free shape: any ellipse and any triangle. What counts is
+their area. A certificate says which one it is by one or two more lengths:
+
+| container      | value s                                    | more lengths    | the container                                    |
+|----------------|--------------------------------------------|-----------------|--------------------------------------------------|
+| `any-ellipse`  | product of the half axes: the area over π  | `axis`          | (x/axis)² + (y·axis/s)² ≤ 1                      |
+| `any-triangle` | the area                                   | `base`, `foot`  | (0, 0), (base, 0), (foot, 2s/base)               |
+
+A circle is an ellipse, an equilateral triangle and a tan are triangles. So each of their packings is one in a
+free container, by the same people: a case of these containers has a record file only for a smaller packing,
+or for what is proved of it, and `packing_verify/free.py` reads the others from there. Their value is then written as the
+square of the other one: a circle of radius `1+sqrt(2)` is an ellipse of value `(1+sqrt(2))*(1+sqrt(2))`.
+
 A placement `{x, y, turn, quarter}` moves the reference point of the piece to
 (x, y) and turns the piece about it, counterclockwise, by
 
@@ -128,6 +141,9 @@ rigorous rational intervals.
   for polygons in a circle, where it is enough that its square is: `"sqrt(65)/2"` goes with
   rational coordinates. Only products and quotients of square roots are read in this way.
   `side` and `unit` have at most 200 characters each.
+* `axis`, or `base` and `foot`: for a free container only (§ 1), in the field and with at most 200 characters
+  each, and 420 for `side`. `unit` is then left out, or `"1"`. For an ellipse, it is enough that the squares of `side` and `axis` are in
+  the field: `"3/sqrt(2)"` goes with the coordinates of `Q(sqrt3)`.
 * `placements`: exactly n placements (§ 1).
 * `credit`: who wrote these coordinates, when it is not who found the packing
   (optional): `{name, date, sources, ai}`, as in § 4.
@@ -216,6 +232,9 @@ When this gives a record a greater bound, or proves it, `proved` (and the slots 
 * `"from": {"piece": "circle", "container": "square", "n": 16}`: the case that the proof is about;
 * `"through": [{"piece": "domino", "container": "square", "n": 2}]`: the packings of the other factors, whose
   coordinates are on file (or a piece cut into squares, tans or triangles); left out when there is none.
+
+For a free container, whose value is an area, v is the square root of the value. A circle in the best ellipse has
+the value 1, a tan of leg 1 in the best triangle 1/2: a proof about any ellipse says something of circles too.
 
 A bound with `through` is written with 12 decimals, rounded down. A credit with `from` is computed
 (`tools/carry_proofs.py`), and the verifier refuses one that does not follow from the other records. Of
@@ -464,6 +483,12 @@ square without a smaller one, its notch, the X a square without one at each
 corner, and the T a rectangle without two. A part that lies in the whole square or
 rectangle lies in the closed container if and only if its
 interior does not meet the interior of a notch, which is the overlap test above.
+
+A triangle is a convex polygon. An ellipse is convex, so a polygon lies in it if and only if its vertices do. A circle of
+centre (p, q) and radius r lies in it if and only if (x/a)² + (y/b)² ≤ 1 at all its points; with t the tangent of a quarter of
+a turn at most, on each quarter of the circle, this says that a polynomial of degree 4 in t is never negative from 0 to 1.
+Its signs at both ends, and the number of its roots in between with their multiplicities (Sturm's theorem), all in the
+field, decide it. For a half or a quarter of a circle, only the quarters of its arc are looked at, and its corners.
 
 **No tolerance.** Moving a piece by 10⁻⁴⁰ into another one makes the
 certificate invalid (see `tests/test_verify.py` and `tests/test_shapes.py`).

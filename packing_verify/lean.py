@@ -11,6 +11,9 @@ arrangement   n pieces fit in the container of size v
 lower_bound   no container smaller than v holds n pieces
 optimal       v is the least size (both claims at once)
 
+The size of a free container is what its value says, a * b for an ellipse and the area of a triangle:
+the claims are then about the values that one of them has.
+
 A value known by its first digits only ("5.301+") has no exact number to call
 optimal: its arrangement is stated for the size rounded up (5.302).
 
@@ -55,6 +58,11 @@ SHAPES = {
     "l-tromino": "LTromino %s",
     "t-tetromino": "TTetromino %s",
     "x-pentomino": "XPentomino %s",
+}
+# A free container of value v, and the claim that something fits in one.
+FREE = {
+    "any-ellipse": ("Ellipse a b", "∃ a b : ℝ, 0 < a ∧ 0 < b ∧ a * b = %s ∧ %s"),
+    "any-triangle": ("Triangle base foot height", "∃ base foot height : ℝ, 0 < base ∧ 0 < height ∧ base * height / 2 = %s ∧ %s"),
 }
 
 
@@ -116,11 +124,18 @@ def statement(family, n, kind, value):
     number, strength = write(tree)
     alone = number if strength == 3 else "(%s)" % number
     piece = SHAPES[family["piece"]].replace("(Real.toNNReal %s)", "%s") % 1
-    packing = "Nonempty (Packing %d (%s) (%s))"
+
+    def packing(size, alone):
+        text = "Nonempty (Packing %d (%s) (%s))"
+        if family["container"] in FREE:
+            container, claim = FREE[family["container"]]
+            return claim % (size, text % (n, piece, container))
+        return text % (n, piece, SHAPES[family["container"]] % alone)
+
     if kind == "arrangement":
-        claim = packing % (n, piece, SHAPES[family["container"]] % alone)
+        claim = packing(number, alone)
     else:
-        sizes = "{s : ℝ | %s}" % (packing % (n, piece, SHAPES[family["container"]] % "s"))
+        sizes = "{s : ℝ | %s}" % packing("s", "s")
         claim = "IsLeast\n      %s %s" % (sizes, alone) if kind == "optimal" else "%s ∈ lowerBounds\n      %s" % (alone, sizes)
     return "theorem %s_%d_%s :\n    %s := by\n  sorry\n" % (family["id"], n, kind, claim)
 

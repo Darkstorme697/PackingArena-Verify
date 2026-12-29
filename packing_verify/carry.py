@@ -7,7 +7,8 @@ If k pieces P fit in the container Q, and n pieces Q in the container C, then kÂ
 where v is the smallest size. So a lower bound of the left side, divided by the size of a packing
 for one factor, is a lower bound of the other factor. 16 circles in a square are 8 circles in each
 half of it: what is proved of them is one more proof about 8 circles in a domino. And 9 octagons in
-a square have a circle each. A lower bound also holds for more pieces.
+a square have a circle each. A lower bound also holds for more pieces. The value of a free container
+(free.py) grows like the square of its size: v is then its square root.
 
 The record of the other case then has the credit of the proof, with "from": the case that it is
 about, and "through": the packings that lead there. Such a credit is never written by hand: carry()
@@ -20,13 +21,16 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 from collections import defaultdict
 from functools import cache
 from itertools import takewhile
 from typing import NamedTuple
 
 from . import rows, store
+from .free import ONE
 from .records import CREDIT_SLOTS, CUTS, RECORD_FORMAT, area_side, beats_area, compare_values, is_exact, known_digits, value_interval
+from .shapes import FREE
 
 GAP = "0.000001"  # as for a deposit, one more digit of the same bound is not another one
 SAME = 1e-11  # floating point: the exact comparison comes after
@@ -54,6 +58,20 @@ def case_of(key):
 
 def name_of(case):
     return "%s in %s, n = %d" % (case["piece"], case["container"], case["n"])
+
+
+def _size(key, value):
+    """A size in floating point, from the value of a case."""
+    return math.sqrt(value) if key[1] in FREE else float(value)
+
+
+def _quotient(value, origin, key, sizes):
+    """The value of a case, from the one of the proof about `origin` and the values of the packings that lead there: [(case, value)]."""
+    if origin[1] in FREE:
+        sizes = [(v if c[1] in FREE else "(%s)*(%s)" % (v, v)) for c, v in sizes]
+        exact = "(%s)/(%s)" % (value, "*".join("(%s)" % v for v in sizes))
+        return exact if key[1] in FREE else "sqrt(%s)" % exact
+    return "(%s)/(%s)" % (value, "*".join("(%s)" % v for _case, v in sizes))
 
 
 def _rank(bound):
@@ -93,12 +111,13 @@ def _spread(proofs, sizes):
 
     @cache
     def area(key):
-        return area_side(case_of(key))
+        return _size(key, area_side(case_of(key)))
 
     into, holds = defaultdict(list), defaultdict(list)  # (loss, Q, k, size) by P, (loss, D, n, size) by C
     for (p, q, k), size in sizes.items():
         loss = size / area((p, q, k))
-        into[p].append((loss, q, k, size))
+        if q not in FREE:  # it is no piece
+            into[p].append((loss, q, k, size))
         holds[q].append((loss, p, k, size))
     for packings in (*into.values(), *holds.values()):
         packings.sort()
@@ -154,15 +173,15 @@ def carry(records, n_max=0, in_rows=lambda case: None):
 
 def _carried(records, n_max, in_rows):
     records = {key: r for key, r in records.items() if r}
-    values = {(part, piece, k): "1" for piece, parts in CUTS.items() for part, k in parts.items()}
+    values = {**ONE, **{(part, piece, k): "1" for piece, parts in CUTS.items() for part, k in parts.items()}}
     values.update((key, r["best"]["value"]) for key, r in records.items() if "certificate" in r.get("best", {}))
-    sizes = {key: float(value_interval(value)[1]) for key, value in values.items()}
+    sizes = {key: _size(key, value_interval(value)[1]) for key, value in values.items()}
     own = {key: _own(r) for key, r in records.items()}
     proofs = {key: proof for key, r in own.items() if (proof := _proof(r))}
-    start = {key: Bound(float(value_interval(value)[0]), credit.get("date") or "", (), key) for key, (value, credit) in proofs.items()}
+    start = {key: Bound(_size(key, value_interval(value)[0]), credit.get("date") or "", (), key) for key, (value, credit) in proofs.items()}
     new = dict(own)
     for key, bound in _spread(start, sizes).items():
-        said = bound, own[bound.origin], proofs[bound.origin], [values[s] for s in bound.steps]
+        said = bound, own[bound.origin], proofs[bound.origin], [(s, values[s]) for s in bound.steps]
         if key in own:
             new[key] = _with(own[key], *said)
         elif key[2] <= n_max:
@@ -179,8 +198,10 @@ def _with(record, bound, source, proof, sizes):
         return record  # no proof is needed
     value, credit = proof
     best, credits = dict(record.get("best", {})), dict(record["credits"])
-    sizes = [s for s in sizes if s != "1"]
-    exact = "(%s)/(%s)" % (value, "*".join("(%s)" % s for s in sizes)) if sizes else value
+    here = key_of(record["case"])
+    # From a free container to another one, the value is another thing.
+    sizes = [(case, size) for case, size in sizes if size != "1" or (bound.origin[1] in FREE) != (here[1] in FREE)]
+    exact = _quotient(value, bound.origin, here, sizes) if sizes else value
 
     def carried(credit):
         new = {k: copy.deepcopy(credit[k]) for k in ("name", "date", "sources", "ai") if k in credit}

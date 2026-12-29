@@ -87,6 +87,15 @@ def RegularPolygon (k : ℕ) (side : ℝ) : Set ℝ² :=
     p 0 * Real.cos (2 * Real.pi * i / k) + p 1 * Real.sin (2 * Real.pi * i / k)
       < side / (2 * Real.tan (Real.pi / k))}
 
+/-- An ellipse around the origin whose half axes have lengths `a` and `b`, without its border. -/
+def Ellipse (a b : ℝ) : Set ℝ² :=
+  {p : ℝ² | (p 0 / a) ^ 2 + (p 1 / b) ^ 2 < 1}
+
+/-- A triangle, without its border: its base goes from the origin to `(base, 0)`, and its third
+corner is `(foot, height)`. -/
+def Triangle (base foot height : ℝ) : Set ℝ² :=
+  {p : ℝ² | 0 < p 1 ∧ foot * p 1 < height * p 0 ∧ height * p 0 + (base - foot) * p 1 < height * base}
+
 /--
 A structure representing a packing of `n` isometric embeddings
 of a set `s` inside a (presumably larger) set `S`.

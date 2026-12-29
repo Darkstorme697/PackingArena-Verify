@@ -1,0 +1,50 @@
+# Circles in Ellipses: Erich's Packing Center (https://erich-friedman.github.io/packing/cirinel/). For tools/add_published.py.
+# Facts only: the value, in the units of FORMAT.md, who found the packing and when.
+# Without the packings that are the best known ones in a circle: they are not written twice.
+# family	n	value	found by	date	paper	link of the paper	page
+cirinaell	2	3*sqrt(3)/2	James Buddenhagen	2004-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	3	16*sqrt(6)/9	James Buddenhagen	2004-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	4	2+2*sqrt(3)	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	5	7.279+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	6	7.803+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	8	10.546+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	9	12.270+	Imre Pólik	2026-01			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	10	12.826+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	11	14.578+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	12	15.921+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	13	17.008+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	14	18.014+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	15	19.762+	Imre Pólik	2026-01			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	16	20.761+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	17	22.033+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	18	22.819+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	20	25.723+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	21	27.084+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	22	27.998+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	23	29.514+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	24	30.224+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	25	32.166+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	26	33.155+	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	27	34.754+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	28	35.682+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	29	36.901+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	30	37.843+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	31	39.574+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	32	40.408+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	33	41.975+	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	34	43.125+	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	35	44.230+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	36	44.774+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	38	48.086+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	39	49.271+	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	40	50.345+	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	41	51.532+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	42	52.474+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	43	54.176+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	44	54.782+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	45	56.448+	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	46	57.571+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	47	58.886+	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	48	60.008+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	49	61.450+	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinel/
+cirinaell	50	62.405+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinel/

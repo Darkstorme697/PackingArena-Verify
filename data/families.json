@@ -1379,6 +1379,202 @@
       "container": "x-pentomino",
       "logo_n": 8,
       "links": {}
+    },
+    {
+      "id": "cirinaell",
+      "piece": "circle",
+      "container": "any-ellipse",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinel/"}
+    },
+    {
+      "id": "semcirinaell",
+      "piece": "semicircle",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "quacirinaell",
+      "piece": "quarter-circle",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "triinaell",
+      "piece": "triangle",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "squinaell",
+      "piece": "square",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "peninaell",
+      "piece": "pentagon",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "hexinaell",
+      "piece": "hexagon",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "hepinaell",
+      "piece": "heptagon",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "octinaell",
+      "piece": "octagon",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "taninaell",
+      "piece": "tan",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "dominaell",
+      "piece": "domino",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "linaell",
+      "piece": "l-tromino",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "tinaell",
+      "piece": "t-tetromino",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "xinaell",
+      "piece": "x-pentomino",
+      "container": "any-ellipse",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "cirinatri",
+      "piece": "circle",
+      "container": "any-triangle",
+      "logo_n": 8,
+      "links": {"friedman": "https://erich-friedman.github.io/packing/cirinttt/"}
+    },
+    {
+      "id": "semcirinatri",
+      "piece": "semicircle",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "quacirinatri",
+      "piece": "quarter-circle",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "triinatri",
+      "piece": "triangle",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "squinatri",
+      "piece": "square",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "peninatri",
+      "piece": "pentagon",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "hexinatri",
+      "piece": "hexagon",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "hepinatri",
+      "piece": "heptagon",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "octinatri",
+      "piece": "octagon",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "taninatri",
+      "piece": "tan",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "dominatri",
+      "piece": "domino",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "linatri",
+      "piece": "l-tromino",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "tinatri",
+      "piece": "t-tetromino",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
+    },
+    {
+      "id": "xinatri",
+      "piece": "x-pentomino",
+      "container": "any-triangle",
+      "logo_n": 6,
+      "links": {}
     }
   ]
 }

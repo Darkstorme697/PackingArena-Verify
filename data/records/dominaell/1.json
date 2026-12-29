@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "any-ellipse",
+    "n": 1
+  },
+  "best": {
+    "value": "1",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "1",
+      "axis": "sqrt(2)",
+      "placements": [
+        {"x": "0", "y": "0"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Tej Stead",
+      "date": "2026-06",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinel/"}
+      ],
+      "from": {"piece": "circle", "container": "any-ellipse", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "domino", "n": 2}
+      ],
+      "value": "0.649519052838"
+    }
+  }
+}

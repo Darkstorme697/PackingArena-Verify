@@ -62,7 +62,8 @@ in a domino: `tools/add_deposit.py` gives it to all the records that it says som
 
 ## Families
 
-Fourteen shapes, each as a piece and as a container, so 196 families: circle, half and quarter of a circle,
+Fourteen shapes, each as a piece and as a container, and two containers of a free shape, any ellipse and any
+triangle, so 224 families. The shapes: circle, half and quarter of a circle,
 equilateral triangle, square, regular pentagon, hexagon, heptagon and octagon, tan (right
 isosceles triangle), domino (1 × 2 rectangle), L-tromino, T-tetromino (the letter T, four unit
 squares) and X-pentomino (five). The site covers n = 1 to 1000. Beyond the cases of the sources, a case has a
@@ -73,7 +74,9 @@ and containers made of unit squares, and for the tan as a container, `tools/obvi
 packings that are rows or a piece of a regular tiling, straight or sloped, with their exact size. It finds
 rows of squares, dominoes, L's, T's and triangles in the other containers too, all in one direction or along
 several sides of a tan or a rectangle. The other pieces are cut out of their densest regular arrangement, with a row of
-it along a side of the container. Every case that nobody has worked on has one of these packings (`data/rows`).
+it along a side of the container. Every case that nobody has worked on has one of these packings (`data/rows`). In any
+ellipse and any triangle, whose area is what counts, it has the best packing of the circle, or of the triangle and
+the tan (`packing_verify/free.py`).
 
 ## Sources and credit
 

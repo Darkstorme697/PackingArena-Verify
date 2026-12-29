@@ -45,7 +45,14 @@ class Statements(unittest.TestCase):
                               ("lindom", "(LTromino 1) (Domino 2)"), ("domintan", "(Domino 1) (Tan 2)"),
                               ("semcirinquacir", "(Semicircle 1) (QuarterCircle (Real.toNNReal 2))"), ("quacirincir", "(QuarterCircle 1) (Circle (Real.toNNReal 2))")):
             self.assertEqual(claim(family, 3, "arrangement", "2"), "Nonempty (Packing 3 %s)" % words)
-        self.assertEqual({f[key] for f in FAMILIES.values() for key in ("piece", "container")}, set(lean.SHAPES))
+        self.assertEqual({f[key] for f in FAMILIES.values() for key in ("piece", "container")}, {*lean.SHAPES, *lean.FREE})
+
+    def test_the_free_containers(self):
+        holds = "Nonempty (Packing 2 (Circle 1) (Ellipse a b))"
+        self.assertEqual(claim("cirinaell", 2, "arrangement", "3*sqrt(3)/2"), "∃ a b : ℝ, 0 < a ∧ 0 < b ∧ a * b = 3 * √3 / 2 ∧ " + holds)
+        self.assertEqual(claim("cirinaell", 2, "optimal", "3*sqrt(3)/2"), "IsLeast {s : ℝ | ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ a * b = s ∧ %s} (3 * √3 / 2)" % holds)
+        self.assertEqual(claim("squinatri", 3, "lower_bound", "3.5"), "3.5 ∈ lowerBounds {s : ℝ | ∃ base foot height : ℝ, 0 < base ∧ 0 < height ∧ "
+                         "base * height / 2 = s ∧ Nonempty (Packing 3 (Square 1) (Triangle base foot height))}")
 
     def test_published_digits_are_rounded_up(self):
         for value, size in (("5.301+", "5.302"), ("3+", "4"), ("2.99+", "3"), ("0.82842+", "0.82843")):
@@ -90,7 +97,7 @@ class Definitions(unittest.TestCase):
 
     def test_only_those_of_the_case(self):
         needs = {"circle": ["Circle"], "semicircle": ["Circle", "Semicircle"], "quarter-circle": ["Circle", "QuarterCircle"], "tan": ["Tan"], "domino": ["Domino"], "l-tromino": ["LTromino"], "square": ["Square"],
-                 "x-pentomino": ["XPentomino"], "t-tetromino": ["XPentomino", "TTetromino"]}
+                 "x-pentomino": ["XPentomino"], "t-tetromino": ["XPentomino", "TTetromino"], "any-ellipse": ["Ellipse"], "any-triangle": ["Triangle"]}
         order = self.names(" ".join(re.findall(r"\w+", self.ALL)))
         for family in FAMILIES.values():
             expected = {name for key in ("piece", "container") for name in needs.get(family[key], ["RegularPolygon"])} | {"Packing"}

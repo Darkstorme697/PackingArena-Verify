@@ -6,23 +6,19 @@
     "n": 1
   },
   "best": {
-    "value": "2.207327950061",
+    "value": "2",
     "trivial": true,
     "sources": [
       {"name": "Packing Arena"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "2.207327950061",
+      "field": "Q(sqrt2)",
+      "side": "2",
       "placements": [
-        {"x": "1.000000000000238", "y": "1.000000000000238", "turn": "0.33042684519803101", "quarter": 1}
+        {"x": "1", "y": "1", "turn": "1-sqrt(2)", "quarter": 2}
       ]
-    }
-  },
-  "credits": {
-    "first_lean_proof": null,
-    "best_proof": null,
-    "lower_bound": {
+    },
+    "proved": {
       "name": "Yinfeng Xu",
       "date": "1996",
       "sources": [
@@ -31,8 +27,23 @@
       "from": {"piece": "circle", "container": "tan", "n": 2},
       "through": [
         {"piece": "circle", "container": "semicircle", "n": 2}
-      ],
-      "value": "1.999999999999"
+      ]
     }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": {
+      "name": "CreadevOrg",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/8e3c9d7fd2ace4af1f64c20e3d980ae22e80f5d2/threads/packing-arena/cirintan-2-optimal/Proof.lean"},
+        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirintan-2.html", "note": "paper proof"}
+      ],
+      "from": {"piece": "circle", "container": "tan", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "semicircle", "n": 2}
+      ]
+    },
+    "lower_bound": null
   }
 }

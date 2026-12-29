@@ -2,9 +2,13 @@
 
 Writing a statement is easy to get wrong without noticing: a parenthesis, a shape
 for another, a size for a side. So nothing is checked on the text we wrote. Lean
-reads the statements of every record, lean/Readback.lean prints what it
-understood, and this program compares that with the data. It shares no code with
-the generator, except the parser of the values.
+reads the statements, lean/Readback.lean prints what it understood, and this
+program compares that with the data. It shares no code with the generator, except
+the parser of the values.
+
+From one record to the next of a family, only the digits of n and of the value change.
+So Lean reads the first record and the last one of every family and, for every container,
+the longest value of every form: "5+3*sqrt(2)" and "7+12*sqrt(3)" have the same one.
 
     python tools/check_lean_statements.py write DIR     # All.lean, every statement; Only_*.lean, a shape in itself
     (lean -o All.olean All.lean; lean Readback.lean > read.txt)
@@ -15,6 +19,7 @@ them all, so each shape also has a file of its own, Only_*.lean, which Lean must
 """
 
 import json
+import re
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -22,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from packing_verify import lean  # noqa: E402
+from packing_verify import free, lean  # noqa: E402
 from packing_verify.numbers import parse  # noqa: E402
 from packing_verify.records import is_exact  # noqa: E402
 
@@ -49,26 +54,66 @@ UNDERSTOOD = {
     "x-pentomino": lambda size: [SP + "XPentomino", size],
 }
 
+ZERO = ["OfNat.ofNat", "Real", "0"]
+
+
+def times(a, b):
+    return ["HMul.hMul", "Real", "Real", "Real", a, b]
+
+
+# A free container: how many lengths it has, those that are positive, its shape and what it is worth. Inside of as many
+# "exists", the first of them is the last number of Lean.
+FREE = {
+    "any-ellipse": (2, (0, 1), "Ellipse", times),
+    "any-triangle": (3, (0, 2), "Triangle", lambda base, _foot, height: ["HDiv.hDiv", "Real", "Real", "Real", times(base, height), ["OfNat.ofNat", "Real", "2"]]),
+}
+
+
+def fits(packing, container, size):
+    """The claim that a packing (of a shape as Lean has it) is in a container of this size, or in a free one worth it."""
+    if container not in FREE:
+        return packing(UNDERSTOOD[container](size))
+    count, positive, name, value = FREE[container]
+    lengths = ["#%d" % (count - 1 - k) for k in range(count)]
+    claim = ["And", ["Eq", "Real", value(*lengths), size], packing([SP + name, *lengths])]
+    for k in reversed(positive):
+        claim = ["And", ["LT.lt", "Real", ZERO, lengths[k]], claim]
+    for _length in lengths:
+        claim = ["Exists", "Real", ["fun", "Real", claim]]
+    return claim
+
 
 def records():
-    for name, family in lean.families().items():
+    """(family, n, value) of every record, then of what it gives in a free container."""
+    families = lean.families()
+    heirs = {(f["piece"], held): f for f in families.values() for held in free.HOLDS.get(f["container"], ())}
+    for name, family in families.items():
+        heir = heirs.get((family["piece"], family["container"]))
         folder = ROOT / "data" / "records" / name
         for path in sorted(folder.glob("*.json"), key=lambda p: int(p.stem)):
             record = json.loads(path.read_text(encoding="utf-8"))
             if "best" in record:
                 yield family, record["case"]["n"], record["best"]["value"]
+                if heir:
+                    yield heir, record["case"]["n"], free.entry(record["best"], record["case"])["value"]
 
 
 def claims():
-    """Every statement to write: (family, n, kind, value)."""
-    bounded = set()
-    for family, n, value in records():
+    """The statements to write: (family, n, kind, value)."""
+    first, last, longest = {}, {}, {}
+    for record in records():
+        family, _n, value = record
+        first.setdefault(family["id"], record)
+        last[family["id"]] = record
+        form = family["container"], re.sub(r"\d+", "0", value)
+        if form not in longest or len(value) > len(longest[form][2]):
+            longest[form] = record
+    for family, n, value in {(family["id"], n): (family, n, value) for family, n, value in (*first.values(), *last.values(), *longest.values())}.values():
         yield family, n, "arrangement", value
         if is_exact(value):
             yield family, n, "optimal", value
-        if family["id"] not in bounded:
-            bounded.add(family["id"])
-            yield family, n, "lower_bound", BOUND
+    for family, n, _value in first.values():
+        yield family, n, "lower_bound", BOUND
 
 
 def write(folder):
@@ -81,7 +126,10 @@ def write(folder):
         raise SystemExit("a shape has no family of its own")
     for family in alone:
         (folder / ("Only_%s.lean" % family["id"])).write_text(lean.challenge(family, 2, "optimal", "3"), encoding="utf-8", newline="\n")
-    print("%d statements, %d shapes alone" % (len(statements), len(alone)))
+    for name in lean.FREE:
+        family = next(f for f in lean.families().values() if f["container"] == name)
+        (folder / ("Only_%s.lean" % family["id"])).write_text(lean.challenge(family, 2, "optimal", "3"), encoding="utf-8", newline="\n")
+    print("%d statements, %d shapes alone" % (len(statements), len(alone) + len(lean.FREE)))
 
 
 def read(text):
@@ -129,16 +177,26 @@ def problem(term, family, n, kind, value):
     """What is wrong with a statement as Lean read it, or None."""
     piece = [SP + ROUND[family["piece"]], ["OfNat.ofNat", "NNReal", "1"]] if family["piece"] in ROUND else UNDERSTOOD[family["piece"]](ONE)
 
-    def packing(size):
-        return ["Nonempty", [SP + "Packing", ["OfNat.ofNat", "Nat", str(n)], piece, UNDERSTOOD[family["container"]](size)]]
+    def packing(shape):
+        return ["Nonempty", [SP + "Packing", ["OfNat.ofNat", "Nat", str(n)], piece, shape]]
 
+    container = family["container"]
     if kind == "arrangement":
         # The size is the only free part: take it out, then compare all the rest.
-        shape = term[1][3]
-        size = shape[1][1] if family["container"] in ROUND else shape[-1]
-        rest = packing(size)
+        if container in FREE:
+            count, positive, _name, _value = FREE[container]
+            inside = term
+            for _length in range(count):
+                inside = inside[-1][-1]
+            for _positive in positive:
+                inside = inside[-1]
+            size = inside[1][-1]
+        else:
+            shape = term[1][3]
+            size = shape[1][1] if container in ROUND else shape[-1]
+        rest = fits(packing, container, size)
     else:
-        sizes = ["Set.ofPred", "Real", ["fun", "Real", packing("#0")]]
+        sizes = ["Set.ofPred", "Real", ["fun", "Real", fits(packing, container, "#%d" % FREE[container][0] if container in FREE else "#0")]]
         if kind == "optimal":
             size, rest = term[-1], ["IsLeast", "Real", sizes, term[-1]]
         else:

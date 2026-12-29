@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from packing_verify.deposits import useless_from  # noqa: E402
+from packing_verify.free import HOLDS, entry  # noqa: E402
 from packing_verify.names import credited_names  # noqa: E402
 
 
@@ -24,9 +25,16 @@ def limits(data):
         case = record["case"]
         if "best" not in record:  # a lower bound alone
             continue
-        # A little more: the database computes with some 16 digits, and must refuse nothing by mistake.
-        limit = int(useless_from(record) * 10 ** 12) + 2
-        families[case["piece"], case["container"]][case["n"]] = ["%d.%012d" % divmod(limit, 10 ** 12), record["best"]["value"], "fills" in record["best"]]
+        # Its packing is one of a free container too.
+        free_ones = [(free, best) for free, held in HOLDS.items() if case["container"] in held and (best := entry(record["best"], case))]
+        for container, best in ((case["container"], record["best"]), *free_ones):
+            # A little more: the database computes with some 16 digits, and must refuse nothing by mistake.
+            limit, cases = int(useless_from({"best": best}) * 10 ** 12) + 2, families[case["piece"], container]
+            if case["n"] not in cases or limit < cases[case["n"]][0]:
+                cases[case["n"]] = [limit, best["value"], "fills" in best]
+    for cases in families.values():
+        for known in cases.values():
+            known[0] = "%d.%012d" % divmod(known[0], 10 ** 12)
     return [[*family, cases] for family, cases in families.items()]
 
 

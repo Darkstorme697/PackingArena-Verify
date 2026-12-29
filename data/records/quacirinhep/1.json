@@ -6,16 +6,16 @@
     "n": 1
   },
   "best": {
-    "value": "0.638567681713",
+    "value": "-sqrt(2)-2*sqrt(2)*cos(pi/7)+4*sqrt(2)*cos(pi/7)*cos(pi/7)",
     "trivial": true,
     "sources": [
       {"name": "Packing Arena"}
     ],
     "certificate": {
-      "field": "Q(sin(pi/7))",
-      "side": "0.638567681713",
+      "field": "Q(sqrt2,sin(pi/7))",
+      "side": "-sqrt(2)-2*sqrt(2)*cos(pi/7)+4*sqrt(2)*cos(pi/7)*cos(pi/7)",
       "placements": [
-        {"x": "-0.565847581781841", "y": "-0.197658599922307", "turn": "-0.24684810915932789"}
+        {"x": "sqrt(2)/2-sqrt(2)*cos(pi/7)/2-sqrt(2)*sin(pi/7)/2", "y": "-sqrt(2)*cos(pi/7)/2-sqrt(2)*sin(pi/7)/14+6*sqrt(2)*sin(pi/7)*cos(pi/7)/7-4*sqrt(2)*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-4*cos(pi/7)+4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)-2*sqrt(2)*cos(pi/7)+4*sqrt(2)*cos(pi/7)*cos(pi/7)-2*sqrt(2)*sin(pi/7)+4*sqrt(2)*sin(pi/7)*cos(pi/7)"}
       ]
     }
   },

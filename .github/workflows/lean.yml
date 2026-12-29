@@ -1,8 +1,8 @@
 name: lean
 
-# The Lean side: the definitions and their checks, the statement of every record
-# read back by Lean, the judge tried on a real proof and on fakes, and a certificate made
-# and read back.
+# The Lean side: the definitions and their checks, statements of every family read back
+# by Lean, the judge tried on a real proof and on fakes, and a certificate made and read
+# back.
 on:
   workflow_dispatch:
   push:

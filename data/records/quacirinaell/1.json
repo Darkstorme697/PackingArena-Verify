@@ -1,0 +1,27 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "any-ellipse",
+    "n": 1
+  },
+  "best": {
+    "value": "0.388443493509",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "side": "0.388443493509",
+      "axis": "0.77688698701506",
+      "placements": [
+        {"x": "-0.00000000000102", "y": "-0.5", "turn": "0.41421356237022"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

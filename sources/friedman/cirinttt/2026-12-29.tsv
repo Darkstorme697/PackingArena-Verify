@@ -1,0 +1,35 @@
+# Circles in Arbitrary Triangles: Erich's Packing Center (https://erich-friedman.github.io/packing/cirinttt/). For tools/add_published.py.
+# Facts only: the value, in the units of FORMAT.md, who found the packing and when.
+# Without the packings that are the best known ones in an equilateral triangle or a tan: they are not written twice.
+# family	n	value	found by	date	paper	link of the paper	page
+cirinatri	4	9+6*sqrt(3)	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	7	31.212+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	8	35.936+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	11	47.003+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	12	51.304+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	13	54.894+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	16	21+26*sqrt(3)	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	17	70.275+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	18	74.803+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	19	77.346+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	22	89.127+	David W. Cantrell	2007-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	23	92.74138+	Tej Stead	2026-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	25	27+42*sqrt(3)	Tej Stead	2026-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	26	102.70486+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	29	115.29224+	Tej Stead	2026-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	30	118.84862+	Tej Stead	2026-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	31	122.58804+	Tej Stead	2026-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	32	127.07490+	Tej Stead	2026-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	33	129.20634+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	34	131.58592+	Tej Stead	2026-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	37	144.87723+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	38	148.37141+	Tej Stead	2026-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	39	151.83072+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	41	159.44074+	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	42	161.88709+	Tej Stead	2026-06			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	43	163.71932+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	46	177.88736+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	47	181.35648+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	48	184.61424+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	49	39+86*sqrt(3)	Noah Slatton	2026-12			https://erich-friedman.github.io/packing/cirinttt/
+cirinatri	50	193.31810+	Yanis Gomes	2026-10			https://erich-friedman.github.io/packing/cirinttt/

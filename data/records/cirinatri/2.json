@@ -1,0 +1,44 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "any-triangle",
+    "n": 2
+  },
+  "best": {
+    "value": "6+4*sqrt(2)",
+    "found": {
+      "name": "Yinfeng Xu",
+      "date": "1996",
+      "sources": [
+        {"name": "Acta Mathematicae Applicatae Sinica", "url": "https://doi.org/10.1007/BF02007736"}
+      ]
+    },
+    "proved": {
+      "name": "Tej Stead",
+      "date": "2026-06",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinttt/"}
+      ]
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinttt/", "accessed": "2026-12-29"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "6+4*sqrt(2)",
+      "base": "2+2*sqrt(2)",
+      "foot": "0",
+      "placements": [
+        {"x": "1", "y": "1+sqrt(2)"},
+        {"x": "1+sqrt(2)", "y": "1"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

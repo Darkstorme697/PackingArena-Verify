@@ -23,6 +23,8 @@ Nobody has to trust that `Definitions.lean` means what it should: this file prov
 * `xPentomino_iff_bars`: an X-pentomino is made of two bars of sides `3 * side` and `side`.
 * `tTetromino_iff_bars`: a T is made of a bar of sides `3 * side` and `side` on one of sides
   `side` and `2 * side`.
+* `ellipse_iff_stretched`, `triangle_iff_corners`: the two containers whose shape is free are what
+  their names say, and `ellipse_self`, `triangle_tan`: a circle and a tan are some of them.
 -/
 
 open scoped NNReal
@@ -521,6 +523,79 @@ theorem regularPolygon_four (side : ℝ) (p : ℝ²) :
   simp
   constructor <;> rintro ⟨h1, h2, h3, h4⟩ <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
+/-! ## The two free containers -/
+
+/-- An ellipse is an open convex set. -/
+theorem regular_ellipse (a b : ℝ) : interior (closure (Ellipse a b)) = Ellipse a b := by
+  refine regular_of_convex ?_ ?_
+  · intro p hp q hq u v hu hv huv
+    simp only [Ellipse, mem_ofPred_eq, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at hp hq ⊢
+    have hv' : v = 1 - u := by linarith
+    subst hv'
+    have h0 : (u * p 0 + (1 - u) * q 0) / a = u * (p 0 / a) + (1 - u) * (q 0 / a) := by ring
+    have h1 : (u * p 1 + (1 - u) * q 1) / b = u * (p 1 / b) + (1 - u) * (q 1 / b) := by ring
+    rw [h0, h1]
+    generalize p 0 / a = x at *
+    generalize p 1 / b = y at *
+    generalize q 0 / a = z at *
+    generalize q 1 / b = w at *
+    have key : (u * x + (1 - u) * z) ^ 2 + (u * y + (1 - u) * w) ^ 2
+        = u * (x ^ 2 + y ^ 2) + (1 - u) * (z ^ 2 + w ^ 2) - u * (1 - u) * ((x - z) ^ 2 + (y - w) ^ 2) := by ring
+    have h2 : 0 ≤ u * (1 - u) * ((x - z) ^ 2 + (y - w) ^ 2) := by positivity
+    rw [key]
+    rcases hu.eq_or_lt with h | h
+    · subst h; linarith
+    · nlinarith [mul_lt_mul_of_pos_left hp h, mul_le_mul_of_nonneg_left hq.le hv]
+  · exact isOpen_lt (by fun_prop) continuous_const
+
+/-- With equal half axes, it is a circle. -/
+theorem ellipse_self {r : ℝ} (hr : 0 < r) : Ellipse r r = Circle (Real.toNNReal r) := by
+  ext p
+  simp only [Ellipse, Circle, mem_ofPred_eq, Real.coe_toNNReal r hr.le, div_pow, ← add_div]
+  exact div_lt_one (by positivity)
+
+/-- An ellipse is a circle of radius 1, stretched `a` times along the first axis and `b` times along the second one. -/
+theorem ellipse_iff_stretched {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (p : ℝ²) : !₂[a * p 0, b * p 1] ∈ Ellipse a b ↔ p ∈ Circle 1 := by
+  simp [Ellipse, Circle, mul_div_cancel_left₀, ha.ne', hb.ne']
+
+/-- A triangle is an open convex set. -/
+theorem regular_triangle (base foot height : ℝ) : interior (closure (Triangle base foot height)) = Triangle base foot height := by
+  have h : Triangle base foot height = {p | 0 * p 0 + -1 * p 1 < 0} ∩ ({p | -height * p 0 + foot * p 1 < 0} ∩
+      {p | height * p 0 + (base - foot) * p 1 < height * base}) := by
+    ext p; simp only [Triangle, mem_inter_iff, mem_ofPred_eq]
+    constructor <;> rintro ⟨_, _, _⟩ <;> refine ⟨?_, ?_, ?_⟩ <;> linarith
+  rw [h]
+  exact regular_of_convex
+    ((convex_halfPlane _ _ _).inter ((convex_halfPlane _ _ _).inter (convex_halfPlane _ _ _)))
+    ((isOpen_halfPlane _ _ _).inter ((isOpen_halfPlane _ _ _).inter (isOpen_halfPlane _ _ _)))
+
+/-- `Triangle base foot height` is what is inside of the corners `(0, 0)`, `(base, 0)` and `(foot, height)`: its points
+are their averages, with positive weights. -/
+theorem triangle_iff_corners {base foot height : ℝ} (hb : 0 < base) (hh : 0 < height) (p : ℝ²) :
+    p ∈ Triangle base foot height ↔ ∃ u v w : ℝ, 0 < u ∧ 0 < v ∧ 0 < w ∧ u + v + w = 1 ∧
+      p 0 = u * 0 + v * base + w * foot ∧ p 1 = u * 0 + v * 0 + w * height := by
+  simp only [Triangle, mem_ofPred_eq]
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    refine ⟨(height * base - height * p 0 - (base - foot) * p 1) / (height * base), (height * p 0 - foot * p 1) / (height * base),
+      p 1 / height, div_pos (by linarith) (by positivity), div_pos (by linarith) (by positivity), by positivity, ?_, ?_, ?_⟩ <;>
+      field_simp <;> ring
+  · rintro ⟨u, v, w, hu, hv, hw, h, h0, h1⟩
+    have hu' : u = 1 - v - w := by linarith
+    subst hu'
+    rw [h0, h1]
+    refine ⟨by linarith [mul_pos hw hh], by nlinarith [mul_pos hv (mul_pos hh hb)], by nlinarith [mul_pos hu (mul_pos hh hb)]⟩
+
+/-- With two equal sides at a right angle, it is a tan. -/
+theorem triangle_tan {leg : ℝ} (h : 0 < leg) : Triangle leg 0 leg = Tan leg := by
+  ext p
+  simp only [Triangle, Tan, mem_ofPred_eq]
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    exact ⟨by nlinarith, h1, by nlinarith⟩
+  · rintro ⟨h1, h2, h3⟩
+    exact ⟨h2, by nlinarith [mul_pos h h1], by nlinarith⟩
+
 /-! ## Packings -/
 
 /-- Packing shapes without their borders is packing the closed shapes with disjoint
@@ -578,6 +653,12 @@ end SquarePacking
 #print axioms SquarePacking.isShape_regularPolygon
 #print axioms SquarePacking.regularPolygon_vertices
 #print axioms SquarePacking.regularPolygon_four
+#print axioms SquarePacking.regular_ellipse
+#print axioms SquarePacking.ellipse_self
+#print axioms SquarePacking.ellipse_iff_stretched
+#print axioms SquarePacking.regular_triangle
+#print axioms SquarePacking.triangle_iff_corners
+#print axioms SquarePacking.triangle_tan
 #print axioms SquarePacking.packing_iff_closed
 #print axioms SquarePacking.packing_mono
 #print axioms SquarePacking.size_pos

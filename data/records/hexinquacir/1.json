@@ -6,16 +6,16 @@
     "n": 1
   },
   "best": {
-    "value": "sqrt(21)/2",
+    "value": "sqrt(7/2+sqrt(3))",
     "trivial": true,
     "sources": [
       {"name": "Packing Arena"}
     ],
     "certificate": {
-      "field": "Q(sqrt3)",
-      "side": "sqrt(21)/2",
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "sqrt(7/2+sqrt(3))",
       "placements": [
-        {"x": "1", "y": "sqrt(3)/2"}
+        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "1-sqrt(2)"}
       ]
     }
   },

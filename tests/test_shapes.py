@@ -1,4 +1,4 @@
-"""The fourteen pieces in the fourteen containers: exact contacts, and random placements
+"""The fourteen pieces in the fourteen containers and in the free ones: exact contacts, and random placements
 compared with a second computation that shares nothing with the verifier (points
 sampled on the pieces, in floating point)."""
 
@@ -6,11 +6,11 @@ import random
 import unittest
 from fractions import Fraction
 from itertools import combinations
-from math import atan, cos, gcd, hypot, pi, radians, sin, sqrt, tan
+from math import atan, cos, gcd, hypot, pi, prod, radians, sin, sqrt, tan
 
 from packing_verify.numbers import FIELDS, evaluate
-from packing_verify.shapes import SHAPES
-from packing_verify.verify import check_certificate, cross, turn
+from packing_verify.shapes import FREE, SHAPES
+from packing_verify.verify import check_certificate, cross, never_negative, turn
 
 TINY = "0." + "0" * 39 + "1"  # 1e-40
 ROOTS = {"triangle": {3}, "hexagon": {3}, "octagon": {2}, "pentagon": {5}, "heptagon": {7}}
@@ -23,9 +23,9 @@ def field_of(*shapes):
     return FIELD[tuple(sorted(set().union(*(ROOTS.get(s, set()) for s in shapes))))]
 
 
-def check(piece, container, side, placements, field=None):
+def check(piece, container, side, placements, field=None, **lengths):
     case = {"piece": piece, "container": container, "n": len(placements)}
-    return check_certificate(case, {"field": field or field_of(piece, container), "side": side, "placements": placements})
+    return check_certificate(case, {"field": field or field_of(piece, container), "side": side, **lengths, "placements": placements})
 
 
 class Contacts(unittest.TestCase):
@@ -97,6 +97,43 @@ class Contacts(unittest.TestCase):
             self.assertEqual(check(piece, "square", "20", places).errors, [], (piece, a, b))
             places[1][axis] += sign + TINY
             self.assertEqual(check(piece, "square", "20", places).errors, ["pieces 1 and 2 overlap"], (piece, a, b))
+
+    def test_free_containers(self):
+        zero, two = {"x": "0", "y": "0"}, [{"x": "-1", "y": "0"}, {"x": "1", "y": "0"}]
+        for piece, value, lengths, placements, field in (
+                ("circle", "1", {"axis": "1"}, [zero], "Q"),  # it is the circle
+                ("circle", "3*sqrt(3)/2", {"axis": "3/sqrt(2)"}, two, "Q(sqrt3)"),  # each circle at two points; the half axes are read by their squares
+                ("circle", "2*sqrt(2)", {"axis": "2"}, [{"x": "1", "y": "0"}], "Q(sqrt2)"),  # as round as the ellipse, at its end
+                ("square", "1", {"axis": "1/sqrt(2)*2"}, [dict(zero, x="1/2"), dict(zero, x="-1/2")], "Q(sqrt2)"),
+                ("semicircle", "1", {"axis": "1"}, [zero, dict(zero, quarter=2)], "Q")):
+            good, bad = (check(piece, "any-ellipse", v, placements, field, **lengths) for v in (value, "(%s)-%s" % (value, TINY)))
+            self.assertEqual(good.errors, [], (piece, value))
+            self.assertIn("is not inside the container", " ".join(bad.errors), (piece, value))
+        side = {"base": "2+2*sqrt(2)", "foot": "0"}
+        for piece, value, lengths, placements, field in (
+                ("tan", "1/2", {"base": "1", "foot": "0"}, [{"x": "1/2", "y": "1/2"}], "Q"),
+                ("circle", "6+4*sqrt(2)", side, [{"x": "1", "y": "1+sqrt(2)"}, {"x": "1+sqrt(2)", "y": "1"}], "Q(sqrt2)"),
+                ("square", "9/4", {"base": "3", "foot": "3/4"}, [{"x": "1", "y": "1/2"}], "Q")):
+            good, bad = (check(piece, "any-triangle", v, placements, field, **lengths) for v in (value, "(%s)-%s" % (value, TINY)))
+            self.assertEqual(good.errors == [], True, (piece, value, good.errors))
+            if piece != "square":
+                self.assertIn("is not inside the container", " ".join(bad.errors), (piece, value))
+        for lengths, error in (({}, "axis"), ({"axis": "0"}, "axis must be positive"), ({"axis": "1", "base": "1"}, "base"), ({"axis": "1", "unit": "2"}, "unit")):
+            self.assertIn(error, " ".join(check("circle", "any-ellipse", "1", [zero], "Q", **lengths).errors), lengths)
+        self.assertIn("axis", " ".join(check("circle", "circle", "1", [zero], "Q", axis="1").errors))
+
+    def test_when_a_polynomial_goes_below_0(self):
+        some, field, seen = random.Random(3), FIELDS["Q(sqrt2)"], set()
+        for _ in range(400):
+            roots = [Fraction(some.randint(-2, 6), 4) for _ in range(some.randint(0, 4))]
+            sign, poly = some.choice((1, -1)), [Fraction(1)]
+            for root in roots:
+                poly = [a - root * b for a, b in zip([0, *poly], [*poly, 0])]
+            # It changes sign at these roots only: each of them is one of these numbers.
+            expected = all(sign * prod(Fraction(k, 16) - root for root in roots) >= 0 for k in range(17))
+            seen.add(expected)
+            self.assertEqual(never_negative([field(sign * c) for c in poly]), expected, (roots, sign))
+        self.assertEqual(seen, {True, False})
 
     def test_the_inner_corner_of_the_l(self):
         # Two dominoes, one in each arm; and a square turned by 45 degrees whose side leans on the inner corner.
@@ -247,6 +284,30 @@ class SecondOpinion(unittest.TestCase):
                         continue
                     seen[depth > 0] += 1
                     self.assertEqual(check(piece, container, str(size), [p]).valid, depth > 0, (piece, container, size, p, depth))
+
+    def test_one_piece_in_each_free_container(self):
+        for piece in SHAPES:
+            for container in FREE:
+                seen = {True: 0, False: 0}
+                while min(seen.values()) < 5:
+                    if container == "any-ellipse":
+                        a, b = (self.random.choice((3, 4, 7)) for _ in range(2))
+                        value, lengths = a * b, {"axis": str(a)}
+                        # A circle with a hundred sides.
+                        frame = [(a * cos(pi * k / 50), b * sin(pi * k / 50)) for k in range(100)]
+                    else:
+                        base, foot, height = self.random.choice((5, 9)), self.random.choice((-3, 1, 4, 12)), self.random.choice((4, 8))
+                        value, lengths = Fraction(base * height, 2), {"base": str(base), "foot": str(foot)}
+                        frame = [(0, 0), (base, 0), (foot, height)]
+                    xs, ys = zip(*frame)
+                    p, _pose = self.pose(0, 1)
+                    p.update(x="%.3f" % self.random.uniform(min(xs), max(xs)), y="%.3f" % self.random.uniform(min(ys), max(ys)))
+                    pose = float(p["x"]), float(p["y"]), p["quarter"] * pi / 2 + 2 * atan(float(p["turn"]))
+                    depth = min(depth_in(q, [frame]) for q in boundary(piece, *pose, 12))
+                    if abs(depth) < self.CLEAR or seen[depth > 0] >= 5:
+                        continue
+                    seen[depth > 0] += 1
+                    self.assertEqual(check(piece, container, str(value), [p], **lengths).valid, depth > 0, (piece, container, value, lengths, p, depth))
 
     def test_two_pieces(self):
         for piece in SHAPES:

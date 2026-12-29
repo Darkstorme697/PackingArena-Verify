@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "any-ellipse",
+    "n": 2
+  },
+  "best": {
+    "value": "3*sqrt(3)/2",
+    "found": {
+      "name": "James Buddenhagen",
+      "date": "2004-06"
+    },
+    "proved": {
+      "name": "Tej Stead",
+      "date": "2026-06",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinel/"}
+      ]
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinel/", "accessed": "2026-12-29"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sqrt3)",
+      "side": "3*sqrt(3)/2",
+      "axis": "3*sqrt(2)/2",
+      "placements": [
+        {"x": "-1", "y": "0"},
+        {"x": "1", "y": "0"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

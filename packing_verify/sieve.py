@@ -12,7 +12,7 @@ import re
 from collections import defaultdict
 from math import isqrt
 
-from .shapes import Disc, Sector
+from .shapes import Disc, Ellipse, Sector
 
 DIGITS = 30
 ONE = 10 ** DIGITS
@@ -66,6 +66,7 @@ class Sieve:
             self.parts = [[(number(unit * x), number(unit * y)) for x, y in part] for part in unit_parts]
             reach = max(isqrt(x * x + y * y) for part in self.parts for x, y in part) + 2
         self.sharp = not errors[0]  # the piece is written without any rounding
+        self.oval = None  # below the squares of the two half-axes of an ellipse
         self.round, walls = None, []  # a sector has both: its arc, and its two radii, from its centre to one end and back from the other
         if isinstance(hull, Disc):
             r2 = fixed(hull.r2, ONE * ONE)[0]
@@ -73,6 +74,9 @@ class Sieve:
             span = radius + 1
             if isinstance(hull, Sector):
                 walls = [(0, 0, *(sign * number(c) * radius // ONE for c in end)) for sign, end in ((1, hull.a), (-1, hull.b))]
+        elif isinstance(hull, Ellipse):
+            self.oval = tuple(fixed(v, ONE * ONE)[0] for v in (hull.a2, hull.b2))
+            span = isqrt(max(self.oval)) + 1
         else:
             corners = [(number(x), number(y)) for x, y in hull]
             span = max(abs(c) for p in corners for c in p)
@@ -150,6 +154,11 @@ class Sieve:
                     for u, v in part:
                         if (abs(u) + lost) ** 2 + (abs(v) + lost) ** 2 > r2:
                             return False
+        if self.oval:
+            a2, b2 = self.oval
+            lost = self.lost if rounded else 0
+            if any(b2 * (abs(u) + lost) ** 2 + a2 * (abs(v) + lost) ** 2 > a2 * b2 for part in parts for u, v in part):
+                return False
         for notch in self.notches:
             (x0, y0), _, (x1, y1), _ = notch
             if x + reach <= x0 or x - reach >= x1 or y + reach <= y0 or y - reach >= y1:
@@ -168,6 +177,8 @@ class Sieve:
             room = self.round[0] - radius
             if room < 0 or (abs(x) + lost) ** 2 + (abs(y) + lost) ** 2 > room * room:
                 return False
+        if self.oval and not _in_oval(abs(x) + lost, abs(y) + lost, radius, *self.oval):
+            return False
         for (x0, y0), _, (x1, y1), _ in self.notches:
             dx, dy = max(x0 - x, x - x1) - 2 * lost, max(y0 - y, y - y1) - 2 * lost
             if max(dx, 0) ** 2 + max(dy, 0) ** 2 < radius * radius:
@@ -215,3 +226,23 @@ class Sieve:
 
     def _pieces_apart(self, parts, others, blur):
         return all(self._apart(p, q, blur) for p in parts for q in others)
+
+
+def _in_oval(x, y, r, a2, b2):
+    """Is the disc of centre (x, y), of radius r, in the ellipse whose half-axes have the squares a2 and b2? It is when, for some k
+    larger than 1 / a2 and 1 / b2, 1 - x * x / a2 - y * y / b2 is k * (r * r - the square of the distance to the centre) or more at every
+    point. The least gap between the two is then 0 or more: a number, which is the best for the k of the equation below. This k
+    is found in floating point; the proof is in integers, and holds for any k."""
+    u, v = 1 / a2, 1 / b2
+    low = max(u, v)
+    high = low + (x * u + y * v) / r
+    low *= 1 + 1e-9
+    while high - low > 1e-15 * high:
+        k = (low + high) / 2
+        if (x * u / (k - u)) ** 2 + (y * v / (k - v)) ** 2 > r * r:
+            low = k
+        else:
+            high = k
+    p, q = max(low, high).as_integer_ratio()
+    a, b = p * a2 - q, p * b2 - q
+    return a > 0 and b > 0 and (q + p * (x * x + y * y - r * r)) * a * b >= p * p * (x * x * a2 * b + y * y * b2 * a)

@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "any-ellipse",
+    "n": 3
+  },
+  "best": {
+    "value": "16*sqrt(6)/9",
+    "found": {
+      "name": "James Buddenhagen",
+      "date": "2004-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinel/", "accessed": "2026-12-29"}
+    ],
+    "certificate": {
+      "side": "4.354648431616",
+      "axis": "3.26598632371121",
+      "placements": [
+        {"x": "-1.97202659436659", "y": "0"},
+        {"x": "0", "y": "0.33333333333325"},
+        {"x": "1.97202659436659", "y": "0"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "any-ellipse",
+    "n": 1
+  },
+  "best": {
+    "value": "1.652472894383",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "side": "1.652472894383",
+      "axis": "1.46059348668048",
+      "placements": [
+        {"x": "0", "y": "0.28284271247462", "turn": "0.41421356237309"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

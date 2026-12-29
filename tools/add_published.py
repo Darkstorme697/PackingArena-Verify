@@ -29,7 +29,6 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from add_deposit import Batch  # noqa: E402
 from packing_verify.carry import key_of  # noqa: E402
-from packing_verify.fillings import AUTHOR  # noqa: E402
 from packing_verify.numbers import enclose_expression, parse_published  # noqa: E402
 from packing_verify.records import CREDIT_SLOTS, RECORD_FORMAT, check_published, check_record, fills, is_exact, is_truncated, proved_value, record_path  # noqa: E402
 
@@ -41,6 +40,8 @@ WORKS = {"https://zenodo.org/records/7574070": "Paolo Amore",
 LICENSES = {"MinMax Arena": "CC BY 4.0", "Paolo Amore": "CC BY 4.0", "The Squares Project": "CC BY 4.0"}
 # Two sides closer than this are the same packing, tightened by two programs.
 SAME = 1e-9
+# An exact size, and the one of its coordinates (FORMAT.md, § 4).
+ROUNDED = 1e-6
 NOTE = "Coordinates of the source, tightened by Packing Arena."
 
 
@@ -60,11 +61,15 @@ def published_entry(case, value, credit, page, certificate, day):
         source.update({} if page.endswith(".html") else {"id": page.rsplit("/", 1)[1]}, license=LICENSES[source["name"]])
     entry = {"value": value, **({"found": credit} if credit else {"unnamed": True}), "sources": [source]}
     if certificate:
+        # A size that the site knows exactly stays so, with coordinates that are rounded.
         own = proved_value(certificate)
-        entry.update(value=own, certificate=certificate, **({} if certificate.get("credit") == AUTHOR else {"note": NOTE}))
+        if not (value and is_exact(value) and not is_exact(own) and compare(own, value, ROUNDED) == 0):
+            entry["value"] = own
+        sender = certificate.get("credit", {})
+        entry.update(certificate=certificate, **({} if sender and "sources" not in sender else {"note": NOTE}))
         if value and is_truncated(value) and check_published(own, value):
             entry["published"] = value
-        if certificate.get("credit", {}).get("sources", [{}])[0].get("url") == page:
+        if sender.get("sources", [{}])[0].get("url") == page or credit and sender.get("name") == credit["name"]:
             entry["certificate"] = {k: v for k, v in certificate.items() if k != "credit"}  # found and sent by the same person
     if fills(case, entry["value"]):
         entry["fills"] = True
@@ -77,10 +82,10 @@ def bounds(value):
     return float(low), float(high)
 
 
-def compare(old, new):
+def compare(old, new, same=SAME):
     """-1 when the value on file is smaller, 0 when it is the same, 1 when it is larger."""
     (a, b), (c, d) = bounds(old), bounds(new)
-    return -1 if b < c - SAME else 1 if a > d + SAME else 0
+    return -1 if b < c - same else 1 if a > d + same else 0
 
 
 def with_credit(old, new):

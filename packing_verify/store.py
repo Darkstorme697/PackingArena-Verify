@@ -16,8 +16,9 @@ from functools import lru_cache
 from pathlib import Path
 
 from .records import dumps
+from .shapes import DIMENSIONS
 
-SAME = ("field", "unit", "side")  # what two packings must have in common, besides their pieces
+SAME = ("field", "unit", "side", *(key for keys in DIMENSIONS.values() for key in keys))  # what two packings must have in common, besides their pieces
 
 
 class Missing(ValueError):

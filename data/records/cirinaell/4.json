@@ -1,0 +1,35 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "any-ellipse",
+    "n": 4
+  },
+  "best": {
+    "value": "2+2*sqrt(3)",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2007-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinel/", "accessed": "2026-12-29"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "2+2*sqrt(3)",
+      "axis": "1+sqrt(3)",
+      "placements": [
+        {"x": "0", "y": "-1"},
+        {"x": "0", "y": "1"},
+        {"x": "-sqrt(3)", "y": "0"},
+        {"x": "sqrt(3)", "y": "0"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

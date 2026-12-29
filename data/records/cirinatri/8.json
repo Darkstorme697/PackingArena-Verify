@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "any-triangle",
+    "n": 8
+  },
+  "best": {
+    "value": "35.936422819937",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2007-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinttt/", "accessed": "2026-12-29"}
+    ],
+    "certificate": {
+      "side": "35.936422819937",
+      "base": "11.27044008910889",
+      "foot": "6.37711083787459",
+      "placements": [
+        {"x": "9.24264068711956", "y": "1.00000000000005"},
+        {"x": "5.24264068711947", "y": "1.00000000000005"},
+        {"x": "6.27791686752958", "y": "4.86370330515641"},
+        {"x": "7.76027877732457", "y": "2.93185165257823"},
+        {"x": "5.76027877732452", "y": "2.93185165257823"},
+        {"x": "7.24264068711952", "y": "1.00000000000005"},
+        {"x": "3.82842712474634", "y": "2.41421356237318"},
+        {"x": "2.41421356237321", "y": "1.00000000000005"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "published": "35.936+"
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

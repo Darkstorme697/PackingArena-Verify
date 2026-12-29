@@ -1,0 +1,27 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "t-tetromino",
+    "container": "any-ellipse",
+    "n": 1
+  },
+  "best": {
+    "value": "2.375328703773",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "side": "2.375328703773",
+      "axis": "1.75802937711913",
+      "placements": [
+        {"x": "0", "y": "0.20466635454301"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

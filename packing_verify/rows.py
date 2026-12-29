@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import json
 import re
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 
-from . import store
+from . import free, store
 from .fillings import AUTHOR
 from .records import CREDIT_SLOTS, RECORD_FORMAT, fills, record_path
 
@@ -85,11 +85,12 @@ def _packing(path, n):
 
 
 def on_file(data, case):
-    """The record of a case, from its file or from data/rows; None when it has none, or is not covered."""
+    """The record of a case, from its file or from data/rows, or from another container for a free one; None when it has none,
+    or is not covered."""
     path = record_path(Path(data), case)
     if path is None:
         return None
-    return store.read(path) if path.is_file() else in_rows(path, case)
+    return free.smallest(store.read(path) if path.is_file() else in_rows(path, case), case, partial(on_file, data))
 
 
 def in_rows(path, case):
@@ -99,10 +100,10 @@ def in_rows(path, case):
 
 
 def of(data):
-    """What carry() asks: the record that data/rows has for a case, or None."""
+    """What carry() asks: the packing of a case that has no file, as a record, or None."""
     def found(case):
         path = record_path(Path(data), case)
-        return path and in_rows(path, case)
+        return path and free.smallest(in_rows(path, case), case, partial(on_file, data))
 
     return found
 

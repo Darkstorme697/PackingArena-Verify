@@ -6,7 +6,7 @@ from pathlib import Path
 
 from packing_verify import rows, store
 from packing_verify.records import _area, check_families, check_record, check_submission, compare_values, fills, is_exact, is_name, record_path
-from packing_verify.shapes import SHAPES
+from packing_verify.shapes import CONTAINERS, SHAPES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -25,7 +25,7 @@ class DataFiles(unittest.TestCase):
             doc = json.load(f)
         folders = set(os.listdir(os.path.join(DATA, "records")))
         self.assertLessEqual(folders, {fam["id"] for fam in doc["families"]})
-        self.assertEqual({(fam["piece"], fam["container"]) for fam in doc["families"]}, {(p, c) for p in SHAPES for c in SHAPES})
+        self.assertEqual({(fam["piece"], fam["container"]) for fam in doc["families"]}, {(p, c) for p in SHAPES for c in CONTAINERS})
         for fam in doc["families"]:
             for name in os.listdir(os.path.join(DATA, "records", fam["id"])) if fam["id"] in folders else ():
                 n = int(name[:-len(".json")])
@@ -151,6 +151,10 @@ class Mutations(unittest.TestCase):
                                                  ("circle", "heptagon", 1, "8*sin(pi/7)+8*sin(pi/7)*cos(pi/7)-16*sin(pi/7)*cos(pi/7)*cos(pi/7)", True),
                                                  ("heptagon", "circle", 1, "2*sin(pi/7)/7+4*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", True),
                                                  ("triangle", "circle", 1, "1/sqrt(3)", True), ("circle", "circle", 1, "1", True),
+                                                 # A free container: only what has its area.
+                                                 ("circle", "any-ellipse", 1, "1", True), ("circle", "any-ellipse", 2, "3*sqrt(3)/2", False), ("semicircle", "any-ellipse", 2, "1", True),
+                                                 ("quarter-circle", "any-ellipse", 4, "1", True), ("semicircle", "any-ellipse", 1, "1", False), ("tan", "any-triangle", 2, "1", True),
+                                                 ("square", "any-triangle", 1, "1", True), ("triangle", "any-triangle", 4, "sqrt(3)", True), ("tan", "any-ellipse", 1, "1/2", False),
                                                  ("circle", "square", 1, "2.1", False), ("pentagon", "square", 1, "(3*sqrt(2)+sqrt(10)+2*sqrt(5+sqrt(5)))/8", False)):
             self.assertIs(fills({"piece": piece, "container": container, "n": n}, value), full, (piece, container, n))
 
@@ -235,6 +239,13 @@ class Submissions(unittest.TestCase):
                                            "certificate": {"side": side, "placements": [{"x": "1", "y": "1/2"}]}})
             self.assertEqual((rep.ok, found is None), (ok, not ok), side)
             self.assertEqual([] if ok else ["certificate: the container has more than 10 times the area of the pieces: send a tighter packing"], rep.errors)
+
+    def test_a_free_container_that_is_far_too_large(self):
+        # One domino in a right triangle, of area 20 at most.
+        for side, ok in (("20", True), ("20.000001", False)):
+            rep, _side = check_submission({"format": "packing-arena-submission-1", "case": {"piece": "domino", "container": "any-triangle", "n": 1},
+                                           "certificate": {"side": side, "base": "8", "foot": "0", "placements": [{"x": "1", "y": "1/2"}]}})
+            self.assertEqual(rep.ok, ok, rep.errors)
 
     def test_tightened_changes_nothing_to_the_check(self):
         one = {"format": "packing-arena-submission-1", "case": {"piece": "square", "container": "square", "n": 1},

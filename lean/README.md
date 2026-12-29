@@ -19,6 +19,10 @@ shapes grows with its size, keeps its form, is bounded, and is empty for a size 
 the vertices of a regular polygon are at the distance of its side; packing open shapes
 is the same as packing closed ones whose interiors do not meet.
 
+Two containers have a free shape, any ellipse and any triangle, and a value for a size: the
+product of the half axes, or the area. A claim about them is that one of them with this value
+holds the pieces: `∃ a b : ℝ, 0 < a ∧ 0 < b ∧ a * b = s ∧ Nonempty (Packing 2 (Circle 1) (Ellipse a b))`.
+
 ## The statements
 
 ```sh
@@ -45,8 +49,8 @@ A case whose pieces fill the container (`fills` in its record) needs no proof: `
 A value without coordinates, known by its first digits only, such as `5.301+`, gives an `arrangement` for
 5.302, and no other statement.
 
-`tools/check_lean_statements.py` has Lean read the statements of every record and
-compares what Lean understood with the data.
+`tools/check_lean_statements.py` has Lean read statements of every family, with every form of value that the
+records have, and compares what Lean understood with the data.
 
 ## A proof
 

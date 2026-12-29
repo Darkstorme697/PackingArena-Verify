@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "quarter-circle",
+    "container": "any-triangle",
+    "n": 1
+  },
+  "best": {
+    "value": "(sqrt(2))*(sqrt(2))/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "(sqrt(2))*(sqrt(2))/2",
+      "base": "sqrt(2)",
+      "foot": "0",
+      "placements": [
+        {"x": "0", "y": "0"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Tej Stead",
+      "date": "2026-06",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinttt/"}
+      ],
+      "from": {"piece": "circle", "container": "any-triangle", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "quarter-circle", "n": 2}
+      ],
+      "value": "0.892925384342"
+    }
+  }
+}

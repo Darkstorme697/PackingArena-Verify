@@ -55,7 +55,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from packing_verify import certificates, obvious, rows, store  # noqa: E402
+from packing_verify import certificates, free, obvious, rows, store  # noqa: E402
 from packing_verify.carry import Contradiction, carry, case_of, key_of, load, n_max, name_of  # noqa: E402
 from packing_verify.deposits import CONTRIBUTION_FORMAT, check_contribution, outcome  # noqa: E402
 from packing_verify.names import Credited  # noqa: E402
@@ -63,6 +63,7 @@ from packing_verify.numbers import parse  # noqa: E402
 from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT, ROUNDED_CERTIFICATE_GAP, _tree, area_side, beats_area, certificate_side,  # noqa: E402
                                     check_record, check_submission, compare_values, dumps, fills, is_exact, is_name, known_digits, link_host,
                                     proved_value, record_path, side_against)
+from packing_verify.shapes import FREE  # noqa: E402
 
 
 class Refused(Exception):
@@ -284,9 +285,10 @@ class Batch:
         self.held, self.names = [], defaultdict(set)  # cases to try again, names of each user
 
     def record(self, path, case):
-        """The whole record of a case, or its packing in rows, or None. self.records may be without its coordinates."""
+        """The whole record of a case, or its packing in rows or from another container, or None. self.records may be without its coordinates."""
         key = key_of(case)
-        return store.filled_in(path, self.records[key]) if key in self.records else rows.in_rows(path, case)
+        own = store.filled_in(path, self.records[key]) if key in self.records else rows.in_rows(path, case)
+        return free.smallest(own, case, lambda other: self.record(record_path(self.data, other), other))
 
     def add(self, deposit, errors=None):
         """(exit status, what is said of this deposit). errors: see merge."""
@@ -338,7 +340,7 @@ class Batch:
         for n in range(case["n"] - 1, 0, -1):
             smaller = dict(case, n=n)
             path, key = record_path(self.data, smaller), key_of(smaller)
-            old = self.records.get(key) or rows.in_rows(path, smaller)
+            old = self.record(path, smaller) if case["container"] in FREE else self.records.get(key) or rows.in_rows(path, smaller)
             if not old or "best" not in old or not obvious.gives_way(old["best"], best):
                 return case["n"] - 1 - n
             self.records[key] = self.files[path] = dict(old, best=obvious.fewer(best, n))  # not in late: a series of deposits would have carry() at each one

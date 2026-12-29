@@ -19,7 +19,9 @@ from packing_verify import certificates, store  # noqa: E402
 from packing_verify.files import check_file  # noqa: E402
 from packing_verify.__main__ import main as verify  # noqa: E402
 from packing_verify.carry import Contradiction, carry, case_of, key_of, load, n_max, name_of, problems  # noqa: E402
+from packing_verify.free import ONE  # noqa: E402
 from packing_verify.records import CUTS, area_side, check_record, check_submission, compare_values, dumps, fills, is_exact, known_digits, value_interval  # noqa: E402
+from packing_verify.shapes import FREE  # noqa: E402
 
 
 def case(piece, n, container="square"):
@@ -331,7 +333,7 @@ class Published(unittest.TestCase):
         self.assertEqual([name_of(case_of(key)) for key in carry(self.records, n_max(ROOT / "data"))], [])
 
     def test_each_one_follows_from_its_proof(self):
-        ones = {(part, piece, k): "1" for piece, parts in CUTS.items() for part, k in parts.items()}
+        ones = {**ONE, **{(part, piece, k): "1" for piece, parts in CUTS.items() for part, k in parts.items()}}
 
         def leads(at, through, to):
             """Do m pieces P in C, cut or put together by these packings, become the case "to"?"""
@@ -357,9 +359,13 @@ class Published(unittest.TestCase):
                     known = known_digits(origin["best"])[:-1]
                 self.assertEqual((credit["name"], "from" in (own or below)), ((own or below)["name"], False), key)
                 sizes = [self.records[s]["best"]["value"] if s in self.records else ones[s] for s in through]
+                if credit["from"]["container"] in FREE:  # its value is an area, those of the other containers are lengths
+                    sizes = [size for s, size in zip([key] + through, [value] + sizes) for _ in range(1 if s[1] in FREE else 2)]
+                    value, sizes = sizes[0], sizes[1:]
                 product = "*".join([value] + ["(%s)" % s for s in sizes if s != "1"]) if set(sizes) <= {"1"} else "*".join("(%s)" % s for s in [value] + sizes)
                 self.assertIn(compare_values(product, known), (0,) if credit is proved else (-1, 0), key)
                 if credit is bound:
+                    value = bound["value"]
                     self.assertTrue(not best or compare_values(value, best["value"]) == -1, key)
                     self.assertGreater(float(value_interval(value)[0]), area_side(r["case"]) + 1e-6, key)
         self.assertGreater(seen, 800)

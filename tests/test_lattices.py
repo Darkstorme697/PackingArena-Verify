@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 
 from packing_verify import lattices, obvious, tan_rows, tilings  # noqa: E402
 from packing_verify.rows import certificate  # noqa: E402
-from packing_verify.shapes import CONTAINERS, PIECES  # noqa: E402
+from packing_verify.shapes import SHAPES  # noqa: E402
 from packing_verify.verify import check_certificate  # noqa: E402
 
 
@@ -31,8 +31,8 @@ class Lattices(unittest.TestCase):
         self.assertAlmostEqual(result.side, found[n][0], 8, case)
 
     def test_all_of_them_are_packings_and_grow_with_n(self):
-        for piece in PIECES:
-            for container in CONTAINERS:
+        for piece in SHAPES:
+            for container in SHAPES:
                 if not lattices.knows(piece, container):
                     continue
                 found = search(piece, container, 7, 64)
@@ -90,8 +90,8 @@ class Lattices(unittest.TestCase):
             self.assertAlmostEqual(area * len(laid.cell) / abs(a * d - b * c), density, 4, piece)
 
     def test_every_family_has_an_obvious_packing(self):
-        self.assertEqual([(p, c) for p in PIECES for c in CONTAINERS if not obvious.knows(p, c)], [])
-        self.assertFalse(any(lattices.knows(p, c) and tilings.knows(p, c) for p in PIECES for c in CONTAINERS))
+        self.assertEqual([(p, c) for p in SHAPES for c in SHAPES if not obvious.knows(p, c)], [])
+        self.assertFalse(any(lattices.knows(p, c) and tilings.knows(p, c) for p in SHAPES for c in SHAPES))
 
 
 if __name__ == "__main__":

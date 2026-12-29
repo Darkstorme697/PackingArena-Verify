@@ -3,6 +3,10 @@
 The same fourteen shapes serve as pieces and as containers. A piece has the unit
 size; a container is the unit shape enlarged by the value of the packing.
 
+Two containers are free: any ellipse, and any triangle. Their value is the product
+of the two half-axes of the ellipse (its area over pi), and the area of the triangle.
+A certificate says which one it is by one or two more lengths (DIMENSIONS).
+
 Each piece is given in its own frame, around a reference point, in its rest
 orientation (rotation 0). A placement moves that reference point to (x, y) and
 turns the piece about it. Vertices are listed counterclockwise.
@@ -38,8 +42,13 @@ from .numbers import NotInFieldError
 H = Fraction(1, 2)
 
 SHAPES = ("circle", "semicircle", "quarter-circle", "triangle", "square", "pentagon", "hexagon", "heptagon", "octagon", "tan", "domino", "l-tromino", "t-tetromino", "x-pentomino")
-PIECES = CONTAINERS = SHAPES
+PIECES = SHAPES
 ROUND = ("circle", "semicircle", "quarter-circle")
+# The free containers, and what a certificate says of them besides their value: half the horizontal axis of an ellipse; for a
+# triangle, its base and where the foot of its height is, from the left end of the base.
+DIMENSIONS = {"any-ellipse": ("axis",), "any-triangle": ("base", "foot")}
+FREE = tuple(DIMENSIONS)
+CONTAINERS = SHAPES + FREE
 
 
 class Disc:
@@ -74,6 +83,15 @@ class Sector(Disc):
     def faces(self, u, v):
         """Is (u, v) a normal of the arc? The point of the sector that is the furthest in this direction is then on the arc."""
         return (self.a[0] * v - self.a[1] * u).sign() >= 0 and (u * self.b[1] - v * self.b[0]).sign() >= 0
+
+
+class Ellipse:
+    """The closed ellipse around (0, 0) whose half-axes, horizontal and vertical, have the squares a2 and b2."""
+
+    __slots__ = ("a2", "b2")
+
+    def __init__(self, a2, b2):
+        self.a2, self.b2 = a2, b2
 
 
 def _sector(field, shape, radius, r2=None):
@@ -171,6 +189,17 @@ def container_shape(container, size, field, size2=None):
         h = s / 2
         return _square(-3 * h, -3 * h, 3 * s), [_square(x, y, s) for x in (-3 * h, h) for y in (-3 * h, h)]
     raise ValueError("unknown container %r" % (container,))
+
+
+def free_container(container, value, dimensions, field):
+    """The container of this value and of these dimensions (DIMENSIONS), as container_shape gives it. An ellipse is read by the
+    squares of all these numbers, the only ones that it needs."""
+    if container == "any-ellipse":
+        (a2,) = dimensions
+        return Ellipse(a2, value / a2), []
+    base, foot = dimensions
+    zero = field(0)
+    return [(zero, zero), (base, zero), (foot, 2 * value / base)], []
 
 
 def _square(x, y, side):

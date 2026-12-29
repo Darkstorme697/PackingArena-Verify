@@ -1,0 +1,57 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "any-triangle",
+    "n": 25
+  },
+  "best": {
+    "value": "27+42*sqrt(3)",
+    "found": {
+      "name": "Tej Stead",
+      "date": "2026-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinttt/", "accessed": "2026-12-29"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "27+42*sqrt(3)",
+      "base": "18+2*sqrt(3)",
+      "foot": "(9+sqrt(3))/2",
+      "placements": [
+        {"x": "sqrt(3)", "y": "1"},
+        {"x": "2+sqrt(3)", "y": "1"},
+        {"x": "4+sqrt(3)", "y": "1"},
+        {"x": "6+sqrt(3)", "y": "1"},
+        {"x": "8+sqrt(3)", "y": "1"},
+        {"x": "10+sqrt(3)", "y": "1"},
+        {"x": "12+sqrt(3)", "y": "1"},
+        {"x": "14+sqrt(3)", "y": "1"},
+        {"x": "16+sqrt(3)", "y": "1"},
+        {"x": "1+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "3+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "5+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "7+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "9+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "11+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "13+sqrt(3)", "y": "1+sqrt(3)"},
+        {"x": "2+sqrt(3)", "y": "1+2*sqrt(3)"},
+        {"x": "4+sqrt(3)", "y": "1+2*sqrt(3)"},
+        {"x": "6+sqrt(3)", "y": "1+2*sqrt(3)"},
+        {"x": "8+sqrt(3)", "y": "1+2*sqrt(3)"},
+        {"x": "10+sqrt(3)", "y": "1+2*sqrt(3)"},
+        {"x": "3+sqrt(3)", "y": "1+3*sqrt(3)"},
+        {"x": "5+sqrt(3)", "y": "1+3*sqrt(3)"},
+        {"x": "7+sqrt(3)", "y": "1+3*sqrt(3)"},
+        {"x": "4+sqrt(3)", "y": "1+4*sqrt(3)"}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

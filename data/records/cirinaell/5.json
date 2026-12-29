@@ -1,0 +1,36 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "circle",
+    "container": "any-ellipse",
+    "n": 5
+  },
+  "best": {
+    "value": "7.279736246359",
+    "found": {
+      "name": "David W. Cantrell",
+      "date": "2007-06"
+    },
+    "sources": [
+      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinel/", "accessed": "2026-12-29"}
+    ],
+    "certificate": {
+      "side": "7.279736246359",
+      "axis": "3.82239591386529",
+      "placements": [
+        {"x": "0", "y": "0.90449561228109"},
+        {"x": "2.81733071028875", "y": "0.00749515615311"},
+        {"x": "1.00000000000002", "y": "-0.82755519528782"},
+        {"x": "-1.00000000000002", "y": "-0.82755519528782"},
+        {"x": "-2.8173307102869", "y": "0.00749515615715"}
+      ],
+      "credit": {"name": "Yanis Gomes"}
+    },
+    "published": "7.279+"
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

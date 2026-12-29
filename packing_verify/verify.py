@@ -4,7 +4,7 @@ A certificate is valid when, with exact arithmetic,
   1. every piece lies in the closed container, and
   2. any two pieces have disjoint interiors (contact is allowed).
 Pieces are cut into convex parts: polygons, or a disc or a sector of one. The container is a
-convex polygon, a disc or a sector, less its notches: one for an L, two for a T, four for
+convex polygon, a disc, a sector or an ellipse, less its notches: one for an L, two for a T, four for
 an X. FORMAT.md § 8 explains why the tests below are complete. No tolerance
 is used: a single overlap of 10**-30 is an overlap.
 """
@@ -15,13 +15,14 @@ from fractions import Fraction
 from math import sqrt
 
 from .numbers import FIELDS, NotInFieldError, ParseError, UndecidedError, compare, evaluate, evaluate_square, keeps_its_value
-from .shapes import CONTAINERS, PIECES, ROUND, Disc, Sector, container_shape, piece_parts
+from .shapes import CONTAINERS, DIMENSIONS, PIECES, ROUND, Disc, Ellipse, Sector, container_shape, free_container, piece_parts
 from .sieve import Sieve, plain
 
 MAX_PIECES = 2000
 MAX_SIDE = 10 ** 6  # in units: far above any case, and small enough to be displayed
 MIN_UNIT = Fraction(1, 10 ** 6)  # the site draws in double precision
-MAX_VALUE = 200  # characters of side and of unit; those of real packings have 80 at most
+MAX_VALUE = 200  # characters of side and of unit; those of real packings have 100 at most
+MAX_SQUARE = 2 * MAX_VALUE + 20  # of the value of a free container, which may be the square of a side (free.py)
 
 
 class CertificateError(ValueError):
@@ -141,7 +142,11 @@ def _beyond(room, r, u, v):
 
 
 def inside(part, hull):
-    """Is a convex part (a polygon, a disc or a sector) in a closed convex polygon, disc or sector?"""
+    """Is a convex part (a polygon, a disc or a sector) in a closed convex polygon, disc, sector or ellipse?"""
+    if isinstance(hull, Ellipse):
+        a2, b2 = hull.a2, hull.b2
+        return (all(b2 * x * x + a2 * y * y <= a2 * b2 for x, y in corners(part))
+                and all(never_negative(_room_on(part, u, v, hull)) for u, v in _quarters(part)))
     if not isinstance(hull, Disc):
         if not isinstance(part, Disc):
             return all(turn(a, b, v) >= 0 for a, b in edges(hull) for v in part)
@@ -155,10 +160,95 @@ def inside(part, hull):
     return all(distance2(v, centre) <= hull.r2 for v in corners(part))
 
 
+def _quarters(part):
+    """The directions where the quarters of a circle begin that make its arc, counterclockwise: none for a polygon."""
+    if not isinstance(part, Disc):
+        return []
+    if isinstance(part, Sector):
+        (u, v), end = part.a, part.b
+        return [(u, v)] if (-v, u) == end else [(u, v), (-v, u)]
+    one, zero = part.x.field(1), part.x.field(0)
+    return [(one, zero), (zero, one), (-one, zero), (zero, -one)]
+
+
+def _room_on(disc, u, v, ellipse):
+    """a2 * b2 - b2 * x * x - a2 * y * y at the points (x, y) of a quarter of a circle that begins in the direction (u, v): it is
+    never below 0 when they are all in the ellipse. The point at the angle 2 atan(t) has the coordinates (a polynomial in t) / (1 + t * t):
+    the result is the polynomial in t, from 0 to 1, that is left once they are out of the way."""
+    def squared(p):
+        return [p[0] * p[0], 2 * p[0] * p[1], 2 * p[0] * p[2] + p[1] * p[1], 2 * p[1] * p[2], p[2] * p[2]]
+
+    # (1 - t * t) along (u, v) and 2 * t along (-v, u), from the centre.
+    x2, y2 = (squared([c + disc.r * along, 2 * disc.r * up, c - disc.r * along]) for c, along, up in ((disc.x, u, -v), (disc.y, v, u)))
+    a2, b2 = ellipse.a2, ellipse.b2
+    return [k * a2 * b2 - b2 * p - a2 * q for k, p, q in zip((1, 0, 2, 0, 1), x2, y2)]
+
+
 def _within(part, a, normal):
     """Is a part on the inner side of the line through a that has this outer normal?"""
     d, r = reach(part, *normal)
     return _beyond(a[0] * normal[0] + a[1] * normal[1] - d, r, *normal)
+
+
+def _remainder(p, q):
+    """What is left of the polynomial p divided by q, times a number above 0. Lowest degree first, without a leading 0."""
+    p, lead = list(p), q[-1]
+    size = lead * lead
+    while len(p) >= len(q):
+        top, shift = p[-1] * lead, len(p) - len(q)
+        p = [c * size - (top * q[i - shift] if i >= shift else 0) for i, c in enumerate(p[:-1])]
+        p = _trimmed(p)
+    return p
+
+
+def _trimmed(p):
+    while p and p[-1].is_zero():
+        p.pop()
+    return p
+
+
+def _slope(p):
+    return [k * c for k, c in enumerate(p)][1:]
+
+
+def _roots(p):
+    """How many different roots a polynomial has between 0 and 1, by the theorem of Sturm, and its greatest common divisor with its
+    derivative, up to a factor: it has the same roots, each one time less. p is not 0 at 0, nor at 1."""
+    chain = [p, _slope(p)]
+    while len(chain[-1]) > 1 and (rest := _remainder(*chain[-2:])):
+        chain.append([-c for c in rest])
+    if not chain[-1]:
+        chain.pop()
+
+    def changes(values):
+        signs = [s for v in values if (s := v.sign())]
+        return sum(s != t for s, t in zip(signs, signs[1:]))
+
+    return changes([q[0] for q in chain]) - changes([sum(q[1:], q[0]) for q in chain]), chain[-1]
+
+
+def never_negative(p):
+    """Is a polynomial, given by its coefficients, lowest degree first, 0 or more at every t from 0 to 1?"""
+    p = _trimmed(list(p))
+    while p and p[0].is_zero():
+        p = p[1:]  # over t
+    while p and sum(p[1:], p[0]).is_zero():  # over 1 - t
+        rest, out = p[0] * 0, []
+        for c in p[:-1]:
+            rest = rest + c
+            out.append(rest)
+        p = out
+    if not p:
+        return True
+    if p[0].sign() < 0 or sum(p[1:], p[0]).sign() < 0:
+        return False
+    # Now above 0 at both ends: it goes below when a root counts an odd number of times.
+    counts = []  # of the roots that count more than 0, 1, 2... times
+    while len(p) > 1:
+        count, p = _roots(p)
+        counts.append(count)
+    counts += [0, 0]
+    return all(counts[k] == counts[k + 1] for k in range(0, len(counts) - 1, 2))
 
 
 def separated(p, q):
@@ -243,7 +333,8 @@ def _check(case, cert, res, fits):
         raise CertificateError("unknown container %r (known: %s)" % (container, ", ".join(CONTAINERS)))
     if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= MAX_PIECES:
         raise CertificateError("n must be an integer from 1 to %d" % MAX_PIECES)
-    unknown = set(cert) - {"field", "unit", "side", "placements", "credit", "note"}
+    dimensions = DIMENSIONS.get(container, ())
+    unknown = set(cert) - {"field", "unit", "side", *dimensions, "placements", "credit", "note"}
     if unknown:
         raise CertificateError("unknown certificate keys: %s" % ", ".join(sorted(unknown)))
 
@@ -252,16 +343,19 @@ def _check(case, cert, res, fits):
         raise CertificateError("unknown field %r (known: %s)" % (name, ", ".join(FIELDS)))
     field = FIELDS[name]
     res.field = field
-    for key in ("side", "unit"):  # together they are the value that the site shows
-        if isinstance(cert.get(key), str) and len(cert[key]) > MAX_VALUE:
-            raise CertificateError("%s must have at most %d characters" % (key, MAX_VALUE))
+    for key in ("side", "unit", *dimensions):  # the first two are, together, the value that the site shows
+        most = MAX_SQUARE if dimensions and key == "side" else MAX_VALUE
+        if isinstance(cert.get(key), str) and len(cert[key]) > most:
+            raise CertificateError("%s must have at most %d characters" % (key, most))
+    if dimensions and cert.get("unit", "1") != "1":
+        raise CertificateError("the unit is 1 in a container whose value is an area")
     unit = _read(cert.get("unit", "1"), field, "unit", 0.0)
     if unit < MIN_UNIT:
         raise CertificateError("unit must be at least 0.000001")
     scale = float(unit)
     # A polygon is in a circle, or in a part of one, when its corners are: that takes the square of the radius
     # only, and sqrt(65)/2 is a side for rational coordinates.
-    squared = container in ROUND and piece not in ROUND
+    squared = container in ROUND and piece not in ROUND or container == "any-ellipse"
     side = _read(cert.get("side"), field, "side", scale, squared)
     if side.sign() <= 0 or squared and compare(cert["side"], "0") != 1:
         raise CertificateError("side must be positive")
@@ -269,9 +363,17 @@ def _check(case, cert, res, fits):
         raise CertificateError("side must be at most %d units" % MAX_SIDE)
     res.side = (sqrt(side) if squared else float(side)) / scale
 
+    lengths = [_read(cert.get(key), field, key, scale, squared) for key in dimensions]
+    for key, length in zip(dimensions, lengths):
+        if key != "foot" and (length.sign() <= 0 or squared and compare(cert[key], "0") != 1):
+            raise CertificateError("%s must be positive" % key)
+
     try:
         unit_parts = piece_parts(piece, field)
-        hull, notches = container_shape(container, None, field, side) if squared else container_shape(container, side, field)
+        if dimensions:
+            hull, notches = free_container(container, side, lengths, field)
+        else:
+            hull, notches = container_shape(container, None, field, side) if squared else container_shape(container, side, field)
     except NotInFieldError as e:
         raise CertificateError(str(e)) from None
 

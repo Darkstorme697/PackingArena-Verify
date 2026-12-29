@@ -1,0 +1,29 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "pentagon",
+    "container": "any-triangle",
+    "n": 1
+  },
+  "best": {
+    "value": "3.077683537177",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "3.077683537177",
+      "base": "3.23606797752267",
+      "foot": "1.6209241033493",
+      "placements": [
+        {"x": "1.61947904605532", "y": "0.68819096023563", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

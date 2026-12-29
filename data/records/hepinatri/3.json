@@ -1,0 +1,49 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "heptagon",
+    "container": "any-triangle",
+    "n": 3
+  },
+  "best": {
+    "value": "5.909869139771*5.909869139771*sqrt(3)/4",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-24",
+      "sources": [
+        {"name": "Packing Arena"}
+      ]
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3,sin(pi/7))",
+      "side": "5.909869139771*5.909869139771*sqrt(3)/4",
+      "base": "5.909869139771",
+      "foot": "(5.909869139771)/2",
+      "placements": [
+        {"x": "3.99463476246478", "y": "1.03826069828622", "turn": "0.11267293990011", "quarter": 2},
+        {"x": "3.01339161807055", "y": "2.9403248339918", "turn": "0.03741736005704"},
+        {"x": "1.85677732911933", "y": "1.13951127580429", "turn": "0.30845914892734", "quarter": 1}
+      ],
+      "credit": {"name": "Packing Arena"}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Tej Stead",
+      "date": "2026-06",
+      "sources": [
+        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinttt/"}
+      ],
+      "from": {"piece": "circle", "container": "any-triangle", "n": 2},
+      "through": [
+        {"piece": "circle", "container": "heptagon", "n": 1}
+      ],
+      "value": "12.565917264148"
+    }
+  }
+}

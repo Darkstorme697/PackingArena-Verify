@@ -8,7 +8,8 @@ from fractions import Fraction
 from pathlib import Path
 from unittest import mock
 
-from packing_verify import store, verify
+from packing_verify import rows, store, verify
+from packing_verify.shapes import DIMENSIONS, FREE, SHAPES
 from packing_verify.sieve import Sieve
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -42,6 +43,7 @@ def spoiled(certificate, some):
     cert = dict(certificate, placements=[dict(p) for p in certificate["placements"]])
     pieces, digit = cert["placements"], some.choice(DIGITS)
     piece, kind = some.choice(pieces), some.choice(("move", "move", "turn", "side", "all", "same", "swap", "unit", "quarter", "far"))
+    lengths = [key for keys in DIMENSIONS.values() for key in keys if key in cert]
     if kind == "move":
         axis = some.choice("xy")
         piece[axis] = nudged(piece[axis], some, digit)
@@ -57,7 +59,8 @@ def spoiled(certificate, some):
     elif kind == "swap":
         piece["x"], piece["y"] = piece["y"], piece["x"]
     elif kind == "unit":
-        cert["unit"] = nudged(cert.get("unit", "1"), some, digit)
+        key = some.choice(lengths or ["unit"])
+        cert[key] = nudged(cert.get(key, "1"), some, digit)
     elif kind == "far":
         piece["x"] = some.choice("+-").strip("+") + "1" + "0" * some.choice((3, 19, 60))
     else:
@@ -89,6 +92,17 @@ class SameAnswers(unittest.TestCase):
         # Both answers come often, or this test says nothing.
         self.assertGreater(min(valid.count(True), valid.count(False)), len(valid) // 10)
         self.assertGreater(len(valid), 3 * len(folders))
+
+    def test_free_containers_with_and_without(self):
+        some, valid = random.Random(2), []
+        for container in FREE:
+            for piece in SHAPES:
+                for n in (2, some.randint(3, 25)):
+                    case = {"piece": piece, "container": container, "n": n}
+                    cert = {k: v for k, v in rows.on_file(DATA, case)["best"]["certificate"].items() if k != "credit"}
+                    self.assertTrue(self.answers(case, cert), case)
+                    valid += [self.answers(case, spoiled(cert, some)) for _ in range(3)]
+        self.assertGreater(min(valid.count(True), valid.count(False)), len(valid) // 10)
 
     def test_a_contact_by_less_than_the_digits_of_the_sieve(self):
         case, tiny = {"piece": "square", "container": "square", "n": 2}, "0." + "0" * 40 + "1"
