@@ -6,18 +6,17 @@
     "container": "pentagon"
   },
   "best": {
-    "value": "9.395529817666",
+    "value": "9.385475709986",
     "found": {
-      "name": "August Zonkjer",
+      "name": "Sangyeop Woo",
       "date": "2026-12-29",
-      "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-94075", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-103768", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
+      "side": "9.385475709986",
       "field": "Q(sqrt3,sin72)",
-      "side": "9.395529817666",
       "first_of": 337
     },
     "sources": [
