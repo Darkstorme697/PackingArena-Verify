@@ -25,7 +25,7 @@ from functools import cache
 from itertools import takewhile
 from typing import NamedTuple
 
-from . import store
+from . import rows, store
 from .records import CREDIT_SLOTS, CUTS, RECORD_FORMAT, area_side, beats_area, compare_values, is_exact, known_digits, value_interval
 
 GAP = "0.000001"  # as for a deposit, one more digit of the same bound is not another one
@@ -139,10 +139,21 @@ def _written(value):
     return (digits[:-DIGITS] + "." + digits[-DIGITS:]).rstrip("0").rstrip(".")
 
 
-def carry(records, n_max=0):
+def carry(records, n_max=0, in_rows=lambda case: None):
     """The records that change, {key: record}, once each one has what the proofs about the other ones
     say. records: {key: record}, all those of the data. A case without a record gets one, up to n_max
-    pieces; a record that has nothing left is None."""
+    pieces, with its packing in rows if in_rows(case) has one; a record that has nothing left is None."""
+    now = dict(records)
+    while True:
+        changed = _carried(now, n_max, in_rows)
+        now.update(changed)
+        # A packing that comes from the rows leads to other cases in its turn.
+        if not any(key not in records and r and "best" in r for key, r in changed.items()):
+            return {key: r for key, r in now.items() if r != records.get(key)}
+
+
+def _carried(records, n_max, in_rows):
+    records = {key: r for key, r in records.items() if r}
     values = {(part, piece, k): "1" for piece, parts in CUTS.items() for part, k in parts.items()}
     values.update((key, r["best"]["value"]) for key, r in records.items() if "certificate" in r.get("best", {}))
     sizes = {key: float(value_interval(value)[1]) for key, value in values.items()}
@@ -151,9 +162,13 @@ def carry(records, n_max=0):
     start = {key: Bound(float(value_interval(value)[0]), credit.get("date") or "", (), key) for key, (value, credit) in proofs.items()}
     new = dict(own)
     for key, bound in _spread(start, sizes).items():
-        if key in own or key[2] <= n_max:
-            record = own.get(key) or {"format": RECORD_FORMAT, "case": case_of(key), "credits": dict.fromkeys(CREDIT_SLOTS)}
-            new[key] = _with(record, bound, own[bound.origin], proofs[bound.origin], [values[s] for s in bound.steps])
+        said = bound, own[bound.origin], proofs[bound.origin], [values[s] for s in bound.steps]
+        if key in own:
+            new[key] = _with(own[key], *said)
+        elif key[2] <= n_max:
+            record = _with({"format": RECORD_FORMAT, "case": case_of(key), "credits": dict.fromkeys(CREDIT_SLOTS)}, *said)
+            packing = in_rows(case_of(key)) if record["credits"]["lower_bound"] else None
+            new[key] = _with(packing, *said) if packing else record
     said = {key: r if "best" in r or any(r["credits"].values()) else None for key, r in new.items()}
     return {key: r for key, r in said.items() if r != records.get(key)}
 
@@ -197,7 +212,7 @@ def _with(record, bound, source, proof, sizes):
 def problems(data):
     """What is wrong with the credits of the folder data that come from other cases."""
     try:
-        changed = carry(load(data), n_max(data))
+        changed = carry(load(data), n_max(data), rows.of(data))
     except Contradiction as e:
         return [str(e)]
     names = ", ".join(sorted(name_of(case_of(key)) for key in changed)[:5])

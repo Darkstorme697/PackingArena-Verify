@@ -15,7 +15,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import add_deposit  # noqa: E402
 import obvious_packings  # noqa: E402
-from packing_verify import row_search, rows, store  # noqa: E402
+from packing_verify import carry, row_search, rows, store  # noqa: E402
 from packing_verify.files import check_file, files_under  # noqa: E402
 from packing_verify.numbers import FIELDS  # noqa: E402
 from packing_verify.records import MAX_FILE_BYTES, SUBMISSION_FORMAT, check_record, value_interval  # noqa: E402
@@ -142,13 +142,23 @@ class Files(unittest.TestCase):
             self.assertEqual(rows.problems(data), [])
         self.assertFalse(file.exists())
 
-    def test_a_lower_bound_alone_gets_the_packing(self):
+    def test_a_proof_about_another_case_finds_the_packing(self):
+        """18 squares are 9 dominoes: a bound comes with the packing in rows, and proves it when it has its size."""
         data = self.folder()
-        bound = {"format": "packing-arena-record-1", "case": CASE, "credits": {"first_lean_proof": None, "best_proof": None, "lower_bound": {"name": "B", "value": "5/2"}}}
-        self.assertEqual(rows.completed(data, bound)["best"], rows.on_file(data, CASE)["best"])
-        self.assertEqual(rows.completed(data, bound)["credits"], bound["credits"])
-        self.assertIsNone(rows.completed(data, None))
-        store.write({data / "records/domincir/9.json": bound})
+        packing, squares = rows.on_file(data, CASE), {"piece": "square", "container": "circle", "n": 18}
+        for value, proved in ((packing["best"]["value"], True), ("5/2", False)):
+            credits = {"first_lean_proof": None, "best_proof": None, "lower_bound": {"name": "B", "date": "2003", "sources": [{"name": "B", "url": "https://b.org"}], "value": value}}
+            record = {"format": "packing-arena-record-1", "case": squares, "credits": credits}
+            records = {carry.key_of(squares): record}
+            new = carry.carry(records, 9, rows.of(data))
+            nine = new[carry.key_of(CASE)]
+            self.assertEqual({k: v for k, v in nine["best"].items() if k != "proved"}, packing["best"])
+            self.assertEqual(("proved" in nine["best"], nine["credits"]["lower_bound"] is None), (proved, proved))
+            # Once is enough.
+            self.assertEqual(carry.carry({**records, **new}, 9, rows.of(data)), {})
+        store.write({data / "records/domincir/9.json": {**packing, "credits": credits}})
+        self.assertEqual(rows.problems(data), [])
+        rows.write(data / "rows/domincir.json", {**json.loads((data / "rows/domincir.json").read_text(encoding="utf-8")), "packings": [{"n": 9, "side": "9", "rows": [["1", "1/2", 0, 9, 1]]}]})
         self.assertIn("a record too", rows.problems(data)[0])
 
     def test_a_wrong_file_is_refused(self):

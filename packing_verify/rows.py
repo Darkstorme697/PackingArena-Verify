@@ -98,13 +98,13 @@ def in_rows(path, case):
     return packing and record_of(case, packing)
 
 
-def completed(data, record):
-    """The same record, with the packing in rows of its case if it has none. None stays None."""
-    if record is None or "best" in record:
-        return record
-    case = record["case"]
-    packing = _packing(record_path(Path(data), case), case["n"])
-    return {**record_of(case, packing), "credits": record["credits"]} if packing else record
+def of(data):
+    """What carry() asks: the record that data/rows has for a case, or None."""
+    def found(case):
+        path = record_path(Path(data), case)
+        return path and in_rows(path, case)
+
+    return found
 
 
 def write(path, doc):

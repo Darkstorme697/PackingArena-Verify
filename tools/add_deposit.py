@@ -361,12 +361,12 @@ class Batch:
     def carry(self):
         """The other records of which the proofs say something else now. Returns their names."""
         try:
-            changed = carry(self.records, n_max(self.data))
+            changed = carry(self.records, n_max(self.data), rows.of(self.data))
         except Contradiction as e:
             raise Unclear("%s: one of the two is wrong" % e) from None
         for key, record in changed.items():
             path = record_path(self.data, case_of(key))
-            record = store.filled_in(path, rows.completed(self.data, record))
+            record = store.filled_in(path, record)
             if record is None:
                 del self.records[key]
             else:

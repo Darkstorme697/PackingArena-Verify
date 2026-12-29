@@ -52,7 +52,8 @@ class Cuts(unittest.TestCase):
         for piece, parts in CUTS.items():
             for part, k in parts.items():
                 squares = [{"x": at[c][0], "y": at[c][1]} for c in cells.get(piece, "")]
-                placements = six if part == "triangle" else squares if part == "square" else [dict(s, quarter=q) for s in squares for q in (0, 2)]
+                around = [{"x": "0", "y": "0", "quarter": q} for q in ((0, 2) if part == "semicircle" else range(k))]
+                placements = six if part == "triangle" else around if "circle" in part else squares if part == "square" else [dict(s, quarter=q) for s in squares for q in (0, 2)]
                 certificate = {"field": "Q(sqrt3)" if part == "triangle" else "Q", "side": "1", "placements": placements}
                 rep, side = check_submission({"format": "packing-arena-submission-1", "case": case(part, k, piece), "certificate": certificate})
                 self.assertEqual((rep.errors, side), ([], 1), (part, piece))
