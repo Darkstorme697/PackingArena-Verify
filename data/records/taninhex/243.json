@@ -6,19 +6,19 @@
     "container": "hexagon"
   },
   "best": {
-    "value": "6.991650640721",
+    "value": "6.974021516564",
     "found": {
       "name": "August Zonkjer",
-      "date": "2026-12-27",
+      "date": "2026-12-29",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-30710", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-123559", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "6.991650640721",
       "field": "Q(sqrt3)",
-      "first_of": 245
+      "side": "6.974021516564",
+      "first_of": 244
     },
     "sources": [
       {"name": "Packing Arena"}

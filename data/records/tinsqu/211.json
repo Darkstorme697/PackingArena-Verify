@@ -6,17 +6,23 @@
     "n": 211
   },
   "best": {
-    "value": "30",
-    "trivial": true,
+    "value": "14+45*sqrt(2)/4",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-29",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-128439", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "14+45*sqrt(2)/4",
+      "first_of": 212
+    },
     "sources": [
       {"name": "Packing Arena"}
-    ],
-    "certificate": {
-      "field": "Q",
-      "side": "30",
-      "first_of": 224,
-      "credit": {"name": "Packing Arena"}
-    }
+    ]
   },
   "credits": {
     "first_lean_proof": null,
