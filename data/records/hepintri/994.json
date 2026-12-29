@@ -11,19 +11,19 @@
     "lower_bound": null
   },
   "best": {
-    "value": "97.908888007303",
+    "value": "97.827602339471",
     "found": {
-      "name": "Chris Swenson",
+      "name": "August Zonkjer",
       "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-54925", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-87685", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "97.908888007303",
       "field": "Q(sqrt3,sin(pi/7))",
-      "first_of": 997
+      "side": "97.827602339471",
+      "first_of": 995
     },
     "sources": [
       {"name": "Packing Arena"}

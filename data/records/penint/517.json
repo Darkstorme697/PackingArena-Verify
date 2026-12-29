@@ -6,19 +6,19 @@
     "container": "t-tetromino"
   },
   "best": {
-    "value": "16.041486135386",
+    "value": "16.038431073406",
     "found": {
       "name": "August Zonkjer",
       "date": "2026-12-28",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-54840", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-77297", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "16.041486135386",
       "field": "Q(sin72)",
-      "first_of": 518
+      "side": "16.038431073406",
+      "first_of": 519
     },
     "sources": [
       {"name": "Packing Arena"}
