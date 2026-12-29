@@ -1,0 +1,33 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "domino",
+    "n": 440
+  },
+  "best": {
+    "value": "21",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "21",
+      "first_of": 441
+    },
+    "proved": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309"}
+      ],
+      "from": {"piece": "domino", "container": "domino", "n": 438}
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

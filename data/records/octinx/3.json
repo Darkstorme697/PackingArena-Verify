@@ -9,17 +9,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-18",
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/three-disks-pentagon-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_octinoct3.lean"}
       ],
-      "from": {"piece": "circle", "container": "octagon", "n": 3},
+      "from": {"piece": "octagon", "container": "octagon", "n": 3},
       "through": [
-        {"piece": "circle", "container": "octagon", "n": 1},
         {"piece": "x-pentomino", "container": "octagon", "n": 1}
       ],
-      "value": "1.707622293053"
+      "value": "1.747546895706"
     }
   },
   "best": {

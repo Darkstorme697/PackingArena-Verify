@@ -23,22 +23,19 @@
         {"x": "1/2-3*sqrt(5)/10+393289929*sqrt(10+2*sqrt(5))/2500000000-929869787*sqrt(10-2*sqrt(5))/2500000000", "y": "-106710071/250000000", "turn": "1+sqrt(5)-sqrt(10+2*sqrt(5))/2-sqrt(10-2*sqrt(5))/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "sinkomr",
+      "date": "2026-12-06",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/TwoPieces/SquaresInPentagon.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/two-pieces-4-5.md", "note": "paper proof"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Frits Göbel",
-      "date": "1979",
-      "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "square", "container": "square", "n": 2},
-      "through": [
-        {"piece": "pentagon", "container": "square", "n": 1}
-      ],
-      "value": "1.251475720321"
-    }
+    "lower_bound": null
   }
 }

@@ -59,16 +59,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Markót and Csendes",
-      "date": "2005",
+      "name": "Markót",
+      "date": "2021",
       "sources": [
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
+        {"name": "Journal of Global Optimization", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8550790/"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 30},
+      "from": {"piece": "circle", "container": "square", "n": 33},
       "through": [
         {"piece": "circle", "container": "heptagon", "n": 1}
       ],
-      "value": "11.325937772474"
+      "value": "11.902562533701"
     }
   }
 }

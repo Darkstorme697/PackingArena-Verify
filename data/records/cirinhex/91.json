@@ -128,6 +128,13 @@
       }
     },
     "note": "Coordinates of the source, tightened by Packing Arena.",
-    "published": "11.15470053+"
+    "published": "11.15470053+",
+    "proved": {
+      "name": "Oler/Groemer",
+      "date": "1961",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
+      ]
+    }
   }
 }

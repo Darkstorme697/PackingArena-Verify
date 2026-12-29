@@ -667,6 +667,13 @@
       ],
       "credit": {"name": "Packing Arena"},
       "note": "324 squares in a T, with 2 dominoes in each."
+    },
+    "proved": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Four of these containers make a square of 4 by 4 squares."}
+      ]
     }
   },
   "credits": {

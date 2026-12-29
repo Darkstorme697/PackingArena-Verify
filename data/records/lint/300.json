@@ -318,6 +318,13 @@
         {"x": "1/2", "y": "-29/2", "quarter": 2}
       ],
       "credit": {"name": "Packing Arena"}
+    },
+    "proved": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Four of these containers make a square of 4 by 4 squares."}
+      ]
     }
   },
   "credits": {

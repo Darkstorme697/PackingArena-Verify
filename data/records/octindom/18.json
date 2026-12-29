@@ -36,6 +36,18 @@
         {"x": "1/2+sqrt(2)/2", "y": "5/2+5*sqrt(2)/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Kerstin Kirchner and Gerhard Wengerodt",
+      "date": "1987",
+      "sources": [
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://eudml.org/doc/138383"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 36},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "domino", "container": "square", "n": 2}
+      ]
     }
   },
   "credits": {

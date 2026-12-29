@@ -9,16 +9,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Frits Göbel",
-      "date": "1979",
+      "name": "Hiroaki Hosono",
+      "date": "2026-12-14",
       "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/blob/e2c24cabb4c599878e75315a4e96ab9d556e2cb8/problems/domino/lean/four/D4Final.lean"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 2},
+      "from": {"piece": "square", "container": "domino", "n": 4},
       "through": [
-        {"piece": "t-tetromino", "container": "square", "n": 2}
+        {"piece": "t-tetromino", "container": "domino", "n": 4}
       ],
-      "value": "0.565685424949"
+      "value": "0.643333333333"
     }
   },
   "best": {

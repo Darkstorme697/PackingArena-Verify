@@ -162,6 +162,13 @@
         {"x": "3/2", "y": "33/2"},
         {"x": "1/2", "y": "29/2", "quarter": 1}
       ]
+    },
+    "proved": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309"}
+      ]
     }
   },
   "credits": {

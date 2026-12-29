@@ -27,18 +27,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Mira Cult",
-      "date": "2026-11-20",
+      "name": "Hiroaki Hosono",
+      "date": "2026-12-14",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/18.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18"}
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/blob/e2c24cabb4c599878e75315a4e96ab9d556e2cb8/problems/domino/lean/width/DomFinal.lean"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 18},
+      "from": {"piece": "square", "container": "domino", "n": 9},
       "through": [
-        {"piece": "domino", "container": "square", "n": 2},
         {"piece": "square", "container": "l-tromino", "n": 3}
       ],
-      "value": "2.411437827766"
+      "value": "2+sqrt(2)/3"
     }
   }
 }

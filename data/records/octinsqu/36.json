@@ -54,6 +54,17 @@
         {"x": "7/2+7*sqrt(2)/2", "y": "11/2+11*sqrt(2)/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Kerstin Kirchner and Gerhard Wengerodt",
+      "date": "1987",
+      "sources": [
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://eudml.org/doc/138383"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 36},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1}
+      ]
     }
   },
   "credits": {

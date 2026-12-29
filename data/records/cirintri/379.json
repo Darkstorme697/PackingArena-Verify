@@ -8,7 +8,15 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Oler/Groemer",
+      "date": "1961",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
+      ],
+      "from": {"piece": "circle", "container": "triangle", "n": 378},
+      "value": "52+2*sqrt(3)"
+    }
   },
   "best": {
     "value": "56.238091904546",

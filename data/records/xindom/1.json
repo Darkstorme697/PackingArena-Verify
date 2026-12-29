@@ -9,17 +9,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Walter Stromquist",
-      "date": "2003",
+      "name": "Hiroaki Hosono",
+      "date": "2026-12-14",
       "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/blob/e2c24cabb4c599878e75315a4e96ab9d556e2cb8/problems/domino/lean/stagger/MeshSummary.lean"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 10},
+      "from": {"piece": "square", "container": "domino", "n": 5},
       "through": [
-        {"piece": "domino", "container": "square", "n": 2},
         {"piece": "square", "container": "x-pentomino", "n": 5}
       ],
-      "value": "1.853553390593"
+      "value": "2"
     }
   },
   "best": {

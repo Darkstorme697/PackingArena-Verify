@@ -8,10 +8,6 @@
   "best": {
     "value": "6+sqrt(2)",
     "published": "7.414+",
-    "proved": {
-      "name": "Hans Melissen",
-      "date": "1997"
-    },
     "sources": [
       {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirintan/", "accessed": "2026-12-22"},
       {"name": "Packomania", "url": "https://www.packomania.com/crt/crt.html", "accessed": "2026-12-22"}
@@ -28,6 +24,11 @@
         {"x": "1", "y": "1"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Yinfeng Xu",
+      "date": "1996",
+      "sources": []
     }
   },
   "credits": {

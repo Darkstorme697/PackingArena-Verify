@@ -1,0 +1,112 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "l-tromino",
+    "container": "l-tromino",
+    "n": 75
+  },
+  "best": {
+    "value": "9",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "9",
+      "placements": [
+        {"x": "1", "y": "1"},
+        {"x": "7", "y": "1"},
+        {"x": "13", "y": "1"},
+        {"x": "1", "y": "3"},
+        {"x": "7", "y": "3"},
+        {"x": "13", "y": "3"},
+        {"x": "2", "y": "1", "quarter": 2},
+        {"x": "8", "y": "1", "quarter": 2},
+        {"x": "14", "y": "1", "quarter": 2},
+        {"x": "1", "y": "5"},
+        {"x": "7", "y": "5"},
+        {"x": "13", "y": "5"},
+        {"x": "2", "y": "3", "quarter": 2},
+        {"x": "8", "y": "3", "quarter": 2},
+        {"x": "14", "y": "3", "quarter": 2},
+        {"x": "2", "y": "5", "quarter": 2},
+        {"x": "8", "y": "5", "quarter": 2},
+        {"x": "14", "y": "5", "quarter": 2},
+        {"x": "4", "y": "2"},
+        {"x": "10", "y": "2"},
+        {"x": "16", "y": "2"},
+        {"x": "5", "y": "2", "quarter": 2},
+        {"x": "11", "y": "2", "quarter": 2},
+        {"x": "17", "y": "2", "quarter": 2},
+        {"x": "1", "y": "7"},
+        {"x": "7", "y": "7"},
+        {"x": "13", "y": "7"},
+        {"x": "2", "y": "7", "quarter": 2},
+        {"x": "8", "y": "7", "quarter": 2},
+        {"x": "14", "y": "7", "quarter": 2},
+        {"x": "4", "y": "4"},
+        {"x": "10", "y": "4"},
+        {"x": "16", "y": "4"},
+        {"x": "1", "y": "9"},
+        {"x": "7", "y": "9"},
+        {"x": "2", "y": "9", "quarter": 2},
+        {"x": "8", "y": "9", "quarter": 2},
+        {"x": "4", "y": "6"},
+        {"x": "10", "y": "6"},
+        {"x": "16", "y": "6"},
+        {"x": "4", "y": "8"},
+        {"x": "10", "y": "8"},
+        {"x": "16", "y": "8"},
+        {"x": "5", "y": "4", "quarter": 2},
+        {"x": "11", "y": "4", "quarter": 2},
+        {"x": "17", "y": "4", "quarter": 2},
+        {"x": "4", "y": "10"},
+        {"x": "1", "y": "11"},
+        {"x": "7", "y": "11"},
+        {"x": "2", "y": "11", "quarter": 2},
+        {"x": "8", "y": "11", "quarter": 2},
+        {"x": "5", "y": "6", "quarter": 2},
+        {"x": "11", "y": "6", "quarter": 2},
+        {"x": "17", "y": "6", "quarter": 2},
+        {"x": "5", "y": "8", "quarter": 2},
+        {"x": "11", "y": "8", "quarter": 2},
+        {"x": "5", "y": "10", "quarter": 2},
+        {"x": "4", "y": "12"},
+        {"x": "5", "y": "12", "quarter": 2},
+        {"x": "1", "y": "13"},
+        {"x": "7", "y": "13"},
+        {"x": "2", "y": "13", "quarter": 2},
+        {"x": "8", "y": "13", "quarter": 2},
+        {"x": "4", "y": "14"},
+        {"x": "5", "y": "14", "quarter": 2},
+        {"x": "1", "y": "15"},
+        {"x": "7", "y": "15"},
+        {"x": "2", "y": "15", "quarter": 2},
+        {"x": "8", "y": "15", "quarter": 2},
+        {"x": "4", "y": "16"},
+        {"x": "5", "y": "16", "quarter": 2},
+        {"x": "1", "y": "17"},
+        {"x": "7", "y": "17"},
+        {"x": "2", "y": "17", "quarter": 2},
+        {"x": "8", "y": "17", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Two of these containers make a rectangle of 2 by 3 squares."}
+      ],
+      "from": {"piece": "l-tromino", "container": "l-tromino", "n": 675},
+      "through": [
+        {"piece": "l-tromino", "container": "l-tromino", "n": 9}
+      ],
+      "value": "8.666666666666"
+    }
+  }
+}

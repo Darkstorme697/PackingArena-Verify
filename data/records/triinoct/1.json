@@ -25,16 +25,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-18",
+      "name": "sinkomr",
+      "date": "2026-12-06",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/three-disks-pentagon-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/OnePiece/TriangleHeptagon.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/one-piece.md", "note": "paper proof"}
       ],
-      "from": {"piece": "circle", "container": "octagon", "n": 3},
+      "from": {"piece": "triangle", "container": "heptagon", "n": 1},
       "through": [
-        {"piece": "circle", "container": "triangle", "n": 3}
+        {"piece": "octagon", "container": "heptagon", "n": 1}
       ],
-      "value": "0.321716198529"
+      "value": "0.42996731519"
     }
   }
 }

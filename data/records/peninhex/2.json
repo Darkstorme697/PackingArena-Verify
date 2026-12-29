@@ -20,22 +20,19 @@
         {"x": "3*sqrt(10+2*sqrt(5))/40+sqrt(10-2*sqrt(5))/40", "y": "-3*sqrt(3)*sqrt(10+2*sqrt(5))/40-sqrt(3)*sqrt(10-2*sqrt(5))/40", "turn": "-2-sqrt(5)+sqrt(10+2*sqrt(5))+sqrt(10-2*sqrt(5))/2+3*sqrt(3)/2+sqrt(15)/2-sqrt(3)*sqrt(10+2*sqrt(5))/2-sqrt(3)*sqrt(10-2*sqrt(5))/2", "quarter": 1}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "sinkomr",
+      "date": "2026-12-06",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/TwoPieces/PentagonsInHexagon.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/two-pieces-5-6.md", "note": "paper proof"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "CreadevOrg",
-      "date": "2026-12-27",
-      "sources": [
-        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/29e80db415323cbd47c4be5e9bcf40a79dff5d00/threads/packing-arena/cirinhex-2-optimal/Proof.lean"}
-      ],
-      "from": {"piece": "circle", "container": "hexagon", "n": 2},
-      "through": [
-        {"piece": "circle", "container": "pentagon", "n": 1}
-      ],
-      "value": "1.482845432527"
-    }
+    "lower_bound": null
   }
 }

@@ -37,6 +37,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "F. Fodor",
+      "date": "2000",
+      "sources": [
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://ftp.gwdg.de/pub/misc/EMIS/journals/BAG/vol.41/no.2/9.html"}
+      ],
+      "from": {"piece": "circle", "container": "circle", "n": 12},
+      "through": [
+        {"piece": "circle", "container": "pentagon", "n": 1},
+        {"piece": "heptagon", "container": "circle", "n": 1}
+      ],
+      "value": "2.40607743872"
+    }
   }
 }

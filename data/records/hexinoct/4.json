@@ -25,23 +25,18 @@
         {"x": "-0.46748043448078", "y": "1.12859760506756", "turn": "-0.065543462815239", "quarter": 1}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_hexinoct4.lean"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Kiaelen",
-      "date": "2026-12-27",
-      "sources": [
-        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/arena/hexincir-4.lean"},
-        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/four-hexagons/paper/main.pdf", "note": "paper proof"}
-      ],
-      "from": {"piece": "hexagon", "container": "circle", "n": 4},
-      "through": [
-        {"piece": "octagon", "container": "circle", "n": 1}
-      ],
-      "value": "1.714116667552"
-    }
+    "lower_bound": null
   }
 }

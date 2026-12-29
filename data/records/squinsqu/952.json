@@ -21,13 +21,13 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "cyanseek",
-      "date": "2026-12-23",
+      "name": "Joost de Winter",
+      "date": "2026-12-24",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/952.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/cyanseek/square-contraction-bounds"}
+        {"name": "The Squares Project", "url": "https://squaremath.org/cases/952.html", "license": "CC BY 4.0", "accessed": "2026-12-28"},
+        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1421"}
       ],
-      "value": "30.9424512"
+      "value": "30.95944"
     }
   }
 }

@@ -18,16 +18,12 @@
       "credit": {"name": "Packing Arena"}
     },
     "proved": {
-      "name": "asa.jp",
-      "date": "2026-12-23",
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/892.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070"}
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 892},
-      "through": [
-        {"piece": "domino", "container": "square", "n": 2}
-      ]
+      "from": {"piece": "square", "container": "domino", "n": 444}
     }
   },
   "credits": {

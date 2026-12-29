@@ -8,18 +8,7 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "The-Anh Vu-Le",
-      "date": "2026-09",
-      "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "square", "container": "circle", "n": 3},
-      "through": [
-        {"piece": "square", "container": "heptagon", "n": 3}
-      ],
-      "value": "1.137839154371"
-    }
+    "lower_bound": null
   },
   "best": {
     "value": "2*sin(pi/7)/7+4*sin(pi/7)*cos(pi/7)/7+16*sin(pi/7)*cos(pi/7)*cos(pi/7)/7",
@@ -34,6 +23,7 @@
         {"x": "0", "y": "0"}
       ],
       "credit": {"name": "Packing Arena"}
-    }
+    },
+    "fills": true
   }
 }

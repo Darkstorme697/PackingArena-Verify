@@ -9,16 +9,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-20",
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/l-five-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/PackAudit/C_octinl5.lean"}
       ],
-      "from": {"piece": "circle", "container": "l-tromino", "n": 5},
+      "from": {"piece": "octagon", "container": "l-tromino", "n": 5},
       "through": [
-        {"piece": "circle", "container": "x-pentomino", "n": 5}
+        {"piece": "octagon", "container": "square", "n": 1},
+        {"piece": "square", "container": "x-pentomino", "n": 5}
       ],
-      "value": "1.445"
+      "value": "1.471404520791"
     }
   },
   "best": {

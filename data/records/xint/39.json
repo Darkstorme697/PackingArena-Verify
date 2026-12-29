@@ -9,16 +9,14 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Joost de Winter",
+      "name": "Hakan Karakuş",
       "date": "2026-12-16",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/778.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1290"}
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Four of these containers make a square of 4 by 4 squares."}
       ],
-      "from": {"piece": "square", "container": "square", "n": 778},
+      "from": {"piece": "square", "container": "t-tetromino", "n": 195},
       "through": [
-        {"piece": "square", "container": "x-pentomino", "n": 5},
-        {"piece": "t-tetromino", "container": "square", "n": 4}
+        {"piece": "square", "container": "x-pentomino", "n": 5}
       ],
       "value": "7"
     }

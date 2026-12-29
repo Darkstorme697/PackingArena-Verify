@@ -69,6 +69,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Markót",
+      "date": "2021",
+      "sources": [
+        {"name": "Journal of Global Optimization", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8550790/"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 32},
+      "through": [
+        {"piece": "octagon", "container": "square", "n": 1}
+      ],
+      "value": "4.714571485056"
+    }
   }
 }

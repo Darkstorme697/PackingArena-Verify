@@ -991,6 +991,13 @@
       ],
       "credit": {"name": "Packing Arena"},
       "note": "243 squares in an L, with 4 T's in each."
+    },
+    "proved": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Two of these containers make a rectangle of 2 by 3 squares."}
+      ]
     }
   },
   "credits": {

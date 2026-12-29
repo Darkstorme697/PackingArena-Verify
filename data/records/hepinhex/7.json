@@ -36,9 +36,10 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
+      "name": "Oler/Groemer",
+      "date": "1961",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-regular-polygons-vertex-packings", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
       ],
       "from": {"piece": "circle", "container": "hexagon", "n": 7},
       "through": [

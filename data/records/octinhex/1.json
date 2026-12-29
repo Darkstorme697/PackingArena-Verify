@@ -19,23 +19,18 @@
         {"x": "0", "y": "0"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "S. J. Dilworth and S. R. Mane",
+      "date": "2010",
+      "sources": [
+        {"name": "Journal of Geometry", "url": "https://doi.org/10.1007/s00022-011-0065-3"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Kunda Shi",
-      "date": "2026-12",
-      "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinhex/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/chx/chx.html", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "circle", "container": "hexagon", "n": 4},
-      "through": [
-        {"piece": "circle", "container": "octagon", "n": 4}
-      ],
-      "value": "1.395505265973"
-    }
+    "lower_bound": null
   }
 }

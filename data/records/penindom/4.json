@@ -25,22 +25,18 @@
         {"x": "1/4+sqrt(5)/4", "y": "-305/199-59*sqrt(5)/199+1601*sqrt(10-2*sqrt(5))/3980+3033*sqrt(10+2*sqrt(5))/3980", "quarter": 3}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_penindom4.lean"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "CreadevOrg",
-      "date": "2026-12-26",
-      "sources": [
-        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/859320dc8851c6e36692805be3023266e240f763/threads/packing-arena/cirindom-4-optimal/Proof.lean"}
-      ],
-      "from": {"piece": "circle", "container": "domino", "n": 4},
-      "through": [
-        {"piece": "circle", "container": "pentagon", "n": 1}
-      ],
-      "value": "2.264921663571"
-    }
+    "lower_bound": null
   }
 }

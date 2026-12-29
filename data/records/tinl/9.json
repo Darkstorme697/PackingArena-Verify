@@ -9,18 +9,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Joost de Winter",
-      "date": "2026-12-19",
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/432.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19"}
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Two of these containers make a rectangle of 2 by 3 squares."}
       ],
-      "from": {"piece": "square", "container": "square", "n": 432},
+      "from": {"piece": "square", "container": "l-tromino", "n": 144},
       "through": [
-        {"piece": "l-tromino", "container": "square", "n": 12},
-        {"piece": "square", "container": "t-tetromino", "n": 4}
+        {"piece": "square", "container": "t-tetromino", "n": 16}
       ],
-      "value": "3.489833333333"
+      "value": "3.5"
     }
   },
   "best": {

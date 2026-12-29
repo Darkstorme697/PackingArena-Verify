@@ -18,17 +18,12 @@
       "credit": {"name": "Packing Arena"}
     },
     "proved": {
-      "name": "Joost de Winter",
+      "name": "Hakan Karakuş",
       "date": "2026-12-16",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/894.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1290"}
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 894},
-      "through": [
-        {"piece": "domino", "container": "square", "n": 2},
-        {"piece": "square", "container": "l-tromino", "n": 3}
-      ]
+      "from": {"piece": "l-tromino", "container": "domino", "n": 148}
     }
   },
   "credits": {

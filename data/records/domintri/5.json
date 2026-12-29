@@ -26,22 +26,18 @@
         {"x": "1+2*sqrt(3)/3", "y": "3/2"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_domintri5.lean"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Hiroaki Hosono",
-      "date": "2026-10",
-      "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squintri/", "accessed": "2026-12-21"}
-      ],
-      "from": {"piece": "square", "container": "triangle", "n": 7},
-      "through": [
-        {"piece": "square", "container": "domino", "n": 2}
-      ],
-      "value": "4+2/sqrt(3)"
-    }
+    "lower_bound": null
   }
 }

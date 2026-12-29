@@ -36,6 +36,13 @@
         ]
       },
       "note": "Coordinates of the source, tightened by Packing Arena."
+    },
+    "proved": {
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_linsqu3.lean"}
+      ]
     }
   },
   "credits": {

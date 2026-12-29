@@ -34,6 +34,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Kerstin Kirchner and Gerhard Wengerodt",
+      "date": "1987",
+      "sources": [
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://eudml.org/doc/138383"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 36},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1},
+        {"piece": "t-tetromino", "container": "square", "n": 4}
+      ],
+      "value": "3.621320343559"
+    }
   }
 }

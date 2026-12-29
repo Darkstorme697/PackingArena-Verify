@@ -9,17 +9,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Wengerodt",
+      "name": "Kerstin Kirchner and Gerhard Wengerodt",
       "date": "1987",
       "sources": [
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://eudml.org/doc/138383"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 25},
+      "from": {"piece": "circle", "container": "square", "n": 36},
       "through": [
         {"piece": "circle", "container": "heptagon", "n": 1},
-        {"piece": "x-pentomino", "container": "square", "n": 25}
+        {"piece": "x-pentomino", "container": "square", "n": 36}
       ],
-      "value": "0.859859814716"
+      "value": "0.8706080624"
     }
   },
   "best": {

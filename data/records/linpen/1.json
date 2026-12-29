@@ -25,17 +25,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "The-Anh Vu-Le",
-      "date": "2026-09",
+      "name": "sinkomr",
+      "date": "2026-12-06",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/TwoPieces/SquaresInPentagon.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/two-pieces-4-5.md", "note": "paper proof"}
       ],
-      "from": {"piece": "square", "container": "circle", "n": 3},
+      "from": {"piece": "square", "container": "pentagon", "n": 2},
       "through": [
-        {"piece": "pentagon", "container": "circle", "n": 1},
-        {"piece": "square", "container": "l-tromino", "n": 3}
+        {"piece": "square", "container": "l-tromino", "n": 2}
       ],
-      "value": "1.514687925238"
+      "value": "4*sqrt(1-2/sqrt(5))+sqrt(5)-2"
     }
   }
 }

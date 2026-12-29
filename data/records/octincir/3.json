@@ -30,16 +30,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Graham",
-      "date": "1968",
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
       "sources": [
-        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_octinoct3.lean"}
       ],
-      "from": {"piece": "circle", "container": "circle", "n": 3},
+      "from": {"piece": "octagon", "container": "octagon", "n": 3},
       "through": [
         {"piece": "circle", "container": "octagon", "n": 1}
       ],
-      "value": "2.600953631303"
+      "value": "2.621320343559"
     }
   }
 }

@@ -29,16 +29,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Frits Göbel",
-      "date": "1979",
+      "name": "The-Anh Vu-Le",
+      "date": "2026-09",
       "sources": [
-        {"name": "David Ellsworth", "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/vltanh/lean4-squares-in-circles/tree/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 2},
+      "from": {"piece": "square", "container": "circle", "n": 2},
       "through": [
-        {"piece": "octagon", "container": "square", "n": 1}
+        {"piece": "octagon", "container": "circle", "n": 1}
       ],
-      "value": "0.828427124746"
+      "value": "0.855706168631"
     }
   }
 }

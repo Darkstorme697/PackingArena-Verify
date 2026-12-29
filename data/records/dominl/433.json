@@ -458,6 +458,14 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Two of these containers make a rectangle of 2 by 3 squares."}
+      ],
+      "from": {"n": 432, "piece": "domino", "container": "l-tromino"},
+      "value": "17"
+    }
   }
 }

@@ -56,18 +56,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Hiroaki Hosono",
-      "date": "2026-10-13",
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/720.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/tree/9a28a84bd55dc124bfa2919bb6c4fb504dda3149/problems/closed-form"}
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Two of these containers make a rectangle of 2 by 3 squares."}
       ],
-      "from": {"piece": "square", "container": "square", "n": 720},
+      "from": {"piece": "square", "container": "l-tromino", "n": 240},
       "through": [
-        {"piece": "l-tromino", "container": "square", "n": 12},
-        {"piece": "square", "container": "domino", "n": 2}
+        {"piece": "square", "container": "domino", "n": 8}
       ],
-      "value": "4.481327042976"
+      "value": "4.5"
     }
   }
 }

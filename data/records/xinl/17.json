@@ -1,0 +1,54 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "x-pentomino",
+    "container": "l-tromino",
+    "n": 17
+  },
+  "best": {
+    "value": "2*sqrt(10)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2,sin72)",
+      "side": "2*sqrt(10)",
+      "placements": [
+        {"x": "sqrt(10)/2", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2+10*sqrt(10)/10", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2+20*sqrt(10)/10", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2+30*sqrt(10)/10", "y": "sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2+10*sqrt(10)/10", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2+20*sqrt(10)/10", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2+30*sqrt(10)/10", "y": "3*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)+10*sqrt(10)/10", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)+20*sqrt(10)/10", "y": "sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2", "y": "5*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2+10*sqrt(10)/10", "y": "5*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)", "y": "2*sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)", "y": "3*sqrt(10)", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2", "y": "7*sqrt(10)/2", "turn": "sqrt(10)-3"},
+        {"x": "sqrt(10)/2+10*sqrt(10)/10", "y": "7*sqrt(10)/2", "turn": "sqrt(10)-3"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Two of these containers make a rectangle of 2 by 3 squares."}
+      ],
+      "from": {"piece": "square", "container": "l-tromino", "n": 765},
+      "through": [
+        {"piece": "square", "container": "x-pentomino", "n": 45}
+      ],
+      "value": "5.333333333333"
+    }
+  }
+}

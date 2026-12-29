@@ -9,18 +9,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Evan Daniel",
-      "date": "2026-09-26",
+      "name": "Tomohiro Harayama",
+      "date": "2000",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/32.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/evand/square-packing/tree/167d842cd27ba1451cb2833773ea930c80b9e65b/s12/certificates/s32"}
+        {"name": "JAIST", "url": "https://jaist.repo.nii.ac.jp/records/2007221"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 32},
+      "from": {"piece": "circle", "container": "tan", "n": 8},
       "through": [
-        {"piece": "square", "container": "t-tetromino", "n": 4},
-        {"piece": "tan", "container": "square", "n": 4}
+        {"piece": "circle", "container": "t-tetromino", "n": 4}
       ],
-      "value": "4.242640687119"
+      "value": "4.346065214951"
     }
   },
   "best": {

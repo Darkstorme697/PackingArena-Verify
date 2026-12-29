@@ -19,23 +19,18 @@
         {"x": "sqrt(2)/4+sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "2-sqrt(2)+sqrt(3)-sqrt(6)"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "S. J. Dilworth and S. R. Mane",
+      "date": "2010",
+      "sources": [
+        {"name": "Journal of Geometry", "url": "https://doi.org/10.1007/s00022-011-0065-3"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Schaer",
-      "date": "1964",
-      "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinsqu/", "accessed": "2026-12-22"},
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-22"}
-      ],
-      "from": {"piece": "circle", "container": "square", "n": 7},
-      "through": [
-        {"piece": "circle", "container": "hexagon", "n": 7}
-      ],
-      "value": "1.816987298107"
-    }
+    "lower_bound": null
   }
 }

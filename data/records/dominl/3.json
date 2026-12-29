@@ -30,16 +30,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Kunda Shi",
-      "date": "2026-12",
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/cirinl/", "accessed": "2026-12-22"}
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/PackAudit/C_octinl6.lean"}
       ],
-      "from": {"piece": "circle", "container": "l-tromino", "n": 6},
+      "from": {"piece": "octagon", "container": "l-tromino", "n": 6},
       "through": [
-        {"piece": "circle", "container": "domino", "n": 2}
+        {"piece": "octagon", "container": "domino", "n": 2}
       ],
-      "value": "1.604"
+      "value": "1.609475708248"
     }
   }
 }

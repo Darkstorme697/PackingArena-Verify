@@ -25,16 +25,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Omer Zalman",
-      "date": "2026-10",
+      "name": "sinkomr",
+      "date": "2026-12-06",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/triinsqu/", "accessed": "2026-12-21"}
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/OnePiece/TriangleHeptagon.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/one-piece.md", "note": "paper proof"}
       ],
-      "from": {"piece": "triangle", "container": "square", "n": 3},
+      "from": {"piece": "triangle", "container": "heptagon", "n": 1},
       "through": [
-        {"piece": "square", "container": "square", "n": 3}
+        {"piece": "square", "container": "heptagon", "n": 1}
       ],
-      "value": "0.73919891974"
+      "value": "0.799353019052"
     }
   }
 }

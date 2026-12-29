@@ -41,15 +41,6 @@
       ],
       "lean": {"sha256": "21d27161ef4117a8413426d912d97fce9b4c2c5e1ddac7292328b550d0cf87a3", "bytes": 12778}
     },
-    "lower_bound": {
-      "name": "CreadevOrg",
-      "date": "2026-12-25",
-      "sources": [
-        {"name": "GitHub", "url": "https://github.com/CreadevOrg/theorums/blob/83f1a97e503413c33d293992535a974850fd2557/threads/packing-arena/cirincir-3-lower-bound/Proof.lean"},
-        {"name": "creadevorg.github.io", "url": "https://creadevorg.github.io/theorums/proof-cirincir-3.html", "note": "paper proof"}
-      ],
-      "lean": {"sha256": "2fe2cf7ab3c9df615242c9cc8379b524b45217e44921d278d62e60f576dc70af", "bytes": 7652},
-      "value": "1+2/sqrt(3)"
-    }
+    "lower_bound": null
   }
 }

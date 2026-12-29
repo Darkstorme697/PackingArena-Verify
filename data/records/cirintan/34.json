@@ -8,7 +8,18 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Oler/Groemer",
+      "date": "1961",
+      "sources": [
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
+      ],
+      "from": {"piece": "circle", "container": "triangle", "n": 946},
+      "through": [
+        {"piece": "tan", "container": "triangle", "n": 28}
+      ],
+      "value": "14.7222113466"
+    }
   },
   "best": {
     "value": "16.79847442+",

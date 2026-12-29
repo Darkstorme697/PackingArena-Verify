@@ -8,7 +8,15 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Kerstin Kirchner and Gerhard Wengerodt",
+      "date": "1987",
+      "sources": [
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://eudml.org/doc/138383"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 36},
+      "value": "12"
+    }
   },
   "best": {
     "value": "12.746938453189",

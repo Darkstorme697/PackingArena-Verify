@@ -27,17 +27,12 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Joost de Winter",
+      "name": "Hakan Karakuş",
       "date": "2026-12-16",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/894.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1290"}
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309"}
       ],
-      "from": {"piece": "square", "container": "square", "n": 894},
-      "through": [
-        {"piece": "domino", "container": "square", "n": 2},
-        {"piece": "square", "container": "t-tetromino", "n": 4}
-      ],
+      "from": {"piece": "t-tetromino", "container": "domino", "n": 111},
       "value": "15"
     }
   }

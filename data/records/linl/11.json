@@ -38,16 +38,14 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Joost de Winter",
+      "name": "Hakan Karakuş",
       "date": "2026-12-16",
       "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/394.html", "license": "CC BY 4.0", "accessed": "2026-12-24"},
-        {"name": "GitHub", "url": "https://github.com/jlevy/squares/issues/1290"}
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Two of these containers make a rectangle of 2 by 3 squares."}
       ],
-      "from": {"piece": "square", "container": "square", "n": 394},
+      "from": {"piece": "square", "container": "l-tromino", "n": 297},
       "through": [
-        {"piece": "l-tromino", "container": "square", "n": 12},
-        {"piece": "square", "container": "l-tromino", "n": 3}
+        {"piece": "square", "container": "l-tromino", "n": 27}
       ],
       "value": "3.333333333333"
     }

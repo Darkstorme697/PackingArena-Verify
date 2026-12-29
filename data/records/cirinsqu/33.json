@@ -8,15 +8,7 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Markót and Csendes",
-      "date": "2005",
-      "sources": [
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
-      ],
-      "from": {"piece": "circle", "container": "square", "n": 30},
-      "value": "126/13+5*sqrt(10)/13"
-    }
+    "lower_bound": null
   },
   "best": {
     "value": "11.463944032452",
@@ -81,6 +73,13 @@
       }
     },
     "note": "Coordinates of the source, tightened by Packing Arena.",
-    "published": "11.46394403+"
+    "published": "11.46394403+",
+    "proved": {
+      "name": "Markót",
+      "date": "2021",
+      "sources": [
+        {"name": "Journal of Global Optimization", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8550790/"}
+      ]
+    }
   }
 }

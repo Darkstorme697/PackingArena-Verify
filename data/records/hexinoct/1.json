@@ -19,22 +19,18 @@
         {"x": "0", "y": "0", "turn": "-0.0655434628152"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "S. J. Dilworth and S. R. Mane",
+      "date": "2010",
+      "sources": [
+        {"name": "Journal of Geometry", "url": "https://doi.org/10.1007/s00022-011-0065-3"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-18",
-      "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/three-disks-pentagon-octagon", "license": "CC BY 4.0", "accessed": "2026-12-23"}
-      ],
-      "from": {"piece": "circle", "container": "octagon", "n": 3},
-      "through": [
-        {"piece": "circle", "container": "hexagon", "n": 3}
-      ],
-      "value": "0.761188698529"
-    }
+    "lower_bound": null
   }
 }

@@ -26,23 +26,18 @@
         {"x": "-1/2", "y": "5*sqrt(3)/6"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_hexinhex5.lean"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Kiaelen",
-      "date": "2026-12-27",
-      "sources": [
-        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/arena/hexincir-5.lean"},
-        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/five-hexagons/paper/main.pdf", "note": "paper proof"}
-      ],
-      "from": {"piece": "hexagon", "container": "circle", "n": 5},
-      "through": [
-        {"piece": "hexagon", "container": "circle", "n": 1}
-      ],
-      "value": "sqrt(7/2+sqrt(5)/10+sqrt(3+6/sqrt(5)))"
-    }
+    "lower_bound": null
   }
 }

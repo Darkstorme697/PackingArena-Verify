@@ -9,17 +9,18 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Graham",
-      "date": "1968",
+      "name": "sinkomr",
+      "date": "2026-12-06",
       "sources": [
-        {"name": "Graham, Lubachevsky, Nurmela, Östergård, 1998", "url": "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf", "accessed": "2026-12-26"}
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/Disks/Two.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/disks-two.md", "note": "paper proof"}
       ],
-      "from": {"piece": "circle", "container": "circle", "n": 2},
+      "from": {"piece": "circle", "container": "octagon", "n": 2},
       "through": [
         {"piece": "circle", "container": "hexagon", "n": 1},
-        {"piece": "x-pentomino", "container": "circle", "n": 1}
+        {"piece": "x-pentomino", "container": "octagon", "n": 1}
       ],
-      "value": "1.09544511501"
+      "value": "1.110749585624"
     }
   },
   "best": {

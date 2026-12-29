@@ -25,15 +25,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
+      "name": "S. J. Dilworth and S. R. Mane",
+      "date": "2010",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-regular-polygons-vertex-packings", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "Journal of Geometry", "url": "https://doi.org/10.1007/s00022-011-0065-3"}
       ],
-      "from": {"piece": "circle", "container": "hexagon", "n": 6},
+      "from": {"piece": "square", "container": "hexagon", "n": 1},
       "through": [
-        {"piece": "circle", "container": "pentagon", "n": 6}
+        {"piece": "square", "container": "pentagon", "n": 1}
       ],
-      "value": "0.829262111222"
+      "value": "0.841828432939"
     }
   }
 }

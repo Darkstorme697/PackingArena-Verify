@@ -8,18 +8,7 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Wengerodt",
-      "date": "1987",
-      "sources": [
-        {"name": "Packomania", "url": "https://www.packomania.com/csq/csq.html", "accessed": "2026-12-24"}
-      ],
-      "from": {"piece": "circle", "container": "square", "n": 25},
-      "through": [
-        {"piece": "x-pentomino", "container": "square", "n": 25}
-      ],
-      "value": "0.828173324999"
-    }
+    "lower_bound": null
   },
   "best": {
     "value": "sqrt(2)",
@@ -34,6 +23,7 @@
         {"x": "0", "y": "0"}
       ],
       "credit": {"name": "Packing Arena"}
-    }
+    },
+    "fills": true
   }
 }

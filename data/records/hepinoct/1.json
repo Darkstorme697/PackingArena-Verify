@@ -27,17 +27,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "The-Anh Vu-Le",
-      "date": "2026-09",
+      "name": "S. J. Dilworth and S. R. Mane",
+      "date": "2010",
       "sources": [
-        {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/squincir/", "accessed": "2026-12-22"}
+        {"name": "Journal of Geometry", "url": "https://doi.org/10.1007/s00022-011-0065-3"}
       ],
-      "from": {"piece": "square", "container": "circle", "n": 3},
+      "from": {"piece": "hexagon", "container": "octagon", "n": 1},
       "through": [
-        {"piece": "octagon", "container": "circle", "n": 1},
-        {"piece": "square", "container": "heptagon", "n": 3}
+        {"piece": "hexagon", "container": "heptagon", "n": 1}
       ],
-      "value": "0.870864386148"
+      "value": "0.885205753448"
     }
   }
 }

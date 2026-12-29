@@ -9,15 +9,15 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-20",
+      "name": "Kerstin Kirchner and Gerhard Wengerodt",
+      "date": "1987",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/l-twelve-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://eudml.org/doc/138383"}
       ],
-      "from": {"piece": "circle", "container": "l-tromino", "n": 12},
+      "from": {"piece": "circle", "container": "square", "n": 36},
       "through": [
         {"piece": "circle", "container": "heptagon", "n": 1},
-        {"piece": "l-tromino", "container": "l-tromino", "n": 4}
+        {"piece": "l-tromino", "container": "square", "n": 12}
       ],
       "value": "2.076521396572"
     }

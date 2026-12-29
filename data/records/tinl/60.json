@@ -80,6 +80,13 @@
         {"x": "35/2", "y": "5/2", "quarter": 3},
         {"x": "35/2", "y": "13/2", "quarter": 3}
       ]
+    },
+    "proved": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309", "note": "Two of these containers make a rectangle of 2 by 3 squares."}
+      ]
     }
   },
   "credits": {

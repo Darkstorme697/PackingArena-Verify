@@ -27,6 +27,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Hakan Karakuş",
+      "date": "2026-12-16",
+      "sources": [
+        {"name": "jlevy/squares", "url": "https://github.com/jlevy/squares/issues/1309"}
+      ],
+      "from": {"piece": "l-tromino", "container": "domino", "n": 724},
+      "through": [
+        {"piece": "tan", "container": "domino", "n": 4}
+      ],
+      "value": "33"
+    }
   }
 }

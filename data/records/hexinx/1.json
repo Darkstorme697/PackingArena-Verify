@@ -1,0 +1,39 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "hexagon",
+    "container": "x-pentomino",
+    "n": 1
+  },
+  "best": {
+    "value": "3-sqrt(3)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "3-sqrt(3)",
+      "placements": [
+        {"x": "0", "y": "0"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Kerstin Kirchner and Gerhard Wengerodt",
+      "date": "1987",
+      "sources": [
+        {"name": "Beiträge zur Algebra und Geometrie", "url": "https://eudml.org/doc/138383"}
+      ],
+      "from": {"piece": "circle", "container": "square", "n": 36},
+      "through": [
+        {"piece": "circle", "container": "hexagon", "n": 1},
+        {"piece": "x-pentomino", "container": "square", "n": 36}
+      ],
+      "value": "0.726184377413"
+    }
+  }
+}

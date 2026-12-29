@@ -30,17 +30,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-20",
+      "name": "Jaeseok Park",
+      "date": "2026-12-25",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/l-twelve-disks", "license": "CC BY 4.0", "accessed": "2026-12-23"}
+        {"name": "GitHub", "url": "https://github.com/mupozg823/polygon-packing-optimality/blob/aceef88e6d28ecd073e328e4d3cc061507fdf5e0/Pack2/D_hexinsqu3.lean"}
       ],
-      "from": {"piece": "circle", "container": "l-tromino", "n": 12},
+      "from": {"piece": "hexagon", "container": "square", "n": 3},
       "through": [
-        {"piece": "circle", "container": "hexagon", "n": 1},
-        {"piece": "l-tromino", "container": "l-tromino", "n": 4}
+        {"piece": "l-tromino", "container": "square", "n": 1}
       ],
-      "value": "1.732050807568"
+      "value": "1.745979215085"
     }
   }
 }

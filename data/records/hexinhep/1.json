@@ -23,17 +23,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Kiaelen",
-      "date": "2026-12-27",
+      "name": "sinkomr",
+      "date": "2026-12-06",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/arena/hexincir-4.lean"},
-        {"name": "github.com", "url": "https://github.com/Kiaelen/packing-in-disks/blob/5ad59be1645968201332415c173672e85a3ecb1e/four-hexagons/paper/main.pdf", "note": "paper proof"}
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/OnePiece/TriangleHeptagon.lean"},
+        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/one-piece.md", "note": "paper proof"}
       ],
-      "from": {"piece": "hexagon", "container": "circle", "n": 4},
+      "from": {"piece": "triangle", "container": "heptagon", "n": 1},
       "through": [
-        {"piece": "heptagon", "container": "circle", "n": 4}
+        {"piece": "triangle", "container": "hexagon", "n": 1}
       ],
-      "value": "0.849254759127"
+      "value": "0.917781133258"
     }
   }
 }

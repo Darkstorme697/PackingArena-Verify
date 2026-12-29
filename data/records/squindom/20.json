@@ -38,23 +38,18 @@
         {"x": "13/2", "y": "967378277/1000000000"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-12-14",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/blob/e2c24cabb4c599878e75315a4e96ab9d556e2cb8/problems/domino/lean/stagger/MeshSummary.lean"}
+      ]
     }
   },
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Joost de Winter",
-      "date": "2026-12-18",
-      "sources": [
-        {"name": "The Squares Project", "url": "https://squaremath.org/cases/40.html", "license": "CC BY 4.0", "accessed": "2026-12-22"},
-        {"name": "GitHub", "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18"}
-      ],
-      "from": {"piece": "square", "container": "square", "n": 40},
-      "through": [
-        {"piece": "domino", "container": "square", "n": 2}
-      ],
-      "value": "3.3681214885"
-    }
+    "lower_bound": null
   }
 }
