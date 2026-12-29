@@ -6,19 +6,19 @@
     "container": "t-tetromino"
   },
   "best": {
-    "value": "-171/22+285*sqrt(3)/22",
+    "value": "-291/26+194*sqrt(3)/13",
     "found": {
       "name": "August Zonkjer",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-41123", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-122571", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "-171/22+285*sqrt(3)/22",
       "field": "Q(sqrt3)",
-      "first_of": 302
+      "side": "-291/26+194*sqrt(3)/13",
+      "first_of": 301
     },
     "sources": [
       {"name": "Packing Arena"}
