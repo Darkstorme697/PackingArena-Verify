@@ -6,7 +6,7 @@
     "container": "t-tetromino"
   },
   "best": {
-    "value": "10.590414301495",
+    "value": "396/23-88*sqrt(3)/23",
     "found": {
       "name": "Chris Swenson",
       "date": "2026-12-28",
@@ -16,9 +16,9 @@
       ]
     },
     "certificate": {
-      "side": "10.590414301495",
       "field": "Q(sqrt3)",
-      "first_of": 152
+      "side": "396/23-88*sqrt(3)/23",
+      "first_of": 154
     },
     "sources": [
       {"name": "Packing Arena"}

@@ -6,18 +6,14 @@
     "n": 2
   },
   "best": {
-    "value": "1.000000000001",
+    "value": "1",
     "trivial": true,
     "sources": [
       {"name": "Packing Arena"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "1.000000000001",
-      "placements": [
-        {"x": "-0.587785252292492", "y": "-0.809016994374955"},
-        {"x": "0.587785252292468", "y": "0.809016994374962", "quarter": 2}
-      ]
+      "side": "1",
+      "first_of": 3
     }
   },
   "credits": {

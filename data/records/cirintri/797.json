@@ -6,7 +6,7 @@
     "container": "triangle"
   },
   "best": {
-    "value": "80.928203230304",
+    "value": "74+4*sqrt(3)",
     "found": {
       "name": "Yanis Gomes",
       "date": "2026-12-28",
@@ -16,8 +16,8 @@
     },
     "certificate": {
       "field": "Q(sqrt3)",
-      "side": "80.928203230304",
-      "first_of": 798
+      "side": "74+4*sqrt(3)",
+      "first_of": 799
     },
     "sources": [
       {"name": "Packing Arena"}

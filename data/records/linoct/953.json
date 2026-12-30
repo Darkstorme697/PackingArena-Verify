@@ -6,7 +6,7 @@
     "container": "octagon"
   },
   "best": {
-    "value": "24.603030380393",
+    "value": "84-42*sqrt(2)",
     "found": {
       "name": "Chris Swenson",
       "date": "2026-12-28",
@@ -16,9 +16,9 @@
       ]
     },
     "certificate": {
-      "side": "24.603030380393",
       "field": "Q(sqrt2)",
-      "first_of": 955
+      "side": "84-42*sqrt(2)",
+      "first_of": 956
     },
     "sources": [
       {"name": "Packing Arena"}

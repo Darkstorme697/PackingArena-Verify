@@ -6,7 +6,7 @@
     "container": "tan"
   },
   "best": {
-    "value": "62.000000000069",
+    "value": "62",
     "found": {
       "name": "Chris Swenson",
       "date": "2026-12-28",
@@ -16,8 +16,8 @@
       ]
     },
     "certificate": {
-      "side": "62.000000000069",
-      "field": "Q",
+      "field": "Q(sqrt2)",
+      "side": "62",
       "first_of": 941
     },
     "sources": [

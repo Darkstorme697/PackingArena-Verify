@@ -6,7 +6,7 @@
     "container": "l-tromino"
   },
   "best": {
-    "value": "21.348674296377",
+    "value": "-138+92*sqrt(3)",
     "found": {
       "name": "Chris Swenson",
       "date": "2026-12-28",
@@ -16,9 +16,9 @@
       ]
     },
     "certificate": {
-      "side": "21.348674296377",
       "field": "Q(sqrt3)",
-      "first_of": 493
+      "side": "-138+92*sqrt(3)",
+      "first_of": 494
     },
     "sources": [
       {"name": "Packing Arena"}

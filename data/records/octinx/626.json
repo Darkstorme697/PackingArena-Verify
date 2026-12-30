@@ -6,7 +6,7 @@
     "container": "x-pentomino"
   },
   "best": {
-    "value": "26.556349186180",
+    "value": "11+11*sqrt(2)",
     "found": {
       "name": "Chris Swenson",
       "date": "2026-12-28",
@@ -16,9 +16,9 @@
       ]
     },
     "certificate": {
-      "side": "26.556349186180",
       "field": "Q(sqrt2)",
-      "first_of": 628
+      "side": "11+11*sqrt(2)",
+      "first_of": 632
     },
     "sources": [
       {"name": "Packing Arena"}

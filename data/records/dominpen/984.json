@@ -6,7 +6,7 @@
     "container": "pentagon"
   },
   "best": {
-    "value": "34.425276789928",
+    "value": "-16+8*sqrt(5)-2*sqrt(10-2*sqrt(5))/5+44*sqrt(10+2*sqrt(5))/5",
     "found": {
       "name": "August Zonkjer",
       "date": "2026-12-28",
@@ -17,8 +17,8 @@
     },
     "certificate": {
       "field": "Q(sin72)",
-      "side": "34.425276789928",
-      "first_of": 985
+      "side": "-16+8*sqrt(5)-2*sqrt(10-2*sqrt(5))/5+44*sqrt(10+2*sqrt(5))/5",
+      "first_of": 986
     },
     "sources": [
       {"name": "Packing Arena"}
