@@ -1,0 +1,79 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 50,
+    "piece": "l-tromino",
+    "container": "quarter-circle"
+  },
+  "best": {
+    "value": "sqrt(205)",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-147267", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "sqrt(205)",
+      "placements": [
+        {"x": "327/25", "y": "1", "quarter": 2},
+        {"x": "1", "y": "7", "quarter": 3},
+        {"x": "10", "y": "251/50", "quarter": 2},
+        {"x": "8", "y": "3", "quarter": 1},
+        {"x": "11", "y": "151/25", "quarter": 2},
+        {"x": "241/20", "y": "1"},
+        {"x": "1007/100", "y": "907/100"},
+        {"x": "1", "y": "1"},
+        {"x": "161/20", "y": "252/25", "quarter": 2},
+        {"x": "7", "y": "9", "quarter": 1},
+        {"x": "9", "y": "1", "quarter": 3},
+        {"x": "1003/100", "y": "1", "quarter": 1},
+        {"x": "2", "y": "2", "quarter": 3},
+        {"x": "12", "y": "5", "quarter": 1},
+        {"x": "6", "y": "9", "quarter": 3},
+        {"x": "151/25", "y": "11", "quarter": 1},
+        {"x": "4", "y": "5", "quarter": 3},
+        {"x": "5", "y": "4", "quarter": 3},
+        {"x": "4", "y": "1207/100", "quarter": 3},
+        {"x": "7", "y": "1", "quarter": 1},
+        {"x": "8", "y": "8", "quarter": 1},
+        {"x": "6", "y": "1", "quarter": 3},
+        {"x": "7", "y": "5"},
+        {"x": "3", "y": "1", "quarter": 3},
+        {"x": "5", "y": "12", "quarter": 1},
+        {"x": "1", "y": "3", "quarter": 3},
+        {"x": "2", "y": "5", "quarter": 1},
+        {"x": "8", "y": "6", "quarter": 3},
+        {"x": "2", "y": "13", "quarter": 1},
+        {"x": "4", "y": "1", "quarter": 1},
+        {"x": "7", "y": "3", "quarter": 3},
+        {"x": "1", "y": "11", "quarter": 3},
+        {"x": "1", "y": "9", "quarter": 3},
+        {"x": "2", "y": "7", "quarter": 1},
+        {"x": "3", "y": "3", "quarter": 2},
+        {"x": "2", "y": "11", "quarter": 1},
+        {"x": "11", "y": "3", "quarter": 1},
+        {"x": "10", "y": "353/50", "quarter": 3},
+        {"x": "1", "y": "1309/100", "quarter": 3},
+        {"x": "13", "y": "3"},
+        {"x": "4", "y": "10", "quarter": 3},
+        {"x": "6", "y": "7", "quarter": 2},
+        {"x": "5", "y": "3", "quarter": 1},
+        {"x": "5", "y": "6", "quarter": 2},
+        {"x": "2", "y": "9", "quarter": 1},
+        {"x": "9", "y": "5"},
+        {"x": "1", "y": "5", "quarter": 3},
+        {"x": "10", "y": "3", "quarter": 3},
+        {"x": "4", "y": "7", "quarter": 3},
+        {"x": "4", "y": "9", "quarter": 1}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

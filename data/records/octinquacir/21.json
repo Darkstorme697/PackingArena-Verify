@@ -1,0 +1,51 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 21,
+    "piece": "octagon",
+    "container": "quarter-circle"
+  },
+  "best": {
+    "value": "sqrt(175/2+61*sqrt(2))",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-147472", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "sqrt(175/2+61*sqrt(2))",
+      "placements": [
+        {"x": "431/125", "y": "4097/500", "turn": "-27/500", "quarter": 3},
+        {"x": "9491/1000", "y": "1143/200", "turn": "-7/500", "quarter": 2},
+        {"x": "7/2+5*sqrt(2)/2", "y": "1227/1000", "quarter": 3},
+        {"x": "5/2+3*sqrt(2)/2", "y": "1/2+sqrt(2)/2", "quarter": 1},
+        {"x": "11/2+9*sqrt(2)/2", "y": "1/2+sqrt(2)/2", "quarter": 3},
+        {"x": "8497/1000", "y": "8109/1000", "turn": "129/500", "quarter": 3},
+        {"x": "617/500", "y": "617/500", "quarter": 2},
+        {"x": "1/2+sqrt(2)/2", "y": "11/2+9*sqrt(2)/2", "quarter": 3},
+        {"x": "117/20", "y": "1293/125", "turn": "3/1000"},
+        {"x": "9/2+7*sqrt(2)/2", "y": "303/250"},
+        {"x": "1/2+sqrt(2)/2", "y": "5/2+3*sqrt(2)/2", "quarter": 2},
+        {"x": "331/40", "y": "1723/500", "turn": "-7/500"},
+        {"x": "864/125", "y": "5587/1000", "turn": "89/1000", "quarter": 1},
+        {"x": "2961/1000", "y": "2961/1000"},
+        {"x": "11131/1000", "y": "1859/500", "turn": "-61/1000"},
+        {"x": "93/25", "y": "2729/500", "turn": "-3/40", "quarter": 1},
+        {"x": "1399/250", "y": "889/250", "turn": "89/1000"},
+        {"x": "243/200", "y": "9/2+7*sqrt(2)/2", "quarter": 2},
+        {"x": "5901/1000", "y": "991/125", "turn": "3/1000", "quarter": 3},
+        {"x": "3429/1000", "y": "2667/250", "turn": "1/250"},
+        {"x": "152/125", "y": "7/2+5*sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
