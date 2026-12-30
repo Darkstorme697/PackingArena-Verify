@@ -24,9 +24,9 @@
       "sources": [
         {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
       ],
-      "from": {"piece": "circle", "container": "hexagon", "n": 469},
+      "from": {"piece": "circle", "container": "triangle", "n": 703},
       "through": [
-        {"piece": "quarter-circle", "container": "hexagon", "n": 4}
+        {"piece": "quarter-circle", "container": "triangle", "n": 6}
       ],
       "value": "21.784609690826"
     }

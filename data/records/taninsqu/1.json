@@ -41,7 +41,14 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "Fupokji",
+      "date": "2026-12-30",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/ce9d54594631ee364c11138599ed7e88f268c916/proofs/taninsqu-1.lean"}
+      ],
+      "lean": {"sha256": "845bea776cd17507535a4909a3c646138edcebc3ca63cd74adc054483607363b", "bytes": 2266}
+    },
     "lower_bound": null
   }
 }

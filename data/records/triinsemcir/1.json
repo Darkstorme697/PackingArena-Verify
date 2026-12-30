@@ -23,17 +23,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "sinkomr",
-      "date": "2026-12-06",
+      "name": "Omer Zalman",
+      "date": "2026-10",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/proofs/lean/PolyPackProofs/OnePiece/TriangleHeptagon.lean"},
-        {"name": "GitHub", "url": "https://github.com/sinkomr/PolyPack/blob/d1a4322f006dcc7dfb8f0b4578befa19afc4eabc/docs/proofs/one-piece.md", "note": "paper proof"}
+        {"name": "GitHub", "url": "https://github.com/ChungusLord123/three-triangles-in-a-square/tree/1f93f3c04b01a32cfbefbfe1244b0237409d3b03"}
       ],
-      "from": {"piece": "triangle", "container": "heptagon", "n": 1},
+      "from": {"piece": "triangle", "container": "square", "n": 3},
       "through": [
-        {"piece": "semicircle", "container": "heptagon", "n": 1}
+        {"piece": "semicircle", "container": "square", "n": 3}
       ],
-      "value": "0.583646490453"
+      "value": "0.612372435695"
     }
   }
 }

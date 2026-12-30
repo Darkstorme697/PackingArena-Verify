@@ -1,0 +1,35 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 5,
+    "piece": "quarter-circle",
+    "container": "pentagon"
+  },
+  "best": {
+    "value": "1.641613140722",
+    "found": {
+      "name": "Lam Yik Kit",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-148379", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "1.641613140722",
+      "placements": [
+        {"x": "0.46926957519585", "y": "0.9437953997063", "turn": "-0.27558931168942", "quarter": 3},
+        {"x": "0.00348041548452", "y": "0.16290023752033", "turn": "-0.27558931168942", "quarter": 1},
+        {"x": "-0.89104633392732", "y": "-0.46791531494958", "turn": "0.23009247779627"},
+        {"x": "0.17681636715264", "y": "-1.06083414756937", "turn": "0.03449558712238", "quarter": 1},
+        {"x": "0.10930524056182", "y": "-0.08345127554766", "turn": "0.03449558712238", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

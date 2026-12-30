@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 3,
+    "piece": "semicircle",
+    "container": "t-tetromino"
+  },
+  "best": {
+    "value": "1.298789177874",
+    "found": {
+      "name": "Lam Yik Kit",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-148134", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "1.298789177874",
+      "placements": [
+        {"x": "0.3506054110635", "y": "-0.94818376680958", "turn": "0.15288658400752", "quarter": 1},
+        {"x": "-0.94818376680958", "y": "0.6493945889365", "quarter": 2},
+        {"x": "0.94818376680958", "y": "0.44944705537474", "turn": "0.10099346725321", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

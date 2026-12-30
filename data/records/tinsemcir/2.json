@@ -6,17 +6,21 @@
     "n": 2
   },
   "best": {
-    "value": "sqrt(221)/5",
-    "trivial": true,
+    "value": "sqrt(34)/2",
+    "found": {
+      "name": "Lam Yik Kit",
+      "date": "2026-12-30",
+      "ai": true
+    },
     "sources": [
-      {"name": "Packing Arena"}
+      {"name": "Packing Arena", "id": "deposit-148378", "license": "CC BY 4.0"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "sqrt(221)/5",
+      "field": "Q(sqrt2)",
+      "side": "sqrt(34)/2",
       "placements": [
-        {"x": "-13/10", "y": "1/2", "quarter": 2},
-        {"x": "7/10", "y": "3/2"}
+        {"x": "-sqrt(2)", "y": "sqrt(2)", "turn": "-1+sqrt(2)"},
+        {"x": "sqrt(2)", "y": "sqrt(2)", "turn": "1-sqrt(2)"}
       ]
     }
   },
@@ -24,17 +28,17 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Peleg Michael",
-      "date": "2026-10-10",
+      "name": "Hiroaki Hosono",
+      "date": "2026-10",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139"}
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/tree/e2c24cabb4c599878e75315a4e96ab9d556e2cb8/problems/triangle"}
       ],
-      "from": {"piece": "circle", "container": "circle", "n": 16},
+      "from": {"piece": "square", "container": "triangle", "n": 22},
       "through": [
-        {"piece": "circle", "container": "t-tetromino", "n": 4},
-        {"piece": "semicircle", "container": "circle", "n": 2}
+        {"piece": "semicircle", "container": "triangle", "n": 3},
+        {"piece": "square", "container": "t-tetromino", "n": 4}
       ],
-      "value": "2.3075"
+      "value": "2.354059275497"
     }
   }
 }

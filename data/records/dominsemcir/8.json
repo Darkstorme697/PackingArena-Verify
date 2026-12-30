@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "domino",
+    "container": "semicircle",
+    "n": 8
+  },
+  "best": {
+    "value": "sqrt(13)",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q",
+      "side": "sqrt(13)",
+      "placements": [
+        {"x": "-2", "y": "1/2"},
+        {"x": "0", "y": "1/2"},
+        {"x": "2", "y": "1/2"},
+        {"x": "-2", "y": "3/2"},
+        {"x": "0", "y": "3/2"},
+        {"x": "2", "y": "3/2"},
+        {"x": "-1", "y": "5/2"},
+        {"x": "1", "y": "5/2"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Hiroaki Hosono",
+      "date": "2026-10",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/wand125/square-packing/tree/e2c24cabb4c599878e75315a4e96ab9d556e2cb8/problems/triangle"}
+      ],
+      "from": {"piece": "square", "container": "triangle", "n": 46},
+      "through": [
+        {"piece": "semicircle", "container": "triangle", "n": 3},
+        {"piece": "square", "container": "domino", "n": 2}
+      ],
+      "value": "3.220084679281"
+    }
+  }
+}

@@ -46,16 +46,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Peikert",
-      "date": "1991",
+      "name": "Oler/Groemer",
+      "date": "1961",
       "sources": [
-        {"name": "Lecture Notes in Control and Information Sciences", "url": "https://doi.org/10.1007/BFb0113271"}
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 20},
+      "from": {"piece": "circle", "container": "triangle", "n": 120},
       "through": [
-        {"piece": "quarter-circle", "container": "square", "n": 1}
+        {"piece": "quarter-circle", "container": "triangle", "n": 6}
       ],
-      "value": "130/17+16/17*sqrt(2)"
+      "value": "9.082903768654"
     }
   }
 }

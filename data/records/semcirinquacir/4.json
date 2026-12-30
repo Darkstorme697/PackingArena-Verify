@@ -6,22 +6,24 @@
     "container": "quarter-circle"
   },
   "best": {
-    "value": "3.474305605539",
+    "value": "3.132310820580",
     "found": {
       "name": "Lam Yik Kit",
       "date": "2026-12-30",
-      "ai": true,
-      "sources": [
-        {"name": "Packing Arena", "id": "deposit-148115", "license": "CC BY 4.0"}
-      ]
-    },
-    "certificate": {
-      "side": "3.474305605539",
-      "first_of": 5
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-148781", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "3.132310820580",
+      "placements": [
+        {"x": "2.79488301664233", "y": "1.00000000000004", "turn": "0.17351235404463", "quarter": 1},
+        {"x": "1.06283220907341", "y": "0.00000000000004"},
+        {"x": "1.00039565988816", "y": "1.88307141639262", "turn": "0.18985401303497", "quarter": 3},
+        {"x": "0.00000000000004", "y": "1.69422185541225", "quarter": 3}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

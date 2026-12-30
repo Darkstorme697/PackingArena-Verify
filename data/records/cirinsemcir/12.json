@@ -38,16 +38,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Nurmela and Östergård",
-      "date": "1999",
+      "name": "Oler/Groemer",
+      "date": "1961",
       "sources": [
-        {"name": "Discrete & Computational Geometry", "url": "https://doi.org/10.1007/PL00009472"}
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 24},
+      "from": {"piece": "circle", "container": "triangle", "n": 36},
       "through": [
-        {"piece": "semicircle", "container": "square", "n": 2}
+        {"piece": "semicircle", "container": "triangle", "n": 3}
       ],
-      "value": "4.931851652578"
+      "value": "5.041451884327"
     }
   }
 }

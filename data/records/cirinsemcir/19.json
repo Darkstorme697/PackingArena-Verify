@@ -50,9 +50,9 @@
       "sources": [
         {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
       ],
-      "from": {"piece": "circle", "container": "hexagon", "n": 37},
+      "from": {"piece": "circle", "container": "triangle", "n": 55},
       "through": [
-        {"piece": "semicircle", "container": "hexagon", "n": 2}
+        {"piece": "semicircle", "container": "triangle", "n": 3}
       ],
       "value": "6.196152422706"
     }

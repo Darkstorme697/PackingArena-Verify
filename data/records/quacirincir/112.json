@@ -1,0 +1,31 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 112,
+    "piece": "quarter-circle",
+    "container": "circle"
+  },
+  "best": {
+    "value": "5.703785676369",
+    "found": {
+      "name": "Lam Yik Kit",
+      "date": "2026-12-30",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-149208", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "5.703785676369",
+      "first_of": 113
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

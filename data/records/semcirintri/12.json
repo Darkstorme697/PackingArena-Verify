@@ -1,0 +1,42 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 12,
+    "piece": "semicircle",
+    "container": "triangle"
+  },
+  "best": {
+    "value": "4*sqrt(3)",
+    "found": {
+      "name": "Lam Yik Kit",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-148176", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "4*sqrt(3)",
+      "placements": [
+        {"x": "8*sqrt(3)/3", "y": "4", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/3", "y": "1", "turn": "-2/5", "quarter": 3},
+        {"x": "5*sqrt(3)/3", "y": "1", "turn": "-2/5", "quarter": 1},
+        {"x": "5*sqrt(3)/3", "y": "5", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "10*sqrt(3)/3", "y": "2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "2*sqrt(3)/3", "y": "0"},
+        {"x": "5*sqrt(3)/3", "y": "3", "turn": "-41/100", "quarter": 1},
+        {"x": "8*sqrt(3)/3", "y": "2", "turn": "-2+sqrt(3)", "quarter": 1},
+        {"x": "5*sqrt(3)/3", "y": "3", "turn": "-41/100", "quarter": 3},
+        {"x": "2*sqrt(3)/3", "y": "2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "10*sqrt(3)/3", "y": "0"},
+        {"x": "7*sqrt(3)/3", "y": "1", "turn": "-2+sqrt(3)", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -26,8 +26,7 @@
       ],
       "from": {"piece": "square", "container": "square", "n": 2},
       "through": [
-        {"piece": "tan", "container": "square", "n": 2},
-        {"piece": "quarter-circle", "container": "tan", "n": 1}
+        {"piece": "quarter-circle", "container": "square", "n": 2}
       ]
     }
   },

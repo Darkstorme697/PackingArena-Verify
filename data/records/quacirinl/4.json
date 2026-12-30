@@ -6,19 +6,23 @@
     "n": 4
   },
   "best": {
-    "value": "1.309016994375",
-    "trivial": true,
+    "value": "2/3+sqrt(2)/3",
+    "found": {
+      "name": "Lam Yik Kit",
+      "date": "2026-12-30",
+      "ai": true
+    },
     "sources": [
-      {"name": "Packing Arena"}
+      {"name": "Packing Arena", "id": "deposit-148395", "license": "CC BY 4.0"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "1.309016994375",
+      "field": "Q(sqrt2)",
+      "side": "2/3+sqrt(2)/3",
       "placements": [
-        {"x": "1.000000000000028", "y": "1.466807737769787", "quarter": 1},
-        {"x": "1.618033988749935", "y": "0.291237233184817", "quarter": 1},
-        {"x": "0.000000000000018", "y": "1.466807737769777", "quarter": 3},
-        {"x": "1.618033988749945", "y": "1.017779761190183", "quarter": 3}
+        {"x": "1", "y": "1", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "1", "y": "1", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "4/3+2*sqrt(2)/3", "y": "2/3+sqrt(2)/3", "quarter": 2},
+        {"x": "2/3+sqrt(2)/3", "y": "4/3+2*sqrt(2)/3", "quarter": 2}
       ]
     }
   },

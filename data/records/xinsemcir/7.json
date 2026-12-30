@@ -6,22 +6,26 @@
     "n": 7
   },
   "best": {
-    "value": "sqrt(58565)/40",
-    "trivial": true,
+    "value": "sqrt(2210)/8",
+    "found": {
+      "name": "Lam Yik Kit",
+      "date": "2026-12-30",
+      "ai": true
+    },
     "sources": [
-      {"name": "Packing Arena"}
+      {"name": "Packing Arena", "id": "deposit-148322", "license": "CC BY 4.0"}
     ],
     "certificate": {
-      "field": "Q(sin72)",
-      "side": "sqrt(58565)/40",
+      "field": "Q(sqrt2)",
+      "side": "sqrt(2210)/8",
       "placements": [
-        {"x": "77*sqrt(5)/40", "y": "7*sqrt(5)/10", "turn": "2-sqrt(5)"},
-        {"x": "37*sqrt(5)/40", "y": "7*sqrt(5)/10", "turn": "2-sqrt(5)"},
-        {"x": "191/100+3*sqrt(5)/40", "y": "191/50", "turn": "2-sqrt(5)"},
-        {"x": "-3*sqrt(5)/40", "y": "7*sqrt(5)/10", "turn": "2-sqrt(5)"},
-        {"x": "191/100-37*sqrt(5)/40", "y": "191/50", "turn": "2-sqrt(5)"},
-        {"x": "-43*sqrt(5)/40", "y": "7*sqrt(5)/10", "turn": "2-sqrt(5)"},
-        {"x": "-43*sqrt(5)/40", "y": "17*sqrt(5)/10", "turn": "2-sqrt(5)"}
+        {"x": "-18631/5000+9*sqrt(2)/8", "y": "18631/5000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "-16021/10000+sqrt(2)/8", "y": "16021/10000", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "1067/500", "y": "1067/500+9*sqrt(2)/8", "turn": "-1+sqrt(2)"},
+        {"x": "-23*sqrt(2)/8", "y": "sqrt(2)", "turn": "-1+sqrt(2)", "quarter": 2},
+        {"x": "0", "y": "25*sqrt(2)/8", "turn": "-1+sqrt(2)", "quarter": 1},
+        {"x": "773/625", "y": "14187/10000", "turn": "1027/2500", "quarter": 3},
+        {"x": "23*sqrt(2)/8", "y": "sqrt(2)", "turn": "1-sqrt(2)"}
       ]
     }
   },

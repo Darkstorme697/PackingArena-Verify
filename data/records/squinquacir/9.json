@@ -6,15 +6,28 @@
     "n": 9
   },
   "best": {
-    "value": "sqrt(17)",
-    "trivial": true,
+    "value": "4.081087211173",
+    "found": {
+      "name": "Lam Yik Kit",
+      "date": "2026-12-30",
+      "ai": true
+    },
     "sources": [
-      {"name": "Packing Arena"}
+      {"name": "Packing Arena", "id": "deposit-148217", "license": "CC BY 4.0"}
     ],
     "certificate": {
-      "field": "Q",
-      "side": "sqrt(17)",
-      "first_of": 10
+      "side": "4.081087211173",
+      "placements": [
+        {"x": "1.85610506922764", "y": "1.70645323491205", "turn": "0.38924466014278", "quarter": 3},
+        {"x": "0.70646653766042", "y": "1.4556262080523", "turn": "0.38927653895"},
+        {"x": "3.12938191758516", "y": "1.67687188820525", "turn": "0.25103908951401", "quarter": 3},
+        {"x": "1.4494951499024", "y": "0.50000000000004", "quarter": 3},
+        {"x": "3.46400378968285", "y": "0.51451452123436", "turn": "0.014569880138", "quarter": 2},
+        {"x": "2.44961104876119", "y": "0.50000000000004", "quarter": 2},
+        {"x": "1.16777278536162", "y": "2.43203997538971", "turn": "0.38924466014278", "quarter": 2},
+        {"x": "0.50000000000004", "y": "3.45667446540574", "quarter": 2},
+        {"x": "2.43027023602972", "y": "2.58818799460744", "turn": "-0.39590424997191", "quarter": 2}
+      ]
     }
   },
   "credits": {
@@ -29,8 +42,7 @@
       ],
       "from": {"piece": "square", "container": "square", "n": 18},
       "through": [
-        {"piece": "tan", "container": "square", "n": 2},
-        {"piece": "quarter-circle", "container": "tan", "n": 1}
+        {"piece": "quarter-circle", "container": "square", "n": 2}
       ],
       "value": "3.410288080846"
     }
