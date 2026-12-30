@@ -6,17 +6,18 @@
     "n": 989
   },
   "best": {
-    "value": "12.890866177133",
+    "value": "12.865901930497",
     "found": {
-      "name": "Yanis Gomes",
+      "name": "August Zonkjer",
       "date": "2026-12-30",
+      "ai": true,
       "sources": [
-        {"name": "Packing Arena", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-157580", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "12.890866177133",
-      "first_of": 992
+      "side": "12.865901930497",
+      "first_of": 990
     },
     "sources": [
       {"name": "Packing Arena"}

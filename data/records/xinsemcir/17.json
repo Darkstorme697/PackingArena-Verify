@@ -1,0 +1,47 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 17,
+    "piece": "x-pentomino",
+    "container": "semicircle"
+  },
+  "best": {
+    "value": "sqrt(22562)/17",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-156051", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q(sin72)",
+      "side": "sqrt(22562)/17",
+      "placements": [
+        {"x": "-207*sqrt(5)/170", "y": "7*sqrt(5)/10", "turn": "-2+sqrt(5)", "quarter": 1},
+        {"x": "-513*sqrt(5)/170", "y": "13*sqrt(5)/10", "turn": "-2+sqrt(5)", "quarter": 3},
+        {"x": "-299/100", "y": "333/50", "turn": "23/100", "quarter": 1},
+        {"x": "-193/100+111*sqrt(5)/68", "y": "193/50", "turn": "-2+sqrt(5)", "quarter": 1},
+        {"x": "399/100", "y": "609/100", "turn": "23/100", "quarter": 1},
+        {"x": "77/50", "y": "131/20", "turn": "23/100", "quarter": 3},
+        {"x": "-543/100", "y": "481/100", "turn": "6/25"},
+        {"x": "303*sqrt(5)/170", "y": "7*sqrt(5)/10", "turn": "-2+sqrt(5)", "quarter": 2},
+        {"x": "473*sqrt(5)/170", "y": "7*sqrt(5)/10", "turn": "-2+sqrt(5)", "quarter": 3},
+        {"x": "473*sqrt(5)/170", "y": "17*sqrt(5)/10", "turn": "-2+sqrt(5)", "quarter": 1},
+        {"x": "-389/200-25*sqrt(5)/68", "y": "389/100", "turn": "-2+sqrt(5)", "quarter": 2},
+        {"x": "-97/50+43*sqrt(5)/68", "y": "97/25", "turn": "-2+sqrt(5)", "quarter": 3},
+        {"x": "-383/200+179*sqrt(5)/68", "y": "383/100", "turn": "-2+sqrt(5)", "quarter": 2},
+        {"x": "-73/100", "y": "661/100", "turn": "23/100", "quarter": 2},
+        {"x": "-37*sqrt(5)/170", "y": "7*sqrt(5)/10", "turn": "-2+sqrt(5)", "quarter": 3},
+        {"x": "-377*sqrt(5)/170", "y": "7*sqrt(5)/10", "turn": "-2+sqrt(5)"},
+        {"x": "133*sqrt(5)/170", "y": "7*sqrt(5)/10", "turn": "-2+sqrt(5)", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 12,
+    "piece": "t-tetromino",
+    "container": "semicircle"
+  },
+  "best": {
+    "value": "sqrt(2465)/8",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-155862", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "sqrt(2465)/8",
+      "placements": [
+        {"x": "-111/100", "y": "5/2", "quarter": 2},
+        {"x": "-13/8", "y": "1/2", "quarter": 2},
+        {"x": "19/8", "y": "1/2", "quarter": 2},
+        {"x": "193/100", "y": "209/50", "quarter": 1},
+        {"x": "393/100", "y": "5/2", "quarter": 2},
+        {"x": "-43/20", "y": "9/2"},
+        {"x": "-161/50", "y": "5/2", "quarter": 3},
+        {"x": "93/100", "y": "7/2", "quarter": 3},
+        {"x": "-7/100", "y": "11/2"},
+        {"x": "3/8", "y": "3/2"},
+        {"x": "35/8", "y": "3/2"},
+        {"x": "-37/8", "y": "1/2", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

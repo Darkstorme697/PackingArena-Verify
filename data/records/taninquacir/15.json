@@ -6,22 +6,36 @@
     "container": "quarter-circle"
   },
   "best": {
-    "value": "3.544758001309",
+    "value": "sqrt(13/2+3*sqrt(2))",
     "found": {
       "name": "August Zonkjer",
       "date": "2026-12-30",
-      "ai": true,
-      "sources": [
-        {"name": "Packing Arena", "id": "deposit-147098", "license": "CC BY 4.0"}
-      ]
-    },
-    "certificate": {
-      "side": "3.544758001309",
-      "first_of": 18
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-154638", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt2)",
+      "side": "sqrt(13/2+3*sqrt(2))",
+      "placements": [
+        {"x": "1/2", "y": "1/2", "quarter": 1},
+        {"x": "3/2", "y": "3/2+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 3},
+        {"x": "5/2", "y": "1/2"},
+        {"x": "3/2", "y": "1/2", "quarter": 1},
+        {"x": "1/2", "y": "3/2", "quarter": 1},
+        {"x": "1/2", "y": "5/2"},
+        {"x": "3/2+sqrt(2)/2", "y": "3/2", "turn": "1-sqrt(2)", "quarter": 2},
+        {"x": "3/2", "y": "3/2+sqrt(2)/2", "turn": "1-sqrt(2)", "quarter": 1},
+        {"x": "1543/500", "y": "31/40", "turn": "-143/500"},
+        {"x": "3/2", "y": "3/2"},
+        {"x": "1/2", "y": "3/2", "quarter": 3},
+        {"x": "1/2", "y": "1/2", "quarter": 3},
+        {"x": "3/2", "y": "1/2", "quarter": 3},
+        {"x": "157/200", "y": "123/40", "turn": "73/250"},
+        {"x": "3/2+sqrt(2)/2", "y": "3/2", "turn": "1-sqrt(2)"}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
