@@ -104,6 +104,20 @@ class SameAnswers(unittest.TestCase):
                     valid += [self.answers(case, spoiled(cert, some)) for _ in range(3)]
         self.assertGreater(min(valid.count(True), valid.count(False)), len(valid) // 10)
 
+    def test_parts_of_a_disc_leave_nothing_to_the_exact_numbers(self):
+        """They take fifty times longer. Discs in a row, cut in two or in four, with 10 ** -12 between all that is near."""
+        gap, turn = Fraction(1, 10 ** 12), Fraction("0.1")
+        c, s = (1 - turn ** 2) / (1 + turn ** 2), 2 * turn / (1 + turn ** 2)
+        for piece, step, (u, v) in (("semicircle", 2, (-s, c)), ("quarter-circle", 1, (c - s, c + s))):
+            pieces = []
+            for quarter in range(4):
+                if quarter % step == 0:
+                    pieces += [{"x": "%.20f" % (1 + 2 * gap + k * (2 + 5 * gap) + u * gap), "y": "%.20f" % (1 + 2 * gap + v * gap), "turn": "0.1", "quarter": quarter} for k in range(9)]
+                u, v = -v, u
+            case = {"piece": piece, "container": "square", "n": len(pieces)}
+            with mock.patch.object(verify, "separated", side_effect=AssertionError), mock.patch.object(verify, "inside", side_effect=AssertionError):
+                self.assertTrue(verify.check_certificate(case, {"side": "18.0000000001", "placements": pieces}).valid, piece)
+
     def test_a_contact_by_less_than_the_digits_of_the_sieve(self):
         case, tiny = {"piece": "square", "container": "square", "n": 2}, "0." + "0" * 40 + "1"
         for x, side, expected in (("3/2", "2", True), ("3/2-" + tiny, "2", False), ("3/2+" + tiny, "2", False), ("3/2+" + tiny, "2+" + tiny, True)):

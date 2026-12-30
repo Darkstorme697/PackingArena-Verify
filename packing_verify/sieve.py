@@ -48,10 +48,11 @@ class Sieve:
     """The pieces of one packing, added one after the other."""
 
     def __init__(self, unit_parts, unit, hull, notches):
-        """unit_parts, hull, notches: as shapes.py gives them, unit: a Num.
-        A piece that is a sector counts as its whole disc: more room than it needs, so a "yes" stays a proof."""
-        self.near = []  # by piece: (x, y, parts, rounded), or None when only the exact numbers can tell
+        """unit_parts, hull, notches: as shapes.py gives them, unit: a Num."""
+        self.near = []  # by piece: (x, y, parts, rounded), or None when only the exact numbers can tell. A disc has no parts, a sector its turn
         self.disc = isinstance(unit_parts[0], Disc)
+        self.sector = isinstance(unit_parts[0], Sector)
+        self.half = self.sector and unit_parts[0].b[0].sign() < 0  # of a disc: else a quarter
         errors = [0]
 
         def number(v):
@@ -96,9 +97,7 @@ class Sieve:
 
     def _length(self, dx, dy):
         """The length of an edge, rounded up."""
-        d2 = dx * dx + dy * dy
-        length = isqrt(d2)
-        return length + (length * length < d2) + (0 if self.sharp_hull else 4 * self.lost)
+        return _root(dx * dx + dy * dy) + (0 if self.sharp_hull else 4 * self.lost)
 
     def add(self, x, y, turn, quarter):
         """Is this piece proved to be in the container? x, y, turn: (p, q), or a Num."""
@@ -111,7 +110,7 @@ class Sieve:
         if abs(x) > self.limit or abs(y) > self.limit:
             self.near.append(None)
             return False
-        if self.disc:
+        if self.disc and not self.sector:
             self.near.append((x, y, None, rounded))
             return self._disc_in(x, y, rounded)
         if type(turn) is not tuple:
@@ -129,6 +128,10 @@ class Sieve:
             rounded = True
         for _ in range(quarter):
             c, s = -s, c
+        if self.sector:
+            rounded = rounded or bool(s) and bool(c)
+            self.near.append((x, y, (c, s), rounded))
+            return self._disc_in(x, y, rounded, (c, s))
         if s == 0 and c == ONE:
             parts = [[(x + u, y + v) for u, v in part] for part in self.parts]
         else:
@@ -167,23 +170,67 @@ class Sieve:
                 return False
         return True
 
-    def _disc_in(self, x, y, rounded):
+    def _disc_in(self, x, y, rounded, turn=None):
+        """turn: that of a sector. Where its whole disc has enough room, so does the sector."""
         lost = self.lost if rounded or not self.sharp_hull else 0
         radius = self.radius + (0 if self.sharp else 2)
         blur = self.blur if lost else 0
-        if any(dx * (y - ay) - dy * (x - ax) < radius * length + blur for ax, ay, dx, dy, length in self.walls):
-            return False
-        if self.round:
-            room = self.round[0] - radius
-            if room < 0 or (abs(x) + lost) ** 2 + (abs(y) + lost) ** 2 > room * room:
+        for ax, ay, dx, dy, length in self.walls:
+            room = dx * (y - ay) - dy * (x - ax) - blur
+            if room < radius * length and not (turn and room * ONE >= radius * self._goes(turn, dy, -dx, length, lost)):
                 return False
+        if self.round:
+            far, r2 = self.round
+            room = far - radius
+            if room < 0 or (abs(x) + lost) ** 2 + (abs(y) + lost) ** 2 > room * room:
+                if not turn or self._faces(turn, x, y, lost):  # its furthest point is on its arc
+                    return False
+                if any((abs(u) + lost) ** 2 + (abs(v) + lost) ** 2 > r2 for u, v in self._corners(x, y, turn)):
+                    return False
         if self.oval and not _in_oval(abs(x) + lost, abs(y) + lost, radius, *self.oval):
             return False
-        for (x0, y0), _, (x1, y1), _ in self.notches:
+        for notch in self.notches:
+            (x0, y0), _, (x1, y1), _ = notch
             dx, dy = max(x0 - x, x - x1) - 2 * lost, max(y0 - y, y - y1) - 2 * lost
-            if max(dx, 0) ** 2 + max(dy, 0) ** 2 < radius * radius:
+            if max(dx, 0) ** 2 + max(dy, 0) ** 2 < radius * radius and not (turn and self._line(x, y, turn, notch, None, lost)):
                 return False
         return True
+
+    def _faces(self, turn, u, v, lost):
+        """Is (u, v) a normal of the arc of a sector of this turn? "No" is a proof, whatever the rounded digits are."""
+        (c, s), size = turn, lost * (abs(u) + abs(v) + ONE)
+        return c * v - s * u >= -size and (self.half or c * u + s * v >= -size)
+
+    def _goes(self, turn, u, v, length, lost):
+        """How far a sector of radius 1 goes from its centre in the direction (u, v), times ONE * length, or a little more.
+        length: that of (u, v), or a little more."""
+        if self._faces(turn, u, v, lost):
+            return ONE * length
+        c, s = turn
+        first, last = c * u + s * v, c * v - s * u  # to the ends of its arc
+        return max(first, -first if self.half else last, 0) + lost * (abs(u) + abs(v) + ONE)
+
+    def _corners(self, x, y, turn):
+        """The ends of the arc of a sector, and its centre."""
+        c, s = turn
+        return [(x, y)] + [(x + self.radius * u // ONE, y + self.radius * v // ONE) for u, v in ((c, s), (-c, -s) if self.half else (-s, c))]
+
+    def _line(self, x, y, turn, points, other, lost):
+        """Is there a line between a sector and another one, of centre points[0] and turn other, or the rectangle that has these corners?
+        Its normal, away from the first one, is one of those that verify.separated tries. For the proof, any one would do."""
+        radius = self.radius + (0 if self.sharp else 2)
+        ways = [(px - x, py - y) for px, py in (self._corners(*points[0], other) if other else points)]
+        if other:
+            ways += [(points[0][0] - px, points[0][1] - py) for px, py in self._corners(x, y, turn)[1:]]
+        for c, s in (turn, other or (ONE, 0)):
+            ways += [(c, s), (-s, c), (-c, -s), (s, -c)]
+        for u, v in ways:
+            room = min((px - x) * u + (py - y) * v for px, py in points) - 2 * lost * (abs(u) + abs(v))
+            if room >= 0 and (u or v):
+                length = _root(u * u + v * v)
+                if room * ONE >= radius * (self._goes(turn, u, v, length, lost) + (self._goes(other, -u, -v, length, lost) if other else 0)):
+                    return True
+        return False
 
     @staticmethod
     def _apart(p, q, blur):
@@ -221,11 +268,20 @@ class Sieve:
                         if (near[j][0] - x) ** 2 + (near[j][1] - y) ** 2 < far:
                             some.append(j)
             for j in sorted(some):
-                if not near[j] or self.disc or not self._pieces_apart(parts, near[j][2], self.blur if rounded or near[j][3] else 0):
+                if not near[j] or not self._pieces_apart(piece, near[j]):
                     yield i, j
 
-    def _pieces_apart(self, parts, others, blur):
-        return all(self._apart(p, q, blur) for p in parts for q in others)
+    def _pieces_apart(self, piece, other):
+        (x, y, parts, rounded), (u, v, others, also) = piece, other
+        if self.sector:
+            return self._line(x, y, parts, [(u, v)], others, self.lost if rounded or also else 0)
+        return not self.disc and all(self._apart(p, q, self.blur if rounded or also else 0) for p in parts for q in others)
+
+
+def _root(square):
+    """The square root of a whole number, rounded up."""
+    root = isqrt(square)
+    return root + (root * root < square)
 
 
 def _in_oval(x, y, r, a2, b2):
