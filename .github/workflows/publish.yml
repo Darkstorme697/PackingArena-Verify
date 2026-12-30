@@ -17,7 +17,7 @@ concurrency:
 
 env:
   # Git waits for ever for a server that says nothing, as GitHub did once, for ten minutes. After five it gives up, and
-  # actions/checkout tries again. GitHub may need more than one minute to prepare so many files, and says nothing meanwhile.
+  # tools/all_files.sh asks once more. GitHub may need more than one minute to prepare so many files, and says nothing meanwhile.
   GIT_HTTP_LOW_SPEED_LIMIT: 1000
   GIT_HTTP_LOW_SPEED_TIME: 300
   # What every visitor of the site has (https://packingarena.pages.dev/agents.md).
@@ -39,6 +39,9 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+          sparse-checkout: tools
+      - name: The records
+        run: sh tools/all_files.sh
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"

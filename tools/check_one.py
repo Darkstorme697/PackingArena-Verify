@@ -2,7 +2,8 @@
 
 Each line of stdin is a step, then the answer of the database, {"payload": ...}, which only this
 program reads. A payload may be any JSON, even one that Python cannot read (a number of 5,000 digits, a very
-deep nesting). Each line of stdout: [answer, null], or [null, what went wrong].
+deep nesting). Each line of stdout: [answer, null], or [null, what went wrong], or [null, null, what went wrong here, which is no fault
+of the deposit].
 """
 
 import json
@@ -82,6 +83,8 @@ if __name__ == "__main__":
         step, _, row = line.partition(b" ")
         try:
             answer = json.dumps([STEPS[step.decode()](json.loads(row)["payload"]), None])
+        except OSError as e:  # such as a file that this machine does not have
+            answer = json.dumps([None, None, "%s: %s" % (type(e).__name__, e)])
         except Exception as e:
             answer = json.dumps([None, (traceback.format_exception_only(e)[-1].strip().splitlines() or ["no message"])[-1]])
         print(answer, flush=True)

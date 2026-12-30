@@ -93,12 +93,22 @@ def read_folder(folder):
     return _completed(_folder(folder))
 
 
+def outline_text(path):
+    """What is written in a record file, but for its placements: they are nearly all of it, and most readers need none."""
+    head, start, rest = path.read_bytes().partition(b'"placements": [')
+    # No "]" in a placement: it only has numbers, written as records.py reads them.
+    end = rest.find(b"]")
+    if start and end < 0:
+        raise ValueError("%s: its placements have no end" % path)
+    return (head + start + rest[end:] if start else head).decode("utf-8")
+
+
 def outlines(folder, see=None):
-    """{n: record without its coordinates}: they are nearly all that there is in memory once all the families are read.
-    see: gets the text of each file."""
+    """{n: record without its coordinates}: all the families are then read in a few seconds, and hold in memory.
+    see: gets the text of each file, without them."""
     out = {}
     for path in folder.glob("*.json"):
-        text = path.read_text(encoding="utf-8")
+        text = outline_text(path)
         if see:
             see(text)
         record = json.loads(text)

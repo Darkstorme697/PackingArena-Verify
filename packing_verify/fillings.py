@@ -26,7 +26,8 @@ from .shapes import SHAPES, Disc, container_shape, piece_parts
 from .verify import check_certificate, rotation
 
 Q = FIELDS["Q"]
-AUTHOR = {"name": "Packing Arena"}
+AUTHOR = {"name": "Packing Arena"}  # as a source
+WRITER = {"name": "Yanis Gomes"}  # of the coordinates of these packings and of the obvious ones: the owner of the site
 
 BASES = {
     ("semicircle", "circle", 2): {"side": "1", "placements": [{"x": "0", "y": "0"}, {"x": "0", "y": "0", "quarter": 2}]},
@@ -334,7 +335,7 @@ def coordinates(piece, container, n, n_max):
         if quarter and piece not in ("circle", "square", "x-pentomino"):
             place["quarter"] = quarter
         out.append(place)
-    return {"field": side.field.name, "side": _text(side), "placements": out, "credit": dict(AUTHOR)}
+    return {"field": side.field.name, "side": _text(side), "placements": out, "credit": dict(WRITER)}
 
 
 def missing(data):

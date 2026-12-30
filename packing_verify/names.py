@@ -44,11 +44,6 @@ def names_in(text):
         yield from (one.strip() for one in {name, *_AND.split(name)} if one.strip())
 
 
-def credited_names(data):
-    """All of them, for the site: it refuses at once a name that is taken."""
-    return sorted({name for path in Path(data, "records").glob("*/*.json") for name in names_in(path.read_text(encoding="utf-8"))})
-
-
 class Credited:
     """The names in the records of a data folder."""
 

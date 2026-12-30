@@ -86,7 +86,7 @@ class Deposits(unittest.TestCase):
         found = rows.on_file(self.data, self.TWO)
         self.assertEqual((found["best"]["value"], found["best"]["found"]["name"]), ("3*sqrt(3)/2", "Ada"))
         # The database refuses at once what is not smaller.
-        cases = {(piece, container): known for piece, container, known in limits.limits(self.data)}
+        cases = {(piece, container): known for piece, container, known in limits.limits(self.data)["limits"]}
         self.assertEqual({n: value for n, (_limit, value, _full) in cases["circle", "any-ellipse"].items()}, {1: "1*1", 2: "3*sqrt(3)/2", 3: "(1+2*sqrt(3)/3)*(1+2*sqrt(3)/3)"})
         # When the circle gets smaller than the ellipse on file, it takes its place.
         record = store.read(file)

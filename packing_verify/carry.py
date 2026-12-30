@@ -24,7 +24,6 @@ import json
 import math
 from collections import defaultdict
 from functools import cache
-from itertools import takewhile
 from typing import NamedTuple
 
 from . import rows, store
@@ -105,6 +104,14 @@ def _own(record):
     return new
 
 
+def _useful(packings, m, room):
+    """Those of these packings, {k: [(loss, ..., size), ...]}, that may say something of m pieces, the ones that lose the least first.
+    m pieces take ceil(m / k) times k places: when most of the last ones are empty, that loses room too. No loss is under 1: no packing is
+    smaller than its pieces."""
+    most = m * room * room * (1 + 1e-9)  # a little more: the exact test comes after
+    return sorted(x for k, some in packings.items() if k <= m and -(-m // k) * k < most for x in some if x[0] < room)
+
+
 def _spread(proofs, sizes):
     """{key: Bound}: the best bound that comes to each case, on file or not, from the proofs about the
     other ones, if it says more than the areas. sizes: of the packings on file."""
@@ -113,14 +120,13 @@ def _spread(proofs, sizes):
     def area(key):
         return _size(key, area_side(case_of(key)))
 
-    into, holds = defaultdict(list), defaultdict(list)  # (loss, Q, k, size) by P, (loss, D, n, size) by C
+    # By P then k: (loss, Q, k, size). By C then n: (loss, D, n, size).
+    into, holds = defaultdict(lambda: defaultdict(list)), defaultdict(lambda: defaultdict(list))
     for (p, q, k), size in sizes.items():
         loss = size / area((p, q, k))
         if q not in FREE:  # it is no piece
-            into[p].append((loss, q, k, size))
-        holds[q].append((loss, p, k, size))
-    for packings in (*into.values(), *holds.values()):
-        packings.sort()
+            into[p][k].append((loss, q, k, size))
+        holds[q][k].append((loss, p, k, size))
     best, came = dict(proofs), {}
     waiting = list(proofs)
     while waiting:
@@ -130,8 +136,8 @@ def _spread(proofs, sizes):
         # A packing that loses more room than the bound does says less than the areas.
         room = bound.size / area(key) * (1 + SAME)
         others = [((p, c, m + 1), 1.0, None)]
-        others += [((q, c, -(-m // k)), size, (p, q, k)) for _loss, q, k, size in takewhile(lambda x: x[0] < room, into[p]) if k <= m]
-        others += [((p, d, -(-m // n)), size, (d, c, n)) for _loss, d, n, size in takewhile(lambda x: x[0] < room, holds[c]) if n <= m]
+        others += [((q, c, -(-m // k)), size, (p, q, k)) for _loss, q, k, size in _useful(into[p], m, room)]
+        others += [((p, d, -(-m // n)), size, (d, c, n)) for _loss, d, n, size in _useful(holds[c], m, room)]
         for other, size, step in others:
             if bound.origin == other or bound.size / size <= area(other) + float(GAP):
                 continue

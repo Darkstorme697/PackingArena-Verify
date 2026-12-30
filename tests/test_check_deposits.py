@@ -60,6 +60,8 @@ STUB = {
                 raise TypeError("first line\\n::error::second line")
             if what == "silent crash":
                 sys.exit(3)
+            if what == "no file":
+                open("lean/missing.lean")
             if what == "hang":
                 time.sleep(60)
             if what == "environment":
@@ -157,9 +159,10 @@ class FakeDatabase:
         def of(row):
             try:
                 payload = json.loads(row["payload"])
-                return {"family": payload["case"]["piece"], "n": payload["case"]["n"], "side": payload["certificate"]["side"]}
+                family = "%s %s" % (payload["case"]["piece"], payload["case"]["container"])  # always a text
+                return {"family": family, "n": payload["case"]["n"], "side": payload["certificate"]["side"]}
             except (AttributeError, KeyError, RecursionError, TypeError, ValueError):  # a payload is any JSON
-                return {"family": None, "n": 0, "side": None}
+                return {"family": "", "n": 0, "side": None}
 
         return [{"id": r["id"], "who": r["who"], **of(r)} for r in sorted(self.rows.values(), key=lambda r: r["id"]) if r["status"] == "pending" and r["who"] not in late]
 
@@ -240,6 +243,7 @@ class Checkout(unittest.TestCase):
         # A loose domino says more of the comparison with a record than a tight one: see Tightened.
         self.tightened = mock.patch.object(check_deposits.Tools, "tightened", return_value=None).start()
         mock.patch.object(check_deposits, "tightener", return_value=(sys.executable, "-c", "print('null')")).start()
+        self.records = mock.patch.object(check_deposits, "Records").start()  # see RecordsOnDemand
 
     def write_stub(self):
         (self.dir / "packing_verify").mkdir()
@@ -326,6 +330,13 @@ class Batch(Checkout):
             self.assertRegex(error, "^verifier error: .")
         # Some versions of Python can read lists this deep: it is refused as any other text.
         self.assertRegex(errors[3], "^(verifier error: .|invalid$)")
+
+    def test_a_file_that_is_missing_here_refuses_nothing(self):
+        """A deposit that is refused is erased: it is not for a fault of this machine."""
+        db = FakeDatabase(self.packing("no file"), self.packing("valid"))
+        self.check(db, expected=1)
+        self.assertEqual([r["status"] for r in db.rows.values()], ["pending", "verified"])
+        self.assertRegex(db.failures[1], "^OSError: the verifier: FileNotFoundError: .*missing.lean")
 
     def test_the_verifier_does_not_get_the_key(self):
         db = FakeDatabase(self.packing("environment"))
@@ -467,7 +478,7 @@ class Batch(Checkout):
         together = threading.Barrier(3, timeout=30)
 
         def work(machine):
-            queue = check_deposits.Queue(machine, 3)
+            queue = check_deposits.Queue(mock.Mock(), machine, 3)
             together.wait()
             check_deposits.work(queue, check_deposits.Room())
             return queue.seen
@@ -530,7 +541,7 @@ class Batch(Checkout):
 
     def test_one_that_may_need_no_check_waits_for_the_other(self):
         rows = [{"id": i, "who": "u", "family": f, "n": n, "side": "2"} for i, f, n in ((1, "a", 9), (2, "a", 8), (3, "b", 5), (4, "a", 7))]
-        queue = check_deposits.Queue()
+        queue = check_deposits.Queue(mock.Mock())
         queue.next = list(rows)
         first, second = queue.take(), queue.take()
         self.assertEqual((first["id"], second["id"]), (1, 3))
@@ -538,7 +549,7 @@ class Batch(Checkout):
         third, fourth = queue.take(), queue.take()
         self.assertEqual([(r["id"], r["given"] and r["given"]["id"]) for r in (third, fourth)], [(2, 1), (4, 1)])
         # Nothing else to do: it is checked at the same time.
-        queue = check_deposits.Queue()
+        queue = check_deposits.Queue(mock.Mock())
         queue.next = rows[:2]
         self.assertEqual([(r["id"], r["given"]) for r in (queue.take(), queue.take())], [(1, None), (2, None)])
 
@@ -602,6 +613,55 @@ class Batch(Checkout):
         db = FakeDatabase(self.packing("valid"))
         self.assertEqual(self.check(db, CHECK_KEY=""), ["There is no key: nothing to do."] * 2)
         self.assertEqual(db.asked, [])
+
+
+class RecordsOnDemand(unittest.TestCase):
+    """A clone without the records, as in deposits.yml: git brings those of the families that wait."""
+
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        origin = self.root / "origin"
+        pairs = {"dominsqu": ("domino", "square"), "squincir": ("square", "circle"), "squinaell": ("square", "any-ellipse"), "squint": ("square", "t-tetromino")}
+        for folder in ("dominsqu", "squincir", "squinaell"):  # there is no record of the last family
+            (origin / "data" / "records" / folder).mkdir(parents=True)
+            (origin / "data" / "records" / folder / "1.json").write_text(folder, encoding="utf-8")
+        families = [{"id": name, "piece": piece, "container": container} for name, (piece, container) in pairs.items()]
+        (origin / "data" / "families.json").write_text(json.dumps({"families": families}), encoding="utf-8")
+        self.git(origin, "init", "--quiet", "--initial-branch=main")
+        self.git(origin, "config", "uploadpack.allowFilter", "true")
+        self.git(origin, "config", "uploadpack.allowAnySHA1InWant", "true")
+        self.git(origin, "add", ".")
+        self.git(origin, "-c", "user.name=Ada", "-c", "user.email=ada@example.org", "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "all")
+        self.here = self.root / "here"
+        self.git(self.root, "clone", "--quiet", "--depth=1", "--filter=blob:none", "--sparse", origin.as_uri(), "here")
+        self.git(self.here, "sparse-checkout", "set", "data/certificates", "tools")
+        self.addCleanup(mock.patch.stopall)
+        mock.patch.object(check_deposits, "ROOT", self.here).start()
+
+    def git(self, folder, *arguments):
+        subprocess.run(["git", "-C", str(folder), *arguments], check=True, capture_output=True)
+
+    def there(self):
+        return sorted(path.parent.name for path in self.here.glob("data/records/*/1.json"))
+
+    def test_the_families_that_wait(self):
+        records = check_deposits.Records()
+        for asked, there in (((), []), (("domino square",), ["dominsqu"]), (("domino square", "square t-tetromino", "", "../.. x", "a b c"), ["dominsqu"]),
+                             (("square any-ellipse",), ["dominsqu", "squinaell", "squincir"])):  # its best packing may be one in a circle
+            records.bring(set(asked))
+            self.assertEqual(self.there(), there)
+        self.assertEqual((self.here / "data/records/squincir/1.json").read_text(encoding="utf-8"), "squincir")
+
+    def test_when_git_cannot(self):
+        """The run stops, and says it: without its record, a packing would be the first one of its case."""
+        records = check_deposits.Records()
+        (self.root / "origin").rename(self.root / "gone")
+        queue = check_deposits.Queue(records)
+        with mock.patch.object(check_deposits, "ask", return_value=[{"id": 1, "who": "u", "family": "domino square", "n": 1, "side": "2"}]):
+            for _ in range(2):
+                with self.assertRaisesRegex(RuntimeError, "git sparse-checkout"):
+                    queue.take()
+        self.assertEqual((queue.next, queue.seen, records.missing), ([], set(), {"dominsqu", "squincir", "squinaell"}))
 
 
 class Requests(unittest.TestCase):
@@ -860,6 +920,14 @@ class Workflows(unittest.TestCase):
             if path.name == "publish.yml":
                 self.assertEqual([step.split("\n")[0] for step in steps if "github.token" in step], ["name: Publish them"])
                 self.assertEqual([step.split("\n")[0][6:] for step in steps if "secrets.R2_" in step], using[path.name][::2])
+
+    def test_each_job_has_the_files_that_it_needs(self):
+        """check_deposits.py needs packing_verify, also to count what waits. The check looks for the packings in rows, and
+        writes the statements of the proofs: without the first ones, there would be no record."""
+        text = (ROOT / ".github" / "workflows" / "deposits.yml").read_text(encoding="utf-8")
+        jobs = [set(re.findall(r"(?m)^ {12}(\S+)$", job)) for job in text.split("sparse-checkout: |")[1:]]
+        self.assertEqual([{"packing_verify", "tools"} <= job for job in jobs], [True] * text.count("actions/checkout@"))
+        self.assertEqual([{"data/rows", "lean"} <= job for job in jobs], [False, True, False])
 
 
 if __name__ == "__main__":

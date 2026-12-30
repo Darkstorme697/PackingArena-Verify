@@ -13,9 +13,9 @@ sys.path.insert(0, str(ROOT))
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests")]
 
 import add_deposit  # noqa: E402
+import limits  # noqa: E402
 from certified import bundle_of, claim_of  # noqa: E402
 from packing_verify import certificates, store  # noqa: E402
-from packing_verify.names import credited_names  # noqa: E402
 from packing_verify.records import check_record, check_submission, fills, proved_value  # noqa: E402
 
 TANS = store.read(ROOT / "data/records/taninsqu/8.json")
@@ -357,7 +357,7 @@ class Names(unittest.TestCase):
             self.assertTrue(said.startswith("nothing changed: name already credited: %s. If it is yours, " % name.strip()), said)
 
     def test_the_list_for_the_site(self):
-        self.assertEqual(credited_names(self.data), ["David Ellsworth", "David Ellsworth, Li Wei", "Li Wei", "Somewhere"])
+        self.assertEqual(limits.limits(self.data)["names"], ["David Ellsworth", "David Ellsworth, Li Wei", "Li Wei", "Somewhere"])
 
     def test_once_confirmed(self):
         self.assertEqual(self.publish("David Ellsworth", "David Ellsworth")[0], 0)

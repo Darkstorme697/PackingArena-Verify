@@ -8,7 +8,7 @@ from __future__ import annotations
 from functools import partial
 
 from . import lattices, layers, row_search, store, tilings
-from .fillings import AUTHOR
+from .fillings import AUTHOR, WRITER
 from .records import CREDIT_SLOTS, RECORD_FORMAT, check_published, check_record, is_exact, proved_value, value_interval
 from .rows import certificate
 
@@ -59,7 +59,7 @@ def _is(value, size):
 
 def _drawn(record, packing):
     """The record with the coordinates of an obvious packing of the same size, or None. Its credits do not change."""
-    best, placed = record["best"], dict(certificate(packing), credit=dict(AUTHOR))
+    best, placed = record["best"], dict(certificate(packing), credit=dict(WRITER))
     value = best["value"] if is_exact(best["value"]) else proved_value(placed)
     out = dict(best, value=value, certificate=placed)
     if value != best["value"] and check_published(value, best["value"]):
@@ -105,7 +105,7 @@ def better(folder, found):
             if mine < min(size, least + 2e-9) - 1e-9:
                 if best is None and not any(record["credits"].values()):
                     continue  # data/rows has it
-                size, new = mine, {"trivial": True, "certificate": dict(certificate(found[n][1]()), credit=dict(AUTHOR))}
+                size, new = mine, {"trivial": True, "certificate": dict(certificate(found[n][1]()), credit=dict(WRITER))}
             elif (best or found) and least < size - 1e-9:
                 size, new = least, fewer(more, n)
         if new:

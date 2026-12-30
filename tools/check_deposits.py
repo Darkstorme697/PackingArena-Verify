@@ -30,7 +30,7 @@ Environment:
   CHECK_KEY                         secret of this repository; without it a run does nothing
   R2_BUCKET, R2_KEY, R2_SECRET      secrets of this repository: see storage.py
   TIGHTEN                           the file /tighten.mjs of the site
-  VERIFY_REF                        commit of this repository, kept with each result
+  VERIFY_REF                        commit of this repository, kept with each result until it is published
   MACHINE, MACHINES                 for "check": which one this is, from 0, and how many there are
 Standard library only, but for the signatures: requirements-certificates.txt.
 """
@@ -53,9 +53,13 @@ from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
 
-import storage
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT)]
 
-CHECK_ONE = Path(__file__).resolve().with_name("check_one.py")
+import storage  # noqa: E402
+from packing_verify.free import HOLDS  # noqa: E402
+
+CHECK_ONE = ROOT / "tools" / "check_one.py"
 TIME_LIMIT_S = 60  # per step; 1,000 pentagons take about 10 s
 TIGHTEN_LIMIT_S = 120  # the tool stops by itself before that
 BATCH = 10  # between two looks at what waits
@@ -186,7 +190,9 @@ class Tools:
     def run(self, step, sent):
         """A step of check_one.py."""
         said = self.verifier.ask(step.encode() + b" " + sent, TIME_LIMIT_S)
-        answer, error = json.loads(said) if said else (None, "no message")
+        answer, error, *here = json.loads(said) if said else (None, "no message")
+        if here:  # the deposit stays there
+            raise OSError("the verifier: " + here[0][:300])
         if error is not None:
             raise RuntimeError("verifier error: " + error[:300])
         return answer
@@ -291,10 +297,35 @@ def gives(more, row):
     return all(side and re.fullmatch(r"[0-9]{1,20}([.][0-9]{1,60})?", side) for side in sides) and Decimal(sides[0]) <= Decimal(sides[1])
 
 
+class Records:
+    """The records of the families that wait: git brings each folder when it is asked for. All of them are a gigabyte."""
+
+    def __init__(self):
+        families = json.loads((ROOT / "data" / "families.json").read_text(encoding="utf-8"))["families"]
+        self.ids = {"%s %s" % (f["piece"], f["container"]): f["id"] for f in families}
+        folders = self._git("ls-tree", "-d", "--name-only", "HEAD", "data/records/").split()
+        self.missing = {Path(folder).name for folder in folders if not (ROOT / folder).is_dir()}
+
+    def _git(self, *arguments):
+        r = subprocess.run(["git", "-C", str(ROOT), *arguments], capture_output=True, text=True, env=without_keys("GH_TOKEN"))
+        if r.returncode:
+            raise RuntimeError("git %s: %s" % (arguments[0], (r.stderr.strip().splitlines() or ["no message"])[-1][:200]))
+        return r.stdout
+
+    def bring(self, families):
+        """families: "piece container", as users have written them. A record may be the one of another container (packing_verify/free.py)."""
+        parts = [family.partition(" ") for family in families]
+        asked = {"%s %s" % (piece, one) for piece, _, container in parts for one in (container, *HOLDS.get(container, ()))}
+        if new := sorted({self.ids[family] for family in asked & self.ids.keys()} & self.missing):
+            self._git("sparse-checkout", "add", *("data/records/" + folder for folder in new))
+            self.missing -= set(new)
+
+
 class Queue:
     """What waits, for several threads."""
 
-    def __init__(self, machine=0, machines=1):
+    def __init__(self, records, machine=0, machines=1):
+        self.records = records
         self.machine, self.machines = machine, machines
         self.end, self.spent, self.seen, self.next = time.monotonic() + RUN_TIME_S, Counter(), set(), []
         self.begun, self.valid = [], []  # what the processors are at, and what they have found valid
@@ -310,8 +341,10 @@ class Queue:
         late = self._late()
         for users in ([late] if late else []) + [[]]:
             self.alone = bool(late) and not users
-            self.next = [row for row in ask("check_next", late=users) if row["id"] % self.machines == self.machine and row["id"] not in self.seen][:BATCH]
-            if self.next:
+            rows = [row for row in ask("check_next", late=users) if row["id"] % self.machines == self.machine and row["id"] not in self.seen][:BATCH]
+            self.records.bring({row["family"] for row in rows})  # before any thread can take one of them
+            self.next = rows
+            if rows:
                 break
 
     def take(self):
@@ -368,7 +401,7 @@ def begin():
 def check():
     started("the verifier", verifier(), b"", b"")
     started("the tool that tightens packings", tightener(), b"null\n", b"null")
-    queue, room, stopped = Queue(int(os.environ["MACHINE"]), int(os.environ["MACHINES"])), Room(), 0
+    queue, room, stopped = Queue(Records(), int(os.environ["MACHINE"]), int(os.environ["MACHINES"])), Room(), 0
     with ThreadPoolExecutor(WORKERS) as pool:
         ends = [pool.submit(work, queue, room) for _ in range(WORKERS)]
     for end in ends:
