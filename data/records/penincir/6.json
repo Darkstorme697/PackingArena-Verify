@@ -26,7 +26,7 @@
         {"x": "sqrt(10-2*sqrt(5))/10+sqrt(10+2*sqrt(5))/20", "y": "3/4+sqrt(5)/4"},
         {"x": "0", "y": "0", "turn": "3*sqrt(10-2*sqrt(5))/10-sqrt(10+2*sqrt(5))/10"}
       ],
-      "credit": {"name": "Packing Arena"},
+      "credit": {"name": "Yanis Gomes"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
     }
   },

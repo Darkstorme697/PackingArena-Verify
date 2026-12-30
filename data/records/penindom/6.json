@@ -26,7 +26,7 @@
         {"x": "3/4+3*sqrt(5)/4", "y": "sqrt(10-2*sqrt(5))/20+3*sqrt(10+2*sqrt(5))/20", "turn": "1+sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2"},
         {"x": "1199/164+671*sqrt(5)/164-60*sqrt(10-2*sqrt(5))/41-91*sqrt(10+2*sqrt(5))/41", "y": "155/41+89*sqrt(5)/41-641*sqrt(10-2*sqrt(5))/820-1033*sqrt(10+2*sqrt(5))/820", "turn": "-3*sqrt(10-2*sqrt(5))/10+sqrt(10+2*sqrt(5))/10", "quarter": 1}
       ],
-      "credit": {"name": "Packing Arena"},
+      "credit": {"name": "Yanis Gomes"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
     }
   },

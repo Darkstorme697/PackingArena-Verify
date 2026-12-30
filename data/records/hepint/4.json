@@ -43,7 +43,7 @@
         {"x": "1077/500", "y": "-2*sin(pi/7)/7+3*sin(pi/7)*cos(pi/7)/7-2*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2},
         {"x": "2*sin(pi/7)/7-3*sin(pi/7)*cos(pi/7)/7+2*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "-54/25", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 3}
       ],
-      "credit": {"name": "Packing Arena"}
+      "credit": {"name": "Yanis Gomes"}
     }
   }
 }

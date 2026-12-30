@@ -26,7 +26,7 @@
         {"x": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "-19*sqrt(2)/8+sqrt(10)/8+29*sqrt(2)*sqrt(10-2*sqrt(5))/40+4*sqrt(2)*sqrt(10+2*sqrt(5))/5", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"},
         {"x": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "y": "sqrt(2)/8+sqrt(10)/8-sqrt(2)*sqrt(10-2*sqrt(5))/40+sqrt(2)*sqrt(10+2*sqrt(5))/20", "turn": "-1-sqrt(5)-sqrt(10-2*sqrt(5))/2-sqrt(10+2*sqrt(5))/2+3*sqrt(2)/2+sqrt(10)/2+sqrt(2)*sqrt(10+2*sqrt(5))/2"}
       ],
-      "credit": {"name": "Packing Arena"},
+      "credit": {"name": "Yanis Gomes"},
       "note": "Coordinates computed by Packing Arena's solver; same value to the digits shown."
     }
   },
