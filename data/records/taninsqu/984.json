@@ -1,0 +1,30 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "tan",
+    "container": "square",
+    "n": 984
+  },
+  "best": {
+    "value": "22.213144550452",
+    "found": {
+      "name": "Yanis Gomes",
+      "date": "2026-12-30",
+      "sources": [
+        {"name": "Packing Arena", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "22.213144550452",
+      "first_of": 985
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
