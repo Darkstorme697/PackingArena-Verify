@@ -6,19 +6,19 @@
     "container": "triangle"
   },
   "best": {
-    "value": "31.446123914949",
+    "value": "30.872162254101",
     "found": {
-      "name": "August Zonkjer",
+      "name": "Lam Yik Kit",
       "date": "2026-12-30",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-153629", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-163746", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
+      "side": "30.872162254101",
       "field": "Q(sqrt3)",
-      "side": "31.446123914949",
-      "first_of": 241
+      "first_of": 232
     },
     "sources": [
       {"name": "Packing Arena"}
