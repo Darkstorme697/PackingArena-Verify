@@ -67,12 +67,15 @@ def problem(text):
 
 
 def last_line(r):
-    return (r.stderr.decode(errors="replace").strip().splitlines() or ["no message"])[-1]
+    return ((r.stderr or b"").decode(errors="replace").strip().splitlines() or ["no message"])[-1]
 
 
 def tool(name, *arguments, limit_s=TIME_LIMIT_S):
     env = {name: value for name, value in without_keys().items() if not name.upper().startswith("GITHUB_")}  # it reads texts of users
-    return subprocess.run([sys.executable, str(ROOT / "tools" / name), *arguments], capture_output=True, timeout=limit_s, env=env)
+    try:
+        return subprocess.run([sys.executable, str(ROOT / "tools" / name), *arguments], capture_output=True, timeout=limit_s, env=env)
+    except subprocess.TimeoutExpired as e:
+        raise RuntimeError("stopped after %.0f s. Last message: %s" % (limit_s, last_line(e))) from None
 
 
 def call(name, what, limit_s, *options):

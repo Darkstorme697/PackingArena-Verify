@@ -39,7 +39,7 @@ The credit and the note that a deposited certificate may hold are not published.
 
 The new record file is checked as a whole before it is written. Exit status: 0 when the
 deposit is in the record, 1 when it brings nothing, 3 when a person must look, 4 when it
-could not be checked now. For a list, 0.
+could not be checked now. For a list, 0, and the time of each step on the error output.
 """
 
 from __future__ import annotations
@@ -64,6 +64,8 @@ from packing_verify.records import (CREDIT_SLOTS, MAX_FILE_BYTES, RECORD_FORMAT,
                                     check_record, check_submission, compare_values, dumps, fills, is_exact, is_name, known_digits, link_host,
                                     proved_value, record_path, side_against)
 from packing_verify.shapes import FREE  # noqa: E402
+
+BEGUN = time.monotonic()
 
 
 class Refused(Exception):
@@ -401,6 +403,7 @@ class Batch:
                 self.carry()
             return said
         except Refused as e:
+            step("%d together: %s" % (len(deposits), e))
             self.back(before)
             if len(deposits) == 1:
                 return [(3 if isinstance(e, Unclear) else 1, "nothing changed: %s" % e)]
@@ -434,6 +437,11 @@ def known(deposits, seconds=None):
     return deposits, errors
 
 
+def step(what):
+    """For the one who has to know where the time went."""
+    print("%d s: %s" % (time.monotonic() - BEGUN, what), file=sys.stderr, flush=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Turn valid deposits into changes of their record files.")
     ap.add_argument("deposit", type=Path)
@@ -443,9 +451,13 @@ def main(argv=None):
     deposit = json.loads(args.deposit.read_text(encoding="utf-8"))
     batch = Batch(args.data)
     if isinstance(deposit, list):
+        step("%d records read" % len(batch.records))
         now, errors = known(deposit, args.seconds)
+        step("%d deposits checked, of %d" % (len(now), len(deposit)))
         said = batch.add_all(now, errors) if now else []
+        step("added, %d records to write" % len(batch.files))
         batch.write()
+        step("written")
         print(json.dumps(said + [(4, "nothing changed: no time was left")] * (len(deposit) - len(now))))
         return 0
     status, what = batch.add(deposit)

@@ -216,7 +216,7 @@ class OneByOne(Publish):
         super().setUp()
         (self.dir / "tools" / "limits.py").write_text("print('{\"limits\": [[1]], \"names\": [\"Zo\\u00e9\"]}')", encoding="utf-8")
         (self.dir / "tools" / "add_deposit.py").write_text(
-            "import json, os, sys\n"
+            "import json, os, sys, time\n"
             "given = json.load(open(sys.argv[1], encoding='utf-8'))\n"
             "many = isinstance(given, list)\n"
             "with open(__file__ + '.calls', 'a') as f: f.write('%d ' % (len(given) if many else 1))\n"
@@ -225,6 +225,7 @@ class OneByOne(Publish):
             "    what = one['payload']['comment']\n"
             "    if what == 'keys': what = '1 keys: %d' % sum(k.startswith(('SUPABASE', 'GITHUB', 'CHECK')) for k in os.environ)\n"
             "    if what == 'crash': raise TypeError('crash of ' + one['display_name'])\n"
+            "    if what == 'long': print('7 s: records read', file=sys.stderr, flush=True); time.sleep(9)\n"
             "    if what == 'seconds': what = '1 seconds: ' + ' '.join(sys.argv[2:])\n"
             "    if one['payload']['case'] in held: what = '4 an earlier one waits'\n"
             "    if what[0] == '4': held.append(one['payload']['case'])\n"
@@ -299,6 +300,13 @@ class OneByOne(Publish):
         option, seconds = db.rows[1]["note"].removeprefix("seconds: ").split()
         self.assertEqual(option, "--seconds")
         self.assertTrue(0 < float(seconds) <= publish_deposits.RUN_TIME_S / 2, seconds)
+
+    def test_a_run_that_is_too_long_says_where_it_was(self):
+        db = self.database("long", "0 fine")
+        with mock.patch.multiple(publish_deposits, RUN_TIME_S=1, TIME_LIMIT_S=1):
+            self.publish(db)
+        self.assertEqual((self.states(db), self.calls()), ([("verified", None)] * 2, ["2"]))
+        self.assertEqual(self.problems, ["2 deposits together: stopped after 2 s. Last message: 7 s: records read"])
 
     def test_a_deposit_withdrawn_meanwhile_is_left_alone(self):
         db = self.database("0 fine")
