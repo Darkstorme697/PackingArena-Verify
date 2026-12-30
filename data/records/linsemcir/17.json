@@ -1,0 +1,46 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 17,
+    "piece": "l-tromino",
+    "container": "semicircle"
+  },
+  "best": {
+    "value": "3*sqrt(17)/2",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-156090", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "3*sqrt(17)/2",
+      "placements": [
+        {"x": "-239/100", "y": "1", "quarter": 1},
+        {"x": "-359/100", "y": "81/20", "turn": "-1/100", "quarter": 1},
+        {"x": "-22/5", "y": "1", "quarter": 1},
+        {"x": "-22/5", "y": "201/100", "quarter": 3},
+        {"x": "-39/100", "y": "1", "quarter": 3},
+        {"x": "37/10", "y": "201/100"},
+        {"x": "131/50", "y": "401/100", "quarter": 3},
+        {"x": "239/50", "y": "101/100", "quarter": 1},
+        {"x": "1/2", "y": "5", "quarter": 1},
+        {"x": "-12/5", "y": "2", "quarter": 3},
+        {"x": "-19/50", "y": "3", "quarter": 1},
+        {"x": "269/100", "y": "1"},
+        {"x": "81/50", "y": "3"},
+        {"x": "67/100", "y": "1", "quarter": 1},
+        {"x": "-1/2", "y": "5", "quarter": 3},
+        {"x": "-77/50", "y": "4"},
+        {"x": "37/10", "y": "301/100", "quarter": 2}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 33,
+    "piece": "hexagon",
+    "container": "quarter-circle"
+  },
+  "best": {
+    "value": "sqrt(26149)/14",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-159704", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "sqrt(26149)/14",
+      "placements": [
+        {"x": "1", "y": "11*sqrt(3)/2", "quarter": 2},
+        {"x": "1429/250", "y": "1717/500", "turn": "-11/40", "quarter": 1},
+        {"x": "5677/1000", "y": "5177/1000", "turn": "-1/1000"},
+        {"x": "1109/125", "y": "761/500", "turn": "-267/1000", "quarter": 3},
+        {"x": "2857/500", "y": "212/125", "turn": "-1/200", "quarter": 2},
+        {"x": "1289/500", "y": "69*sqrt(3)/14", "quarter": 2},
+        {"x": "3587/500", "y": "7*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 1},
+        {"x": "4507/500", "y": "997/250", "turn": "-1/4", "quarter": 1},
+        {"x": "934/125", "y": "3*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "4159/1000", "y": "5*sqrt(3)/2", "quarter": 2},
+        {"x": "1049/250", "y": "7867/1000", "quarter": 2},
+        {"x": "2581/1000", "y": "5071/1000", "quarter": 2},
+        {"x": "135/14-461*sqrt(3)/200", "y": "1383/200", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "523/125", "y": "3*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "1", "y": "7*sqrt(3)/2", "quarter": 2},
+        {"x": "1449/200", "y": "sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "324/125", "y": "797/500", "turn": "-11/40", "quarter": 1},
+        {"x": "10513/1000", "y": "87/100"},
+        {"x": "519/200", "y": "1667/500", "turn": "-3/1000", "quarter": 2},
+        {"x": "18/7", "y": "83*sqrt(3)/14", "quarter": 2},
+        {"x": "18/7", "y": "55*sqrt(3)/14", "quarter": 2},
+        {"x": "501/500", "y": "9*sqrt(3)/2", "quarter": 2},
+        {"x": "4183/1000", "y": "sqrt(3)/2", "quarter": 2},
+        {"x": "-19/14+643*sqrt(3)/200", "y": "1929/200"},
+        {"x": "1803/250", "y": "5*sqrt(3)/2", "quarter": 2},
+        {"x": "1007/1000", "y": "3*sqrt(3)/2", "turn": "2-sqrt(3)", "quarter": 3},
+        {"x": "1003/1000", "y": "sqrt(3)/2", "quarter": 2},
+        {"x": "1003/1000", "y": "5*sqrt(3)/2", "quarter": 2},
+        {"x": "1123/125", "y": "5741/1000", "turn": "-231/1000", "quarter": 3},
+        {"x": "5147/500", "y": "2683/1000", "turn": "-371/1000", "quarter": 3},
+        {"x": "29/7", "y": "7*sqrt(3)/2", "quarter": 2},
+        {"x": "50/7", "y": "9*sqrt(3)/2", "turn": "-2+sqrt(3)", "quarter": 3},
+        {"x": "9/14+8819*sqrt(3)/3000", "y": "8819/1000", "turn": "2-sqrt(3)", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 59,
+    "piece": "l-tromino",
+    "container": "semicircle"
+  },
+  "best": {
+    "value": "5*sqrt(5)",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-159712", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "5*sqrt(5)",
+      "placements": [
+        {"x": "-7", "y": "6"},
+        {"x": "-10", "y": "1"},
+        {"x": "-8", "y": "1", "quarter": 1},
+        {"x": "-1", "y": "4", "quarter": 3},
+        {"x": "-4", "y": "1"},
+        {"x": "-5", "y": "6"},
+        {"x": "6", "y": "4"},
+        {"x": "-3", "y": "2", "quarter": 3},
+        {"x": "8", "y": "503/100", "quarter": 2},
+        {"x": "-1", "y": "8"},
+        {"x": "2", "y": "5", "quarter": 1},
+        {"x": "5", "y": "1", "quarter": 1},
+        {"x": "10", "y": "1", "quarter": 1},
+        {"x": "2", "y": "1", "quarter": 3},
+        {"x": "1", "y": "7"},
+        {"x": "-2", "y": "5", "quarter": 3},
+        {"x": "-4", "y": "9", "quarter": 2},
+        {"x": "3", "y": "7", "quarter": 3},
+        {"x": "1", "y": "3", "quarter": 2},
+        {"x": "5", "y": "2", "quarter": 3},
+        {"x": "-5", "y": "2", "quarter": 3},
+        {"x": "4", "y": "6", "quarter": 3},
+        {"x": "5", "y": "9"},
+        {"x": "-2", "y": "1"},
+        {"x": "-9", "y": "5", "quarter": 1},
+        {"x": "-4", "y": "6", "quarter": 2},
+        {"x": "3", "y": "1", "quarter": 1},
+        {"x": "-9", "y": "3", "quarter": 2},
+        {"x": "2", "y": "8", "quarter": 3},
+        {"x": "0", "y": "3"},
+        {"x": "-4", "y": "4", "quarter": 2},
+        {"x": "9", "y": "2", "quarter": 2},
+        {"x": "5", "y": "5", "quarter": 3},
+        {"x": "-7", "y": "4", "quarter": 2},
+        {"x": "-1", "y": "10", "quarter": 2},
+        {"x": "-1", "y": "6", "quarter": 2},
+        {"x": "0", "y": "1", "quarter": 1},
+        {"x": "-6", "y": "1"},
+        {"x": "507/100", "y": "7", "quarter": 2},
+        {"x": "-3", "y": "7", "quarter": 2},
+        {"x": "7", "y": "5"},
+        {"x": "0", "y": "9", "quarter": 1},
+        {"x": "-2", "y": "9", "quarter": 3},
+        {"x": "-7", "y": "3"},
+        {"x": "3", "y": "3"},
+        {"x": "-5", "y": "8", "quarter": 2},
+        {"x": "-9", "y": "2"},
+        {"x": "9", "y": "4", "quarter": 1},
+        {"x": "-6", "y": "7", "quarter": 3},
+        {"x": "7", "y": "1", "quarter": 3},
+        {"x": "749/100", "y": "679/100", "turn": "19/50", "quarter": 2},
+        {"x": "1", "y": "10", "quarter": 2},
+        {"x": "7", "y": "3", "quarter": 1},
+        {"x": "3", "y": "453/50", "quarter": 2},
+        {"x": "4", "y": "4"},
+        {"x": "8", "y": "1", "quarter": 1},
+        {"x": "-5", "y": "4"},
+        {"x": "-1", "y": "2"},
+        {"x": "1", "y": "5", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

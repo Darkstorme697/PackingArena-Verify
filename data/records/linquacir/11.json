@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 11,
+    "piece": "l-tromino",
+    "container": "quarter-circle"
+  },
+  "best": {
+    "value": "5*sqrt(2)",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-30",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-155957", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "5*sqrt(2)",
+      "placements": [
+        {"x": "2", "y": "5", "quarter": 1},
+        {"x": "101/20", "y": "3"},
+        {"x": "1", "y": "1"},
+        {"x": "4", "y": "1", "quarter": 1},
+        {"x": "6", "y": "1"},
+        {"x": "4", "y": "4", "quarter": 3},
+        {"x": "1", "y": "2", "quarter": 2},
+        {"x": "3", "y": "1", "quarter": 3},
+        {"x": "3", "y": "3"},
+        {"x": "1", "y": "6"},
+        {"x": "1", "y": "4"}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
