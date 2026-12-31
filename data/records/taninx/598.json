@@ -1,0 +1,31 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 598,
+    "piece": "tan",
+    "container": "x-pentomino"
+  },
+  "best": {
+    "value": "7.772283902547",
+    "found": {
+      "name": "Lam Yik Kit",
+      "date": "2026-12-31",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-168235", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "7.772283902547",
+      "first_of": 600
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

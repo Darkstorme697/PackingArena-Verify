@@ -6,22 +6,27 @@
     "container": "domino"
   },
   "best": {
-    "value": "2.738215321540",
+    "value": "2.702268773528",
     "found": {
-      "name": "August Zonkjer",
-      "date": "2026-12-29",
-      "ai": true,
-      "sources": [
-        {"name": "Packing Arena", "id": "deposit-146044", "license": "CC BY 4.0"}
-      ]
-    },
-    "certificate": {
-      "side": "2.738215321540",
-      "first_of": 8
+      "name": "Lam Yik Kit",
+      "date": "2026-12-31",
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-167533", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "2.702268773528",
+      "placements": [
+        {"x": "2.00000000000008", "y": "1.7022687735269", "turn": "-0.38461401983476", "quarter": 1},
+        {"x": "0.00000000000004", "y": "1.7022687735269", "quarter": 3},
+        {"x": "1.04989571990537", "y": "0.00000000000004"},
+        {"x": "2.75464047787773", "y": "1.04587059914982", "turn": "0.01538660230166", "quarter": 1},
+        {"x": "4.73443621924812", "y": "1.7022687735269", "turn": "-0.38461401983476", "quarter": 1},
+        {"x": "2.73443621924808", "y": "1.7022687735269", "turn": "0.01538660230166", "quarter": 3},
+        {"x": "3.78433193915341", "y": "0.00000000000004"}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

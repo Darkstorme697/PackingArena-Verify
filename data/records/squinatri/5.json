@@ -1,0 +1,35 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 5,
+    "piece": "square",
+    "container": "any-triangle"
+  },
+  "best": {
+    "value": "7.929877048182",
+    "found": {
+      "name": "Hennaoui Farid & Grok",
+      "date": "2026-12-31"
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-168808", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "7.929877048182",
+      "base": "5.5361741788106",
+      "foot": "3.18917852814378",
+      "placements": [
+        {"x": "3.45094150357712", "y": "1.75627483047759", "turn": "0.35732973351369", "quarter": 3},
+        {"x": "3.10968504778633", "y": "0.50000000000004"},
+        {"x": "4.31332816536939", "y": "0.70364311758306", "turn": "0.35732973351369", "quarter": 3},
+        {"x": "1.61324852276108", "y": "0.50000000000004", "quarter": 3},
+        {"x": "2.37277844610147", "y": "1.45929695874173", "turn": "0.38318800226422", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}

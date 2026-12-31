@@ -6,16 +6,17 @@
     "container": "x-pentomino"
   },
   "best": {
-    "value": "9.162625965407",
+    "value": "9.130338175851",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12-30",
+      "name": "Lam Yik Kit",
+      "date": "2026-12-31",
+      "ai": true,
       "sources": [
-        {"name": "Packing Arena", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-166573", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "9.162625965407",
+      "side": "9.130338175851",
       "first_of": 830
     },
     "sources": [

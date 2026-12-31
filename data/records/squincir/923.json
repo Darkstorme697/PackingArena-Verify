@@ -6,23 +6,19 @@
     "container": "circle"
   },
   "best": {
-    "value": "17.587836917012",
+    "value": "sqrt(1237)/2",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-28",
-      "ai": true,
-      "sources": [
-        {"name": "Packing Arena", "id": "deposit-71509", "license": "CC BY 4.0"}
-      ]
-    },
-    "certificate": {
-      "side": "17.587836917012",
-      "field": "Q",
-      "first_of": 924
+      "name": "Lam Yik Kit",
+      "date": "2026-12-31",
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-168702", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "sqrt(1237)/2",
+      "first_of": 924
+    }
   },
   "credits": {
     "first_lean_proof": null,
