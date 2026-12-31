@@ -2,20 +2,22 @@
 
 Run by .github/workflows/deposits.yml, which the database of the site starts when something waits. For each deposit:
   0. a packing that is not smaller than the record any more is declined: the database refused such
-     ones when they were sent, and the record has changed since;
+     ones when they were sent, and the record has changed since. The coordinates of the other ones are read in the storage
+     (storage.py), where the site has put them;
   1. the exact verifier checks it, in a program apart with a time limit (check_one.py), then compares it
      with the record; for a Lean proof, it also checks the signature of the certificate;
   2. a packing is tightened, and its exact form looked for, by the tool that the site gives to all
      (/tighten.mjs): what the verifier accepts takes the place of what was sent. That is most of the work, and is
      done already for those of the Submit page and of this tool, which then only has a look;
-  3. the coordinates of a valid packing go to the storage (storage.py), where the publication finds them;
+  3. those of a packing that is tighter now take the place of what was there, where the publication finds them;
   4. the database gets the result: "rejected" when there are errors, else "verified".
 What is valid is checked again and published by another run (publish_deposits.py).
 
 A run has three steps: "begin" says how many machines what waits is worth, "check" is what each of them does, and "end"
 lets the database start what comes next. A machine goes on for ten minutes, on all its processors, with the deposits
 that arrive meanwhile. Each one has its own deposits, by their numbers: one that two machines had would lose its
-coordinates, as the second one would find it decided, and take back what it stored. The database says in which order:
+coordinates, as the second one would find it decided, and erase what it stored. The first machine then erases the files that
+nobody needs any more, of the packings that were refused, replaced or taken back. The database says in which order:
 the users take turns, the packings that are tight already come first, and those of a user from the most pieces to the
 fewest. One that is no smaller than a valid one of more pieces is that one without some pieces: it is declined
 unchecked, since add_deposit.py publishes it by itself. A deposit that could not be checked stays there, for another
@@ -62,9 +64,9 @@ from packing_verify.free import HOLDS  # noqa: E402
 CHECK_ONE = ROOT / "tools" / "check_one.py"
 TIME_LIMIT_S = 60  # per step; 1,000 pentagons take about 10 s
 TIGHTEN_LIMIT_S = 120  # the tool stops by itself before that
-BATCH = 10  # between two looks at what waits
 RUN_TIME_S = 600  # then what is valid is published, and the next run goes on
 USER_TIME_S = 300  # of a processor; then a user comes after all the other ones
+ERASED_AT_ONCE = 16  # each one waits for the network
 FILES_AT_ONCE = 10  # asked for together; those that a run does not write are lost for the month
 WORKERS = os.cpu_count() or 1
 MOST_MACHINES = 8  # of the 20 that GitHub gives at once, which the other runs of the account need too
@@ -76,7 +78,7 @@ OPEN = threading.local()
 def request(function, **body):
     """The answer of a function of the database, as bytes. Each thread keeps its connection open: to open one takes several exchanges."""
     site = urllib.parse.urlsplit(os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/rpc/")
-    headers = {"apikey": os.environ["SUPABASE_ANON_KEY"], "Content-Type": "application/json", "Accept-Encoding": "gzip"}  # coordinates take a quarter
+    headers = {"apikey": os.environ["SUPABASE_ANON_KEY"], "Content-Type": "application/json", "Accept-Encoding": "gzip"}
     data = json.dumps(dict(body, key=os.environ["CHECK_KEY"])).encode()
     kept, OPEN.one = getattr(OPEN, "one", None), None
     if kept and time.monotonic() - OPEN.used > IDLE_S:
@@ -258,34 +260,44 @@ def handle(row, tools, room):
     def write(result, **more):
         return result if ask("check_write", deposit=row["id"], result=result, ref=os.environ.get("VERIFY_REF", ""), **more) else None
 
-    sent = request("check_read", deposit=row["id"])
-    if sent == b"null":
+    def read():
+        said = request("check_read", deposit=row["id"])
+        if said != b"null" and not said.startswith(b'{"payload":'):  # not a fault of the deposit, whose content would be erased
+            raise ValueError("the answer of the database is not a deposit")
+        return json.loads(said)  # it takes neither long numbers nor a deep nesting
+
+    deposit = read()
+    if not deposit:
         return None
-    if not sent.startswith(b'{"payload":'):  # not a fault of the deposit, whose content would be erased
-        raise ValueError("the answer of the database is not a deposit")
-    if value := beaten(tools, sent):
+    if value := beaten(tools, json.dumps(deposit).encode()):
         return write("declined", note="the record of this case is %s now: this packing is not smaller" % value)
     if more := row.get("given"):
         return write("declined", note="your submission %d, with %d pieces, is not larger: without some of them, it is published for this case too, under your name"
                      % (more["id"], more["n"]))
-    rep, certificate = examine(tools, sent), None
+    if kept := storage.takes(deposit["payload"]):
+        deposit["payload"]["certificate"] = storage.get(row["id"])
+        if deposit["payload"]["certificate"] is None:
+            if not read():
+                return None
+            # It came without the site, or something is wrong here: the run fails, and what cannot be checked does not wait for ever.
+            ask("check_failed", deposit=row["id"], why="its coordinates are not in the storage")
+            write("declined", note="its coordinates did not arrive: send it again")
+            return "failed"
+    sent = json.dumps(deposit).encode()
+    rep = examine(tools, sent)
     # Contacts that were rounded are put right as well: a packing with an error may become a valid one.
     better = tools.tightened(sent) if "side" in rep else None
     if better:
         again = examine(tools, json.dumps({"payload": better["payload"]}).encode())
         if not again["errors"] and (rep["errors"] or better["gains"]):
             again["notes"].append("tightened by the site")
-            rep, certificate = again, better["payload"]["certificate"]
+            rep, deposit = again, better
+            storage.put(row["id"], deposit["payload"]["certificate"], room.take)
     if rep["errors"]:
         return write("rejected", report=rep)
-    if "side" not in rep:  # a proof stays in the database
+    if not kept:  # a proof
         return write("verified", report=rep)
-    certificate = certificate or json.loads(sent)["payload"]["certificate"]
-    storage.put(row["id"], certificate, room.take)
-    result = write("verified", report=rep, certificate={k: v for k, v in certificate.items() if k != "placements"})
-    if not result:
-        storage.delete(row["id"])
-    return result
+    return write("verified", report=rep, certificate={k: v for k, v in deposit["payload"]["certificate"].items() if k != "placements"})
 
 
 def gives(more, row):
@@ -327,8 +339,8 @@ class Queue:
     def __init__(self, records, machine=0, machines=1):
         self.records = records
         self.machine, self.machines = machine, machines
-        self.end, self.spent, self.seen, self.next = time.monotonic() + RUN_TIME_S, Counter(), set(), []
-        self.begun, self.valid = [], []  # what the processors are at, and what they have found valid
+        self.end, self.spent, self.next = time.monotonic() + RUN_TIME_S, Counter(), []
+        self.begun, self.valid, self.failed = [], [], []  # what the processors are at, what they have found valid, and could not check
         self.results, self.lock = Counter(), threading.Lock()
         self.alone = False  # nobody waits but the users whose time is over
 
@@ -341,7 +353,7 @@ class Queue:
         late = self._late()
         for users in ([late] if late else []) + [[]]:
             self.alone = bool(late) and not users
-            rows = [row for row in ask("check_next", late=users) if row["id"] % self.machines == self.machine and row["id"] not in self.seen][:BATCH]
+            rows = ask("check_next", late=users, seen=[row["id"] for row in self.begun + self.failed], machine=self.machine, machines=self.machines)
             self.records.bring({row["family"] for row in rows})  # before any thread can take one of them
             self.next = rows
             if rows:
@@ -361,7 +373,6 @@ class Queue:
             # One that may need no check waits for the one that says so, as long as there is something else to do.
             row = next((r for r in self.next if not any(gives(more, r) for more in self.begun)), self.next[0])
             self.next.remove(row)
-            self.seen.add(row["id"])
             self.begun.append(row)
             return dict(row, given=next((more for more in self.valid if gives(more, row)), None))
 
@@ -369,6 +380,7 @@ class Queue:
         with self.lock:
             self.begun = [r for r in self.begun if r["id"] != row["id"]]
             self.valid += [row] if result == "verified" else []
+            self.failed += [row] if result == "failed" else []
             self.spent[row["who"]] += time_s
             self.results[result] += 1
 
@@ -389,12 +401,31 @@ def work(queue, room):
             queue.done(row, time.monotonic() - begun, result)
 
 
+def erase():
+    """The files that nobody needs any more. The database names them until it knows that they are erased."""
+    faults, gone = [], []
+
+    def delete(deposit):
+        if not faults:
+            try:
+                storage.delete(deposit)
+                return deposit
+            except Exception as e:
+                faults.append(e)
+
+    with ThreadPoolExecutor(ERASED_AT_ONCE) as pool:
+        while named := ask("check_erase", erased=gone):
+            if faults:
+                raise faults[0]
+            gone = [deposit for deposit in pool.map(delete, named) if deposit is not None]
+
+
 def begin():
     """The machines that the run needs: none when nothing waits, or when the run is not for now."""
-    if not ask("check_begin", scheduled=os.environ.get("GITHUB_EVENT_NAME") == "schedule"):
+    waiting = ask("check_begin", scheduled=os.environ.get("GITHUB_EVENT_NAME") == "schedule")
+    if waiting is None:
         print("The database starts the runs itself: nothing to do.")
         return []
-    waiting = len(ask("check_next", late=[]))
     return list(range(min(MOST_MACHINES, -(-waiting // A_MACHINE_FOR))))
 
 
@@ -408,8 +439,14 @@ def check():
         if e := end.exception():  # such as the database that does not answer: what is checked already can be published
             stopped += 1
             print("The run stopped before its end: %s" % type(e).__name__)
-    print("%d deposits: %d valid, %d refused, %d no smaller than another one, %d taken back meanwhile, %d to try again" % (
-        len(queue.seen), *(queue.results[k] for k in ("verified", "rejected", "declined", "taken back", "failed"))))
+    if queue.machine == 0:
+        try:
+            erase()
+        except Exception as e:  # the next run does it
+            stopped += 1
+            print("Files that nobody needs are still there: %s" % type(e).__name__)
+    print("%d deposits: %d valid, %d refused, %d no smaller than another one, %d taken back meanwhile, %d that could not be checked" % (
+        sum(queue.results.values()), *(queue.results[k] for k in ("verified", "rejected", "declined", "taken back", "failed"))))
     return 1 if stopped or queue.results["failed"] else 0
 
 

@@ -1,9 +1,7 @@
 """One deposit after the other, for tools/check_deposits.py: a program apart, that a deposit may crash or hold up.
 
-Each line of stdin is a step, then the answer of the database, {"payload": ...}, which only this
-program reads. A payload may be any JSON, even one that Python cannot read (a number of 5,000 digits, a very
-deep nesting). Each line of stdout: [answer, null], or [null, what went wrong], or [null, null, what went wrong here, which is no fault
-of the deposit].
+Each line of stdin is a step, then a deposit, {"payload": ...}. Each line of stdout: [answer, null], or [null, what went wrong], or
+[null, null, what went wrong here, which is no fault of the deposit].
 """
 
 import json

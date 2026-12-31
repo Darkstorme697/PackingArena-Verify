@@ -64,6 +64,8 @@ class Site(FakeDatabase):
         row = self.rows[deposit]
         if row["status"] != "verified":
             return
+        if (result != "held" or certificate) and not self.is_proof(row):
+            self.gone.add(deposit)
         if result == "held":
             if certificate:
                 row["payload"] = json.dumps(dict(json.loads(row["payload"]), certificate=certificate))
@@ -150,7 +152,7 @@ TWO = {"side": "5/2", "placements": [{"x": "1", "y": "1/2"}, {"x": "1", "y": "3/
 
 
 class Stored(Publish):
-    """The coordinates of the valid packings are in the storage, those of the others in the database."""
+    """The coordinates of the packings, from the storage to the records or to the owner."""
 
     def site(self, *payloads):
         """After their check."""
@@ -206,7 +208,8 @@ class Stored(Publish):
         db = self.site(packing("2"))
         self.publish(db, meanwhile=lambda: db.unstored.add(1), expected=1)
         self.assertEqual((db.rows[1]["status"], self.problems),
-                         ("approved", ["deposit 1: the storage does not answer, HTTPError: HTTP Error 503: Service Unavailable"]))
+                         ("approved", ["the storage does not answer, HTTPError: HTTP Error 503: Service Unavailable"]))
+        self.assertEqual((db.gone, list(db.files)), ({1}, [1]))  # for the next run
 
 
 class OneByOne(Publish):
@@ -514,6 +517,7 @@ class FromDepositToRecord(Publish):
         self.publish(db)
         published = self.record_file.read_bytes()
         db.rows[1].update(status="verified", confirmed_name=None)
+        db.files[1] = packing("2")["certificate"]
         self.publish(db)
         # The name may have changed since: it is not the one of the record.
         self.assertEqual((self.states(db), self.record_file.read_bytes(), db.rows[1]["confirmed_name"]), ([("approved", None)], published, None))

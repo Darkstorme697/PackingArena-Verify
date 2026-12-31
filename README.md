@@ -56,7 +56,7 @@ the certificate that GitHub made for it: see `FORMAT.md` § 5 and `lean/README.m
 `tools/change_name.py` puts the new name of a user on the packings that they have
 published. Nobody has to run them: the database of the site starts `.github/workflows/deposits.yml`, which checks what
 waits (`tools/check_deposits.py`), then `publish.yml`, which puts what is valid in the records and has the site built
-(`tools/publish_deposits.py`). In between, the coordinates of a valid packing are in a private storage (`tools/storage.py`). The logs say how many deposits there were, and nothing of any of them. A proof about 16 circles in a square is also one about 8 circles
+(`tools/publish_deposits.py`). Until then, the coordinates of a packing are in a private storage (`tools/storage.py`). The logs say how many deposits there were, and nothing of any of them. A proof about 16 circles in a square is also one about 8 circles
 in a domino: `tools/add_deposit.py` gives it to all the records that it says something of
 (`FORMAT.md` § 4).
 

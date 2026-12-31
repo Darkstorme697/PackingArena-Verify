@@ -1,6 +1,5 @@
 """tools/storage.py, against a storage on this computer that refuses what is not signed."""
 import calendar
-import gzip
 import http.server
 import json
 import os
@@ -43,7 +42,7 @@ class Bucket(http.server.BaseHTTPRequestHandler):
         if self.command == "DELETE":
             self.files.pop(self.path, None)
             return self.say(204)
-        return self.say(200, self.files[self.path]) if self.path in self.files else self.say(404)
+        return self.say(200, self.files[self.path]) if self.path in self.files else self.say(404, b"<Error><Code>NoSuchKey</Code></Error>")
 
     def say(self, status, body=b""):
         self.send_response(status)
@@ -81,8 +80,8 @@ class Storage(unittest.TestCase):
     def test_a_file(self):
         self.assertIsNone(storage.get(7))
         storage.put(7, CERTIFICATE, self.counted)
-        self.assertEqual(list(Bucket.files), ["/deposits/7.json.gz"])
-        self.assertEqual(json.loads(gzip.decompress(Bucket.files["/deposits/7.json.gz"])), CERTIFICATE)
+        self.assertEqual(list(Bucket.files), ["/deposits/7.json"])
+        self.assertEqual(json.loads(Bucket.files["/deposits/7.json"]), CERTIFICATE)
         self.assertEqual(storage.get(7), CERTIFICATE)
         storage.put(7, {"side": "1"}, self.counted)
         self.assertEqual(storage.get(7), {"side": "1"})
@@ -98,6 +97,12 @@ class Storage(unittest.TestCase):
         self.assertEqual((Bucket.files, len(Bucket.seen)), ({}, 1))  # to ask again would not help
         self.assertIsNone(re.search("127|secret|the-key", str(wrong.exception) + wrong.exception.url))
 
+    def test_a_bucket_that_is_not_there(self):
+        """Not a file that is missing: the deposits would be refused for it."""
+        Bucket.broken = [404]
+        with self.assertRaisesRegex(urllib.error.HTTPError, "404"):
+            storage.get(7)
+
     def test_a_storage_that_stumbles(self):
         Bucket.broken = [503, "cut"]
         storage.put(7, CERTIFICATE, self.counted)
@@ -106,7 +111,7 @@ class Storage(unittest.TestCase):
         self.counted.side_effect = RuntimeError("no more")
         with self.assertRaisesRegex(RuntimeError, "no more"):
             storage.put(8, CERTIFICATE, self.counted)
-        self.assertEqual(list(Bucket.files), ["/deposits/7.json.gz"])
+        self.assertEqual(list(Bucket.files), ["/deposits/7.json"])
         for broken, error in (([500] * 3, "500"), (["cut"] * 3, "")):
             Bucket.broken = list(broken)
             with self.assertRaisesRegex((OSError, storage.http.client.HTTPException), error):
@@ -119,16 +124,16 @@ class Storage(unittest.TestCase):
             storage.get(7)
         self.assertEqual(len({port for port, *_ in Bucket.seen}), 2)
 
-    def test_a_file_that_is_not_whole(self):
-        storage.put(7, CERTIFICATE, self.counted)
-        whole = Bucket.files["/deposits/7.json.gz"]
-        for content in (whole[:-9], gzip.compress(b" " * (storage.SIZE_LIMIT + 1))):
-            Bucket.files["/deposits/7.json.gz"] = content
-            with self.assertRaisesRegex(ValueError, "^7.json.gz is cut, or too large$"):
-                storage.get(7)
-        Bucket.files["/deposits/7.json.gz"] = b"not compressed"
-        with self.assertRaises(storage.zlib.error):
-            storage.get(7)
+    def test_which_deposits_have_a_file(self):
+        packing = {"format": "packing-arena-submission-1", "certificate": {"side": "2"}}
+        self.assertTrue(storage.has(packing))
+        self.assertTrue(storage.has(dict(packing, certificate={})))
+        for payload in (None, 5, [packing], {}, dict(packing, certificate="x"), dict(packing, certificate=CERTIFICATE), dict(packing, format="packing-arena-contribution-1"),
+                        {"certificate": {}}, {"format": packing["format"]}):
+            self.assertFalse(storage.has(payload), payload)
+        # The owner of the site has some whole in the database; a check has none.
+        self.assertTrue(storage.takes(dict(packing, certificate=CERTIFICATE)))
+        self.assertFalse(storage.takes(dict(packing, format="packing-arena-contribution-1")))
 
 
 if __name__ == "__main__":

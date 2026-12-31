@@ -1,5 +1,6 @@
-"""The coordinates of the packings found valid, until they are published: a private bucket of Cloudflare R2, where to read costs
-nothing. The database of the site has the rest of these deposits. One file for each, its certificate, compressed.
+"""The coordinates of the packings that are sent, until they are published: a private bucket of Cloudflare R2, where to read costs
+nothing. The database of the site has the rest of these deposits. One file for each, its certificate, which the site writes there
+(/api/submit) before the database says that the deposit waits.
 
 Environment, secrets of this repository:
   R2_BUCKET          address of the bucket: https://<account>.eu.r2.cloudflarestorage.com/<bucket>
@@ -7,19 +8,17 @@ Environment, secrets of this repository:
 Standard library only. The signature: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.html
 """
 
-import gzip
 import hashlib
 import hmac
 import http.client
 import json
 import os
+import re
 import threading
 import time
 import urllib.error
 import urllib.parse
-import zlib
 
-SIZE_LIMIT = 3_000_000  # of a file once read: a deposit has 300 kB at most
 WAITS_S = (1, 5)  # before asking again
 IDLE_S = 60  # then the other side may have closed the connection
 OPEN = threading.local()
@@ -61,7 +60,8 @@ def once(method, name, body):
         raise
     OPEN.one, OPEN.used = one, time.monotonic()
     if r.status >= 300:  # without the address, which names the account
-        raise urllib.error.HTTPError(name, r.status, r.reason, r.headers, None)
+        why = re.search(rb"<Code>(\w+)</Code>", said)
+        raise urllib.error.HTTPError(name, r.status, why[1].decode() if why else r.reason, r.headers, None)
     return said
 
 
@@ -78,27 +78,32 @@ def request(method, name, body=b"", before=lambda: None):
 
 
 def name_of(deposit):
-    return "%d.json.gz" % deposit
+    return "%d.json" % deposit
+
+
+def takes(payload):
+    """Does the site write a file for this deposit? The database has the whole of a proof."""
+    return isinstance(payload, dict) and payload.get("format") == "packing-arena-submission-1" and isinstance(payload.get("certificate"), dict)
+
+
+def has(payload):
+    """Are the coordinates of this deposit here? Those of a packing that is left to the owner of the site are back in the database."""
+    return takes(payload) and "placements" not in payload["certificate"]
 
 
 def put(deposit, certificate, count):
     """Writes a file. `count` is called each time that one is sent: they are the only thing here that may have to be paid."""
-    request("PUT", name_of(deposit), gzip.compress(json.dumps(certificate, separators=(",", ":")).encode(), 6, mtime=0), count)
+    request("PUT", name_of(deposit), json.dumps(certificate, separators=(",", ":")).encode(), count)
 
 
 def get(deposit):
-    """The certificate, or None when there is no such file."""
+    """The certificate, or None when there is no such file. Anything else that is not found, such as the bucket, is a fault here."""
     try:
-        said = request("GET", name_of(deposit))
+        return json.loads(request("GET", name_of(deposit)))
     except urllib.error.HTTPError as e:
-        if e.code == 404:
+        if e.msg == "NoSuchKey":
             return None
         raise
-    file = zlib.decompressobj(31)  # gzip
-    content = file.decompress(said, SIZE_LIMIT)
-    if not file.eof:
-        raise ValueError("%s is cut, or too large" % name_of(deposit))
-    return json.loads(content)
 
 
 def delete(deposit):

@@ -33,7 +33,7 @@ CASE = {"piece": "domino", "container": "square", "n": 1}
 LINK = "https://arxiv.org/abs/2601.00001"
 SLOTS = ("first_lean_proof", "best_proof", "lower_bound")
 TIGHTENED = check_deposits.Tools.tightened
-COUNTS = "%d deposits: %d valid, %d refused, %d no smaller than another one, %d taken back meanwhile, %d to try again"
+COUNTS = "%d deposits: %d valid, %d refused, %d no smaller than another one, %d taken back meanwhile, %d that could not be checked"
 
 # Stands for the verifier where it is missing: the comment of a deposit says what happens.
 STUB = {
@@ -138,33 +138,45 @@ def certified(kind="optimality", value="3", owner="ada-l", n=1, family="dominsqu
 
 
 class FakeDatabase:
-    """The functions check_... of the database of the site, and the deposits, all pending. Payloads are kept as JSON text:
-    Python cannot read them all. The files of the storage are here as well."""
+    """The functions check_... of the database of the site, and the deposits, all pending. Payloads are kept as JSON text.
+    The files of the storage are here as well, where the site has put the certificates of the packings."""
 
     def __init__(self, *payloads):
         self.unwritable, self.begins, self.asked, self.order, self.failures, self.at_work = set(), True, [], [], {}, None
-        self.files, self.room, self.unstored = {}, 1000, set()
-        self.rows = {i: {"id": i, "who": "u", "status": "pending", "payload": p if isinstance(p, str) else json.dumps(p)}
-                     for i, p in enumerate(payloads, 1)}
+        self.files, self.room, self.unstored, self.batch = {}, 1000, set(), 10
+        self.gone, self.lost, self.rows = set(), set(), {}
+        for i, payload in enumerate(payloads, 1):
+            self.arrive(i, payload)
+
+    def arrive(self, i, payload, who="u"):
+        """As functions/api/submit.ts of the site does it."""
+        payload = json.loads(payload) if isinstance(payload, str) else payload
+        if isinstance(payload, dict) and payload.get("format") == "packing-arena-submission-1" and isinstance(payload.get("certificate"), dict):
+            self.files[i] = payload["certificate"]
+            payload = dict(payload, certificate={k: v for k, v in payload["certificate"].items() if k != "placements"})
+        self.rows[i] = {"id": i, "who": who, "status": "pending", "payload": json.dumps(payload)}
 
     def __call__(self, function, **body):
         self.asked.append((function, body))
+        if body.get("deposit") in self.lost and function == "check_write":  # its answer: request() asks again
+            self.check_write(**body)
         return json.dumps(getattr(self, function)(**body)).encode() if function != "check_read" else self.check_read(**body)
 
     def check_begin(self, scheduled):
         self.at_work = self.begins
-        return self.begins
+        return sum(r["status"] == "pending" for r in self.rows.values()) if self.begins else None
 
-    def check_next(self, late):
+    def check_next(self, late, seen, machine, machines):
         def of(row):
             try:
                 payload = json.loads(row["payload"])
                 family = "%s %s" % (payload["case"]["piece"], payload["case"]["container"])  # always a text
                 return {"family": family, "n": payload["case"]["n"], "side": payload["certificate"]["side"]}
-            except (AttributeError, KeyError, RecursionError, TypeError, ValueError):  # a payload is any JSON
+            except (AttributeError, KeyError, TypeError):  # a payload is any JSON
                 return {"family": "", "n": 0, "side": None}
 
-        return [{"id": r["id"], "who": r["who"], **of(r)} for r in sorted(self.rows.values(), key=lambda r: r["id"]) if r["status"] == "pending" and r["who"] not in late]
+        return [{"id": r["id"], "who": r["who"], **of(r)} for r in sorted(self.rows.values(), key=lambda r: r["id"])
+                if r["status"] == "pending" and r["who"] not in late and r["id"] not in seen and r["id"] % machines == machine][:self.batch]
 
     def check_read(self, deposit):
         self.order.append(deposit)
@@ -176,31 +188,43 @@ class FakeDatabase:
             raise urllib.error.HTTPError("check_write", 400, "Bad Request", {}, None)
         row = self.rows[deposit]
         if row["status"] != "pending":
-            return False
+            self.forget(deposit)
+            return row["status"] == result
         row.update(status=result, report=json.loads(json.dumps(report)), note=note, ref=ref)
         if certificate:
             assert "placements" not in certificate, "coordinates for the database"
             row["payload"] = json.dumps(dict(json.loads(row["payload"]), certificate=certificate))
+        self.forget(deposit)
         return True
 
+    def forget(self, deposit):
+        if self.rows[deposit]["status"] not in ("pending", "verified"):
+            self.gone.add(deposit)
+
+    def check_erase(self, erased):
+        self.gone -= set(erased)
+        return sorted(self.gone)[:2]
+
     def check_storage(self, files):
+        if files > self.room:
+            return False
         self.room -= files
-        return self.room >= 0
+        return True
 
     def put(self, deposit, certificate, count):
         count()
         if deposit in self.unstored:
-            raise urllib.error.HTTPError("%d.json.gz" % deposit, 503, "Service Unavailable", {}, None)
+            raise urllib.error.HTTPError("%d.json" % deposit, 503, "Service Unavailable", {}, None)
         self.files[deposit] = json.loads(json.dumps(certificate))
 
     def get(self, deposit):
         if deposit in self.unstored:
-            raise urllib.error.HTTPError("%d.json.gz" % deposit, 503, "Service Unavailable", {}, None)
+            raise urllib.error.HTTPError("%d.json" % deposit, 503, "Service Unavailable", {}, None)
         return self.files.get(deposit)
 
     def delete(self, deposit):
         if deposit in self.unstored:
-            raise urllib.error.HTTPError("%d.json.gz" % deposit, 503, "Service Unavailable", {}, None)
+            raise urllib.error.HTTPError("%d.json" % deposit, 503, "Service Unavailable", {}, None)
         self.files.pop(deposit, None)
 
     def whole(self, deposit):
@@ -216,7 +240,10 @@ class FakeDatabase:
         return stack
 
     def check_failed(self, deposit, why):
-        self.failures[deposit] = why
+        if self.rows[deposit]["status"] == "pending":
+            self.failures[deposit] = why
+        else:
+            self.forget(deposit)
 
     def check_end(self):
         self.at_work = False
@@ -322,14 +349,13 @@ class Batch(Checkout):
         self.assertEqual(lines, [COUNTS % (3, 1, 0, 0, 0, 2)])
 
     def test_deposits_that_break_the_verifier(self):
-        db = FakeDatabase(self.packing("crash"), self.packing("silent crash"), "7" * 5000, "[" * 100000 + "]" * 100000, self.packing("valid"))
+        # The database lets in any other JSON, but for long numbers and a deep nesting.
+        db = FakeDatabase(self.packing("crash"), self.packing("silent crash"), "7", "null", "[" * 40 + "]" * 40, self.packing("valid"))
         self.check(db)
-        self.assertEqual([r["status"] for r in db.rows.values()], ["rejected"] * 4 + ["verified"])
+        self.assertEqual([r["status"] for r in db.rows.values()], ["rejected"] * 5 + ["verified"])
         errors = [row["report"]["errors"][0] for row in db.rows.values() if row["status"] == "rejected"]
-        for error in errors[:3]:
-            self.assertRegex(error, "^verifier error: .")
-        # Some versions of Python can read lists this deep: it is refused as any other text.
-        self.assertRegex(errors[3], "^(verifier error: .|invalid$)")
+        self.assertRegex(errors[0] + errors[1], "^verifier error: .*verifier error: .")
+        self.assertEqual(errors[2:], ["invalid"] * 3)
 
     def test_a_file_that_is_missing_here_refuses_nothing(self):
         """A deposit that is refused is erased: it is not for a fault of this machine."""
@@ -360,37 +386,84 @@ class Batch(Checkout):
         self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "pending", "verified"])
         self.assertEqual(db.failures, {2: "HTTPError: HTTP Error 400: Bad Request"})
 
-    def test_the_coordinates_of_a_valid_packing_go_to_the_storage(self):
+    def test_the_coordinates_of_a_valid_packing_stay_in_the_storage(self):
         db = FakeDatabase(self.packing("valid"), self.packing("wrong"), proof())
         self.check(db)
         self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected", "verified"])
-        self.assertEqual(db.files, {1: packing()["certificate"]})
+        self.assertEqual((db.files, db.gone), ({1: packing()["certificate"]}, set()))
         self.assertEqual(json.loads(db.rows[1]["payload"]), packing(comment="valid", certificate={"side": "2"}))
         self.assertEqual(json.loads(db.rows[3]["payload"]), proof())
 
     def test_a_packing_taken_back_during_its_check_leaves_no_file(self):
-        db, put = FakeDatabase(self.packing("valid")), FakeDatabase.put
+        self.tightened.return_value = {"payload": self.packing("valid"), "gains": True}
+        for tight in (True, False):
+            db, write = FakeDatabase(self.packing("valid")), FakeDatabase.check_write
 
-        def taken_back(deposit, certificate, count):
-            put(db, deposit, certificate, count)
-            db.rows[deposit]["status"] = "withdrawn"
+            def taken_back(deposit, **more):
+                db.rows[deposit]["status"] = "withdrawn"  # and another run has erased the file
+                return write(db, deposit, **more)
 
-        db.put = taken_back
-        self.assertEqual(self.check(db), [COUNTS % (1, 0, 0, 0, 1, 0)])
-        self.assertEqual((db.files, db.rows[1]["status"]), ({}, "withdrawn"))
+            db.check_write = taken_back
+            self.assertEqual(self.check(db), [COUNTS % (1, 0, 0, 0, 1, 0)])
+            self.assertEqual((db.files, db.rows[1]["status"]), ({}, "withdrawn"))
+            self.tightened.return_value = None
+
+    def test_an_answer_that_is_lost(self):
+        """What the database has written is what counts: a valid packing keeps its coordinates."""
+        db = FakeDatabase(self.packing("valid"), self.packing("wrong"), proof())
+        db.lost = {1, 2, 3}
+        self.assertEqual(self.check(db), [COUNTS % (3, 2, 1, 0, 0, 0)])
+        self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected", "verified"])
+        self.assertEqual(db.files, {1: packing()["certificate"]})
+
+    def test_coordinates_that_are_not_there(self):
+        db = FakeDatabase(*[self.packing("valid")] * 3)
+        del db.files[1], db.files[2]
+        read = db.check_read
+
+        def check_read(deposit):  # the second one is taken back between two questions
+            said = read(deposit)
+            if deposit == 2:
+                db.rows[2]["status"] = "withdrawn"
+            return said
+
+        db.check_read = check_read
+        self.assertEqual(self.check(db, expected=1), [COUNTS % (3, 1, 0, 0, 1, 1)])
+        # The run fails, but the packings of the others do not wait for that one for ever.
+        self.assertEqual([r["status"] for r in db.rows.values()], ["declined", "withdrawn", "verified"])
+        self.assertEqual((db.rows[1]["note"], db.failures), ("its coordinates did not arrive: send it again", {1: "its coordinates are not in the storage"}))
+
+    def test_the_files_that_nobody_needs(self):
+        db = FakeDatabase(*[self.packing("wrong")] * 5, self.packing("valid"))
+        db.files.update({n: {} for n in range(10, 17)})
+        db.gone = set(range(10, 17))  # replaced, taken back...
+        with mock.patch.multiple(check_deposits, A_MACHINE_FOR=2):
+            self.check(db)
+        # The first machine does it, before the other two have refused theirs: here they come one after the other.
+        self.assertEqual((self.machines, sorted(db.files), db.gone), ([0, 1, 2], [1, 2, 4, 5, 6], {1, 2, 4, 5}))
+        # What cannot be erased is for the next run, and it alone.
+        db.unstored = {2}
+        db.arrive(7, self.packing("valid"))
+        self.assertEqual(self.check(db, expected=1), ["Files that nobody needs are still there: HTTPError", COUNTS % (1, 1, 0, 0, 0, 0)])
+        self.assertEqual((sorted(db.files), db.gone), ([2, 4, 5, 6, 7], {2, 4, 5}))
+        db.unstored = set()
+        db.arrive(8, self.packing("valid"))
+        self.check(db)
+        self.assertEqual((sorted(db.files), db.gone), ([6, 7, 8], set()))
 
     def test_a_storage_that_does_not_answer(self):
         db = FakeDatabase(*[self.packing("valid")] * 3)
         db.unstored = {2}
         self.assertEqual(self.check(db, expected=1), [COUNTS % (3, 2, 0, 0, 0, 1)])
         self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "pending", "verified"])
-        self.assertEqual((sorted(db.files), db.failures), ([1, 3], {2: "HTTPError: HTTP Error 503: Service Unavailable"}))
+        self.assertEqual((sorted(db.files), db.failures), ([1, 2, 3], {2: "HTTPError: HTTP Error 503: Service Unavailable"}))
 
     def test_no_file_that_would_be_paid(self):
-        db = FakeDatabase(*[self.packing("valid")] * 14, self.packing("wrong"))
+        self.tightened.return_value = {"payload": self.packing("valid"), "gains": True}
+        db = FakeDatabase(*[self.packing("valid")] * 14)
         db.room = 10
-        self.assertEqual(self.check(db, expected=1), [COUNTS % (15, 10, 1, 0, 0, 4)])
-        self.assertEqual((len(db.files), set(db.failures.values())), (10, {"RuntimeError: the storage has had all the files that a month has for nothing"}))
+        self.assertEqual(self.check(db, expected=1), [COUNTS % (14, 10, 0, 0, 0, 4)])
+        self.assertEqual(set(db.failures.values()), {"RuntimeError: the storage has had all the files that a month has for nothing"})
         db = FakeDatabase(*[self.packing("valid")] * 14)
         self.check(db)
         self.assertEqual([body for name, body in db.asked if name == "check_storage"], [{"files": 10}] * 2)
@@ -411,15 +484,16 @@ class Batch(Checkout):
         db = FakeDatabase(*[self.packing("valid")] * 4)
         db.rows[1]["status"] = "approved"
         db.rows = {i: db.rows[i] for i in (4, 2, 3, 1)}
-        with mock.patch.object(check_deposits, "BATCH", 2):
-            self.assertEqual(self.order(db), [2, 3, 4])
+        db.batch = 2
+        self.assertEqual(self.order(db), [2, 3, 4])
         self.assertEqual(db.rows[1]["status"], "approved")
 
     def test_a_deposit_that_arrives_during_the_run(self):
         db, handle = FakeDatabase(self.packing("valid")), check_deposits.handle
 
         def arrives(*args):
-            db.rows.setdefault(2, dict(db.rows[1], id=2))
+            if 2 not in db.rows:
+                db.arrive(2, self.packing("valid"))
             return handle(*args)
 
         with mock.patch.object(check_deposits, "handle", arrives):
@@ -430,7 +504,8 @@ class Batch(Checkout):
         for batch in (1, 10):  # looked at before each deposit, and not once for ten of them
             db = FakeDatabase(*[self.packing("valid")] * 4)
             db.rows[4]["who"] = "another"
-            with mock.patch.object(check_deposits, "BATCH", batch), mock.patch.object(check_deposits, "USER_TIME_S", 1e-9):
+            db.batch = batch
+            with mock.patch.object(check_deposits, "USER_TIME_S", 1e-9):
                 self.assertEqual(self.order(db), [1, 4, 2, 3])
 
     def test_a_run_has_an_end(self):
@@ -443,15 +518,14 @@ class Batch(Checkout):
         """What is checked before that is published all the same."""
         db, asked = FakeDatabase(self.packing("valid"), self.packing("valid")), []
 
-        def check_next(late, read=db.check_next):
-            asked.append(late)
-            if len(asked) == 3:  # the first time was to count the machines
+        def check_next(read=db.check_next, **more):
+            asked.append(more)
+            if len(asked) == 2:
                 raise OSError("no network")
-            return read(late)
+            return read(**more)
 
-        db.check_next = check_next
-        with mock.patch.object(check_deposits, "BATCH", 1):
-            self.assertEqual(self.check(db, expected=1), ["The run stopped before its end: OSError", COUNTS % (1, 1, 0, 0, 0, 0)])
+        db.check_next, db.batch = check_next, 1
+        self.assertEqual(self.check(db, expected=1), ["The run stopped before its end: OSError", COUNTS % (1, 1, 0, 0, 0, 0)])
         self.assertEqual(([r["status"] for r in db.rows.values()], db.at_work), (["verified", "pending"], False))
 
     def test_several_processors(self):
@@ -481,12 +555,11 @@ class Batch(Checkout):
             queue = check_deposits.Queue(mock.Mock(), machine, 3)
             together.wait()
             check_deposits.work(queue, check_deposits.Room())
-            return queue.seen
+            return sum(queue.results.values())
 
         with db.patched(), mock.patch.dict(os.environ, {"CHECK_KEY": "secret"}), ThreadPoolExecutor(3) as pool:
             seen = list(pool.map(work, range(3)))
-        self.assertEqual(seen, [{3, 6, 9}, {1, 4, 7, 10}, {2, 5, 8}])
-        self.assertEqual((sorted(db.order), sorted(db.files)), (list(range(1, 11)), [1, 3, 5, 7, 9]))
+        self.assertEqual((seen, sorted(db.order)), ([3, 4, 3], list(range(1, 11))))
         self.assertEqual([r["status"] for r in db.rows.values()], ["verified", "rejected"] * 5)
 
     def test_a_program_for_many_deposits(self):
@@ -661,7 +734,7 @@ class RecordsOnDemand(unittest.TestCase):
             for _ in range(2):
                 with self.assertRaisesRegex(RuntimeError, "git sparse-checkout"):
                     queue.take()
-        self.assertEqual((queue.next, queue.seen, records.missing), ([], set(), {"dominsqu", "squincir", "squinaell"}))
+        self.assertEqual((queue.next, queue.begun, records.missing), ([], [], {"dominsqu", "squincir", "squinaell"}))
 
 
 class Requests(unittest.TestCase):
@@ -799,8 +872,8 @@ class Contract(RealVerifier):
                     + [cert(field=[]), cert(side="-" * 1500 + "9"), cert(side="1" + "0" * 400), cert(side=2), cert(placements=[None])]
                     + [certified(paper=[LINK]), certified(paper="https://" + "a" * 100000), dict(certified(), kind={}), proof(kind="lower_bound", bound=[]),
                        proof(kind="lower_bound", bound="1/0"), certified(certificate={}), certified(certificate=[]), {"format": proof()["format"]}]]
-        payloads += ["7" * 5000, '{"format": %s}' % ("9" * 5000), "[" * 90000 + "]" * 90000,
-                     json.dumps(certified(paper="NESTED")).replace('"NESTED"', "[" * 90000 + "]" * 90000)]
+        # The database refuses a number above 100000 and what is nested 40 times.
+        payloads += ["100000", '{"format": 100000}', "[" * 40 + "]" * 40, json.dumps(certified(paper="NESTED")).replace('"NESTED"', "[" * 39 + "]" * 39)]
         long_sum = cert(side="1" + "+1" * 3 + "+0" * 90)  # hard to read, but valid
         reports = self.reports(*payloads, long_sum, packing(), certified())
         for payload, report in zip(payloads, reports):
