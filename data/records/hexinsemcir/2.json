@@ -6,21 +6,21 @@
     "n": 2
   },
   "best": {
-    "value": "sqrt(7/2+sqrt(3))",
+    "value": "2.275066749687",
     "found": {
-      "name": "Lam Yik Kit",
+      "name": "August Zonkjer",
       "date": "2026-12-31",
       "ai": true
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-163784", "license": "CC BY 4.0"}
+      {"name": "Packing Arena", "id": "deposit-181227", "license": "CC BY 4.0"}
     ],
     "certificate": {
-      "side": "sqrt(7/2+sqrt(3))",
-      "field": "Q(sqrt2,sqrt3)",
+      "field": "Q(sqrt3)",
+      "side": "2.275066749687",
       "placements": [
-        {"x": "sqrt(2)/4+sqrt(6)/4", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "1-sqrt(2)"},
-        {"x": "-(sqrt(2)/4+sqrt(6)/4)", "y": "sqrt(2)/4+sqrt(6)/4", "turn": "1-sqrt(2)", "quarter": 1}
+        {"x": "-0.94471444194193", "y": "0.96915154576297", "turn": "0.12516333694537", "quarter": 3},
+        {"x": "0.97510295082254", "y": "0.86602540378448"}
       ]
     }
   },

@@ -6,23 +6,22 @@
     "container": "semicircle"
   },
   "best": {
-    "value": "sqrt(5)",
+    "value": "2.235642682942",
     "found": {
-      "name": "Lam Yik Kit",
-      "date": "2026-12-30",
+      "name": "August Zonkjer",
+      "date": "2026-12-31",
       "ai": true
     },
     "sources": [
-      {"name": "Packing Arena", "id": "deposit-148526", "license": "CC BY 4.0"}
+      {"name": "Packing Arena", "id": "deposit-177473", "license": "CC BY 4.0"}
     ],
     "certificate": {
-      "field": "Q(sqrt3,sin72)",
-      "side": "sqrt(5)",
+      "side": "2.235642682942",
       "placements": [
-        {"x": "0", "y": "2", "quarter": 2},
-        {"x": "sqrt(3)", "y": "1", "turn": "2-sqrt(3)", "quarter": 1},
-        {"x": "0", "y": "0"},
-        {"x": "-sqrt(3)", "y": "1", "turn": "-2+sqrt(3)", "quarter": 3}
+        {"x": "0.25760130110962", "y": "1.20849261874972", "turn": "0.21216816592569"},
+        {"x": "1.12927951941144", "y": "0.50153824075917", "turn": "-0.26890177524517"},
+        {"x": "0.00054908773492", "y": "0.00000000000004"},
+        {"x": "-1.731501719834", "y": "1.00000000000004", "turn": "-0.26802277508676", "quarter": 3}
       ]
     }
   },

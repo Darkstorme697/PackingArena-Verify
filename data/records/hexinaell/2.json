@@ -6,20 +6,23 @@
     "n": 2
   },
   "best": {
-    "value": "(sqrt(13)/2)*(sqrt(13)/2)",
-    "trivial": true,
+    "value": "2.165063509462",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-31",
+      "ai": true
+    },
     "sources": [
-      {"name": "Erich's Packing Center", "url": "https://erich-friedman.github.io/packing/hexincir/", "accessed": "2026-12-22"}
+      {"name": "Packing Arena", "id": "deposit-176928", "license": "CC BY 4.0"}
     ],
     "certificate": {
       "field": "Q(sqrt3)",
-      "side": "(sqrt(13)/2)*(sqrt(13)/2)",
-      "axis": "sqrt(13)/2",
+      "side": "2.165063509462",
+      "axis": "1.93649167310377",
       "placements": [
-        {"x": "sqrt(3)/2", "y": "0", "quarter": 1},
-        {"x": "-sqrt(3)/2", "y": "0", "quarter": 1}
-      ],
-      "credit": {"name": "Yanis Gomes"}
+        {"x": "-0.86602540378446", "y": "0", "quarter": 3},
+        {"x": "0.86602540378446", "y": "0", "quarter": 1}
+      ]
     }
   },
   "credits": {

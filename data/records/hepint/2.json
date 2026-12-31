@@ -23,25 +23,22 @@
     }
   },
   "best": {
-    "value": "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+    "value": "60/29-456*cos(pi/7)/29+520*cos(pi/7)*cos(pi/7)/29-104*sin(pi/7)/29+628*sin(pi/7)*cos(pi/7)/29-592*sin(pi/7)*cos(pi/7)*cos(pi/7)/29",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12-24",
-      "sources": [
-        {"name": "Packing Arena"}
-      ]
+      "name": "August Zonkjer",
+      "date": "2026-12-31",
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
+      {"name": "Packing Arena", "id": "deposit-181218", "license": "CC BY 4.0"}
     ],
     "certificate": {
       "field": "Q(sin(pi/7))",
-      "side": "2*sin(pi/7)*cos(pi/7)+4*sin(pi/7)*cos(pi/7)*cos(pi/7)",
+      "side": "60/29-456*cos(pi/7)/29+520*cos(pi/7)*cos(pi/7)/29-104*sin(pi/7)/29+628*sin(pi/7)*cos(pi/7)/29-592*sin(pi/7)*cos(pi/7)*cos(pi/7)/29",
       "placements": [
-        {"x": "-9/25", "y": "-7/100", "turn": "-2/25"},
-        {"x": "43/20", "y": "-2*sin(pi/7)/7+3*sin(pi/7)*cos(pi/7)/7-2*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "turn": "-2+8*cos(pi/7)*cos(pi/7)-4*sin(pi/7)*cos(pi/7)-8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 2}
-      ],
-      "credit": {"name": "Yanis Gomes"}
+        {"x": "-2*sin(pi/7)/7+10*sin(pi/7)*cos(pi/7)/7+12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "89/58-228*cos(pi/7)/29+202*cos(pi/7)*cos(pi/7)/29-52*sin(pi/7)/29+314*sin(pi/7)*cos(pi/7)/29-296*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "turn": "2-4*cos(pi/7)-4*sin(pi/7)*cos(pi/7)+8*sin(pi/7)*cos(pi/7)*cos(pi/7)", "quarter": 1},
+        {"x": "2*sin(pi/7)/7-10*sin(pi/7)*cos(pi/7)/7-12*sin(pi/7)*cos(pi/7)*cos(pi/7)/7", "y": "89/58-228*cos(pi/7)/29+202*cos(pi/7)*cos(pi/7)/29-52*sin(pi/7)/29+314*sin(pi/7)*cos(pi/7)/29-296*sin(pi/7)*cos(pi/7)*cos(pi/7)/29", "turn": "8*sin(pi/7)/7-12*sin(pi/7)*cos(pi/7)/7+8*sin(pi/7)*cos(pi/7)*cos(pi/7)/7"}
+      ]
     }
   }
 }

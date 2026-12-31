@@ -1,0 +1,36 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 6,
+    "piece": "t-tetromino",
+    "container": "any-ellipse"
+  },
+  "best": {
+    "value": "9.391485505501",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2026-12-31",
+      "ai": true
+    },
+    "sources": [
+      {"name": "Packing Arena", "id": "deposit-176964", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "9.391485505501",
+      "axis": "4.09961722802862",
+      "placements": [
+        {"x": "2.50089107642748", "y": "-0.0061034062259", "turn": "0.01218375433474", "quarter": 1},
+        {"x": "-2.50089107642748", "y": "0.0061034062259", "turn": "0.01218375433474", "quarter": 3},
+        {"x": "-1.48818938129552", "y": "-0.50289084804945", "turn": "0.01218375433474", "quarter": 1},
+        {"x": "0.53721400896837", "y": "-1.52087935660015", "turn": "0.01218375433474", "quarter": 2},
+        {"x": "-0.53721400896837", "y": "1.52087935660015", "turn": "0.01218375433474"},
+        {"x": "1.48818938129552", "y": "0.50289084804945", "turn": "0.01218375433474", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
