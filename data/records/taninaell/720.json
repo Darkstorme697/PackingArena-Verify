@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 720,
+    "piece": "tan",
+    "container": "any-ellipse"
+  },
+  "best": {
+    "value": "118.487326439106",
+    "found": {
+      "name": "August Zonkjer",
+      "date": "2027-01-01",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-245586", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "118.487326439106",
+      "axis": "10.94318037364027",
+      "first_of": 722
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
