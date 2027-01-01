@@ -56,12 +56,11 @@
       "sources": [
         {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
       ],
-      "from": {"piece": "circle", "container": "hexagon", "n": 397},
+      "from": {"piece": "circle", "container": "hexagon", "n": 919},
       "through": [
-        {"piece": "semicircle", "container": "hexagon", "n": 8},
-        {"piece": "quarter-circle", "container": "semicircle", "n": 2}
+        {"piece": "quarter-circle", "container": "hexagon", "n": 37}
       ],
-      "value": "10.055126586789"
+      "value": "10.082549449087"
     }
   }
 }

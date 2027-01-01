@@ -6,18 +6,18 @@
     "container": "quarter-circle"
   },
   "best": {
-    "value": "sqrt(1649)",
+    "value": "2*sqrt(410)",
     "found": {
-      "name": "August Zonkjer",
-      "date": "2026-12-30",
+      "name": "Dongwook Chang",
+      "date": "2027-01-01",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-160094", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-206724", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "sqrt(1649)",
-      "first_of": 417
+      "side": "2*sqrt(410)",
+      "first_of": 416
     },
     "sources": [
       {"name": "Packing Arena"}

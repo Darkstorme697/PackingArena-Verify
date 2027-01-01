@@ -6,22 +6,49 @@
     "container": "quarter-circle"
   },
   "best": {
-    "value": "11.218516360967",
+    "value": "5*sqrt(5)",
     "found": {
-      "name": "August Zonkjer",
-      "date": "2026-12-29",
-      "ai": true,
-      "sources": [
-        {"name": "Packing Arena", "id": "deposit-140507", "license": "CC BY 4.0"}
-      ]
-    },
-    "certificate": {
-      "side": "11.218516360967",
-      "first_of": 30
+      "name": "Dongwook Chang",
+      "date": "2027-01-01",
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-206958", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "5*sqrt(5)",
+      "placements": [
+        {"x": "1", "y": "1"},
+        {"x": "1", "y": "3"},
+        {"x": "2", "y": "2", "quarter": 1},
+        {"x": "3", "y": "1", "quarter": 1},
+        {"x": "1", "y": "4", "quarter": 2},
+        {"x": "5", "y": "1"},
+        {"x": "3", "y": "4", "quarter": 3},
+        {"x": "4", "y": "3", "quarter": 3},
+        {"x": "5", "y": "2", "quarter": 2},
+        {"x": "1", "y": "6", "quarter": 3},
+        {"x": "201/100", "y": "6", "quarter": 1},
+        {"x": "5", "y": "4", "quarter": 2},
+        {"x": "201/50", "y": "6"},
+        {"x": "7", "y": "1", "quarter": 3},
+        {"x": "7", "y": "301/100"},
+        {"x": "1", "y": "8"},
+        {"x": "7", "y": "201/50", "quarter": 2},
+        {"x": "201/50", "y": "7", "quarter": 2},
+        {"x": "3", "y": "8", "quarter": 3},
+        {"x": "603/100", "y": "603/100", "quarter": 3},
+        {"x": "9", "y": "1", "quarter": 3},
+        {"x": "9", "y": "3"},
+        {"x": "2", "y": "9", "quarter": 3},
+        {"x": "176/25", "y": "603/100", "quarter": 1},
+        {"x": "151/25", "y": "201/25"},
+        {"x": "9", "y": "4", "quarter": 2},
+        {"x": "10", "y": "1", "quarter": 1},
+        {"x": "1", "y": "10", "quarter": 3},
+        {"x": "4", "y": "9", "quarter": 2}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,

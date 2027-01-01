@@ -57,16 +57,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Markót",
-      "date": "2021",
+      "name": "Oler/Groemer",
+      "date": "1961",
       "sources": [
-        {"name": "Journal of Global Optimization", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8550790/"}
+        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 31},
+      "from": {"piece": "circle", "container": "triangle", "n": 741},
       "through": [
-        {"piece": "quarter-circle", "container": "square", "n": 1}
+        {"piece": "quarter-circle", "container": "triangle", "n": 24}
       ],
-      "value": "11.19340335"
+      "value": "11.230532414106"
     }
   }
 }
