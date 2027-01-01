@@ -6,18 +6,19 @@
     "container": "t-tetromino"
   },
   "best": {
-    "value": "20.623696697516",
+    "value": "20.553950419325413728",
     "found": {
-      "name": "Lam Yik Kit",
-      "date": "2026-12-31",
+      "name": "August Zonkjer",
+      "date": "2027-01-01",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-167545", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-240459", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "20.623696697516",
-      "first_of": 983
+      "field": "Q",
+      "side": "20.553950419325413728",
+      "first_of": 980
     },
     "sources": [
       {"name": "Packing Arena"}
