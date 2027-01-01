@@ -70,10 +70,9 @@
       ],
       "from": {"piece": "circle", "container": "triangle", "n": 990},
       "through": [
-        {"piece": "triangle", "container": "triangle", "n": 9},
-        {"piece": "semicircle", "container": "triangle", "n": 3}
+        {"piece": "semicircle", "container": "triangle", "n": 27}
       ],
-      "value": "8.608687191717"
+      "value": "8.615496533779"
     }
   }
 }

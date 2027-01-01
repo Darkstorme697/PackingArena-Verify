@@ -6,19 +6,19 @@
     "container": "quarter-circle"
   },
   "best": {
-    "value": "42.567817429993",
+    "value": "42.534022462982",
     "found": {
-      "name": "Lam Yik Kit",
-      "date": "2026-12-30",
+      "name": "JoeGun (2)",
+      "date": "2027-01-01",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-163698", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-216477", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "42.567817429993",
       "field": "Q(sin(pi/7))",
-      "first_of": 330
+      "side": "42.534022462982",
+      "first_of": 331
     },
     "sources": [
       {"name": "Packing Arena"}

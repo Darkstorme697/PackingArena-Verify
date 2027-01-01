@@ -1,0 +1,32 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "n": 170,
+    "piece": "square",
+    "container": "any-ellipse"
+  },
+  "best": {
+    "value": "59.582684760940",
+    "found": {
+      "name": "JoeGun (2)",
+      "date": "2027-01-01",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-216050", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "59.582684760940",
+      "axis": "12.72783190062257",
+      "first_of": 171
+    },
+    "sources": [
+      {"name": "Packing Arena"}
+    ]
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": null
+  }
+}
