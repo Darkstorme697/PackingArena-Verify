@@ -6,17 +6,18 @@
     "container": "t-tetromino"
   },
   "best": {
-    "value": "29.457479515104",
+    "value": "29.436234388936",
     "found": {
-      "name": "Yanis Gomes",
-      "date": "2026-12-28",
+      "name": "August Zonkjer",
+      "date": "2027-01-01",
+      "ai": true,
       "sources": [
-        {"name": "Packing Arena", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-188927", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "29.457479515104",
-      "first_of": 961
+      "side": "29.436234388936",
+      "first_of": 959
     },
     "sources": [
       {"name": "Packing Arena"}
