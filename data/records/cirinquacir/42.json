@@ -72,11 +72,11 @@
       "sources": [
         {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
       ],
-      "from": {"piece": "circle", "container": "triangle", "n": 990},
+      "from": {"piece": "circle", "container": "triangle", "n": 630},
       "through": [
-        {"piece": "quarter-circle", "container": "triangle", "n": 24}
+        {"piece": "quarter-circle", "container": "triangle", "n": 15}
       ],
-      "value": "12.970259412282"
+      "value": "12.979603393149"
     }
   }
 }
