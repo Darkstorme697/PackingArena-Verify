@@ -61,11 +61,11 @@
       "sources": [
         {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1961-018-7"}
       ],
-      "from": {"piece": "circle", "container": "triangle", "n": 780},
+      "from": {"piece": "circle", "container": "triangle", "n": 990},
       "through": [
-        {"piece": "semicircle", "container": "triangle", "n": 26}
+        {"piece": "semicircle", "container": "triangle", "n": 33}
       ],
-      "value": "7.761372873908"
+      "value": "7.775540274389"
     }
   }
 }
