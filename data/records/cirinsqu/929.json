@@ -11,13 +11,21 @@
     "lower_bound": null
   },
   "best": {
-    "value": "57.7185408+",
+    "value": "57.661036094883",
     "found": {
-      "name": "Zeeshan Tariq",
-      "date": "2026-11-03"
+      "name": "August Zonkjer",
+      "date": "2027-01-01",
+      "ai": true,
+      "sources": [
+        {"name": "Packing Arena", "id": "deposit-195439", "license": "CC BY 4.0"}
+      ]
+    },
+    "certificate": {
+      "side": "57.661036094883",
+      "first_of": 930
     },
     "sources": [
-      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq929.html", "accessed": "2026-12-26"}
+      {"name": "Packing Arena"}
     ]
   }
 }

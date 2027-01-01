@@ -11,16 +11,21 @@
     "lower_bound": null
   },
   "best": {
-    "value": "59.5433655+",
+    "value": "59.540217693221",
     "found": {
-      "name": "Vidit Patankar",
-      "date": "2026-11-05",
+      "name": "August Zonkjer",
+      "date": "2027-01-01",
+      "ai": true,
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/vidigoat/optimization-records"}
+        {"name": "Packing Arena", "id": "deposit-195425", "license": "CC BY 4.0"}
       ]
     },
+    "certificate": {
+      "side": "59.540217693221",
+      "first_of": 991
+    },
     "sources": [
-      {"name": "Packomania", "url": "https://www.packomania.com/csq/csq990.html", "accessed": "2026-12-26"}
+      {"name": "Packing Arena"}
     ]
   }
 }
