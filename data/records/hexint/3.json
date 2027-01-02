@@ -36,12 +36,9 @@
       "name": "Fupokji",
       "date": "2027-01-02",
       "sources": [
-        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/9d0bad6b446b70d0b9baba872f13e380e65112d1/proofs/cirint-3.lean"}
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/c6a5aa10be7f9d4f0aa444aa4d4d9bb686a5ed22/proofs/hexint-2.lean"}
       ],
-      "from": {"piece": "circle", "container": "t-tetromino", "n": 3},
-      "through": [
-        {"piece": "circle", "container": "hexagon", "n": 1}
-      ]
+      "from": {"piece": "hexagon", "container": "t-tetromino", "n": 2}
     }
   }
 }

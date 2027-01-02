@@ -9,17 +9,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Schaer/Meir",
-      "date": "1964",
+      "name": "Fupokji",
+      "date": "2027-01-02",
       "sources": [
-        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1965-004-x"}
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/c6a5aa10be7f9d4f0aa444aa4d4d9bb686a5ed22/proofs/hexint-2.lean"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 8},
+      "from": {"piece": "hexagon", "container": "t-tetromino", "n": 2},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 1},
-        {"piece": "t-tetromino", "container": "square", "n": 4}
+        {"piece": "hexagon", "container": "heptagon", "n": 1}
       ],
-      "value": "1.522013172038"
+      "value": "1.86675433763"
     }
   },
   "best": {

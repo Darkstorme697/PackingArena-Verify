@@ -8,19 +8,7 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Schaer/Meir",
-      "date": "1964",
-      "sources": [
-        {"name": "Canadian Mathematical Bulletin", "url": "https://doi.org/10.4153/CMB-1965-004-x"}
-      ],
-      "from": {"piece": "circle", "container": "square", "n": 8},
-      "through": [
-        {"piece": "circle", "container": "hexagon", "n": 1},
-        {"piece": "t-tetromino", "container": "square", "n": 4}
-      ],
-      "value": "1.26952900563"
-    }
+    "lower_bound": null
   },
   "best": {
     "value": "sqrt(3)",
@@ -42,6 +30,14 @@
         {"x": "159/100", "y": "0", "turn": "2-sqrt(3)", "quarter": 3}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Fupokji",
+      "date": "2027-01-02",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/c6a5aa10be7f9d4f0aa444aa4d4d9bb686a5ed22/proofs/hexint-2.lean"}
+      ],
+      "lean": {"sha256": "0bc13507dbd0554ab0880c52ca18a72ef9bd80cc222306a90446450e8813d9e2", "bytes": 34059}
     }
   }
 }
