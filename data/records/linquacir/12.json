@@ -6,22 +6,32 @@
     "container": "quarter-circle"
   },
   "best": {
-    "value": "sqrt(58)",
+    "value": "sqrt(53)",
     "found": {
       "name": "August Zonkjer",
-      "date": "2026-12-30",
-      "ai": true,
-      "sources": [
-        {"name": "Packing Arena", "id": "deposit-147104", "license": "CC BY 4.0"}
-      ]
-    },
-    "certificate": {
-      "side": "sqrt(58)",
-      "first_of": 13
+      "date": "2027-01-02",
+      "ai": true
     },
     "sources": [
-      {"name": "Packing Arena"}
-    ]
+      {"name": "Packing Arena", "id": "deposit-251550", "license": "CC BY 4.0"}
+    ],
+    "certificate": {
+      "side": "sqrt(53)",
+      "placements": [
+        {"x": "6", "y": "1", "quarter": 1},
+        {"x": "503/100", "y": "407/100"},
+        {"x": "5", "y": "203/100", "quarter": 1},
+        {"x": "4", "y": "61/20"},
+        {"x": "151/50", "y": "253/50", "quarter": 2},
+        {"x": "2", "y": "3", "quarter": 2},
+        {"x": "2", "y": "5"},
+        {"x": "4", "y": "1"},
+        {"x": "1", "y": "6", "quarter": 3},
+        {"x": "2", "y": "1", "quarter": 2},
+        {"x": "1", "y": "3"},
+        {"x": "1", "y": "1"}
+      ]
+    }
   },
   "credits": {
     "first_lean_proof": null,
