@@ -6,18 +6,18 @@
     "container": "l-tromino"
   },
   "best": {
-    "value": "23.157589338555",
+    "value": "23.153683545100",
     "found": {
-      "name": "Chris Swenson",
-      "date": "2026-12-28",
+      "name": "Lam Yik Kit",
+      "date": "2027-01-02",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-58135", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-276181", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "23.157589338555",
       "field": "Q(sin(pi/7))",
+      "side": "23.153683545100",
       "first_of": 376
     },
     "sources": [

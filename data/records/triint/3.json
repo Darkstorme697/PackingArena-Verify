@@ -1,0 +1,40 @@
+{
+  "format": "packing-arena-record-1",
+  "case": {
+    "piece": "triangle",
+    "container": "t-tetromino",
+    "n": 3
+  },
+  "best": {
+    "value": "sqrt(3)/2",
+    "trivial": true,
+    "sources": [
+      {"name": "Packing Arena"}
+    ],
+    "certificate": {
+      "field": "Q(sqrt3)",
+      "side": "sqrt(3)/2",
+      "placements": [
+        {"x": "1/2-3*sqrt(3)/4", "y": "-sqrt(3)/12", "quarter": 1},
+        {"x": "3/2-3*sqrt(3)/4", "y": "-sqrt(3)/12", "quarter": 1},
+        {"x": "1-3*sqrt(3)/4", "y": "sqrt(3)/12", "quarter": 3}
+      ]
+    }
+  },
+  "credits": {
+    "first_lean_proof": null,
+    "best_proof": null,
+    "lower_bound": {
+      "name": "Fupokji",
+      "date": "2027-01-02",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/9d0bad6b446b70d0b9baba872f13e380e65112d1/proofs/cirint-3.lean"}
+      ],
+      "from": {"piece": "circle", "container": "t-tetromino", "n": 3},
+      "through": [
+        {"piece": "circle", "container": "triangle", "n": 1}
+      ],
+      "value": "0.577350269189"
+    }
+  }
+}

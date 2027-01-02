@@ -23,6 +23,17 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": null
+    "lower_bound": {
+      "name": "Fupokji",
+      "date": "2027-01-02",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/9d0bad6b446b70d0b9baba872f13e380e65112d1/proofs/cirint-3.lean"}
+      ],
+      "from": {"piece": "circle", "container": "t-tetromino", "n": 3},
+      "through": [
+        {"piece": "circle", "container": "tan", "n": 3}
+      ],
+      "value": "0.369398062518"
+    }
   }
 }

@@ -23,16 +23,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "59.27%",
-      "date": "2026-12-12",
+      "name": "Fupokji",
+      "date": "2027-01-02",
       "sources": [
-        {"name": "MinMax Arena", "url": "https://minmaxarena.com/en/proofs/circles-in-an-l-n6-n8", "license": "CC BY 4.0", "accessed": "2026-12-29"}
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/9d0bad6b446b70d0b9baba872f13e380e65112d1/proofs/cirinl-2.lean"}
       ],
-      "from": {"piece": "circle", "container": "l-tromino", "n": 6},
+      "from": {"piece": "circle", "container": "l-tromino", "n": 2},
       "through": [
-        {"piece": "circle", "container": "quarter-circle", "n": 3}
+        {"piece": "circle", "container": "quarter-circle", "n": 1}
       ],
-      "value": "0.770731859313"
+      "value": "0.828427124746"
     }
   }
 }

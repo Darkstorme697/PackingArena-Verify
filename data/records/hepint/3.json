@@ -9,17 +9,16 @@
     "first_lean_proof": null,
     "best_proof": null,
     "lower_bound": {
-      "name": "Peikert",
-      "date": "1991",
+      "name": "Fupokji",
+      "date": "2027-01-02",
       "sources": [
-        {"name": "Lecture Notes in Control and Information Sciences", "url": "https://doi.org/10.1007/BFb0113271"}
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/9d0bad6b446b70d0b9baba872f13e380e65112d1/proofs/cirint-3.lean"}
       ],
-      "from": {"piece": "circle", "container": "square", "n": 12},
+      "from": {"piece": "circle", "container": "t-tetromino", "n": 3},
       "through": [
-        {"piece": "circle", "container": "heptagon", "n": 1},
-        {"piece": "t-tetromino", "container": "square", "n": 4}
+        {"piece": "circle", "container": "heptagon", "n": 1}
       ],
-      "value": "1.854582154881"
+      "value": "2.076521396572"
     }
   },
   "best": {

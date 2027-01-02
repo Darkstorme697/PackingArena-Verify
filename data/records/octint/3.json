@@ -8,19 +8,7 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Peikert",
-      "date": "1991",
-      "sources": [
-        {"name": "Lecture Notes in Control and Information Sciences", "url": "https://doi.org/10.1007/BFb0113271"}
-      ],
-      "from": {"piece": "circle", "container": "square", "n": 12},
-      "through": [
-        {"piece": "circle", "container": "octagon", "n": 1},
-        {"piece": "t-tetromino", "container": "square", "n": 4}
-      ],
-      "value": "2.156181678763"
-    }
+    "lower_bound": null
   },
   "best": {
     "value": "1+sqrt(2)",
@@ -43,6 +31,17 @@
         {"x": "-27/20", "y": "0", "quarter": 2}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Fupokji",
+      "date": "2027-01-02",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/9d0bad6b446b70d0b9baba872f13e380e65112d1/proofs/cirint-3.lean"}
+      ],
+      "from": {"piece": "circle", "container": "t-tetromino", "n": 3},
+      "through": [
+        {"piece": "circle", "container": "octagon", "n": 1}
+      ]
     }
   }
 }

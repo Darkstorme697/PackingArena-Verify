@@ -8,18 +8,7 @@
   "credits": {
     "first_lean_proof": null,
     "best_proof": null,
-    "lower_bound": {
-      "name": "Peikert",
-      "date": "1991",
-      "sources": [
-        {"name": "Lecture Notes in Control and Information Sciences", "url": "https://doi.org/10.1007/BFb0113271"}
-      ],
-      "from": {"piece": "circle", "container": "square", "n": 12},
-      "through": [
-        {"piece": "t-tetromino", "container": "square", "n": 4}
-      ],
-      "value": "1.786239388568"
-    }
+    "lower_bound": null
   },
   "best": {
     "value": "2",
@@ -36,6 +25,14 @@
         {"x": "-199/100", "y": "0"}
       ],
       "credit": {"name": "Yanis Gomes"}
+    },
+    "proved": {
+      "name": "Fupokji",
+      "date": "2027-01-02",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/9d0bad6b446b70d0b9baba872f13e380e65112d1/proofs/cirint-3.lean"}
+      ],
+      "lean": {"sha256": "fa4ff7ca38b635983e1fd485240d9d779c897305d9eaf63a41ac91627708f4fa", "bytes": 17231}
     }
   }
 }
