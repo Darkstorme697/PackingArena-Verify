@@ -45,7 +45,14 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "Fupokji",
+      "date": "2027-01-02",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/807b036da8509f70cf643ea7f0c3eece62a60291/proofs/cirinhex-3.lean"}
+      ],
+      "lean": {"sha256": "8a02f3bf898a2ab897bbe64b2d66ea9534464614fef1d0fe4fdcff891bd5a286", "bytes": 27818}
+    },
     "lower_bound": null
   }
 }

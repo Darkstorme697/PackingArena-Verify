@@ -6,19 +6,19 @@
     "container": "t-tetromino"
   },
   "best": {
-    "value": "18.908878789030",
+    "value": "18.898862608668",
     "found": {
       "name": "JoeGun (2)",
       "date": "2027-01-02",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-265014", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-266585", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
       "field": "Q(sin72)",
-      "side": "18.908878789030",
-      "first_of": 730
+      "side": "18.898862608668",
+      "first_of": 729
     },
     "sources": [
       {"name": "Packing Arena"}

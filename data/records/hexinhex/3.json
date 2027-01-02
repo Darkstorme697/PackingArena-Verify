@@ -36,7 +36,17 @@
   },
   "credits": {
     "first_lean_proof": null,
-    "best_proof": null,
+    "best_proof": {
+      "name": "Fupokji",
+      "date": "2027-01-02",
+      "sources": [
+        {"name": "GitHub", "url": "https://github.com/Fupokji/packing-arena-lean-proofs/blob/807b036da8509f70cf643ea7f0c3eece62a60291/proofs/cirinhex-3.lean"}
+      ],
+      "from": {"piece": "circle", "container": "hexagon", "n": 3},
+      "through": [
+        {"piece": "circle", "container": "hexagon", "n": 1}
+      ]
+    },
     "lower_bound": null
   }
 }
