@@ -6,19 +6,20 @@
     "container": "any-ellipse"
   },
   "best": {
-    "value": "503.628494897045",
+    "value": "503.2267348723758005",
     "found": {
       "name": "JoeGun (2)",
       "date": "2027-01-02",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-255992", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-260544", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
-      "side": "503.628494897045",
-      "axis": "31.88229899513796",
-      "first_of": 922
+      "field": "Q",
+      "side": "503.2267348723758005",
+      "axis": "31.8646683934934423",
+      "first_of": 921
     },
     "sources": [
       {"name": "Packing Arena"}
