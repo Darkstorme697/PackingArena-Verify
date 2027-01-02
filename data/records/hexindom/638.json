@@ -6,19 +6,19 @@
     "container": "domino"
   },
   "best": {
-    "value": "16128/359-3200*sqrt(3)/359",
+    "value": "7704/167-1605*sqrt(3)/167",
     "found": {
       "name": "JoeGun (2)",
       "date": "2027-01-02",
       "ai": true,
       "sources": [
-        {"name": "Packing Arena", "id": "deposit-265091", "license": "CC BY 4.0"}
+        {"name": "Packing Arena", "id": "deposit-271700", "license": "CC BY 4.0"}
       ]
     },
     "certificate": {
       "field": "Q(sqrt3)",
-      "side": "16128/359-3200*sqrt(3)/359",
-      "first_of": 641
+      "side": "7704/167-1605*sqrt(3)/167",
+      "first_of": 639
     },
     "sources": [
       {"name": "Packing Arena"}
